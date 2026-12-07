@@ -1,0 +1,5056 @@
+{
+  "meta": {
+    "format_version": "5.0",
+    "model_format": "free",
+    "box_uv": false
+  },
+  "name": "Brass and enamel lantern",
+  "resolution": {
+    "width": 128,
+    "height": 128
+  },
+  "elements": [
+    {
+      "name": "Foot 1.1",
+      "uuid": "a335d379-756f-5d28-90eb-37ea174099b7",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "from": [
+        4.5,
+        0,
+        10
+      ],
+      "to": [
+        5.5,
+        0.5,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            1,
+            9,
+            2
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            4,
+            1,
+            6,
+            2
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            1,
+            1,
+            3,
+            2
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            10,
+            1,
+            12,
+            2
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            13,
+            1,
+            15,
+            3
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            16,
+            1,
+            18,
+            3
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Foot 1.2",
+      "uuid": "bee2298e-39ee-59fa-8e90-335253611088",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "from": [
+        4.5,
+        0,
+        5
+      ],
+      "to": [
+        5.5,
+        0.5,
+        6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            25,
+            1,
+            27,
+            2
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            22,
+            1,
+            24,
+            2
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            19,
+            1,
+            21,
+            2
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            28,
+            1,
+            30,
+            2
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            31,
+            1,
+            33,
+            3
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            34,
+            1,
+            36,
+            3
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Foot 2.1",
+      "uuid": "499062c8-a586-5421-92eb-ffb9fafd1057",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "from": [
+        10.5,
+        0,
+        10
+      ],
+      "to": [
+        11.5,
+        0.5,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            43,
+            1,
+            45,
+            2
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            40,
+            1,
+            42,
+            2
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            37,
+            1,
+            39,
+            2
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            46,
+            1,
+            48,
+            2
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            49,
+            1,
+            51,
+            3
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            52,
+            1,
+            54,
+            3
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Foot 2.2",
+      "uuid": "34b9491f-bf8b-5e68-87de-50ddbba0e282",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "from": [
+        10.5,
+        0,
+        5
+      ],
+      "to": [
+        11.5,
+        0.5,
+        6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            61,
+            1,
+            63,
+            2
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            58,
+            1,
+            60,
+            2
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            55,
+            1,
+            57,
+            2
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            64,
+            1,
+            66,
+            2
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            67,
+            1,
+            69,
+            3
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            70,
+            1,
+            72,
+            3
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Base plinth",
+      "uuid": "a4a54e2d-52a9-543f-a6ed-52abd1299f8d",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "from": [
+        4.5,
+        0.5,
+        5
+      ],
+      "to": [
+        11.5,
+        1.5,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            101,
+            1,
+            115,
+            3
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            88,
+            1,
+            100,
+            3
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            73,
+            1,
+            87,
+            3
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            1,
+            4,
+            13,
+            6
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            14,
+            4,
+            28,
+            16
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            29,
+            4,
+            43,
+            16
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Raised sill",
+      "uuid": "2fb19299-5733-5329-88a8-54761ad29cd2",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "from": [
+        5,
+        1.5,
+        5.5
+      ],
+      "to": [
+        11,
+        2,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            68,
+            4,
+            80,
+            5
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            57,
+            4,
+            67,
+            5
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            44,
+            4,
+            56,
+            5
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            81,
+            4,
+            91,
+            5
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            92,
+            4,
+            104,
+            14
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            105,
+            4,
+            117,
+            14
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Lit amber panes",
+      "uuid": "4fb47d67-e723-59c4-9949-a03324d5662d",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "from": [
+        5,
+        2,
+        5.5
+      ],
+      "to": [
+        11,
+        7,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            25,
+            17,
+            37,
+            27
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            14,
+            17,
+            24,
+            27
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            1,
+            17,
+            13,
+            27
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            38,
+            17,
+            48,
+            27
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            49,
+            17,
+            61,
+            27
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            62,
+            17,
+            74,
+            27
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Enamel post seat 5/5.5",
+      "uuid": "19bc9527-4fcf-5c20-984f-9431fa6fd615",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "from": [
+        4.5,
+        1.5,
+        10.0
+      ],
+      "to": [
+        5.5,
+        2,
+        11.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            81,
+            17,
+            83,
+            18
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            78,
+            17,
+            80,
+            18
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            75,
+            17,
+            77,
+            18
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            84,
+            17,
+            86,
+            18
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            87,
+            17,
+            89,
+            19
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            90,
+            17,
+            92,
+            19
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Brass upright 5/5.5",
+      "uuid": "d30c1f75-fd01-55fa-8cdd-e4117d85498b",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "from": [
+        4.5,
+        2.5,
+        10.0
+      ],
+      "to": [
+        5.5,
+        6.5,
+        11.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            99,
+            17,
+            101,
+            25
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            96,
+            17,
+            98,
+            25
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            93,
+            17,
+            95,
+            25
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            102,
+            17,
+            104,
+            25
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            105,
+            17,
+            107,
+            19
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            108,
+            17,
+            110,
+            19
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Lower ferrule 5/5.5",
+      "uuid": "74a3fcfd-d3ea-505c-80bd-288c98bf2428",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "from": [
+        4.5,
+        2,
+        10.0
+      ],
+      "to": [
+        5.5,
+        2.5,
+        11.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            117,
+            17,
+            119,
+            18
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            114,
+            17,
+            116,
+            18
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            111,
+            17,
+            113,
+            18
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            120,
+            17,
+            122,
+            18
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            123,
+            17,
+            125,
+            19
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            28,
+            3,
+            30
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Upper ferrule 5/5.5",
+      "uuid": "42049880-92ea-5f28-b9bc-1f1acae75cbf",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "from": [
+        4.5,
+        6.5,
+        10.0
+      ],
+      "to": [
+        5.5,
+        7,
+        11.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            28,
+            12,
+            29
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            7,
+            28,
+            9,
+            29
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            4,
+            28,
+            6,
+            29
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            13,
+            28,
+            15,
+            29
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            16,
+            28,
+            18,
+            30
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            19,
+            28,
+            21,
+            30
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Enamel post seat 5/10.5",
+      "uuid": "fdcd4c66-1598-55da-ae18-e29bc8c87540",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "from": [
+        4.5,
+        1.5,
+        5.0
+      ],
+      "to": [
+        5.5,
+        2,
+        6.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            28,
+            28,
+            30,
+            29
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            25,
+            28,
+            27,
+            29
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            22,
+            28,
+            24,
+            29
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            31,
+            28,
+            33,
+            29
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            34,
+            28,
+            36,
+            30
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            37,
+            28,
+            39,
+            30
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Brass upright 5/10.5",
+      "uuid": "506d2925-c036-51fb-8a9d-5340667b2481",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "from": [
+        4.5,
+        2.5,
+        5.0
+      ],
+      "to": [
+        5.5,
+        6.5,
+        6.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            46,
+            28,
+            48,
+            36
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            43,
+            28,
+            45,
+            36
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            40,
+            28,
+            42,
+            36
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            49,
+            28,
+            51,
+            36
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            52,
+            28,
+            54,
+            30
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            55,
+            28,
+            57,
+            30
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Lower ferrule 5/10.5",
+      "uuid": "293ae5c1-b00a-57c8-ae86-be8f95fe41d4",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "from": [
+        4.5,
+        2,
+        5.0
+      ],
+      "to": [
+        5.5,
+        2.5,
+        6.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            64,
+            28,
+            66,
+            29
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            61,
+            28,
+            63,
+            29
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            58,
+            28,
+            60,
+            29
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            67,
+            28,
+            69,
+            29
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            70,
+            28,
+            72,
+            30
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            73,
+            28,
+            75,
+            30
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Upper ferrule 5/10.5",
+      "uuid": "4a4c0f88-c219-56c6-a95d-cb1d82d012aa",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "from": [
+        4.5,
+        6.5,
+        5.0
+      ],
+      "to": [
+        5.5,
+        7,
+        6.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            82,
+            28,
+            84,
+            29
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            79,
+            28,
+            81,
+            29
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            76,
+            28,
+            78,
+            29
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            85,
+            28,
+            87,
+            29
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            88,
+            28,
+            90,
+            30
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            91,
+            28,
+            93,
+            30
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Enamel post seat 11/5.5",
+      "uuid": "9c9dd761-90a8-572c-936c-cad323519598",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "from": [
+        10.5,
+        1.5,
+        10.0
+      ],
+      "to": [
+        11.5,
+        2,
+        11.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            100,
+            28,
+            102,
+            29
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            97,
+            28,
+            99,
+            29
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            94,
+            28,
+            96,
+            29
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            103,
+            28,
+            105,
+            29
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            106,
+            28,
+            108,
+            30
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            109,
+            28,
+            111,
+            30
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Brass upright 11/5.5",
+      "uuid": "0166822a-ec8e-5533-b5aa-b93d5a93b34d",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "from": [
+        10.5,
+        2.5,
+        10.0
+      ],
+      "to": [
+        11.5,
+        6.5,
+        11.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            118,
+            28,
+            120,
+            36
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            115,
+            28,
+            117,
+            36
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            112,
+            28,
+            114,
+            36
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            121,
+            28,
+            123,
+            36
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            124,
+            28,
+            126,
+            30
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            37,
+            3,
+            39
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Lower ferrule 11/5.5",
+      "uuid": "b025afc9-f05f-587d-9c4d-3cc948a161a0",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "from": [
+        10.5,
+        2,
+        10.0
+      ],
+      "to": [
+        11.5,
+        2.5,
+        11.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            37,
+            12,
+            38
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            7,
+            37,
+            9,
+            38
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            4,
+            37,
+            6,
+            38
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            13,
+            37,
+            15,
+            38
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            16,
+            37,
+            18,
+            39
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            19,
+            37,
+            21,
+            39
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Upper ferrule 11/5.5",
+      "uuid": "66461415-ce8b-5507-b262-072725e6e5f9",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "from": [
+        10.5,
+        6.5,
+        10.0
+      ],
+      "to": [
+        11.5,
+        7,
+        11.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            28,
+            37,
+            30,
+            38
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            25,
+            37,
+            27,
+            38
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            22,
+            37,
+            24,
+            38
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            31,
+            37,
+            33,
+            38
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            34,
+            37,
+            36,
+            39
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            37,
+            37,
+            39,
+            39
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Enamel post seat 11/10.5",
+      "uuid": "e9969992-b896-5fec-b3a1-b282b871efca",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "from": [
+        10.5,
+        1.5,
+        5.0
+      ],
+      "to": [
+        11.5,
+        2,
+        6.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            46,
+            37,
+            48,
+            38
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            43,
+            37,
+            45,
+            38
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            40,
+            37,
+            42,
+            38
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            49,
+            37,
+            51,
+            38
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            52,
+            37,
+            54,
+            39
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            55,
+            37,
+            57,
+            39
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Brass upright 11/10.5",
+      "uuid": "b5013ed5-cd6e-5c05-a517-260e7090ed9c",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "from": [
+        10.5,
+        2.5,
+        5.0
+      ],
+      "to": [
+        11.5,
+        6.5,
+        6.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            64,
+            37,
+            66,
+            45
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            61,
+            37,
+            63,
+            45
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            58,
+            37,
+            60,
+            45
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            67,
+            37,
+            69,
+            45
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            70,
+            37,
+            72,
+            39
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            73,
+            37,
+            75,
+            39
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Lower ferrule 11/10.5",
+      "uuid": "3a34fdd5-5609-56eb-ade4-c4ec0f43a5e3",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "from": [
+        10.5,
+        2,
+        5.0
+      ],
+      "to": [
+        11.5,
+        2.5,
+        6.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            82,
+            37,
+            84,
+            38
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            79,
+            37,
+            81,
+            38
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            76,
+            37,
+            78,
+            38
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            85,
+            37,
+            87,
+            38
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            88,
+            37,
+            90,
+            39
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            91,
+            37,
+            93,
+            39
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Upper ferrule 11/10.5",
+      "uuid": "29e48adc-fff6-59f3-a61f-a7e7e3c90738",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "from": [
+        10.5,
+        6.5,
+        5.0
+      ],
+      "to": [
+        11.5,
+        7,
+        6.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            100,
+            37,
+            102,
+            38
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            97,
+            37,
+            99,
+            38
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            94,
+            37,
+            96,
+            38
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            103,
+            37,
+            105,
+            38
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            106,
+            37,
+            108,
+            39
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            109,
+            37,
+            111,
+            39
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Rain lip",
+      "uuid": "a3da129a-2f8f-5a5a-911b-3fdfe1c61777",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "from": [
+        4,
+        7,
+        4.5
+      ],
+      "to": [
+        12,
+        7.5,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            33,
+            46,
+            49,
+            47
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            18,
+            46,
+            32,
+            47
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            1,
+            46,
+            17,
+            47
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            50,
+            46,
+            64,
+            47
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            65,
+            46,
+            81,
+            60
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            82,
+            46,
+            98,
+            60
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Lower roof terrace",
+      "uuid": "ea67f439-24a8-599b-b2f1-7c5d5bfa7085",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "from": [
+        4.5,
+        7.5,
+        5
+      ],
+      "to": [
+        11.5,
+        8,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            61,
+            15,
+            62
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            114,
+            46,
+            126,
+            47
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            99,
+            46,
+            113,
+            47
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            16,
+            61,
+            28,
+            62
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            29,
+            61,
+            43,
+            73
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            44,
+            61,
+            58,
+            73
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Upper roof terrace",
+      "uuid": "f91002da-0355-5c7a-9d4a-49f674117afb",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "from": [
+        5.5,
+        8,
+        5.5
+      ],
+      "to": [
+        10.5,
+        8.5,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            81,
+            61,
+            91,
+            62
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            70,
+            61,
+            80,
+            62
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            59,
+            61,
+            69,
+            62
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            92,
+            61,
+            102,
+            62
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            103,
+            61,
+            113,
+            71
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            114,
+            61,
+            124,
+            71
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Vent shadow box",
+      "uuid": "53406431-e69e-5b7f-b0ec-039e830f6d02",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "from": [
+        6.25,
+        9,
+        6.5
+      ],
+      "to": [
+        9.75,
+        9.5,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            74,
+            23,
+            75
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            9,
+            74,
+            15,
+            75
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            1,
+            74,
+            8,
+            75
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            24,
+            74,
+            30,
+            75
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            31,
+            74,
+            38,
+            80
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            39,
+            74,
+            46,
+            80
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Lower vent rim",
+      "uuid": "28800891-ccb2-5827-93ce-9f006fa661ed",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "from": [
+        5.75,
+        8.5,
+        6
+      ],
+      "to": [
+        10.25,
+        9,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            66,
+            74,
+            75,
+            75
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            57,
+            74,
+            65,
+            75
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            47,
+            74,
+            56,
+            75
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            76,
+            74,
+            84,
+            75
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            85,
+            74,
+            94,
+            82
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            95,
+            74,
+            104,
+            82
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Front vent rib 5.75",
+      "uuid": "e86f9ff0-d6e1-56d7-8e79-672e5b248b74",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "from": [
+        5.75,
+        9,
+        9.5
+      ],
+      "to": [
+        6.25,
+        9.5,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            109,
+            74,
+            110,
+            75
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            107,
+            74,
+            108,
+            75
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            105,
+            74,
+            106,
+            75
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            111,
+            74,
+            112,
+            75
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            113,
+            74,
+            114,
+            75
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            115,
+            74,
+            116,
+            75
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Rear vent rib 5.75",
+      "uuid": "f0024734-c069-5712-a929-5bc279ddef81",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "from": [
+        5.75,
+        9,
+        6
+      ],
+      "to": [
+        6.25,
+        9.5,
+        6.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            121,
+            74,
+            122,
+            75
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            119,
+            74,
+            120,
+            75
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            117,
+            74,
+            118,
+            75
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            123,
+            74,
+            124,
+            75
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            125,
+            74,
+            126,
+            75
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            83,
+            2,
+            84
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Front vent rib 6.75",
+      "uuid": "f50383d2-e323-5f28-a131-f1ef8b0c953b",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "from": [
+        6.75,
+        9,
+        9.5
+      ],
+      "to": [
+        7.25,
+        9.5,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            83,
+            8,
+            84
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            5,
+            83,
+            6,
+            84
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            3,
+            83,
+            4,
+            84
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            9,
+            83,
+            10,
+            84
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            11,
+            83,
+            12,
+            84
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            13,
+            83,
+            14,
+            84
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Rear vent rib 6.75",
+      "uuid": "cffd636e-4122-5b7f-a127-31993fa53934",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "from": [
+        6.75,
+        9,
+        6
+      ],
+      "to": [
+        7.25,
+        9.5,
+        6.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            19,
+            83,
+            20,
+            84
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            17,
+            83,
+            18,
+            84
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            15,
+            83,
+            16,
+            84
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            21,
+            83,
+            22,
+            84
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            23,
+            83,
+            24,
+            84
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            25,
+            83,
+            26,
+            84
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Front vent rib 7.75",
+      "uuid": "7ad27887-2b30-5e61-8ee4-034ce9123748",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "from": [
+        7.75,
+        9,
+        9.5
+      ],
+      "to": [
+        8.25,
+        9.5,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            31,
+            83,
+            32,
+            84
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            29,
+            83,
+            30,
+            84
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            27,
+            83,
+            28,
+            84
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            33,
+            83,
+            34,
+            84
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            35,
+            83,
+            36,
+            84
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            37,
+            83,
+            38,
+            84
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Rear vent rib 7.75",
+      "uuid": "a51073f4-9bbd-517e-ac91-c8f4c1150368",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "from": [
+        7.75,
+        9,
+        6
+      ],
+      "to": [
+        8.25,
+        9.5,
+        6.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            43,
+            83,
+            44,
+            84
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            41,
+            83,
+            42,
+            84
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            39,
+            83,
+            40,
+            84
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            45,
+            83,
+            46,
+            84
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            47,
+            83,
+            48,
+            84
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            49,
+            83,
+            50,
+            84
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Front vent rib 8.75",
+      "uuid": "cac23a34-0f47-5023-a103-74e5fef4c6db",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "from": [
+        8.75,
+        9,
+        9.5
+      ],
+      "to": [
+        9.25,
+        9.5,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            55,
+            83,
+            56,
+            84
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            53,
+            83,
+            54,
+            84
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            51,
+            83,
+            52,
+            84
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            57,
+            83,
+            58,
+            84
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            59,
+            83,
+            60,
+            84
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            61,
+            83,
+            62,
+            84
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Rear vent rib 8.75",
+      "uuid": "e3cae1e9-e622-5f59-8c3d-5c59e47a3416",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "from": [
+        8.75,
+        9,
+        6
+      ],
+      "to": [
+        9.25,
+        9.5,
+        6.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            67,
+            83,
+            68,
+            84
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            65,
+            83,
+            66,
+            84
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            63,
+            83,
+            64,
+            84
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            69,
+            83,
+            70,
+            84
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            71,
+            83,
+            72,
+            84
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            73,
+            83,
+            74,
+            84
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Front vent rib 9.75",
+      "uuid": "a41d25a9-7f80-56af-b50d-4f89dac79a08",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "from": [
+        9.75,
+        9,
+        9.5
+      ],
+      "to": [
+        10.25,
+        9.5,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            79,
+            83,
+            80,
+            84
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            77,
+            83,
+            78,
+            84
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            75,
+            83,
+            76,
+            84
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            81,
+            83,
+            82,
+            84
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            83,
+            83,
+            84,
+            84
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            85,
+            83,
+            86,
+            84
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Rear vent rib 9.75",
+      "uuid": "1e58a906-5875-5616-b1ad-6f6ac24784d4",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "from": [
+        9.75,
+        9,
+        6
+      ],
+      "to": [
+        10.25,
+        9.5,
+        6.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            91,
+            83,
+            92,
+            84
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            89,
+            83,
+            90,
+            84
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            87,
+            83,
+            88,
+            84
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            93,
+            83,
+            94,
+            84
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            95,
+            83,
+            96,
+            84
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            97,
+            83,
+            98,
+            84
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "East vent rib 7",
+      "uuid": "e212250a-6349-5f27-ac24-6d49d9a3a71c",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "from": [
+        9.75,
+        9,
+        8.5
+      ],
+      "to": [
+        10.25,
+        9.5,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            103,
+            83,
+            104,
+            84
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            101,
+            83,
+            102,
+            84
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            99,
+            83,
+            100,
+            84
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            105,
+            83,
+            106,
+            84
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            107,
+            83,
+            108,
+            84
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            109,
+            83,
+            110,
+            84
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "West vent rib 7",
+      "uuid": "492330fb-519b-5fef-aac5-71f5c8690225",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "from": [
+        5.75,
+        9,
+        8.5
+      ],
+      "to": [
+        6.25,
+        9.5,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            115,
+            83,
+            116,
+            84
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            113,
+            83,
+            114,
+            84
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            111,
+            83,
+            112,
+            84
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            117,
+            83,
+            118,
+            84
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            119,
+            83,
+            120,
+            84
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            121,
+            83,
+            122,
+            84
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "East vent rib 8",
+      "uuid": "8ad383b9-b5fa-5005-af77-24ffbbd469c5",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "from": [
+        9.75,
+        9,
+        7.5
+      ],
+      "to": [
+        10.25,
+        9.5,
+        8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            85,
+            2,
+            86
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            125,
+            83,
+            126,
+            84
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            123,
+            83,
+            124,
+            84
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            3,
+            85,
+            4,
+            86
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            5,
+            85,
+            6,
+            86
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            7,
+            85,
+            8,
+            86
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "West vent rib 8",
+      "uuid": "aa1828d9-cc86-51e0-a1fe-31f6dccaa4d9",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "from": [
+        5.75,
+        9,
+        7.5
+      ],
+      "to": [
+        6.25,
+        9.5,
+        8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13,
+            85,
+            14,
+            86
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            11,
+            85,
+            12,
+            86
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            9,
+            85,
+            10,
+            86
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            15,
+            85,
+            16,
+            86
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            17,
+            85,
+            18,
+            86
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            19,
+            85,
+            20,
+            86
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "East vent rib 9",
+      "uuid": "5b69be40-f558-5b76-84eb-a28719250ea7",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "from": [
+        9.75,
+        9,
+        6.5
+      ],
+      "to": [
+        10.25,
+        9.5,
+        7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            25,
+            85,
+            26,
+            86
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            23,
+            85,
+            24,
+            86
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            21,
+            85,
+            22,
+            86
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            27,
+            85,
+            28,
+            86
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            29,
+            85,
+            30,
+            86
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            31,
+            85,
+            32,
+            86
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "West vent rib 9",
+      "uuid": "b621c9f2-42c8-5249-8a8b-da96e44f0d13",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "from": [
+        5.75,
+        9,
+        6.5
+      ],
+      "to": [
+        6.25,
+        9.5,
+        7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            37,
+            85,
+            38,
+            86
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            35,
+            85,
+            36,
+            86
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            33,
+            85,
+            34,
+            86
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            39,
+            85,
+            40,
+            86
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            41,
+            85,
+            42,
+            86
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            43,
+            85,
+            44,
+            86
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Chimney cap",
+      "uuid": "26de1113-8c88-5ef1-b906-6833ecd8a27b",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "from": [
+        5.75,
+        9.5,
+        6
+      ],
+      "to": [
+        10.25,
+        10,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            64,
+            85,
+            73,
+            86
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            55,
+            85,
+            63,
+            86
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            45,
+            85,
+            54,
+            86
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            74,
+            85,
+            82,
+            86
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            83,
+            85,
+            92,
+            93
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            93,
+            85,
+            102,
+            93
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Roof stud 5/5",
+      "uuid": "d45f284f-c2e8-5d06-aa73-941caad968ba",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "from": [
+        5,
+        8,
+        10.5
+      ],
+      "to": [
+        5.5,
+        8.5,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            107,
+            85,
+            108,
+            86
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            105,
+            85,
+            106,
+            86
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            103,
+            85,
+            104,
+            86
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            109,
+            85,
+            110,
+            86
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            111,
+            85,
+            112,
+            86
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            113,
+            85,
+            114,
+            86
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Roof stud 5/10.5",
+      "uuid": "f65f4375-820a-5c7a-abd7-f3bfa607cb19",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "from": [
+        5,
+        8,
+        5.0
+      ],
+      "to": [
+        5.5,
+        8.5,
+        5.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            119,
+            85,
+            120,
+            86
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            117,
+            85,
+            118,
+            86
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            115,
+            85,
+            116,
+            86
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            121,
+            85,
+            122,
+            86
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            123,
+            85,
+            124,
+            86
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            125,
+            85,
+            126,
+            86
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Roof stud 10.5/5",
+      "uuid": "95d79f06-defc-5bf3-a83e-e975491e2ce6",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "from": [
+        10.5,
+        8,
+        10.5
+      ],
+      "to": [
+        11.0,
+        8.5,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            94,
+            6,
+            95
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            3,
+            94,
+            4,
+            95
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            1,
+            94,
+            2,
+            95
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            7,
+            94,
+            8,
+            95
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            9,
+            94,
+            10,
+            95
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            11,
+            94,
+            12,
+            95
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Roof stud 10.5/10.5",
+      "uuid": "4444aea4-f170-50e3-ba8c-e3ce9490cfad",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "from": [
+        10.5,
+        8,
+        5.0
+      ],
+      "to": [
+        11.0,
+        8.5,
+        5.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            17,
+            94,
+            18,
+            95
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            15,
+            94,
+            16,
+            95
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            13,
+            94,
+            14,
+            95
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            19,
+            94,
+            20,
+            95
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            21,
+            94,
+            22,
+            95
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            23,
+            94,
+            24,
+            95
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Left hinge foot",
+      "uuid": "2d6430ae-0796-51bc-af8f-854fc14f85a3",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "from": [
+        4.5,
+        8,
+        7
+      ],
+      "to": [
+        6,
+        8.5,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            34,
+            94,
+            37,
+            95
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            29,
+            94,
+            33,
+            95
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            25,
+            94,
+            28,
+            95
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            38,
+            94,
+            42,
+            95
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            43,
+            94,
+            46,
+            98
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            47,
+            94,
+            50,
+            98
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Left hinge pedestal",
+      "uuid": "a822c856-565b-566d-af96-346f0205179b",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "from": [
+        5,
+        8.5,
+        7.5
+      ],
+      "to": [
+        5.5,
+        9,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            56,
+            94,
+            57,
+            95
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            53,
+            94,
+            55,
+            95
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            51,
+            94,
+            52,
+            95
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            58,
+            94,
+            60,
+            95
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            61,
+            94,
+            62,
+            96
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            63,
+            94,
+            64,
+            96
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Left outer pin",
+      "uuid": "d0a5b3a9-0b60-5393-9001-767e60748114",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "from": [
+        4.5,
+        8.5,
+        7.5
+      ],
+      "to": [
+        5.0,
+        9,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            70,
+            94,
+            71,
+            95
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            67,
+            94,
+            69,
+            95
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            65,
+            94,
+            66,
+            95
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            72,
+            94,
+            74,
+            95
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            75,
+            94,
+            76,
+            96
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            77,
+            94,
+            78,
+            96
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Right hinge foot",
+      "uuid": "9af46733-83f3-5f0a-97f7-816438899893",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "from": [
+        10.0,
+        8,
+        7
+      ],
+      "to": [
+        11.5,
+        8.5,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            88,
+            94,
+            91,
+            95
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            83,
+            94,
+            87,
+            95
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            79,
+            94,
+            82,
+            95
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            92,
+            94,
+            96,
+            95
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            97,
+            94,
+            100,
+            98
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            101,
+            94,
+            104,
+            98
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Right hinge pedestal",
+      "uuid": "10ca0203-97fb-5fd0-b7ba-fdabadd1a383",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "from": [
+        10.5,
+        8.5,
+        7.5
+      ],
+      "to": [
+        11.0,
+        9,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            110,
+            94,
+            111,
+            95
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            107,
+            94,
+            109,
+            95
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            105,
+            94,
+            106,
+            95
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            112,
+            94,
+            114,
+            95
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            115,
+            94,
+            116,
+            96
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            117,
+            94,
+            118,
+            96
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Right outer pin",
+      "uuid": "360f415c-9b82-5151-a43e-aed336e45f89",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "from": [
+        11.0,
+        8.5,
+        7.5
+      ],
+      "to": [
+        11.5,
+        9,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            124,
+            94,
+            125,
+            95
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            121,
+            94,
+            123,
+            95
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            119,
+            94,
+            120,
+            95
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            1,
+            99,
+            3,
+            100
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            4,
+            99,
+            5,
+            101
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            6,
+            99,
+            7,
+            101
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Left handle upright",
+      "uuid": "48ef247f-2230-525d-aaca-73c65f1ccede",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8.75,
+        8
+      ],
+      "from": [
+        5,
+        9,
+        7.5
+      ],
+      "to": [
+        5.5,
+        12.5,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13,
+            99,
+            14,
+            106
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            10,
+            99,
+            12,
+            106
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            8,
+            99,
+            9,
+            106
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            15,
+            99,
+            17,
+            106
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            18,
+            99,
+            19,
+            101
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            20,
+            99,
+            21,
+            101
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Right handle upright",
+      "uuid": "3990666b-c34f-5db6-a788-3df73d77fa49",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8.75,
+        8
+      ],
+      "from": [
+        10.5,
+        9,
+        7.5
+      ],
+      "to": [
+        11,
+        12.5,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            27,
+            99,
+            28,
+            106
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            24,
+            99,
+            26,
+            106
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            22,
+            99,
+            23,
+            106
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            29,
+            99,
+            31,
+            106
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            32,
+            99,
+            33,
+            101
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            34,
+            99,
+            35,
+            101
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Left stepped shoulder",
+      "uuid": "13019901-076f-5b7d-b7c7-f000c7040257",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8.75,
+        8
+      ],
+      "from": [
+        5,
+        12.5,
+        7.5
+      ],
+      "to": [
+        6,
+        13,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            42,
+            99,
+            44,
+            100
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            39,
+            99,
+            41,
+            100
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            36,
+            99,
+            38,
+            100
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            45,
+            99,
+            47,
+            100
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            48,
+            99,
+            50,
+            101
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            51,
+            99,
+            53,
+            101
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Right stepped shoulder",
+      "uuid": "03d64975-ca12-59c7-a787-61d99e4ef56c",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8.75,
+        8
+      ],
+      "from": [
+        10,
+        12.5,
+        7.5
+      ],
+      "to": [
+        11,
+        13,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            60,
+            99,
+            62,
+            100
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            57,
+            99,
+            59,
+            100
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            54,
+            99,
+            56,
+            100
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            63,
+            99,
+            65,
+            100
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            66,
+            99,
+            68,
+            101
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            69,
+            99,
+            71,
+            101
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Handle crown",
+      "uuid": "b12bcadc-e7c5-5b4d-accd-de61835b0efc",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8.75,
+        8
+      ],
+      "from": [
+        5.5,
+        13,
+        7.5
+      ],
+      "to": [
+        10.5,
+        13.5,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            86,
+            99,
+            96,
+            100
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            83,
+            99,
+            85,
+            100
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            72,
+            99,
+            82,
+            100
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            97,
+            99,
+            99,
+            100
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            100,
+            99,
+            110,
+            101
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            111,
+            99,
+            121,
+            101
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Latch brass backplate",
+      "uuid": "b36fbb05-81a9-5573-93f9-732180f7bb69",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "from": [
+        11.5,
+        3.5,
+        9.5
+      ],
+      "to": [
+        12,
+        5.5,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            107,
+            2,
+            111
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            124,
+            99,
+            126,
+            103
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            122,
+            99,
+            123,
+            103
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            3,
+            107,
+            5,
+            111
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            6,
+            107,
+            7,
+            109
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            8,
+            107,
+            9,
+            109
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Red latch lever",
+      "uuid": "103ed708-f1fb-5cef-9ded-16268744db8d",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "from": [
+        12,
+        4,
+        8.5
+      ],
+      "to": [
+        12.5,
+        5,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            17,
+            107,
+            18,
+            109
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            12,
+            107,
+            16,
+            109
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            10,
+            107,
+            11,
+            109
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            19,
+            107,
+            23,
+            109
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            24,
+            107,
+            25,
+            111
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            26,
+            107,
+            27,
+            111
+          ],
+          "texture": 0
+        }
+      }
+    }
+  ],
+  "groups": [
+    {
+      "uuid": "cd90975d-623f-5368-ad6e-a1810788b445",
+      "name": "Enamel base",
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0
+    },
+    {
+      "uuid": "9782dc13-b971-5742-920e-6fb64ba8ab7f",
+      "name": "Amber chamber",
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 1
+    },
+    {
+      "uuid": "8f89fbda-e8f4-56d4-bed5-a29bed4c2d96",
+      "name": "Enamel hood and chimney",
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 2
+    },
+    {
+      "uuid": "60cb4d0e-9b14-53f9-837d-18a4fb58b6ce",
+      "name": "Handle hinge mounts",
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 3
+    },
+    {
+      "uuid": "6e842684-a684-5b33-8903-83fcbc132ea3",
+      "name": "Brass carry handle",
+      "origin": [
+        8,
+        8.75,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 4
+    },
+    {
+      "uuid": "6a20dfbc-072a-5949-bbd2-a3eb4745f290",
+      "name": "Red side latch",
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 5
+    }
+  ],
+  "outliner": [
+    {
+      "uuid": "cd90975d-623f-5368-ad6e-a1810788b445",
+      "isOpen": false,
+      "children": [
+        "a335d379-756f-5d28-90eb-37ea174099b7",
+        "bee2298e-39ee-59fa-8e90-335253611088",
+        "499062c8-a586-5421-92eb-ffb9fafd1057",
+        "34b9491f-bf8b-5e68-87de-50ddbba0e282",
+        "a4a54e2d-52a9-543f-a6ed-52abd1299f8d",
+        "2fb19299-5733-5329-88a8-54761ad29cd2"
+      ]
+    },
+    {
+      "uuid": "9782dc13-b971-5742-920e-6fb64ba8ab7f",
+      "isOpen": false,
+      "children": [
+        "4fb47d67-e723-59c4-9949-a03324d5662d",
+        "19bc9527-4fcf-5c20-984f-9431fa6fd615",
+        "d30c1f75-fd01-55fa-8cdd-e4117d85498b",
+        "74a3fcfd-d3ea-505c-80bd-288c98bf2428",
+        "42049880-92ea-5f28-b9bc-1f1acae75cbf",
+        "fdcd4c66-1598-55da-ae18-e29bc8c87540",
+        "506d2925-c036-51fb-8a9d-5340667b2481",
+        "293ae5c1-b00a-57c8-ae86-be8f95fe41d4",
+        "4a4c0f88-c219-56c6-a95d-cb1d82d012aa",
+        "9c9dd761-90a8-572c-936c-cad323519598",
+        "0166822a-ec8e-5533-b5aa-b93d5a93b34d",
+        "b025afc9-f05f-587d-9c4d-3cc948a161a0",
+        "66461415-ce8b-5507-b262-072725e6e5f9",
+        "e9969992-b896-5fec-b3a1-b282b871efca",
+        "b5013ed5-cd6e-5c05-a517-260e7090ed9c",
+        "3a34fdd5-5609-56eb-ade4-c4ec0f43a5e3",
+        "29e48adc-fff6-59f3-a61f-a7e7e3c90738"
+      ]
+    },
+    {
+      "uuid": "8f89fbda-e8f4-56d4-bed5-a29bed4c2d96",
+      "isOpen": false,
+      "children": [
+        "a3da129a-2f8f-5a5a-911b-3fdfe1c61777",
+        "ea67f439-24a8-599b-b2f1-7c5d5bfa7085",
+        "f91002da-0355-5c7a-9d4a-49f674117afb",
+        "53406431-e69e-5b7f-b0ec-039e830f6d02",
+        "28800891-ccb2-5827-93ce-9f006fa661ed",
+        "e86f9ff0-d6e1-56d7-8e79-672e5b248b74",
+        "f0024734-c069-5712-a929-5bc279ddef81",
+        "f50383d2-e323-5f28-a131-f1ef8b0c953b",
+        "cffd636e-4122-5b7f-a127-31993fa53934",
+        "7ad27887-2b30-5e61-8ee4-034ce9123748",
+        "a51073f4-9bbd-517e-ac91-c8f4c1150368",
+        "cac23a34-0f47-5023-a103-74e5fef4c6db",
+        "e3cae1e9-e622-5f59-8c3d-5c59e47a3416",
+        "a41d25a9-7f80-56af-b50d-4f89dac79a08",
+        "1e58a906-5875-5616-b1ad-6f6ac24784d4",
+        "e212250a-6349-5f27-ac24-6d49d9a3a71c",
+        "492330fb-519b-5fef-aac5-71f5c8690225",
+        "8ad383b9-b5fa-5005-af77-24ffbbd469c5",
+        "aa1828d9-cc86-51e0-a1fe-31f6dccaa4d9",
+        "5b69be40-f558-5b76-84eb-a28719250ea7",
+        "b621c9f2-42c8-5249-8a8b-da96e44f0d13",
+        "26de1113-8c88-5ef1-b906-6833ecd8a27b",
+        "d45f284f-c2e8-5d06-aa73-941caad968ba",
+        "f65f4375-820a-5c7a-abd7-f3bfa607cb19",
+        "95d79f06-defc-5bf3-a83e-e975491e2ce6",
+        "4444aea4-f170-50e3-ba8c-e3ce9490cfad"
+      ]
+    },
+    {
+      "uuid": "60cb4d0e-9b14-53f9-837d-18a4fb58b6ce",
+      "isOpen": false,
+      "children": [
+        "2d6430ae-0796-51bc-af8f-854fc14f85a3",
+        "a822c856-565b-566d-af96-346f0205179b",
+        "d0a5b3a9-0b60-5393-9001-767e60748114",
+        "9af46733-83f3-5f0a-97f7-816438899893",
+        "10ca0203-97fb-5fd0-b7ba-fdabadd1a383",
+        "360f415c-9b82-5151-a43e-aed336e45f89"
+      ]
+    },
+    {
+      "uuid": "6e842684-a684-5b33-8903-83fcbc132ea3",
+      "isOpen": false,
+      "children": [
+        "48ef247f-2230-525d-aaca-73c65f1ccede",
+        "3990666b-c34f-5db6-a788-3df73d77fa49",
+        "13019901-076f-5b7d-b7c7-f000c7040257",
+        "03d64975-ca12-59c7-a787-61d99e4ef56c",
+        "b12bcadc-e7c5-5b4d-accd-de61835b0efc"
+      ]
+    },
+    {
+      "uuid": "6a20dfbc-072a-5949-bbd2-a3eb4745f290",
+      "isOpen": false,
+      "children": [
+        "b36fbb05-81a9-5573-93f9-732180f7bb69",
+        "103ed708-f1fb-5cef-9ded-16268744db8d"
+      ]
+    }
+  ],
+  "textures": [
+    {
+      "name": "lantern.png",
+      "path": "lantern.png",
+      "relative_path": "lantern.png",
+      "id": "0",
+      "uuid": "6a6037dc-cc52-5427-8413-632609d41435",
+      "width": 128,
+      "height": 128,
+      "uv_width": 128,
+      "uv_height": 128,
+      "internal": false
+    }
+  ]
+}

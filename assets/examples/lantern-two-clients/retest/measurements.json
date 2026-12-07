@@ -1,0 +1,790 @@
+{
+  "shared_target": 1,
+  "relative_tolerance": 0.2,
+  "units": "texels per model unit; geometric separation uses a separating-axis lower bound in model units",
+  "models": [
+    {
+      "stage": "baseline",
+      "client": "codex",
+      "model": "codex/lantern.bbmodel",
+      "model_sha256": "ba0810c624f802ebaebc0ff9f50a3e2b5be9df66d24b049c8c8faaabcb9288d6",
+      "png_sha256": "13c134b48c047451d1f944cc11cb60d51cf5378e67426f1de563e986c6da9290",
+      "cuboids": 54,
+      "components": 1,
+      "mapped_faces": 324,
+      "outside_shared_target_1": 324,
+      "collapsed_uv_faces": 0,
+      "summary_by_texture_axis_U_V": [
+        {
+          "min": 2.012072434607646,
+          "median": 14.117647058823536,
+          "max": 85.71428571428591
+        },
+        {
+          "min": 0.631578947368421,
+          "median": 24.24242424242424,
+          "max": 184.6153846153835
+        }
+      ],
+      "named_contacts": [
+        {
+          "elements": [
+            {
+              "uuid": "9594e62d-4808-4985-91d2-b0badd90268a",
+              "name": "Hinge ear",
+              "path": "Handle hinges/Hinge ear"
+            },
+            {
+              "uuid": "3735c9a4-1919-4de3-bfba-a669207e2fbd",
+              "name": "Hinge axle",
+              "path": "Handle hinges/Hinge axle"
+            }
+          ],
+          "relation": "volume_overlap",
+          "axis_gap_model_units": 0.0
+        },
+        {
+          "elements": [
+            {
+              "uuid": "fc395aec-48b1-45cf-ba08-89c2596457c9",
+              "name": "Hinge ear",
+              "path": "Handle hinges/Hinge ear"
+            },
+            {
+              "uuid": "71385b5c-c648-45e3-b7e2-3946dcbcc1ee",
+              "name": "Hinge axle",
+              "path": "Handle hinges/Hinge axle"
+            }
+          ],
+          "relation": "volume_overlap",
+          "axis_gap_model_units": 0.0
+        },
+        {
+          "elements": [
+            {
+              "uuid": "b1bd8762-8e5f-40dd-a622-918ce52c7e72",
+              "name": "Latch knuckle",
+              "path": "Red side latch/Latch knuckle"
+            },
+            {
+              "uuid": "e7ffbdc3-b855-441b-a52f-a41311a636d4",
+              "name": "Red latch lever",
+              "path": "Red side latch/Red latch lever"
+            }
+          ],
+          "relation": "volume_overlap",
+          "axis_gap_model_units": 0.0
+        }
+      ]
+    },
+    {
+      "stage": "baseline",
+      "client": "copilot",
+      "model": "copilot/tabletop_lantern.bbmodel",
+      "model_sha256": "a7af2753b3ba717d2041cb5080123de3fd7e8c4405f851d4621fe3b5feeda4cb",
+      "png_sha256": "24e65b99f13ff167a9a7c29cd7cc1d25a425c9b97ab1fc752306c4c6417074fb",
+      "cuboids": 32,
+      "components": 9,
+      "mapped_faces": 192,
+      "outside_shared_target_1": 192,
+      "collapsed_uv_faces": 0,
+      "summary_by_texture_axis_U_V": [
+        {
+          "min": 1.2121212121212122,
+          "median": 16.84210526315789,
+          "max": 266.6666666666684
+        },
+        {
+          "min": 1.2121212121212122,
+          "median": 12.307692307692303,
+          "max": 266.6666666666684
+        }
+      ],
+      "named_contacts": [
+        {
+          "elements": [
+            {
+              "uuid": "ae3a31ee-11f3-4650-81ee-c8790ea3a45f",
+              "name": "Handle left leg",
+              "path": "lantern/Handle left leg"
+            },
+            {
+              "uuid": "f36956a0-d75f-4ab8-b86c-26afd5c9cb41",
+              "name": "Vent housing",
+              "path": "lantern/Vent housing"
+            }
+          ],
+          "relation": "separated",
+          "axis_gap_model_units": 0.20000000000000018,
+          "separating_axis": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "elements": [
+            {
+              "uuid": "4b6ebd81-4690-4427-8de0-2b77dd1045ee",
+              "name": "Handle right leg",
+              "path": "lantern/Handle right leg"
+            },
+            {
+              "uuid": "f36956a0-d75f-4ab8-b86c-26afd5c9cb41",
+              "name": "Vent housing",
+              "path": "lantern/Vent housing"
+            }
+          ],
+          "relation": "separated",
+          "axis_gap_model_units": 0.20000000000000018,
+          "separating_axis": [
+            -1.0,
+            -0.0,
+            -0.0
+          ]
+        },
+        {
+          "elements": [
+            {
+              "uuid": "84d98d38-1ded-48ad-b28f-843ca55a3abf",
+              "name": "Latch hinge plate",
+              "path": "lantern/Latch hinge plate"
+            },
+            {
+              "uuid": "ae4180c4-a2a5-412b-87c2-29411adf1125",
+              "name": "Amber glass chamber",
+              "path": "lantern/Amber glass chamber"
+            }
+          ],
+          "relation": "separated",
+          "axis_gap_model_units": 0.5500000000000007,
+          "separating_axis": [
+            -1.0,
+            -0.0,
+            -0.0
+          ]
+        }
+      ]
+    },
+    {
+      "stage": "first-pass",
+      "client": "codex",
+      "model": "retest/first-pass/codex/amber-lantern.bbmodel",
+      "model_sha256": "ad81614abab96fc0b627bf8696fb70cbd978362d29885ebf9df729303569091f",
+      "png_sha256": "65b133ea363eb443dd12844d1ff57fef7bd5caadc2bc3772c855c4fc7b9951b1",
+      "cuboids": 40,
+      "components": 1,
+      "mapped_faces": 240,
+      "outside_shared_target_1": 36,
+      "collapsed_uv_faces": 0,
+      "summary_by_texture_axis_U_V": [
+        {
+          "min": 0.7272727272727273,
+          "median": 1.0,
+          "max": 2.0
+        },
+        {
+          "min": 0.8,
+          "median": 1.0,
+          "max": 2.0
+        }
+      ],
+      "named_contacts": [
+        {
+          "elements": [
+            {
+              "uuid": "23f0c5c0-4c77-524b-a0b7-29af0226acac",
+              "name": "Left handle upright",
+              "path": "Bail handle/Left handle upright"
+            },
+            {
+              "uuid": "3e73fbf8-8c6d-5028-96d2-4f7791f1edb2",
+              "name": "Left hinge pin",
+              "path": "Handle mounts/Left hinge pin"
+            }
+          ],
+          "relation": "volume_overlap",
+          "axis_gap_model_units": 0.0
+        },
+        {
+          "elements": [
+            {
+              "uuid": "d4a406f1-87ed-5f8a-a647-4d27e4a2b953",
+              "name": "Right handle upright",
+              "path": "Bail handle/Right handle upright"
+            },
+            {
+              "uuid": "f5c32c94-8183-5e99-8e99-e252326b0b57",
+              "name": "Right hinge pin",
+              "path": "Handle mounts/Right hinge pin"
+            }
+          ],
+          "relation": "volume_overlap",
+          "axis_gap_model_units": 0.0
+        },
+        {
+          "elements": [
+            {
+              "uuid": "3e73fbf8-8c6d-5028-96d2-4f7791f1edb2",
+              "name": "Left hinge pin",
+              "path": "Handle mounts/Left hinge pin"
+            },
+            {
+              "uuid": "c367760b-003c-5209-8ab8-76926612314f",
+              "name": "Left hinge bracket",
+              "path": "Handle mounts/Left hinge bracket"
+            }
+          ],
+          "relation": "volume_overlap",
+          "axis_gap_model_units": 0.0
+        },
+        {
+          "elements": [
+            {
+              "uuid": "f5c32c94-8183-5e99-8e99-e252326b0b57",
+              "name": "Right hinge pin",
+              "path": "Handle mounts/Right hinge pin"
+            },
+            {
+              "uuid": "657ada75-907c-5c58-b21c-1ede053b367e",
+              "name": "Right hinge bracket",
+              "path": "Handle mounts/Right hinge bracket"
+            }
+          ],
+          "relation": "volume_overlap",
+          "axis_gap_model_units": 0.0
+        },
+        {
+          "elements": [
+            {
+              "uuid": "1b31ac74-6f1d-5b52-82d8-1c711f33f4db",
+              "name": "Red latch lever",
+              "path": "Right-front latch/Red latch lever"
+            },
+            {
+              "uuid": "5cd9c05d-0d51-5111-9949-dc8f6802e176",
+              "name": "Latch pivot collar",
+              "path": "Right-front latch/Latch pivot collar"
+            }
+          ],
+          "relation": "surface_contact",
+          "axis_gap_model_units": 0.0
+        },
+        {
+          "elements": [
+            {
+              "uuid": "5cd9c05d-0d51-5111-9949-dc8f6802e176",
+              "name": "Latch pivot collar",
+              "path": "Right-front latch/Latch pivot collar"
+            },
+            {
+              "uuid": "928a35ec-2ba3-50ab-b004-27b13e7973f5",
+              "name": "Latch backplate",
+              "path": "Right-front latch/Latch backplate"
+            }
+          ],
+          "relation": "surface_contact",
+          "axis_gap_model_units": 0.0
+        },
+        {
+          "elements": [
+            {
+              "uuid": "928a35ec-2ba3-50ab-b004-27b13e7973f5",
+              "name": "Latch backplate",
+              "path": "Right-front latch/Latch backplate"
+            },
+            {
+              "uuid": "f888ae45-87a9-5242-9ee9-897f7ff720d2",
+              "name": "Right front brass post",
+              "path": "Amber glazing and brass frame/Right front brass post"
+            }
+          ],
+          "relation": "surface_contact",
+          "axis_gap_model_units": 0.0
+        }
+      ]
+    },
+    {
+      "stage": "first-pass",
+      "client": "copilot",
+      "model": "retest/first-pass/copilot/harbor-lantern.bbmodel",
+      "model_sha256": "8c92e2a443ad0cf38b6b5877aa47287dfd48ff874e01386a93ede04d2a0e4d5a",
+      "png_sha256": "d3c06bbdcd1ba1127497b20a3344df448b8c17b403bb17a4b5aa04faf63be3f3",
+      "cuboids": 52,
+      "components": 1,
+      "mapped_faces": 312,
+      "outside_shared_target_1": 0,
+      "collapsed_uv_faces": 0,
+      "summary_by_texture_axis_U_V": [
+        {
+          "min": 0.9999999999999378,
+          "median": 1.0,
+          "max": 1.0000000000000384
+        },
+        {
+          "min": 0.9999999999999948,
+          "median": 1.0,
+          "max": 1.0000000000000089
+        }
+      ],
+      "named_contacts": [
+        {
+          "elements": [
+            {
+              "uuid": "e824119b-348e-5f69-bc4b-58b34eb5f6f5",
+              "name": "Carry loop upright",
+              "path": "Carry loop upright"
+            },
+            {
+              "uuid": "6349f6bb-3781-53c7-bc5e-3e0bc0e2b9ac",
+              "name": "Handle pivot bracket",
+              "path": "Handle pivot bracket"
+            }
+          ],
+          "relation": "volume_overlap",
+          "axis_gap_model_units": 0.0
+        },
+        {
+          "elements": [
+            {
+              "uuid": "c61b4489-0ade-50e8-9259-5be4e0c37454",
+              "name": "Carry loop upright",
+              "path": "Carry loop upright"
+            },
+            {
+              "uuid": "7adc0a7a-8222-5924-9632-9e5c0a31df5a",
+              "name": "Handle pivot bracket",
+              "path": "Handle pivot bracket"
+            }
+          ],
+          "relation": "volume_overlap",
+          "axis_gap_model_units": 0.0
+        },
+        {
+          "elements": [
+            {
+              "uuid": "6349f6bb-3781-53c7-bc5e-3e0bc0e2b9ac",
+              "name": "Handle pivot bracket",
+              "path": "Handle pivot bracket"
+            },
+            {
+              "uuid": "a7878470-984b-5114-8399-6f20dedb026b",
+              "name": "Canopy crown",
+              "path": "Canopy crown"
+            }
+          ],
+          "relation": "volume_overlap",
+          "axis_gap_model_units": 0.0
+        },
+        {
+          "elements": [
+            {
+              "uuid": "7adc0a7a-8222-5924-9632-9e5c0a31df5a",
+              "name": "Handle pivot bracket",
+              "path": "Handle pivot bracket"
+            },
+            {
+              "uuid": "a7878470-984b-5114-8399-6f20dedb026b",
+              "name": "Canopy crown",
+              "path": "Canopy crown"
+            }
+          ],
+          "relation": "volume_overlap",
+          "axis_gap_model_units": 0.0
+        },
+        {
+          "elements": [
+            {
+              "uuid": "da764baf-ba98-5050-9f05-4166039a5c77",
+              "name": "Red side clasp",
+              "path": "Red side clasp"
+            },
+            {
+              "uuid": "c7e9370d-809f-5b9d-8556-5b7b2369ccbb",
+              "name": "Latch hinge knuckle",
+              "path": "Latch hinge knuckle"
+            }
+          ],
+          "relation": "volume_overlap",
+          "axis_gap_model_units": 0.0
+        },
+        {
+          "elements": [
+            {
+              "uuid": "c7e9370d-809f-5b9d-8556-5b7b2369ccbb",
+              "name": "Latch hinge knuckle",
+              "path": "Latch hinge knuckle"
+            },
+            {
+              "uuid": "d99985dc-aef8-505c-b7e8-3e7052edfb1e",
+              "name": "Brass corner upright",
+              "path": "Brass corner upright"
+            }
+          ],
+          "relation": "volume_overlap",
+          "axis_gap_model_units": 0.0
+        },
+        {
+          "elements": [
+            {
+              "uuid": "41c47594-58da-5bea-8ea4-80f3070b37e8",
+              "name": "Latch brass mounting plate",
+              "path": "Latch brass mounting plate"
+            },
+            {
+              "uuid": "d99985dc-aef8-505c-b7e8-3e7052edfb1e",
+              "name": "Brass corner upright",
+              "path": "Brass corner upright"
+            }
+          ],
+          "relation": "separated",
+          "axis_gap_model_units": 0.1499999999999999,
+          "separating_axis": [
+            -0.0,
+            -0.0,
+            -1.0
+          ]
+        },
+        {
+          "elements": [
+            {
+              "uuid": "41c47594-58da-5bea-8ea4-80f3070b37e8",
+              "name": "Latch brass mounting plate",
+              "path": "Latch brass mounting plate"
+            },
+            {
+              "uuid": "103c60f3-e0d7-536c-8629-5ed728a4b6cc",
+              "name": "Right amber glass",
+              "path": "Right amber glass"
+            }
+          ],
+          "relation": "separated",
+          "axis_gap_model_units": 0.0600000000000005,
+          "separating_axis": [
+            -1.0,
+            -0.0,
+            -0.0
+          ]
+        },
+        {
+          "elements": [
+            {
+              "uuid": "7239a0bf-2c1e-5474-bb13-af75209cb1ea",
+              "name": "Latch plate screw",
+              "path": "Latch plate screw"
+            },
+            {
+              "uuid": "d99985dc-aef8-505c-b7e8-3e7052edfb1e",
+              "name": "Brass corner upright",
+              "path": "Brass corner upright"
+            }
+          ],
+          "relation": "volume_overlap",
+          "axis_gap_model_units": 0.0
+        }
+      ]
+    },
+    {
+      "stage": "final",
+      "client": "codex",
+      "model": "retest/codex/lantern.bbmodel",
+      "model_sha256": "a67120a6917757965f7dffbff063e8be84c7ec675c69b52052f4bde7897f6cac",
+      "png_sha256": "8881963673c5a668a99c5b9490770f4e5b535e98e1ebf6dcff69b93ece801eeb",
+      "cuboids": 62,
+      "components": 1,
+      "mapped_faces": 372,
+      "outside_shared_target_1": 372,
+      "collapsed_uv_faces": 0,
+      "summary_by_texture_axis_U_V": [
+        {
+          "min": 2.0,
+          "median": 2.0,
+          "max": 2.0
+        },
+        {
+          "min": 2.0,
+          "median": 2.0,
+          "max": 2.0
+        }
+      ],
+      "named_contacts": [
+        {
+          "elements": [
+            {
+              "uuid": "48ef247f-2230-525d-aaca-73c65f1ccede",
+              "name": "Left handle upright",
+              "path": "Brass carry handle/Left handle upright"
+            },
+            {
+              "uuid": "a822c856-565b-566d-af96-346f0205179b",
+              "name": "Left hinge pedestal",
+              "path": "Handle hinge mounts/Left hinge pedestal"
+            }
+          ],
+          "relation": "surface_contact",
+          "axis_gap_model_units": 0.0
+        },
+        {
+          "elements": [
+            {
+              "uuid": "3990666b-c34f-5db6-a788-3df73d77fa49",
+              "name": "Right handle upright",
+              "path": "Brass carry handle/Right handle upright"
+            },
+            {
+              "uuid": "10ca0203-97fb-5fd0-b7ba-fdabadd1a383",
+              "name": "Right hinge pedestal",
+              "path": "Handle hinge mounts/Right hinge pedestal"
+            }
+          ],
+          "relation": "surface_contact",
+          "axis_gap_model_units": 0.0
+        },
+        {
+          "elements": [
+            {
+              "uuid": "a822c856-565b-566d-af96-346f0205179b",
+              "name": "Left hinge pedestal",
+              "path": "Handle hinge mounts/Left hinge pedestal"
+            },
+            {
+              "uuid": "2d6430ae-0796-51bc-af8f-854fc14f85a3",
+              "name": "Left hinge foot",
+              "path": "Handle hinge mounts/Left hinge foot"
+            }
+          ],
+          "relation": "surface_contact",
+          "axis_gap_model_units": 0.0
+        },
+        {
+          "elements": [
+            {
+              "uuid": "10ca0203-97fb-5fd0-b7ba-fdabadd1a383",
+              "name": "Right hinge pedestal",
+              "path": "Handle hinge mounts/Right hinge pedestal"
+            },
+            {
+              "uuid": "9af46733-83f3-5f0a-97f7-816438899893",
+              "name": "Right hinge foot",
+              "path": "Handle hinge mounts/Right hinge foot"
+            }
+          ],
+          "relation": "surface_contact",
+          "axis_gap_model_units": 0.0
+        },
+        {
+          "elements": [
+            {
+              "uuid": "b36fbb05-81a9-5573-93f9-732180f7bb69",
+              "name": "Latch brass backplate",
+              "path": "Red side latch/Latch brass backplate"
+            },
+            {
+              "uuid": "0166822a-ec8e-5533-b5aa-b93d5a93b34d",
+              "name": "Brass upright 11/5.5",
+              "path": "Amber chamber/Brass upright 11/5.5"
+            }
+          ],
+          "relation": "surface_contact",
+          "axis_gap_model_units": 0.0
+        },
+        {
+          "elements": [
+            {
+              "uuid": "103ed708-f1fb-5cef-9ded-16268744db8d",
+              "name": "Red latch lever",
+              "path": "Red side latch/Red latch lever"
+            },
+            {
+              "uuid": "b36fbb05-81a9-5573-93f9-732180f7bb69",
+              "name": "Latch brass backplate",
+              "path": "Red side latch/Latch brass backplate"
+            }
+          ],
+          "relation": "surface_contact",
+          "axis_gap_model_units": 0.0
+        }
+      ]
+    },
+    {
+      "stage": "final",
+      "client": "copilot",
+      "model": "retest/copilot/harbor_lantern.bbmodel",
+      "model_sha256": "2504744352d9235d665867623a7d94d32657ab470d1cc1bd7467c06c6ebec67f",
+      "png_sha256": "118379db286bada32aea3f7f1cb1eae09a278c9502acc915803d82ff82818b5e",
+      "cuboids": 55,
+      "components": 2,
+      "mapped_faces": 330,
+      "outside_shared_target_1": 0,
+      "collapsed_uv_faces": 0,
+      "summary_by_texture_axis_U_V": [
+        {
+          "min": 1.0,
+          "median": 1.0,
+          "max": 1.0
+        },
+        {
+          "min": 1.0,
+          "median": 1.0,
+          "max": 1.0
+        }
+      ],
+      "named_contacts": [
+        {
+          "elements": [
+            {
+              "uuid": "bd2eb526-16e0-5447-a0fb-3985387055df",
+              "name": "Left handle upright",
+              "path": "Carry handle/Left handle upright"
+            },
+            {
+              "uuid": "be011b09-57f3-5027-a1f3-2c9dbc7f69d2",
+              "name": "Left hinge plate",
+              "path": "Carry handle/Left hinge plate"
+            }
+          ],
+          "relation": "volume_overlap",
+          "axis_gap_model_units": 0.0
+        },
+        {
+          "elements": [
+            {
+              "uuid": "0c395374-c1d6-5ba8-88d3-f5b88281be69",
+              "name": "Right handle upright",
+              "path": "Carry handle/Right handle upright"
+            },
+            {
+              "uuid": "0fc26ab3-3e6c-5076-8019-86d8230d9858",
+              "name": "Right hinge plate",
+              "path": "Carry handle/Right hinge plate"
+            }
+          ],
+          "relation": "volume_overlap",
+          "axis_gap_model_units": 0.0
+        },
+        {
+          "elements": [
+            {
+              "uuid": "be011b09-57f3-5027-a1f3-2c9dbc7f69d2",
+              "name": "Left hinge plate",
+              "path": "Carry handle/Left hinge plate"
+            },
+            {
+              "uuid": "999a1cdd-2d89-5a9a-b4a0-b941d9880b71",
+              "name": "Top cap",
+              "path": "Lantern body/Top cap"
+            }
+          ],
+          "relation": "volume_overlap",
+          "axis_gap_model_units": 0.0
+        },
+        {
+          "elements": [
+            {
+              "uuid": "0fc26ab3-3e6c-5076-8019-86d8230d9858",
+              "name": "Right hinge plate",
+              "path": "Carry handle/Right hinge plate"
+            },
+            {
+              "uuid": "999a1cdd-2d89-5a9a-b4a0-b941d9880b71",
+              "name": "Top cap",
+              "path": "Lantern body/Top cap"
+            }
+          ],
+          "relation": "volume_overlap",
+          "axis_gap_model_units": 0.0
+        },
+        {
+          "elements": [
+            {
+              "uuid": "19c6c495-f6c7-514f-b654-dfa58ff63c28",
+              "name": "Red latch body",
+              "path": "Side clasp/Red latch body"
+            },
+            {
+              "uuid": "4d8e2808-dd90-51e6-8c9f-93eceef3b102",
+              "name": "Latch hinge barrel",
+              "path": "Side clasp/Latch hinge barrel"
+            }
+          ],
+          "relation": "volume_overlap",
+          "axis_gap_model_units": 0.0
+        },
+        {
+          "elements": [
+            {
+              "uuid": "4d8e2808-dd90-51e6-8c9f-93eceef3b102",
+              "name": "Latch hinge barrel",
+              "path": "Side clasp/Latch hinge barrel"
+            },
+            {
+              "uuid": "f648050c-b700-5d7a-bb1c-9fc55954f170",
+              "name": "Latch backing plate",
+              "path": "Side clasp/Latch backing plate"
+            }
+          ],
+          "relation": "surface_contact",
+          "axis_gap_model_units": 0.0
+        },
+        {
+          "elements": [
+            {
+              "uuid": "f648050c-b700-5d7a-bb1c-9fc55954f170",
+              "name": "Latch backing plate",
+              "path": "Side clasp/Latch backing plate"
+            },
+            {
+              "uuid": "d8fa1639-ea83-5a07-8338-863a9f9678e4",
+              "name": "Right amber pane",
+              "path": "Amber chamber/Right amber pane"
+            }
+          ],
+          "relation": "surface_contact",
+          "axis_gap_model_units": 0.0
+        },
+        {
+          "elements": [
+            {
+              "uuid": "f648050c-b700-5d7a-bb1c-9fc55954f170",
+              "name": "Latch backing plate",
+              "path": "Side clasp/Latch backing plate"
+            },
+            {
+              "uuid": "e03761d3-d47f-5f6c-82d9-67aa3125b68f",
+              "name": "Corner post front_right",
+              "path": "Brass frame/Corner post front_right"
+            }
+          ],
+          "relation": "separated",
+          "axis_gap_model_units": 4.0,
+          "separating_axis": [
+            -0.0,
+            -0.0,
+            -1.0
+          ]
+        },
+        {
+          "elements": [
+            {
+              "uuid": "75ecc4bb-b6d4-5e80-9c81-77871227d22d",
+              "name": "Core wick",
+              "path": "Amber chamber/Core wick"
+            },
+            {
+              "uuid": "915d9e34-b368-53e1-b54f-fbf6f2975de5",
+              "name": "Chamber sill",
+              "path": "Lantern body/Chamber sill"
+            }
+          ],
+          "relation": "separated",
+          "axis_gap_model_units": 1.0,
+          "separating_axis": [
+            -0.0,
+            -1.0,
+            -0.0
+          ]
+        }
+      ]
+    }
+  ]
+}

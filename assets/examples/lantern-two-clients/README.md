@@ -4,6 +4,8 @@
 
 On December 7, 2026, both clients made an editable Blockbench Generic Model, an external PNG texture, and a tabletop preview. Both models reopened with the correct paint. The fixed-scale comparison exposed differences in the size of the lantern, the scale of the painted pixels, and how the hardware attaches.
 
+The subsequent [skill retest](retest/README.md) compares these original files with two revised skill versions.
+
 ![The two saved lanterns on equal one-block tabletops](comparison-table.png)
 
 ## Inputs and conditions
