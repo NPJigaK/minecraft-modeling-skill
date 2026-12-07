@@ -1,0 +1,205 @@
+{
+  "textures": {
+    "surface": "mariner:item/soundings_glass",
+    "particle": "#surface"
+  },
+  "elements": [
+    {
+      "name": "Ocular rim",
+      "from": [6.25, 0, 6.25],
+      "to": [9.75, 1, 9.75],
+      "faces": {
+        "north": {"uv": [5.5, 0.5, 8.0, 1.25], "texture": "#surface"},
+        "east": {"uv": [5.5, 0.5, 8.0, 1.25], "texture": "#surface"},
+        "south": {"uv": [5.5, 0.5, 8.0, 1.25], "texture": "#surface"},
+        "west": {"uv": [5.5, 0.5, 8.0, 1.25], "texture": "#surface"},
+        "up": {"uv": [9.0, 0.5, 10.5, 2.0], "texture": "#surface"},
+        "down": {"uv": [0.5, 8.0, 2.0, 9.5], "texture": "#surface"}
+      }
+    },
+    {
+      "name": "Eyepiece",
+      "from": [6.775, 1, 6.775],
+      "to": [9.225, 3.1, 9.225],
+      "faces": {
+        "north": {"uv": [3.25, 0.5, 4.5, 2.25], "texture": "#surface"},
+        "east": {"uv": [3.25, 0.5, 4.5, 2.25], "texture": "#surface"},
+        "south": {"uv": [3.25, 0.5, 4.5, 2.25], "texture": "#surface"},
+        "west": {"uv": [3.25, 0.5, 4.5, 2.25], "texture": "#surface"},
+        "up": {"uv": [9.0, 0.5, 10.5, 2.0], "texture": "#surface"},
+        "down": {"uv": [9.0, 0.5, 10.5, 2.0], "texture": "#surface"}
+      }
+    },
+    {
+      "name": "Grip ferrule",
+      "from": [5.95, 3.1, 5.95],
+      "to": [10.05, 3.9, 10.05],
+      "faces": {
+        "north": {"uv": [5.5, 0.5, 8.0, 1.25], "texture": "#surface"},
+        "east": {"uv": [5.5, 0.5, 8.0, 1.25], "texture": "#surface"},
+        "south": {"uv": [5.5, 0.5, 8.0, 1.25], "texture": "#surface"},
+        "west": {"uv": [5.5, 0.5, 8.0, 1.25], "texture": "#surface"},
+        "up": {"uv": [9.0, 0.5, 10.5, 2.0], "texture": "#surface"},
+        "down": {"uv": [9.0, 0.5, 10.5, 2.0], "texture": "#surface"}
+      }
+    },
+    {
+      "name": "Spiral leather grip",
+      "from": [6.075, 3.9, 6.075],
+      "to": [9.925, 8.05, 9.925],
+      "faces": {
+        "north": {"uv": [11.5, 0.5, 13.5, 3.0], "texture": "#surface"},
+        "east": {"uv": [11.5, 0.5, 13.5, 3.0], "texture": "#surface"},
+        "south": {"uv": [11.5, 0.5, 13.5, 3.0], "texture": "#surface"},
+        "west": {"uv": [11.5, 0.5, 13.5, 3.0], "texture": "#surface"},
+        "up": {"uv": [9.0, 0.5, 10.5, 2.0], "texture": "#surface"},
+        "down": {"uv": [9.0, 0.5, 10.5, 2.0], "texture": "#surface"}
+      }
+    },
+    {
+      "name": "Brass ferrule",
+      "from": [5.9, 8.05, 5.9],
+      "to": [10.1, 8.95, 10.1],
+      "faces": {
+        "north": {"uv": [5.5, 0.5, 8.0, 1.25], "texture": "#surface"},
+        "east": {"uv": [5.5, 0.5, 8.0, 1.25], "texture": "#surface"},
+        "south": {"uv": [5.5, 0.5, 8.0, 1.25], "texture": "#surface"},
+        "west": {"uv": [5.5, 0.5, 8.0, 1.25], "texture": "#surface"},
+        "up": {"uv": [9.0, 0.5, 10.5, 2.0], "texture": "#surface"},
+        "down": {"uv": [9.0, 0.5, 10.5, 2.0], "texture": "#surface"}
+      }
+    },
+    {
+      "name": "First drawtube",
+      "from": [6.35, 8.95, 6.35],
+      "to": [9.65, 11.7, 9.65],
+      "faces": {
+        "north": {"uv": [0.5, 0.5, 2.25, 3.0], "texture": "#surface"},
+        "east": {"uv": [0.5, 0.5, 2.25, 3.0], "texture": "#surface"},
+        "south": {"uv": [0.5, 0.5, 2.25, 3.0], "texture": "#surface"},
+        "west": {"uv": [0.5, 0.5, 2.25, 3.0], "texture": "#surface"},
+        "up": {"uv": [9.0, 0.5, 10.5, 2.0], "texture": "#surface"},
+        "down": {"uv": [9.0, 0.5, 10.5, 2.0], "texture": "#surface"}
+      }
+    },
+    {
+      "name": "Stop ring",
+      "from": [6.025, 11.7, 6.025],
+      "to": [9.975, 12.3, 9.975],
+      "faces": {
+        "north": {"uv": [5.5, 0.5, 8.0, 1.25], "texture": "#surface"},
+        "east": {"uv": [5.5, 0.5, 8.0, 1.25], "texture": "#surface"},
+        "south": {"uv": [5.5, 0.5, 8.0, 1.25], "texture": "#surface"},
+        "west": {"uv": [5.5, 0.5, 8.0, 1.25], "texture": "#surface"},
+        "up": {"uv": [9.0, 0.5, 10.5, 2.0], "texture": "#surface"},
+        "down": {"uv": [9.0, 0.5, 10.5, 2.0], "texture": "#surface"}
+      }
+    },
+    {
+      "name": "Objective bell",
+      "from": [5.65, 12.3, 5.65],
+      "to": [10.35, 14.5, 10.35],
+      "faces": {
+        "north": {"uv": [0.5, 4.0, 3.0, 5.5], "texture": "#surface"},
+        "east": {"uv": [0.5, 4.0, 3.0, 5.5], "texture": "#surface"},
+        "south": {"uv": [0.5, 4.0, 3.0, 5.5], "texture": "#surface"},
+        "west": {"uv": [0.5, 4.0, 3.0, 5.5], "texture": "#surface"},
+        "up": {"uv": [9.0, 0.5, 10.5, 2.0], "texture": "#surface"},
+        "down": {"uv": [9.0, 0.5, 10.5, 2.0], "texture": "#surface"}
+      }
+    },
+    {
+      "name": "Enamel collar",
+      "from": [5.425, 14.5, 5.425],
+      "to": [10.575, 15.25, 10.575],
+      "faces": {
+        "north": {"uv": [8.0, 4.0, 10.0, 4.75], "texture": "#surface"},
+        "east": {"uv": [8.0, 4.0, 10.0, 4.75], "texture": "#surface"},
+        "south": {"uv": [8.0, 4.0, 10.0, 4.75], "texture": "#surface"},
+        "west": {"uv": [8.0, 4.0, 10.0, 4.75], "texture": "#surface"},
+        "up": {"uv": [9.0, 0.5, 10.5, 2.0], "texture": "#surface"},
+        "down": {"uv": [9.0, 0.5, 10.5, 2.0], "texture": "#surface"}
+      }
+    },
+    {
+      "name": "Rolled objective rim rear",
+      "from": [6, 15.25, 5],
+      "to": [10, 16.45, 6],
+      "faces": {
+        "north": {"uv": [4.5, 4.0, 6.5, 4.75], "texture": "#surface"},
+        "east": {"uv": [6.5, 4.0, 7.0, 4.75], "texture": "#surface"},
+        "west": {"uv": [4.0, 4.0, 4.5, 4.75], "texture": "#surface"},
+        "up": {"uv": [11.5, 4.0, 13.5, 4.5], "texture": "#surface"},
+        "down": {"uv": [9.0, 0.5, 10.5, 2.0], "texture": "#surface"}
+      }
+    },
+    {
+      "name": "Rolled objective rim middle",
+      "from": [5, 15.25, 6],
+      "to": [11, 16.45, 10],
+      "faces": {
+        "north": {"uv": [4.0, 4.0, 7.0, 4.75], "texture": "#surface"},
+        "east": {"uv": [4.5, 4.0, 6.5, 4.75], "texture": "#surface"},
+        "south": {"uv": [4.0, 4.0, 7.0, 4.75], "texture": "#surface"},
+        "west": {"uv": [4.5, 4.0, 6.5, 4.75], "texture": "#surface"},
+        "up": {"uv": [11.0, 4.5, 14.0, 6.5], "texture": "#surface"},
+        "down": {"uv": [9.0, 0.5, 10.5, 2.0], "texture": "#surface"}
+      }
+    },
+    {
+      "name": "Rolled objective rim front",
+      "from": [6, 15.25, 10],
+      "to": [10, 16.45, 11],
+      "faces": {
+        "east": {"uv": [4.0, 4.0, 4.5, 4.75], "texture": "#surface"},
+        "south": {"uv": [4.5, 4.0, 6.5, 4.75], "texture": "#surface"},
+        "west": {"uv": [6.5, 4.0, 7.0, 4.75], "texture": "#surface"},
+        "up": {"uv": [11.5, 6.5, 13.5, 7.0], "texture": "#surface"},
+        "down": {"uv": [9.0, 0.5, 10.5, 2.0], "texture": "#surface"}
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [27, 10, -43],
+      "translation": [0, -0.2, 0],
+      "scale": [1.0, 1.0, 1.0]
+    },
+    "firstperson_righthand": {
+      "rotation": [15, -14, 24],
+      "translation": [-0.8, 3.35, -1.2],
+      "scale": [0.63, 0.63, 0.63]
+    },
+    "firstperson_lefthand": {
+      "rotation": [15, 14, -24],
+      "translation": [-0.8, 3.35, -1.2],
+      "scale": [0.63, 0.63, 0.63]
+    },
+    "thirdperson_righthand": {
+      "rotation": [-13, 0, 0],
+      "translation": [0, 1.55, 0.2],
+      "scale": [0.88, 0.88, 0.88]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [-13, 0, 0],
+      "translation": [0, 1.55, 0.2],
+      "scale": [0.88, 0.88, 0.88]
+    },
+    "ground": {
+      "rotation": [70, 0, -12],
+      "translation": [0, 2.25, 0],
+      "scale": [0.65, 0.65, 0.65]
+    },
+    "fixed": {
+      "rotation": [0, 0, -42],
+      "translation": [0, 0, 0],
+      "scale": [0.92, 0.92, 0.92]
+    },
+    "head": {
+      "rotation": [90, 0, 0],
+      "translation": [0, 0, -16],
+      "scale": [1.28, 1.28, 1.28]
+    }
+  },
+  "gui_light": "front"
+}

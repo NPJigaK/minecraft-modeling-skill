@@ -1,0 +1,54 @@
+# Minecraft Modeling Skill
+
+[日本語](README.ja.md)
+
+An Agent Skill for creating and revising Minecraft models and textures from images, written descriptions, and existing 3D models. It covers posable mobs, placeable blocks, and handheld 3D items. Java Edition is the primary target. When working in an existing mod, the agent follows that project's rendering setup.
+
+The `minecraft-modeling-skill/` folder contains the instructions, references, and examples. Load the folder using your agent's skill loading mechanism. [Agent Skills specification](https://agentskills.io/specification)
+
+English is the source language. Each Markdown document has a Japanese translation with the filename suffix `.ja.md`. Both editions share the same example models, textures, images, and code.
+
+## Input support
+
+Follow the links marked **Example included** to inspect the actual files and results. **Check per project** means the agent first checks whether it can read the assets in the available environment.
+
+| Input | What to provide | Support and verification |
+|---|---|---|
+| Images and concept art | A reference image. Include side or rear views if they show distinctive features. | The agent uses the silhouette, colors, and identifying details to build the model. An image-only example has yet to be included. |
+| Written descriptions and rough concepts | The subject, its purpose, and the features to keep. Include colors or movements if you have chosen them. | The agent can design a new model from the description. A text-only example has yet to be included. |
+| glTF 2.0 (`.gltf`) | The model and any externally referenced buffers or textures. | **Example included.** The [source bird mech](assets/examples/wing-mech/bird.gltf) provided the body and wing shapes, material colors, and wing rotations for the [editable model](assets/examples/wing-mech/bird-mech.bbmodel) and [PNG texture](assets/examples/wing-mech/bird-mech.png). |
+| GLB (`.glb`) | The GLB and any separate textures or reference images you want the agent to use. | **Check per project.** An end-to-end modeling task with a GLB input is unverified. |
+| FBX (`.fbx`) | The FBX and its external textures. Name the motions you want to transfer. | **Check per project.** An end-to-end modeling task with an FBX input is unverified. |
+| Blockbench (`.bbmodel`) and textures | The model to revise, its current PNG, and the changes you want. | **Example included.** The saved Generic Model project (file format 5.0) and PNG were read back to check geometry, per-face UVs, joints, and [both wing poses](assets/examples/wing-mech/bird-mech-preview.png). |
+| Unity and Unreal Engine projects | The asset location and the meshes, materials, and textures it references. Include the skeleton and animations for moving parts. | **Check per project.** Direct asset extraction is unverified for both engines. For an exported model, see the row for its file format. |
+
+If you can choose an export format in another engine, you can supply a `.gltf` file and its referenced files, as in the bundled example. Describe the motion you want to keep, for example “I want to be able to fold the wings” or “I want the wings to flap in-game.”
+
+## Outputs and target environments
+
+| Use or target | Main deliverables | What has been verified |
+|---|---|---|
+| Standalone editable model | When the target is undecided, a Generic Model `.bbmodel`, a PNG texture, and a preview. | The saved bird mech was read back in a development environment to check the wing pivots and the open and folded poses. [Editable model and preview](references/use-cases.md#posable-mobs) |
+| Java Edition resource pack | Block and item models for the target version, with PNG textures. | **Tested in Java Edition 1.21.1.** A [lantern placed on a surface](assets/examples/java-1.21.1/lantern-placed.png) and a spyglass held normally in the right hand, in [first person with the hotbar visible](assets/examples/java-1.21.1/spyglass-first-person.png) and in [third person](assets/examples/java-1.21.1/spyglass-third-person.png). |
+| Java Edition mod on Fabric | Model, PNG texture, and state-driven rendering that match the project's renderer. | **Tested in Java Edition 1.21.1 with Fabric Loader 0.20.1 and Fabric API 0.116.18+1.21.1.** The bird mech folds its wings in response to the existing parrot's sitting state. [Implementation and in-game wing poses](references/use-cases.md#posable-mobs) |
+| Java Edition mod on NeoForge | Integration with the project's model loading, renderer registration, and texture references. | A primary target. In-game rendering of the bundled examples on NeoForge is unverified. [How to choose the rendering path](references/modeling-decisions.md#check-the-in-game-output) |
+| Java Edition mod on another loader, such as Forge | Output chosen for the target version and comparable models in the project. | Check per project. The bundled mod example was tested in-game on Fabric. |
+| Bedrock Edition add-on | Geometry, textures, and display definitions following the target add-on's conventions. | For requests that specify Bedrock Edition or use an existing add-on. In-game rendering on Bedrock Edition is unverified. [References by use case](references/use-cases.md) |
+
+## Example request
+
+> Adapt this 3D bird model for Minecraft. Keep the teal body and orange wings. I'd like an editable model and texture, with wings that can be posed open or folded.
+
+For mod integration, provide the target project and describe where the model should appear in-game. The skill includes [modeling instructions](SKILL.md) and the [reasoning behind its geometry, texture, and rigging decisions](references/modeling-decisions.md).
+
+## Initial release criteria
+
+Two independently implemented Agent Skills clients must each complete the same modeling task from a single reference image. Give both clients the same version of the skill and the same prompt in the same language. Have them work independently in separate workspaces.
+
+The shared reference will show a tabletop lantern with a red clasp on one side. The prompt is “Adapt this lantern for Minecraft. I'd like an editable model and texture, and a preview that shows its size on a table.” Check each result against these criteria.
+
+- The clasp is on the same side as in the image. The opening in the handle and the color of the lamp chamber are recognizable at a normal viewing distance for the placed lantern.
+- The base touches the table. At the same scale, the pixel size and level of detail fit the surrounding blocks.
+- Each environment can read back its saved editable model and PNG and display the textured model again.
+
+**Verification status.** The two-client modeling trial is pending. When it is complete, this section will record the environments and versions, the shared input, and both sets of deliverables and previews.
