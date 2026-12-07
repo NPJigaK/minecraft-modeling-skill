@@ -10,6 +10,8 @@
 
 **採用する判断**　比較相手を一つ具体的に選び、並べたときの大きさや輪郭の違い、色や細部の密度を見る。既存MODの作例を先に選び、単体ではバニラに寄せる優先順位は、このSkillの既定値。原作の識別点は依頼の参照素材から取る。
 
+ギャラリーでは周囲と並んだ完成時の見え方を比べる。親子関係・UV・動作・描画の仕組みは、参照した版のモデル、テクスチャ、動作ファイル、描画処理で該当箇所を確かめる。作例の手法を対象プロジェクトで採用する前に、想定の大きさと関係する向きや状態で試す。[用途別の参照先](use-cases.ja.md)
+
 ## ゲーム内での大きさを決める
 
 カエルの初期モデルは、ゲームに入れるとスイレンの葉に収まらなかった。制作陣は大きな目を残して体を縮めた。ウーパールーパーの担当者は、実物より大きくした理由に、個性の出しやすさとタッチ画面での操作のしやすさを挙げている。[カエルの制作談](https://www.minecraft.net/en-us/article/mob-menagerie--frog)・[ウーパールーパーの開発者Q&A](https://www.minecraft.net/en-us/article/caves---cliffs--part-i--dev-q-a)
@@ -28,6 +30,8 @@
 
 **採用する判断**　同じ題材の案を比べるときは、同じ参照素材、作風の見本、視点と表示寸法を使う。例えば青緑のレンズ、段付きの真鍮筒、革の握りが特徴の望遠鏡なら、手元でその配置が読め、横から筒の段差が見え、隣の道具と描き込みの密度がなじむかを見る。細い継ぎ目を立体で作った案と絵で描いた案は、どちらもこの条件を満たし得る。段差が消えて棒に見える案や、写実的な細かい反射がちらついてレンズより目立つ案は、その箇所を直す。
 
+連作や一括制作では、対象プロジェクトの比率・ドット密度・命名・書き出し・レビューに関する規約に従う。新しい手順を繰り返し使う前に、代表となる一体を想定の大きさで確認する。保存したモデルと、依頼に含まれる場合はゲーム用の出力を、それぞれ実際に使う経路で読み込む。確認した結果をもとに、どの判断をほかのモデルにも適用するか決める。[4J Studiosの制作工程](https://www.starwars.com/news/minecraft-artists-on-creating-53-new-character-designs-for-the-star-wars-sequel-skin-pack)・[色違いの編集](finish-quality.ja.md#色違いを編集できる形で保つ)
+
 ## 突起と平たい部品を作り分ける
 
 Cobblemonのポリゴン２の固定版では、くちばしは幅4・高さ2・奥行き5の直方体。左右の目、瞳、閉じ目用の部品はそれぞれ一軸の厚さがゼロで、親子関係を持つ。バニラ由来の統合版エンダードラゴンにも、厚い翼骨と厚さゼロの翼膜が共存する。[ポリゴン２のモデル定義](https://gitlab.com/cable-mc/cobblemon/-/raw/b2167a99028f940acdbfa99be7e12d4faa5d902b/common/src/main/resources/assets/cobblemon/bedrock/pokemon/models/0233_porygon2/porygon2.geo.json)・[エンダードラゴンのモデル定義](https://github.com/Mojang/bedrock-samples/blob/15701fa9c13923f12662984c32c124327e40e3d3/resource_pack/models/entity/ender_dragon.geo.json)
@@ -38,7 +42,7 @@ Cobblemonのポリゴン２の固定版では、くちばしは幅4・高さ2・
 
 Microsoftのロボット教材は、動く部位ごとにどこを中心に回るかを考え、ボーンの回転中心を置く工程を示す。Cobblemonの制作Wikiでも、ジュカインの腕を例に親子関係を説明している。[Microsoftのロボット教材](https://learn.microsoft.com/ja-jp/minecraft/creator/documents/entitymodelingandanimation?view=minecraft-bedrock-stable)・[Cobblemonの制作ガイド・Step 4](https://wiki.cobblemon.com/index.php/Tutorials/Creating_A_Model)
 
-**採用する判断**　モデルの可動性は、一つの編集ファイルで代表ポーズを再現して確かめる。動きの両端が似ていても、開く順序や速度まで一致するとは限らない。単体制作ではポーズを既定とし、再生を依頼された場合に時間方向の再現も評価する。この納品範囲は本Skillの設計判断。
+**採用する判断**　モデルの可動性は、一つの編集ファイルで代表ポーズを再現して確かめる。両端の間の姿勢でも、部品が浮く箇所、めり込み、新しく見える面の塗り残しを確認する。動きの両端が似ていても、開く順序や速度まで一致するとは限らない。単体制作ではポーズを既定とし、再生を依頼された場合に時間方向の再現も評価する。この納品範囲は本Skillの設計判断。
 
 ## 試作で残すものを変える
 
@@ -58,7 +62,7 @@ Microsoftのロボット教材は、動く部位ごとにどこを中心に回�
 
 固定版のガストには、72×72の面へ16×16のUV領域を対応させる定義がある。Cobblemonの制作WikiのStep 6は、ヒトカゲの例でテクスチャの作成手順と対象プロジェクト用の密度設定を説明している。Blockbenchのスタイルガイドでは、部位ごとのドットの大きさがずれる例やUVの伸びを図で確認できる。[ガストのモデル定義](https://github.com/Mojang/bedrock-samples/blob/15701fa9c13923f12662984c32c124327e40e3d3/resource_pack/models/entity/ghast.geo.json)・[Cobblemonの制作ガイド・Step 6](https://wiki.cobblemon.com/index.php/Tutorials/Creating_A_Model)・[Blockbenchの図解](https://www.blockbench.net/wiki/guides/minecraft-style-guide/)
 
-**採用する判断**　画像全体の解像度、面ごとのUV、ゲーム内で見えるドットの大きさを区別する。各プロジェクトに既存の密度や命名・書き出し規約がある場合はそこで適用する。
+**採用する判断**　画像全体の解像度、面ごとのUV、ゲーム内で見えるドットの大きさを区別する。各プロジェクトに既存の密度や命名・書き出し規約がある場合はそこで適用する。解像度を見直す前に、比較相手のドット密度で見え方を確かめる。[基準のドット密度の決め方](finish-quality.ja.md#基準のドット密度で描く)
 
 ## 編集形式を選ぶ
 

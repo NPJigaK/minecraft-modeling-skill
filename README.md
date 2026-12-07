@@ -43,7 +43,11 @@ For mod integration, provide the target project and describe where the model sho
 
 ## Initial release criteria
 
-Two independently implemented Agent Skills clients must each complete the same modeling task from a single reference image. Give both clients the same version of the skill and the same prompt in the same language. Have them work independently in separate workspaces.
+For each modeling task, give two independently implemented Agent Skills clients the same skill version, reference material and prompt in the same language. Have them work independently in separate workspaces.
+
+When the repository is released, publish the original reference material created for the tests, the exact prompt, the skill revision, and previews from both clients. Record which criteria each result met or missed. Reuse published cases to reproduce results and check for regressions. To test how the skill handles an unfamiliar subject, use a new case and withhold its evaluation examples from the clients until the run is complete.
+
+### Tabletop lantern
 
 The shared reference shows a tabletop lantern with a red clasp on one side. The prompt is “Adapt this lantern for Minecraft. I'd like an editable model and texture, and a preview that shows its size on a table.” Check each result against these criteria.
 
@@ -52,3 +56,17 @@ The shared reference shows a tabletop lantern with a red clasp on one side. The 
 - Each environment can read back its saved editable model and PNG and display the textured model again.
 
 **Retested December 7, 2026.** Codex CLI `0.174.0-alpha.17` and GitHub Copilot CLI `1.0.121` produced models that reopened in Blockbench Desktop 5.2.4 with their external PNGs. Both final runs attached the external hardware and used a consistent texel scale within each model. Codex chose two texels per unit and Copilot chose one. Model size, mounting position and the appearance of lit glass still varied, so the visual quality criterion remains open. [Before and after, original files, and repeatable checks](assets/examples/lantern-two-clients/retest/README.md)
+
+### Original creature and handoff between clients
+
+**Pending.** Give both clients the same unseen concept sheet and describe only the intended use and deliverables. Each client chooses a relevant finished model to study. Before the run, record the identifying features and proportions visible in the sheet separately from the prompt. Check each saved model against those features at its intended display size. Pose it at both extremes and move its joints between them to check the attachments.
+
+In fresh sessions, have the clients exchange their normal deliverables and make the same localized edit to each other's model. Check the requested change, the texture on the edited part and the motion of the existing joints. For each mandatory art rule, both clients must also accept a good example and identify the reason for rejecting a counterpart with one deliberate defect.
+
+### Deciding when to ask for more reference material
+
+**Pending.** Give each client the same request in two fresh sessions. In one, the supplied material shows how a part moves. In the other, it leaves more than one plausible mechanism. Check the client's first response in each session. With sufficient evidence, it should describe the observed motion and proceed. With incomplete evidence, it should identify the uncertainty and ask for a specific view, clip or source file that would resolve it. A correct guess still lacks evidence. This check ends with the initial decision.
+
+### In-game display on Fabric and NeoForge
+
+Use the same editable bird mech and PNG on both loaders. Check the open and folded wings in game and record the Minecraft and loader versions alongside each view. **Fabric has been checked** on Java 1.21.1. **The NeoForge check is pending.** [Bird mech and Fabric in-game views](references/use-cases.md#posable-mobs)

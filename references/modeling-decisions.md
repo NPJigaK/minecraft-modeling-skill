@@ -10,6 +10,8 @@ In an account of how the horse was developed, Jens Bergensten explains that the 
 
 **Approach**. Choose one specific comparison model. Place the models side by side and compare their size, silhouette, colors, and level of detail. This skill defaults to using an example from the existing mod when there is one and matching vanilla Minecraft for standalone work. Take the features that identify the subject from the reference material supplied with the request.
 
+Use galleries to compare the finished appearance in context. To draw conclusions about hierarchy, UVs, animation, or rendering, inspect the relevant model, texture, animation, or renderer at the cited revision. Try the examples at the intended size and in the relevant views or states before adopting a practice in your project. [Where to look by use case](use-cases.md)
+
 ## Set the in-game size
 
 The first frog model was too big to fit on a lily pad once it was in the game. The team shrank its body and kept its large eyes. The axolotl developer explains that making the mob larger than the real animal made it easier to give it personality and to interact with it on a touchscreen. [Frog development](https://www.minecraft.net/en-us/article/mob-menagerie--frog) · [Axolotl developer Q&A](https://www.minecraft.net/en-us/article/caves---cliffs--part-i--dev-q-a)
@@ -28,6 +30,8 @@ Before production, 4J Studios established each character’s features and colors
 
 **Approach**. When comparing versions of the same subject, use the same references, style example, viewpoint, and display size. For a spyglass distinguished by a teal lens, a stepped brass barrel, and a leather grip, check whether their arrangement is clear in hand, the steps in the barrel are visible from the side, and the level of detail fits next to other tools. A thin seam can meet these criteria whether you model it in geometry or paint it into the texture. Revise the relevant detail if the steps disappear and the barrel looks like a stick, or if small, realistic reflections flicker and draw more attention than the lens.
 
+For a series or batch, follow the active project's requirements for shared proportions, pixel scale, naming, export, and review. Before repeating a new setup, check a representative asset at its intended scale and verify that the saved model and any requested game output load through their intended paths. Use the result to decide which choices to share across the batch. [4J Studios production process](https://www.starwars.com/news/minecraft-artists-on-creating-53-new-character-designs-for-the-star-wars-sequel-skin-pack) · [Editing color variants](finish-quality.md#keep-color-variants-editable)
+
 ## Choose between solids and planes
 
 In the pinned version of Cobblemon’s Porygon2 model, its bill is a cuboid 4 units wide, 2 high, and 5 deep. The parts for the left and right eyes, pupils, and closed eyes each have zero thickness along one axis and are arranged in parent-child relationships. The vanilla-derived Bedrock Edition Ender Dragon model uses both thick wing bones and zero-thickness wing membranes. [Porygon2 model definition](https://gitlab.com/cable-mc/cobblemon/-/raw/b2167a99028f940acdbfa99be7e12d4faa5d902b/common/src/main/resources/assets/cobblemon/bedrock/pokemon/models/0233_porygon2/porygon2.geo.json) · [Ender Dragon model definition](https://github.com/Mojang/bedrock-samples/blob/15701fa9c13923f12662984c32c124327e40e3d3/resource_pack/models/entity/ender_dragon.geo.json)
@@ -38,7 +42,7 @@ In the pinned version of Cobblemon’s Porygon2 model, its bill is a cuboid 4 un
 
 Microsoft’s robot tutorial shows how to decide where each moving part should rotate and place the bone pivot there. The Cobblemon modeling wiki explains parent-child relationships using Sceptile’s arm. [Microsoft robot tutorial](https://learn.microsoft.com/ja-jp/minecraft/creator/documents/entitymodelingandanimation?view=minecraft-bedrock-stable) · [Cobblemon modeling guide, Step 4](https://wiki.cobblemon.com/index.php/Tutorials/Creating_A_Model)
 
-**Approach**. Reproduce representative poses in a single editable file to check how the model moves. Parts can open in a different order or at different speeds even when the start and end poses look similar. For standalone work, this skill defaults to delivering poses and evaluating motion over time when the request calls for playback. This scope is a design choice for the skill.
+**Approach**. Reproduce representative poses in a single editable file to check how the model moves. Compare a pose between the endpoints to catch parts that detach, intersect, or reveal unpainted surfaces. Parts can open in a different order or at different speeds even when the start and end poses look similar. For standalone work, this skill defaults to delivering poses and evaluating motion over time when the request calls for playback. This scope is a design choice for the skill.
 
 ## Revise a prototype
 
@@ -58,7 +62,7 @@ The team rejected a woollier lamb prototype in part because it looked like playe
 
 The pinned Ghast model maps a 16×16 UV region to a 72×72 face. Step 6 of the Cobblemon modeling wiki uses Charmander to explain how to create textures and set the texel density for that project. The Blockbench style guide illustrates mismatched pixel sizes across parts and UV stretching. [Ghast model definition](https://github.com/Mojang/bedrock-samples/blob/15701fa9c13923f12662984c32c124327e40e3d3/resource_pack/models/entity/ghast.geo.json) · [Cobblemon modeling guide, Step 6](https://wiki.cobblemon.com/index.php/Tutorials/Creating_A_Model) · [Blockbench’s illustrated guide](https://www.blockbench.net/wiki/guides/minecraft-style-guide/)
 
-**Approach**. Distinguish overall image resolution, the UVs assigned to each face, and the visible pixel size in the game. Follow any existing project conventions for texel density, naming, and export.
+**Approach**. Distinguish overall image resolution, the UVs assigned to each face, and the visible pixel size in the game. Follow any existing project conventions for texel density, naming, and export. Check the visible result at the comparison density before revising the resolution. [Choosing the working pixel scale](finish-quality.md#paint-at-the-working-pixel-scale)
 
 ## Choose an editable format
 
