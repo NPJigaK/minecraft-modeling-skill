@@ -24,7 +24,7 @@ You can ask for **low**, **medium**, or **high** shape detail in ordinary langua
 |---|---|
 | **High** (default for new models) | Follow distinctive curves, tapers and recesses more closely where they remain visible. The finished RX-78-2 prop is one example. Its lens reads as round and the front section narrows gradually. |
 | **Medium** | Describe curves with broad planes and visible steps. Paint highlights and shadows in distinct pixel clusters that read at play size. The Astra first draft shows both in the stepped lens surround and the blocks of yellow on the lens. |
-| **Low** | Reduce each major part to its simplest recognizable volume. Keep defining projections, openings and moving parts. Surface marks can carry secondary details. |
+| **Low** | Reduce each major part to its simplest recognizable volume. A lantern’s hinged hanging ring can be square if the hole stays open, the ring still pivots and the lantern is recognizable. If the round ring identifies that particular lantern, clip the corners to keep its rounded outline. Surface marks can carry secondary details. |
 
 The two RX-78-2 models were made before the presets existed and illustrate two possible finishes. Use an example suited to the subject and the surrounding world. Every level gets the same checks for textures, attachments, required motion and saved files. A requested texel density takes priority. Otherwise match comparable assets in the target mod. At a finer density, several neighboring texels can form one visible highlight. [Compare medium and high with and without textures](assets/examples/rx78-beam-rifle-model-comparison/shape-detail.png)
 
