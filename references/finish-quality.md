@@ -16,7 +16,7 @@ Paint a small test area under the final lighting. On metal, a short, stepped hig
 
 When a photo is the reference, identify which color changes follow the material or form and which come from the photographed light or surroundings. Recheck a painted highlight from another angle and under the target lighting. For glass with visible contents, compare front and oblique views at display size. Track where the outer frame or rim hides the inner surface or core and where the broad light and edge reflections make the glass read. A bright mark at the center of every face can look like a painted emblem. Adjust the occlusion, shape or paint where the material or source of light is unclear. [Lantern model comparisons](../assets/examples/lantern-two-clients/retest/README.md)
 
-For requested emissive rendering, follow the target's existing material or renderer and trace the layer or mask that makes the source visible. Compare the relevant states under the same lighting and check where the effect starts and ends. Keep gameplay behavior tied to the request and the project's existing specification. [Oritech Assembler glow mask](https://github.com/Rearth/Oritech/blob/bc305674d0356791a4002db2449314afb2c11c41/src/main/resources/assets/oritech/textures/models/assembler_glowmask.png) · [Tremorzilla renderer](https://github.com/AlexModGuy/AlexsCaves/blob/4718f4287c65b810aecb211789b45f54d405a94d/src/main/java/com/github/alexmodguy/alexscaves/client/render/entity/TremorzillaRenderer.java)
+When a part emits light in the source and the target already supports emissive rendering, use the existing layer, material, or mask. Compare the relevant states under the same lighting and check where the effect starts and ends. Follow the request and project specification for world lighting and other gameplay effects. [Oritech Assembler glow mask](https://github.com/Rearth/Oritech/blob/bc305674d0356791a4002db2449314afb2c11c41/src/main/resources/assets/oritech/textures/models/assembler_glowmask.png) · [Tremorzilla renderer](https://github.com/AlexModGuy/AlexsCaves/blob/4718f4287c65b810aecb211789b45f54d405a94d/src/main/java/com/github/alexmodguy/alexscaves/client/render/entity/TremorzillaRenderer.java)
 
 In the field satchel below, a folded flap casts a dark band across the canvas, a short highlight turns the corner of the brass buckle, and the small warm patch identifies the bag at 32 pixels tall. The close-ups use the same pixel scale as the body. Open the [editable satchel](../assets/examples/field-satchel/satchel.bbmodel) with its [painted atlas](../assets/examples/field-satchel/satchel.png) to inspect how the strap ends meet their mounts.
 
@@ -28,7 +28,7 @@ When variants share a silhouette, keep one editable shape and swap the relevant 
 
 ## Check the saved model
 
-Run the command using the path to the installed skill and to the saved model. The checker uses Python's standard library.
+Use the paths to the installed skill and saved model. Replace the example value for `--target` with the chosen baseline in texels per model unit. The checker uses Python's standard library.
 
 ```sh
 python path/to/skill/scripts/check_model.py model.bbmodel --target 1

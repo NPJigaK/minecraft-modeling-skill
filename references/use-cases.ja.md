@@ -34,7 +34,7 @@ Java 1.21.1ではブロック状態がモデルを参照し、モデルが面や
 
 ## 手持ち3Dアイテム
 
-「3Dモデルだけ作って」という依頼の成果物は、モデルとその表面に貼るテクスチャ。ゲームで使えるアイテムまで頼まれたときは、手に持った姿とアイテム欄の両方を仕上げる。アイコンの絵柄や形式に指定があれば、それに従う。
+手持ちモデルの単体制作では通常、編集用モデル、PNGテクスチャ、完成プレビュー一つを渡す。ゲームで使えるアイテムまで頼まれたときは、手に持った姿とアイテム欄の両方を仕上げる。アイコンの絵柄や形式に指定があれば、それに従う。
 
 1. 先端・握り・向きがどこで読めるかを決める。望遠鏡なら、段のある筒、対物レンズの色、握る部分の太さを先に作る。細かい刻みは、プレイ距離で材質を伝えるものを残す。
 2. 対象アイテムが通常時・使用中・インベントリでどのモデルを読むか調べる。手に対する回転・移動・倍率は表示場面に合わせて調整する。手で隠れる模様や握りから手が離れる問題は、モデル全体を作り直す前に、その場面の持たせ方を変えて見比べる。
@@ -56,5 +56,5 @@ Java 1.21.1では同じ望遠鏡でも通常のアイテムモデルと手に持
 ## 機械・乗り物
 
 - 関節のある機械はCreateのMechanical Armを開き、どの部品が分かれているかを見る。関節が見える角度から台座・腕・先端を見比べ、作業に使う可動域で接合が保たれるか確かめる。[Mechanical Armの部品](https://github.com/Creators-of-Create/Create/tree/37ea4afcfe5bf85875d4b0749798a45330070a1f/src/main/resources/assets/create/models/block/mechanical_arm)
-- 筐体内で動く機械はOritechのAssemblerのモデルと動作を開き、状態ごとにどの部品が動くかを見る。待機時と稼働時などプレイ中に現れる状態を同じ角度から比較し、筐体越しに可動部を追えるか、発光が指定されている場合は光源の位置が分かるかを確かめる。[Assemblerのモデル](https://github.com/Rearth/Oritech/blob/bc305674d0356791a4002db2449314afb2c11c41/src/main/resources/assets/oritech/geckolib/models/block/models/assembler.geo.json)・[Assemblerの動作](https://github.com/Rearth/Oritech/blob/bc305674d0356791a4002db2449314afb2c11c41/src/main/resources/assets/oritech/geckolib/animations/block/models/assembler.animation.json)
+- 筐体内で動く機械はOritechのAssemblerのモデルと動作を開き、状態ごとにどの部品が動くかを見る。待機時と稼働時などプレイ中に現れる状態を同じ角度から比較し、筐体越しに可動部を追えるか、発光する部位が光源として読み取れるかを確かめる。[Assemblerのモデル](https://github.com/Rearth/Oritech/blob/bc305674d0356791a4002db2449314afb2c11c41/src/main/resources/assets/oritech/geckolib/models/block/models/assembler.geo.json)・[Assemblerの動作](https://github.com/Rearth/Oritech/blob/bc305674d0356791a4002db2449314afb2c11c41/src/main/resources/assets/oritech/geckolib/animations/block/models/assembler.animation.json)
 - 脚や装備が動く乗り物では、Armisticeの脚部と胴体の原本を開き、脚の階層と装備の取り付け位置を見る。普段のプレイ距離で静止姿勢と代表動作を比べる。部品の重なりを避けた横や斜めから、どの部品が関節に追従し、どの装備が胴に固定されるかを確かめる。[Sahelanthの脚部原本](https://github.com/SpiritGameStudios/Armistice/blob/79832039d0e1911990bfaed4dccea2e248fe35c0/src/main/resources/assets/armistice/mecha_models/chassis/sahelanth.bbmodel)・[Observationの胴体原本](https://github.com/SpiritGameStudios/Armistice/blob/79832039d0e1911990bfaed4dccea2e248fe35c0/src/main/resources/assets/armistice/mecha_models/hull/observation.bbmodel)

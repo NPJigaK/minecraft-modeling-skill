@@ -16,7 +16,7 @@ Cobblemonのポリゴン２は具体例になる。突き出たくちばしは4 
 
 写真を使うときは、材質や形に沿う色の変化と、撮影時の照明や周囲の映り込みを見分ける。描いたハイライトを別の角度と完成時の照明で見直す。中身の見えるガラスは、表示サイズをそろえて正面と斜めから比べる。外枠や縁に内側の面や芯が隠れる範囲と、広い明部や縁の反射でガラスに見える部分を確かめる。各面の中央に明るい印を置くと、描かれた紋章にも見える。材質や光源が読み取りづらい箇所は、部品の重なり、形、塗りを見直す。[ランタンのモデル比較](../assets/examples/lantern-two-clients/retest/README.ja.md)
 
-描画時の発光を指定された場合は、導入先の既存の材質設定やレンダラーをたどり、光源を出すレイヤーやマスクを確認する。該当する状態を同じ照明で比べ、どこからどこまで光るかを確かめる。ゲーム上の動作は、依頼とプロジェクトの既存仕様に合わせる。[OritechのAssemblerの発光マスク](https://github.com/Rearth/Oritech/blob/bc305674d0356791a4002db2449314afb2c11c41/src/main/resources/assets/oritech/textures/models/assembler_glowmask.png)・[Tremorzillaの描画処理](https://github.com/AlexModGuy/AlexsCaves/blob/4718f4287c65b810aecb211789b45f54d405a94d/src/main/java/com/github/alexmodguy/alexscaves/client/render/entity/TremorzillaRenderer.java)
+元の題材で光る部位があり、導入先が発光描画に対応しているなら、既存のレイヤー、材質、マスクを使う。該当する状態を同じ照明で比べ、どこからどこまで光るかを確かめる。周囲を照らす処理などゲーム上の挙動は、依頼とプロジェクトの既存仕様に従う。[OritechのAssemblerの発光マスク](https://github.com/Rearth/Oritech/blob/bc305674d0356791a4002db2449314afb2c11c41/src/main/resources/assets/oritech/textures/models/assembler_glowmask.png)・[Tremorzillaの描画処理](https://github.com/AlexModGuy/AlexsCaves/blob/4718f4287c65b810aecb211789b45f54d405a94d/src/main/java/com/github/alexmodguy/alexscaves/client/render/entity/TremorzillaRenderer.java)
 
 下の野外用かばんでは、かぶせの折り返しが布地に暗い帯を落とし、短いハイライトが真鍮のバックルの角を回る。高さ32ピクセルでも小さな暖色のワッペンを目印にできる。拡大した部分のドット密度は本体と同じ。[編集用のかばん](../assets/examples/field-satchel/satchel.bbmodel)と[描画済みアトラス](../assets/examples/field-satchel/satchel.png)を一緒に開くと、持ち手の両端と台座の接し方も確かめられる。
 
@@ -28,7 +28,7 @@ Cobblemonのポリゴン２は具体例になる。突き出たくちばしは4 
 
 ## 保存したモデルを検査する
 
-インストールしたSkillと保存したモデルのパスに合わせて、次を実行する。検査にはPythonの標準ライブラリを使う。
+インストールしたSkillと保存したモデルのパスに合わせる。`--target` の例の値を、モデル1単位あたりの基準ピクセル数に置き換える。検査にはPythonの標準ライブラリを使う。
 
 ```sh
 python path/to/skill/scripts/check_model.py model.bbmodel --target 1

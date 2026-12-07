@@ -8,7 +8,7 @@ Look up examples by the feature you are deciding how to model. Each section star
 
 In an account of how the horse was developed, Jens Bergensten explains that the horse at the time was more detailed than the animals around it and that he wanted to simplify its shape. The notes for Java Edition snapshot 17w45a record the introduction of a new model. Artist Athina Lau describes placing objects side by side to judge a model’s size. The Cobblemon modeling wiki also suggests referring to an existing model with a similar body shape when setting up bones. [Horse development](https://www.minecraft.net/en-us/article/meet-horse) · [17w45a](https://www.minecraft.net/en-us/article/minecraft-snapshot-17w45a) · [Interview with Lau](https://www.minecraft.net/en-us/article/everyday-genius) · [Cobblemon modeling guide, Step 4](https://wiki.cobblemon.com/index.php/Tutorials/Creating_A_Model)
 
-**Approach**. Choose one specific comparison model. Place the models side by side and compare their size, silhouette, colors, and level of detail. This skill defaults to using an example from the existing mod when there is one and matching vanilla Minecraft for standalone work. Take the features that identify the subject from the reference material supplied with the request.
+**Approach**. View one finished comparison model before building. Look outside the project when its examples are weak or absent, and select the closest match by role, shape, viewing distance, and style. Before adding detail, place the draft beside the example at the intended scale and compare their size, silhouette, colors, and level of detail. Take identifying features from the original subject's references.
 
 Use galleries to compare the finished appearance in context. To draw conclusions about hierarchy, UVs, animation, or rendering, inspect the relevant model, texture, animation, or renderer at the cited revision. Try the examples at the intended size and in the relevant views or states before adopting a practice in your project. [Where to look by use case](use-cases.md)
 
@@ -42,7 +42,7 @@ In the pinned version of Cobblemon’s Porygon2 model, its bill is a cuboid 4 un
 
 Microsoft’s robot tutorial shows how to decide where each moving part should rotate and place the bone pivot there. The Cobblemon modeling wiki explains parent-child relationships using Sceptile’s arm. [Microsoft robot tutorial](https://learn.microsoft.com/ja-jp/minecraft/creator/documents/entitymodelingandanimation?view=minecraft-bedrock-stable) · [Cobblemon modeling guide, Step 4](https://wiki.cobblemon.com/index.php/Tutorials/Creating_A_Model)
 
-**Approach**. Reproduce representative poses in a single editable file to check how the model moves. Compare a pose between the endpoints to catch parts that detach, intersect, or reveal unpainted surfaces. Parts can open in a different order or at different speeds even when the start and end poses look similar. For standalone work, this skill defaults to delivering poses and evaluating motion over time when the request calls for playback. This scope is a design choice for the skill.
+**Approach**. Reproduce representative poses in a single editable file to check how the model moves. When the path is established, check intermediate poses for detached parts, intersections, and unpainted surfaces, including on delivery of a posable file alone. For requested playback, also verify the sequence and speed through the actual playback path.
 
 ## Revise a prototype
 
@@ -56,7 +56,7 @@ The Phantom developer says they removed the prototype’s mouth because it looke
 
 The team rejected a woollier lamb prototype in part because it looked like players could shear it, a mechanic baby sheep lack. The example shows how an added visual feature can shape what players expect. [Explanation from the lamb’s artist](https://www.minecraft.net/ja-jp/article/first-features-minecraft-cutest-drop-yet-jp)
 
-**What the examples show**. If an antenna visible in the source disappears in the game, there is a basis for making it thicker or adding a cuboid to represent it. Adding a beak or landing gear to a finished model made of a body and wings based on the label “bird-shaped” changes the design itself. These examples leave open when someone can make that second kind of decision on the creator’s behalf.
+**Approach**. If an antenna visible in the source disappears in the game, try thickening it or adding a cuboid to show it. To add a beak or landing gear to an existing bird-shaped design, look for evidence of that feature or a request to redesign it. Apply the same test to a painted mark if it looks like a new organ or piece of equipment.
 
 ## Choose texture resolution and dimensions
 
@@ -79,6 +79,8 @@ Blockbench saves editable projects as `.bbmodel` files. The Fabric mob example c
 ## Validate in the development environment
 
 A `.bbmodel` file is JSON. Blockbench’s official documentation records changes between format versions, including how groups are stored and the direction of rotation keys. Inspect and render the file using the format and version it declares. [Blockbench save format and change history](https://blockbench.net/wiki/docs/bbmodel/)
+
+Use methods that can be rerun on the saved files without Blockbench. For requests that specify an editor, verify the required behavior there as well.
 
 - **Data integrity**. Inspect the saved data to check that the faces in use resolve to textures and that the hierarchy references existing parts. If the model moves, compare the pivots, start and end poses, and playback duration with the source material. Standard JSON and image libraries can perform these checks.
 - **Appearance**. Render using the geometry, UVs, textures, and parent-child transforms in the saved files. If you use an intermediate format, check that the parts, poses, and materials you want to compare survive the conversion. If any feature that the renderer cannot handle affects the appearance, state what the renderer covers.
