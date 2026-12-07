@@ -44,7 +44,9 @@ Microsoft’s robot tutorial shows how to decide where each moving part should r
 
 **Approach**. Reproduce representative poses in a single editable file to check how the model moves. When the path is established, check intermediate poses for detached parts, intersections, and unpainted surfaces, including on delivery of a posable file alone. For requested playback, also verify the sequence and speed through the actual playback path.
 
-For example, a glider may fold its wings against its flanks by turning both shoulders and wrists. If the editing format supports saved poses, the next agent should be able to recall “Wings folded” and “Wings spread” from the model itself. From the same viewpoints, check where the folded tips end relative to the rump and which surface markings are visible in each pose.
+For a freely posable model, prefer folding and spreading the same wings. In the glider example, the concept places two pale bands on each wing's underside. Check the open wing from above and below, then fold it while watching from the side. A band can show while its surface faces the viewer and should disappear as that surface folds against the body. If a band appears on top of the open wing, inspect the paint and face UVs. If it appears only on the underside when open but faces outward when folded, inspect the shoulder and wrist rotations. Both problems occurred in the [glider trials](../assets/examples/grassland-creature-two-clients/README.md#what-changed-with-assigned-comparisons).
+
+From the same viewpoint as the reference, compare where the folded tips end relative to the rump. If the format supports saved poses, check that the next agent can recall “Wings folded” and “Wings spread” from the editable model. When the request calls for two separate static display pieces, each can use geometry shaped for its own pose.
 
 ## Revise a prototype
 
