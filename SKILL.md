@@ -13,6 +13,8 @@ Identify the model's in-game role, viewing distance, moving parts, and delivery 
 
 Follow explicit requirements first, then the actual project's conventions, then the closest relevant finished example. Choose by role, build, expected viewpoint, and style. Before modeling, view one strong finished example. If project examples are weak or absent, actively look for a closer example in vanilla or other Minecraft work. Compare the draft with that example at the intended scale before detailing. Use other examples for specific questions such as a grip, joint, or material. For internal structure, rely on actual files or the author's documentation. [Choose a comparison model](references/modeling-decisions.md#choose-a-comparison-model)
 
+Accept a **shape detail** preset or an equivalent description. For new work, default to **high** and follow distinctive curves, tapers and recesses where they read at play size. For **medium**, express those forms with broad planes and visible steps. For **low**, use the simplest recognizable volumes. Preserve identifying projections, openings and required motion at every level. A flat panel can stay a single plane even on high. Apply the requested treatment within the project's art direction. On revisions, apply it to the requested parts. Choose texture density separately. Judge the result at the intended size against a comparable subject. [Preset examples](README.md#shape-detail)
+
 | Use | Decide first | Check at the intended size |
 |---|---|---|
 | Posable mobs and characters | Representative poses, moving parts and pivots, and identifying features | View the resting and moving model from normal play distance. [Posable mobs](references/use-cases.md#posable-mobs) |
@@ -47,6 +49,8 @@ When a characteristic silhouette depends on several joints working together, sav
 Create or transfer clips when playback or animation transfer is requested. Check the requested path and timing through the editor or the game's actual playback path. For a replacement, preserve the interfaces the existing motions rely on and verify those motions as well. [Joint and pose examples](references/modeling-decisions.md#check-joints-and-poses)
 
 ## Render in an Existing Project
+
+When revising an item with a dedicated inventory icon, compare the existing icon with the new model at slot size. Keep the icon if it still identifies the item. If a change of color or silhouette makes it read as a different item, show the comparison and ask whether to redraw it. Follow explicit instructions to revise the icon.
 
 Identify the target version and loader from the build configuration, mod metadata, dependencies, and similar implementations. Trace the matching assets, model and texture loading, client registration, and display contexts or state through the actual project. Follow the supported loader routes and include optional variants where the project's convention calls for them. If the project generates assets, edit its original generation inputs and regenerate through its existing process. [Check the in-game output](references/modeling-decisions.md#check-the-in-game-output)
 
