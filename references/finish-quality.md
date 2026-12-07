@@ -10,6 +10,8 @@ Cobblemon's Porygon2 provides a concrete example. Its projecting bill is a 4 × 
 
 ## Paint at the working pixel scale
 
+Compare the painted face with the reference from the same angle at normal play distance. If a sleepy face reads as angry, for example, shift the pixels at the outer corner of an eye or along the mouth slightly at the same texel density and compare again. Choose the adjustment that restores the reference expression while preserving the individual's facial proportions and distinctive asymmetry, such as one eye sitting lower than the other.
+
 When lettering identifies the model or needs to be read, start at its original position and size using the model's working texel density. Adjust the strokes and spacing, then read the result on the model at its intended viewing distance. If locker number “07” still reads as “01,” enlarge the digits slightly in place at the same density and check again. For a small inspection label whose wording need not be legible, the paper color and a few rows of ink can be enough.
 
 Use the requested texel density or, when it is unspecified, match the comparable asset at the same world scale. Test the silhouette and main color shapes at that density and at the expected display size. If the face has no fixed density and an identifying mark or material cue still disappears after adjusting shape and color, compare a version with finer texels on the affected face. Ben 10's lock and chain are an example of a source detail this can help. [Blockbench style guide](https://www.blockbench.net/wiki/guides/minecraft-style-guide/) · [Ben 10 developer Q&A](https://www.minecraft.net/en-us/article/ben-10-dlc--dev-q-a)
