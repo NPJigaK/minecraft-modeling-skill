@@ -29,7 +29,7 @@ Derive overall scale and any part-specific adjustments from the intended use. Us
 
 ## Build from Reference Material
 
-When a reference shows a temporary effect such as exhaust or sparks, use the requested state to decide what to build. A normal model includes the physical source of the effect. A display of the active state includes the visible effect, and a request for motion includes its changes over time. [Matching an existing boost effect to a nozzle](references/use-cases.md#machines-and-vehicles)
+When a reference shows a temporary effect, model the subject in the requested state. Include the effect when it belongs to the requested pose or animation. [Normal, display and animated versions of a thruster](references/use-cases.md#machines-and-vehicles)
 
 - **Revision or adaptation.** Inspect the supplied model and texture from several angles. Preserve usable source geometry, UVs, textures, and rig parts and edit what the request or its dependencies require. For an adaptation, start from the source silhouette, colors, and equipment. Adjust geometry or painted details to retain its identifying features at play distance. Add anatomy or equipment only when supported by the source or requested, including painted details that would read as new parts. If the user asks to reduce rendering cost, follow the [optimization and measurement procedure](references/modeling-decisions.md#when-asked-to-reduce-rendering-cost).
 - **Existing subject named without a reference.** Find and view its standard official depiction. Use a different form when the user specifies it. Follow the user's instructions when different references serve different purposes.
@@ -58,7 +58,9 @@ When revising an item with a dedicated inventory icon, compare the existing icon
 
 Identify the target version and loader from the build configuration, mod metadata, dependencies, and similar implementations. Trace the matching assets, model and texture loading, client registration, and display contexts or state through the actual project. Follow the supported loader routes and include optional variants where the project's convention calls for them. If the project generates assets, edit its original generation inputs and regenerate through its existing process. [Check the in-game output](references/modeling-decisions.md#check-the-in-game-output)
 
-Reuse the existing rendering method and dependencies when they support the requested result. Authoring tools can be chosen separately. If integration requires a new mandatory runtime dependency that the user has yet to authorize, describe what it enables and confirm before adding it. Keep integration within the requested appearance and motion. When a new entity or gameplay feature is explicitly requested, use the project's procedures for that work.
+For integration, connect the model to the project's existing renderer, attachment points and animation states as needed to show the requested appearance and motion. Use documented or observable behavior as a reference. If behavior is unspecified, ask only when the answer changes the visual deliverable. Adding an entity, designing controls and changing gameplay rules are separate mod development tasks. Follow the project's procedures for them when explicitly requested.
+
+Reuse the existing rendering method and dependencies when they support the requested result. Authoring tools can be chosen separately. If integration requires a new mandatory runtime dependency that the user has yet to authorize, describe what it enables and confirm before adding it.
 
 ## Deliver and Verify
 

@@ -64,7 +64,7 @@ If you can choose an export format in another engine, you can supply a `.gltf` f
 
 For mod integration, provide the target project and describe where the model should appear in-game. The skill includes [modeling instructions](SKILL.md) and the [reasoning behind its geometry, texture, and rigging decisions](references/modeling-decisions.md).
 
-A reference can show a machine mid-boost even when you only need its normal model. Ask for a mid-boost display to include the plume, or for animated exhaust to show it from ignition until it disappears. [Boost request examples](references/use-cases.md#machines-and-vehicles)
+You can request a model on its own or have it fitted to an existing mod. For example, a chest model can include a posable lid. If you ask to replace a chest in your mod, the agent also checks that the lid follows the existing opening animation in-game. Adding a lock or changing the number of inventory slots is a separate mod development request. [Integration scope](SKILL.md#render-in-an-existing-project)
 
 If you want to reduce rendering cost, ask for it explicitly. The agent first preserves the appearance and motion. If further changes would be visible at normal play distance, it shows a comparison for your approval. A reported performance gain requires an in-game comparison with the same number of instances. [Rendering optimization](references/modeling-decisions.md#when-asked-to-reduce-rendering-cost)
 

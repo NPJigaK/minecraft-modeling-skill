@@ -59,7 +59,7 @@ For a machine shown boosting in a reference, use the request to choose the resul
 
 | Request | What to build and check |
 | --- | --- |
-| “Model this machine.” | Build the nozzle. If the target mod already renders boost exhaust, reuse it. Check the machine at rest and while boosting in-game. The plume should start at the nozzle opening and point in the direction the nozzle faces. |
+| “Model this machine.” | Build the nozzle. When integrating with a mod that already renders boost exhaust, check it at rest and while boosting in-game. The existing plume should start at the nozzle opening and point in the direction the nozzle faces. |
 | “Show it on display, mid-boost.” | Include the visible plume in the requested pose. Check that it meets the nozzle and points in the right direction when the display is viewed from the side. |
 | “Animate the exhaust.” | Use the motion reference or the target's existing effect to establish how the plume ignites, looks during boost, and disappears. Play the sequence through to the end and check the plume's attachment and direction while it is visible. |
 
