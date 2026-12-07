@@ -53,7 +53,9 @@ Start by identifying the features that distinguish the original from similar sub
 | Color boundaries, bolts, and scratches | Paint them as distinct areas of color in the texture. | Try geometry for a protrusion that affects the silhouette. Adjust color contrast or width if an important mark gets lost at normal play distance. |
 | Parts that move independently | Group the parts that move together and place each pivot at the actual joint. | Change the pose and fix any gaps at the attachment point, intersecting parts, or exposed unpainted surfaces. |
 
-Choose texture width and height based on the UV space assigned to each face, the model's display size in the game, and how the comparison model's pixels look. When using texture resolutions or cube counts from references, account for their target formats and uses.
+Before detailing, compare a flat-color blockout with the reference at the intended viewing size. Match the proportions of the main masses, openings, and asymmetric landmarks. Describe the side **and its mounting point** for a one-sided detail. Rotate the camera to check depth and use a rear view to catch mirror errors. When the outline identifies the subject, check that it reads with the paint turned off.
+
+Choose a working pixel scale from a comparable project asset. For standalone vanilla-style work beside standard 16× blocks, start with one texture pixel per model unit at 16 units per block. Allocate UV space by each face’s actual width and height before packing the atlas. Paint neighboring pixels into deliberate shapes. Give each material a readable value pattern and reserve the strongest contrast for identifying features. Inspect the actual texture at normal display size and revise flat fills, repeated noise, or highlights that obscure the form. [Worked examples of art direction, mounting, and pixel scale](references/finish-quality.md)
 
 ## Finish a Posable Model
 
@@ -75,6 +77,8 @@ For a placeable block, trace which model the actual block state selects. For a h
 ## Deliver and Verify
 
 For standalone work, prefer checks the agent can rerun in its local development environment. Read the saved deliverable and included textures back from disk. Check texture references, part hierarchy, pivots, and any required poses or keyframes as applicable to the format. Make these checks runnable without Blockbench installed.
+
+On saved **Generic Model v5 cuboids with per-face UVs**, run the bundled [quality checker](scripts/check_model.py) with the chosen pixel scale. Inspect which pieces form separate assemblies, whether each intended mount touches its support, and the reported U and V density on visible faces. Repair unintended gaps, stretched pixels, and unexplained changes of scale, then rerun the check and render the saved result. For other formats, use their transformed geometry and UVs to inspect the same properties. Review intentional gaps and effects in the final view. [How to measure and interpret the results](references/finish-quality.md#check-the-saved-model)
 
 Render the deliverable itself with a local tool that supports the features used in the target format. Give the user previews from angles that show important features and from angles where those features are easy to miss. When comparing poses, keep the viewpoint and scale fixed while moving the posable parts. If opening the model or playing animations in a specific editor was requested, also check in that environment. [Validation methods and what they can verify](references/modeling-decisions.md#validate-in-the-development-environment)
 

@@ -1,0 +1,29 @@
+# Finish a model at play size
+
+[日本語](finish-quality.ja.md)
+
+## Decide what the player should see
+
+Choose an actual comparison asset for scale and visual density. The reference supplies the identity. For a creature with a long bill, an oblique silhouette should preserve the overhang. For a creature identified by an eye marking, the shape and placement of the marking should survive at play size. For a tool with an offset grip, compare the outline and the opening behind the grip. Capture the same view from the saved model and compare the proportions before refining small details.
+
+Cobblemon's Porygon2 provides a concrete example. Its projecting bill is a 4 × 2 × 5 solid. Eyes, pupils and closed-eye parts use planes. In a different project, a fixed marking can be painted directly onto the body. Choose the representation according to what has to project, move or change expression. Cobblemon's Charmander tutorial uses a 16× pixel-density setting when creating a texture. This describes that project's workflow. [Porygon2 model at a fixed revision](https://gitlab.com/cable-mc/cobblemon/-/raw/b2167a99028f940acdbfa99be7e12d4faa5d902b/common/src/main/resources/assets/cobblemon/bedrock/pokemon/models/0233_porygon2/porygon2.geo.json) · [Cobblemon modeling tutorial, steps 4 and 6](https://wiki.cobblemon.com/index.php/Tutorials/Creating_A_Model)
+
+Paint a small test area under the final lighting. On metal, a short, stepped highlight can describe the turn into an edge. On dyed cloth, reserve the darker group of pixels for a fold or an overlap. For luminous material, give the light a core and a darker surround that keeps the frame legible. A broad face can remain quiet. Check that the focal accent is still easy to find when the image is reduced and that adjacent sides agree on where the highlight or seam continues. Vary the marks with the form and material. The fox artist describes clustering pixels, and Athina Lau describes using color to draw attention to small features. [Fox artist interview](https://www.minecraft.net/en-us/article/foxes--suspicious-stew--and-more-bedrock0) · [Interview with Lau](https://www.minecraft.net/en-us/article/everyday-genius) · [Blockbench style guide](https://www.blockbench.net/wiki/guides/minecraft-style-guide/)
+
+In the field satchel below, a folded flap casts a dark band across the canvas, a short highlight turns the corner of the brass buckle, and the small warm patch identifies the bag at 32 pixels tall. The close-ups use the same pixel scale as the body. Open the [editable satchel](../assets/examples/field-satchel/satchel.bbmodel) with its [painted atlas](../assets/examples/field-satchel/satchel.png) to inspect how the strap ends meet their mounts.
+
+![The same satchel as a blockout and a finished model, with a 32-pixel view and enlarged canvas and buckle details](../assets/examples/field-satchel/comparison.png)
+
+## Check the saved model
+
+Run the command using the path to the installed skill and to the saved model. The checker uses Python's standard library.
+
+```sh
+python path/to/skill/scripts/check_model.py model.bbmodel --target 1
+```
+
+- **Inspect the actual mounts.** Name each important attachment and its support, for example wing root and shoulder, strap end and buckle, or wheel hub and axle. Inspect them after applying pivots and parent transforms. Rotate to a view across the joint. A piece touching a neighboring ornament can belong to one connected assembly while still missing its intended support. A corner touching at a single point can also look unsupported. Check both ends of a strap and the extremes of a moving joint. Preserve designed gaps such as a hovering effect, an opening, or offset paint layers. Correct the attachment by moving its root, reshaping its mount, or placing the pivot at the joint.
+- **Measure the footprint on each visible face.** Divide the pixel span sampled from the physical PNG by the corresponding length on the rendered model, separately in U and V. Convert from logical UV units to real image texels and account for quarter-turn UV rotations, object scale, and animation frames when applicable. With a 64-pixel PNG and a 32-unit UV canvas, 4 UV units cover 8 real texels. On an 8-unit-wide face that gives 1 texel/unit. A thin edge borrowing the same rectangle can look much finer or stretched. Resize its UV island, simplify its paint or give it a more readable thickness. A larger atlas can still preserve the same local density.
+- **Interpret the report at the intended view.** Run with `--json` for per-face measurements and use `--pair` with two named parts to examine a mount. Start from the density of the chosen comparison model. The default ±20% band flags faces to inspect. Choose a different band with `--relative-tolerance` if the project calls for it. Review both unusually dense or coarse faces and differences between U and V. On a flat single-color face, unused texel capacity can have no visible effect. A deliberate higher-resolution emblem can be justified if its distinctive marks disappear at the comparison density. Recheck any exception in the textured preview. A clean numeric report still leaves silhouette, material choices and pixel placement to visual review. [UVs and mixed pixel sizes](https://www.blockbench.net/wiki/guides/minecraft-style-guide/) · [A higher-resolution detail chosen for Ben 10](https://www.minecraft.net/en-us/article/ben-10-dlc--dev-q-a)
+
+The bundled geometry check covers static Generic Model v5 cuboids with explicit per-face UVs in their saved pose. For meshes, check the actual transformed triangles at a mount and sample lengths along the surface. For animated or in-game models, repeat the visual check in the required poses and display transforms. Use a matching local preview when a feature falls outside the checker's coverage.

@@ -1,0 +1,706 @@
+"""Inspect contact and UV density in the saved edit pose of a Generic .bbmodel."""
+
+from __future__ import annotations
+
+import argparse
+import base64
+import json
+import math
+import statistics
+import struct
+import sys
+import zlib
+from collections import Counter, defaultdict
+from dataclasses import dataclass
+from itertools import combinations, product
+from pathlib import Path
+
+
+ZERO = (0.0, 0.0, 0.0)
+BASIS = ((1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0))
+ONES = (1.0, 1.0, 1.0)
+FACE_AXES = {"north": (0, 1), "south": (0, 1), "east": (2, 1), "west": (2, 1), "up": (0, 2), "down": (0, 2)}
+ANGLE_PRECISION = 32 * math.ulp(1.0)
+PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def number(value, label):
+    require(type(value) in (int, float) and math.isfinite(value), f"Invalid {label}: {value!r}")
+    return float(value)
+
+
+def vector(value, size, label):
+    require(isinstance(value, (list, tuple)) and len(value) == size, f"Expected {size} values for {label}")
+    return tuple(number(entry, label) for entry in value)
+
+
+def records(value, label):
+    require(isinstance(value, list), f"Expected an array for {label}")
+    result = {}
+    for entry in value:
+        require(isinstance(entry, dict), f"Expected an object in {label}")
+        key = entry.get("uuid")
+        require(isinstance(key, str) and key, f"Missing UUID in {label}")
+        require(key not in result, f"Duplicate UUID in {label}: {key}")
+        result[key] = entry
+    return result
+
+
+def dot(a, b):
+    return sum(x * y for x, y in zip(a, b))
+
+
+def cross(a, b):
+    x, y, z = a
+    u, v, w = b
+    return y * w - z * v, z * u - x * w, x * v - y * u
+
+
+def add(a, b):
+    return tuple(x + y for x, y in zip(a, b))
+
+
+def subtract(a, b):
+    return tuple(x - y for x, y in zip(a, b))
+
+
+def scaled(v, factor):
+    return tuple(x * factor for x in v)
+
+
+def apply(axes, point):
+    return tuple(dot(row, point) for row in zip(*axes))
+
+
+def rotation_axes(degrees):
+    # Generic model nodes use THREE's ZYX Euler order. Return matrix columns.
+    x, y, z = (math.radians(math.remainder(a, 360)) for a in degrees)
+    cx, cy, cz = math.cos(x), math.cos(y), math.cos(z)
+    sx, sy, sz = math.sin(x), math.sin(y), math.sin(z)
+    return (
+        (cz * cy, sz * cy, -sy),
+        (cz * sy * sx - sz * cx, sz * sy * sx + cz * cx, cy * sx),
+        (cz * sy * cx + sz * sx, sz * sy * cx - cz * sx, cy * cx),
+    )
+
+
+@dataclass(frozen=True)
+class Transform:
+    axes: tuple = BASIS
+    offset: tuple = ZERO
+    magnitude: float = 0.0
+
+    def about(self, pivot, axes):
+        offset = self.point(subtract(pivot, apply(axes, pivot)))
+        world_axes = tuple(apply(self.axes, axis) for axis in axes)
+        magnitude = max(self.magnitude, *map(abs, pivot), *map(abs, offset))
+        return Transform(world_axes, offset, magnitude)
+
+    def point(self, value):
+        return add(self.offset, apply(self.axes, value))
+
+
+@dataclass(frozen=True)
+class Cuboid:
+    uuid: str
+    name: str
+    path: str
+    source: dict
+    center: tuple
+    axes: tuple
+    half_sizes: tuple
+    precision: float
+
+    def radius(self, axis):
+        return sum(size * abs(dot(edge, axis)) for edge, size in zip(self.axes, self.half_sizes))
+
+    def identity(self):
+        return {"uuid": self.uuid, "name": self.name, "path": self.path}
+
+
+def saved_cube(key, name, path, element, parent):
+    require(element.get("type", "cube") == "cube", f"Unsupported element type {element.get('type')!r}")
+    require(vector(element.get("scale", ONES), 3, "cube scale") == ONES, "Use cube stretch or rescale for supported scaling")
+    require(not (element.get("rotated") or element.get("size")), "Legacy cube transform fields are unsupported")
+    start = vector(element.get("from"), 3, "from")
+    stop = vector(element.get("to"), 3, "to")
+    pivot = vector(element.get("origin", ZERO), 3, "origin")
+    angles = vector(element.get("rotation", ZERO), 3, "rotation")
+    inflate = number(element.get("inflate", 0), "inflate")
+    stretch = vector(element.get("stretch", ONES), 3, "stretch")
+    half_size = scaled(subtract(stop, start), 0.5)
+    require(min(half_size) >= 0 and min(stretch) > 0, "Reversed bounds or nonpositive stretch are unsupported")
+    adjusted = tuple((side + inflate) * factor for side, factor in zip(half_size, stretch))
+    require(min(adjusted) >= 0, "Inflate inverts a cube axis")
+    center = add(start, half_size)
+    transform = parent.about(pivot, rotation_axes(angles))
+    if element.get("rescale") is True:
+        # Blockbench compensates rotated cubes by scaling each local axis
+        # about the pivot using the factors from the other two angles.
+        def rescale_angle(angle):
+            angle = abs(angle)
+            cosine = math.cos(math.radians(angle if angle <= 45 else 90 - angle))
+            require(cosine > ANGLE_PRECISION, "Cube rotation rescale is singular or inverts an axis")
+            return 1 / cosine
+
+        x, y, z = (rescale_angle(angle) for angle in angles)
+        factors = y * z, x * z, x * y
+        center = add(pivot, tuple(delta * factor for delta, factor in zip(subtract(center, pivot), factors)))
+        adjusted = tuple(side * factor for side, factor in zip(adjusted, factors))
+    world_center = transform.point(center)
+    require(all(map(math.isfinite, (*world_center, *adjusted))), "Transformed cube exceeds numeric range")
+    magnitude = max(transform.magnitude, *map(abs, (*start, *stop, *center, *world_center)), *adjusted)
+    precision = 64 * math.ulp(magnitude)
+    return Cuboid(key, name, path, element, world_center, transform.axes, adjusted, precision)
+
+
+def issue(report, area, location, message):
+    report["issues"].append({"area": area, "location": location, "message": str(message)})
+
+
+def visible_cubes(model, report):
+    elements = records(model.get("elements"), "elements")
+    groups = records(model.get("groups", []), "groups")
+    require(not (elements.keys() & groups.keys()), "Element and group UUIDs must be distinct")
+    outliner = model.get("outliner")
+    require(isinstance(outliner, list), "Missing or invalid outliner")
+    cubes, hidden, visited = [], [], set()
+
+    def visit(node, hierarchy, parent, visible):
+        is_group = isinstance(node, dict)
+        key = node.get("uuid") if is_group else node
+        require(isinstance(key, str) and key, "Invalid node UUID in outliner")
+        entries = groups if is_group else elements
+        require(key in entries, f"Unresolved outliner {'group' if is_group else 'element'} {key}")
+        require(key not in visited, f"Duplicate outliner node {key}")
+        visited.add(key)
+        entry = entries[key]
+        name = entry.get("name") or key
+        require(isinstance(name, str), f"Invalid name for outliner node {key}")
+        path = "/".join((*hierarchy, name))
+        visible = visible and entry.get("visibility", True) is not False
+        if is_group:
+            children = node.get("children", [])
+            require(isinstance(children, list), f"Invalid children of {path}")
+            if visible and parent is not None:
+                try:
+                    require(vector(entry.get("scale", ONES), 3, "group scale") == ONES, "Scaled groups are unsupported")
+                    pivot = vector(entry.get("origin", ZERO), 3, "group origin")
+                    rotation = vector(entry.get("rotation", ZERO), 3, "group rotation")
+                    parent = parent.about(pivot, rotation_axes(rotation))
+                except (ValueError, OverflowError) as error:
+                    issue(report, "model", path, error)
+                    parent = None
+            for child in children:
+                visit(child, (*hierarchy, name), parent, visible)
+        elif not visible:
+            hidden.append({"uuid": key, "name": name, "path": path})
+        elif parent is not None:
+            try:
+                cubes.append(saved_cube(key, name, path, entry, parent))
+            except (ValueError, OverflowError) as error:
+                issue(report, "model", path, error)
+
+    for node in outliner:
+        visit(node, (), Transform(), True)
+    for key in sorted((elements.keys() | groups.keys()) - visited):
+        issue(report, "model", str((elements | groups)[key].get("name") or key), f"Unresolved outliner placement for {key}")
+    if not cubes:
+        issue(report, "model", "elements", "No visible supported cuboids to measure")
+    return cubes, hidden
+
+
+def separating_axis(a, b, delta):
+    axes = [*a.axes, *b.axes]
+    for edge_a in a.axes:
+        for edge_b in b.axes:
+            axis = cross(edge_a, edge_b)
+            length = math.hypot(*axis)
+            if length > ANGLE_PRECISION:
+                axes.append(scaled(axis, 1 / length))
+    largest, normal = -math.inf, axes[0]
+    for axis in axes:
+        projected = dot(delta, axis)
+        gap = abs(projected) - a.radius(axis) - b.radius(axis)
+        if gap > largest:
+            largest = gap
+            normal = axis if projected >= 0 else scaled(axis, -1)
+    return largest, normal
+
+
+def section_kind(a, b, delta, normal, plane_offset, epsilon):
+    # Intersect the cuboids' half-spaces in the contact plane. Counting
+    # independent directions in the section also detects vertex-on-face and
+    # edge-on-face contact when the SAT has only one touching axis.
+    horizontal = cross(normal, min(BASIS, key=lambda axis: abs(dot(normal, axis))))
+    horizontal = scaled(horizontal, 1 / math.hypot(*horizontal))
+    vertical = cross(normal, horizontal)
+    plane_center = scaled(normal, plane_offset)
+    limits = []
+    for box, relative_center in ((a, ZERO), (b, delta)):
+        for axis, size in zip(box.axes, box.half_sizes):
+            for sign in (-1, 1):
+                limits.append((sign * dot(axis, horizontal), sign * dot(axis, vertical),
+                               size + sign * dot(axis, subtract(relative_center, plane_center))))
+    points = []
+    for (x, y, limit), (u, v, other_limit) in combinations(limits, 2):
+        det = x * v - y * u
+        if abs(det) <= ANGLE_PRECISION:
+            continue
+        s = (limit * v - y * other_limit) / det
+        t = (x * other_limit - limit * u) / det
+        if all(p * s + q * t <= bound + epsilon for p, q, bound in limits):
+            points.append((s, t))
+    if not points:
+        return "uncertain_contact"
+    start = points[0]
+    furthest = max((subtract(point, start) for point in points), key=lambda point: math.hypot(*point))
+    length = math.hypot(*furthest)
+    if length <= 4 * epsilon:
+        return "point_contact"
+    perpendicular = (-furthest[1] / length, furthest[0] / length)
+    if any(abs(dot(subtract(point, start), perpendicular)) > 4 * epsilon for point in points):
+        return "surface_contact"
+    return "edge_contact"
+
+
+def contact(a, b):
+    delta = subtract(b.center, a.center)
+    require(all(map(math.isfinite, delta)), "Distance between transformed cuboids exceeds numeric range")
+    epsilon = max(a.precision, b.precision)
+    gap, normal = separating_axis(a, b, delta)
+    require(math.isfinite(gap), "Cuboid projection exceeds numeric range")
+    if gap > epsilon:
+        return "separated", gap, normal
+    if gap < -epsilon:
+        # A plane or line can lie inside a solid without sharing volume.
+        for box, center in ((a, ZERO), (b, delta)):
+            for axis, size in zip(box.axes, box.half_sizes):
+                if size == 0:
+                    return section_kind(a, b, delta, axis, dot(axis, center), epsilon), 0.0, axis
+        return "volume_overlap", 0.0, normal
+    plane = a.radius(normal) + gap / 2
+    return section_kind(a, b, delta, normal, plane, epsilon), 0.0, normal
+
+
+def pair_result(a, b, measurement):
+    kind, gap, axis = measurement
+    result = {"elements": [a.identity(), b.identity()], "relation": kind, "axis_gap_model_units": gap}
+    if kind == "separated":
+        result["separating_axis"] = axis
+    return result
+
+
+def select_cube(cubes, selector):
+    matches = [cube for cube in cubes if selector in (cube.uuid, cube.name, cube.path)]
+    require(matches, f"Unknown visible cuboid {selector!r}")
+    require(len(matches) == 1, f"Ambiguous cuboid {selector!r}; use an exact path or UUID")
+    return matches[0]
+
+
+def measure_geometry(cubes, hidden, pairs, report):
+    parent = list(range(len(cubes)))
+    radii = [tuple(cube.radius(axis) for axis in BASIS) for cube in cubes]
+
+    def root(index):
+        while parent[index] != index:
+            parent[index] = parent[parent[index]]
+            index = parent[index]
+        return index
+
+    weak_contacts = []
+    for i, j in combinations(range(len(cubes)), 2):
+        a, b = cubes[i], cubes[j]
+        epsilon = max(a.precision, b.precision)
+        delta = subtract(b.center, a.center)
+        if any(abs(d) > ra + rb + epsilon for d, ra, rb in zip(delta, radii[i], radii[j])):
+            continue
+        measurement = contact(a, b)
+        kind = measurement[0]
+        if kind in ("surface_contact", "volume_overlap"):
+            parent[root(j)] = root(i)
+        elif kind != "separated":
+            weak_contacts.append(pair_result(a, b, measurement))
+            if kind == "uncertain_contact":
+                issue(report, "geometry", f"{a.path} / {b.path}", "Could not resolve near-contact geometry at floating-point precision")
+
+    members = defaultdict(list)
+    for index in range(len(cubes)):
+        members[root(index)].append(index)
+    components = list(members.values())
+    closest = {}
+    for (a_id, a_indices), (b_id, b_indices) in combinations(enumerate(components), 2):
+        for i, j in product(a_indices, b_indices):
+            a, b = cubes[i], cubes[j]
+            measurement = contact(a, b)
+            gap = measurement[1]
+            for source, destination in ((a_id, b_id), (b_id, a_id)):
+                if source not in closest or gap < closest[source][0]:
+                    closest[source] = gap, destination, pair_result(a, b, measurement)
+
+    entries = []
+    for component, indices in enumerate(components):
+        entry = {"id": component + 1, "members": [cubes[index].identity() for index in indices]}
+        if component in closest:
+            _, destination, witness = closest[component]
+            entry["nearest_witness"] = {"component": destination + 1, **witness}
+        entries.append(entry)
+
+    requested = []
+    for first, second in pairs:
+        try:
+            a, b = select_cube(cubes, first), select_cube(cubes, second)
+            require(a.uuid != b.uuid, "A named pair requires two different cuboids")
+            requested.append(pair_result(a, b, contact(a, b)))
+        except ValueError as error:
+            issue(report, "geometry", "--pair", error)
+    return {"components": entries, "edge_or_point_contacts": weak_contacts, "requested_pairs": requested,
+            "hidden": hidden, "cuboids": len(cubes)}
+
+
+def png_size(data):
+    """Read physical PNG dimensions and validate the compressed scanlines."""
+    require(data.startswith(PNG_SIGNATURE), "Expected a PNG image")
+    view = memoryview(data)
+    offset = len(PNG_SIGNATURE)
+    header = palette = None
+    blocks = []
+    ended = False
+    while offset + 12 <= len(data):
+        size, kind = struct.unpack_from(">I4s", data, offset)
+        start, end = offset + 8, offset + 8 + size
+        require(end + 4 <= len(data), "Truncated PNG chunk")
+        checksum = struct.unpack_from(">I", data, end)[0]
+        require(zlib.crc32(view[offset + 4:end]) == checksum, f"Invalid PNG {kind!r} checksum")
+        offset = end + 4
+        if header is None:
+            require(kind == b"IHDR" and size == 13, "Missing PNG header")
+            header = struct.unpack_from(">IIBBBBB", data, start)
+        elif kind == b"IDAT":
+            blocks.append(view[start:end])
+        elif kind == b"PLTE":
+            require(palette is None and not blocks and 0 < size <= 768 and size % 3 == 0, "Invalid PNG palette")
+            palette = size // 3
+        elif kind == b"IEND":
+            require(size == 0 and offset == len(data), "Invalid PNG end chunk")
+            ended = True
+            break
+        elif kind == b"acTL":
+            raise ValueError("APNG image animation is unsupported; use a PNG or a Blockbench flipbook strip")
+        else:
+            require(kind[0] & 32, f"Unsupported PNG critical chunk {kind!r}")
+    require(ended and blocks and header is not None, "PNG image data is incomplete")
+    width, height, depth, color, compression, filter_method, interlace = header
+    channels = {0: 1, 2: 3, 3: 1, 4: 2, 6: 4}
+    depths = {0: (1, 2, 4, 8, 16), 2: (8, 16), 3: (1, 2, 4, 8), 4: (8, 16), 6: (8, 16)}
+    require(0 < width < 2**31 and 0 < height < 2**31 and depth in depths.get(color, ()), "Unsupported PNG dimensions or color format")
+    require(compression == filter_method == 0 and interlace in (0, 1), "Unsupported PNG encoding")
+    require(color != 3 or palette is not None and palette <= 2**depth, "Missing or invalid indexed PNG palette")
+    passes = ((0, 0, 1, 1),) if interlace == 0 else (
+        (0, 0, 8, 8), (4, 0, 8, 8), (0, 4, 4, 8), (2, 0, 4, 4),
+        (0, 2, 2, 4), (1, 0, 2, 2), (0, 1, 1, 2),
+    )
+    scanlines = []
+    for x, y, dx, dy in passes:
+        if x < width and y < height:
+            columns = (width - x + dx - 1) // dx
+            rows = (height - y + dy - 1) // dy
+            scanlines.append((rows, 1 + (columns * channels[color] * depth + 7) // 8))
+    expected = sum(rows * stride for rows, stride in scanlines)
+    require(expected <= 256 * 1024**2, "Decoded PNG scanlines exceed the 256 MiB validation limit")
+    inflater = zlib.decompressobj()
+    raw = inflater.decompress(b"".join(blocks), expected + 1)
+    require(inflater.eof and not inflater.unused_data and len(raw) == expected, "Invalid PNG scanline length")
+    start = 0
+    for rows, stride in scanlines:
+        stop = start + rows * stride
+        require(all(raw[index] <= 4 for index in range(start, stop, stride)), "Invalid PNG scanline filter")
+        start = stop
+    return width, height
+
+
+def image_source(entry, model_path, backup):
+    failed_links = []
+    for field in ("relative_path", "path"):
+        value = entry.get(field)
+        if value and not (field == "path" and backup):
+            require(isinstance(value, str), f"Invalid texture {field}")
+            path = model_path.parent / value.replace("\\", "/")
+            try:
+                data = path.read_bytes()
+            except (OSError, ValueError) as error:
+                failed_links.append({"path": value, "error": getattr(error, "strerror", None) or str(error)})
+            else:
+                return data, {"linked_png": value, "unavailable_links": failed_links}
+    source = entry.get("source")
+    if isinstance(source, str) and source.startswith("data:image/png;base64,"):
+        return base64.b64decode(source.split(",", 1)[1], validate=True), {"embedded_png": True, "unavailable_links": failed_links}
+    require(not source, "Embedded texture is not a PNG data URL")
+    details = ", ".join(f"{link['path']}: {link['error']}" for link in failed_links)
+    raise ValueError(f"No linked or embedded PNG resolves from the saved texture{f' ({details})' if details else ''}")
+
+
+def measure_texture(entry, model, model_path):
+    require(isinstance(entry, dict), "Invalid texture record")
+    require(not entry.get("layers_enabled"), "Editable texture layers are unsupported")
+    resolution = model.get("resolution", {})
+    require(isinstance(resolution, dict), "Invalid project UV resolution")
+    logical_width = number(entry.get("uv_width", resolution.get("width", 16)), "texture UV width")
+    logical_height = number(entry.get("uv_height", resolution.get("height", 16)), "texture UV height")
+    require(logical_width > 0 and logical_height > 0, "Texture UV dimensions must be positive")
+    wrap = entry.get("wrap_mode", "limited")
+    require(wrap in ("limited", "repeat", "clamp"), f"Unsupported wrap mode {wrap!r}")
+    data, source = image_source(entry, model_path, model["meta"].get("backup"))
+    width, height = png_size(data)
+    # Generic models use the per-texture UV aspect and infer vertical frames.
+    frames = max(1, math.ceil((logical_width / logical_height) / (width / height) - 0.05))
+    return {"name": entry.get("name"), "png_size": (width, height), "uv_size": (logical_width, logical_height),
+            "frame_count": frames, "frame_height": height / frames, "wrap_mode": wrap, **source}
+
+
+def texture_slot(reference, textures):
+    if isinstance(reference, str):
+        if reference.isascii() and reference.isdecimal() and len(reference) <= len(str(len(textures))):
+            index = int(reference)
+            if str(index) == reference and index < len(textures):
+                return index
+        matches = [index for index, entry in enumerate(textures) if isinstance(entry, dict) and entry.get("uuid") == reference]
+        require(len(matches) == 1, f"Unresolved or ambiguous texture reference {reference!r}")
+        return matches[0]
+    require(type(reference) is int and 0 <= reference < len(textures), f"Unresolved texture reference {reference!r}")
+    return reference
+
+
+def texture_density(cube, side, face, texture):
+    left, top, right, bottom = vector(face.get("uv"), 4, "UV rectangle")
+    rotation = number(face.get("rotation", 0), "UV rotation")
+    require(rotation in (0, 90, 180, 270), f"Unsupported UV rotation {rotation:g}")
+    logical_width, logical_height = texture["uv_size"]
+    outside_u = min(left, right) < -8 * math.ulp(logical_width) or max(left, right) > logical_width + 8 * math.ulp(logical_width)
+    outside_v = min(top, bottom) < -8 * math.ulp(logical_height) or max(top, bottom) > logical_height + 8 * math.ulp(logical_height)
+    if outside_u or outside_v:
+        require(texture["wrap_mode"] == "repeat", "UV leaves a clamped texture; density is not uniform across this face")
+        require(not outside_v or texture["frame_count"] == 1, "UV crosses a flipbook frame boundary")
+    u_axis, v_axis = FACE_AXES[side]
+    if rotation in (90, 270):
+        u_axis, v_axis = v_axis, u_axis
+    model_size = (2 * cube.half_sizes[u_axis], 2 * cube.half_sizes[v_axis])
+    texel_size = (abs(right - left) * texture["png_size"][0] / logical_width,
+                  abs(bottom - top) * texture["frame_height"] / logical_height)
+    u, v = (pixels / size for pixels, size in zip(texel_size, model_size))
+    ratio = max(u, v) / min(u, v) if min(u, v) > 0 else None
+    require(all(map(math.isfinite, (*model_size, *texel_size, u, v))) and (ratio is None or math.isfinite(ratio)),
+            "UV density exceeds numeric range")
+    return {"side": side, "uv": (left, top, right, bottom), "rotation": rotation,
+            "model_axes_for_uv": ("XYZ"[u_axis], "XYZ"[v_axis]), "model_units_for_uv": model_size,
+            "texel_span_uv": texel_size, "texels_per_model_unit_uv": (u, v),
+            "anisotropy": ratio, "collapsed_uv": min(u, v) == 0}
+
+
+def density_exceptions(cubes, selectors, report):
+    exceptions = set()
+    for selector in selectors:
+        try:
+            # Match an exact cuboid first, even if its name ends in a face name.
+            if any(selector in (cube.uuid, cube.name, cube.path) for cube in cubes):
+                cube, side = select_cube(cubes, selector), None
+            else:
+                element, _, side = selector.rpartition("/")
+                require(side in FACE_AXES, f"Unknown cuboid or face {selector!r}")
+                cube = select_cube(cubes, element)
+            exceptions.add((cube.uuid, side))
+        except ValueError as error:
+            issue(report, "density", "--allow-density", error)
+    return exceptions
+
+
+def measure_density(cubes, model, model_path, target, tolerance, selectors, report):
+    textures = model.get("textures", [])
+    require(isinstance(textures, list), "Expected an array for textures")
+    exceptions = density_exceptions(cubes, selectors, report)
+    used_exceptions = set()
+    images, faces = {}, []
+    skipped = Counter()
+    if target is not None:
+        minimum, maximum = target * (1 - tolerance), target * (1 + tolerance)
+    for cube in cubes:
+        if cube.source.get("box_uv", model["meta"].get("box_uv", False)):
+            issue(report, "density", cube.path, "Box UV mapping is unsupported; use explicit face UVs")
+            continue
+        mappings = cube.source.get("faces")
+        if not isinstance(mappings, dict):
+            issue(report, "density", cube.path, "Expected explicit cuboid face mappings")
+            continue
+        for side, face in mappings.items():
+            location = f"{cube.path}/{side}"
+            if side not in FACE_AXES or not isinstance(face, dict):
+                issue(report, "density", location, "Invalid cuboid face record")
+                continue
+            if any(cube.half_sizes[axis] == 0 for axis in FACE_AXES[side]):
+                skipped["zero_area"] += 1
+                continue
+            reference = face.get("texture")
+            if reference is None or reference is False:
+                skipped["unmapped"] += 1
+                continue
+            try:
+                slot = texture_slot(reference, textures)
+                if slot not in images:
+                    try:
+                        images[slot] = measure_texture(textures[slot], model, model_path)
+                    except (ValueError, OSError, OverflowError, zlib.error) as error:
+                        images[slot] = {"error": str(error)}
+                texture = images[slot]
+                require("error" not in texture, f"Texture {slot}: {texture.get('error')}")
+                measured = texture_density(cube, side, face, texture)
+            except (ValueError, OverflowError) as error:
+                issue(report, "density", location, error)
+                continue
+            face_exceptions = {(cube.uuid, None), (cube.uuid, side)} & exceptions
+            used_exceptions.update(face_exceptions)
+            measured.update(element=cube.identity(), texture_slot=slot, target_exception=bool(face_exceptions))
+            if target is not None:
+                measured["target_comparison_uv"] = tuple("sparse" if value < minimum else "dense" if value > maximum else "in_range"
+                                                          for value in measured["texels_per_model_unit_uv"])
+            faces.append(measured)
+    for key, side in sorted(exceptions - used_exceptions, key=lambda item: (item[0], item[1] or "")):
+        issue(report, "density", "--allow-density", f"No measured faces for {key}{'/' + side if side else ''}")
+
+    statistics_uv = []
+    for values in zip(*(face["texels_per_model_unit_uv"] for face in faces)):
+        statistics_uv.append({"min": min(values), "median": statistics.median(values), "max": max(values)})
+    outside = [face for face in faces if any(axis != "in_range" for axis in face.get("target_comparison_uv", ()))]
+    unexpected = [face for face in outside if not face["target_exception"]]
+    concentrations = Counter(face["element"]["uuid"] for face in unexpected)
+    by_part = [{**cube.identity(), "faces_outside_target": concentrations[cube.uuid]} for cube in cubes if concentrations[cube.uuid]]
+    by_part.sort(key=lambda entry: -entry["faces_outside_target"])
+    return {"target_texels_per_model_unit": target, "relative_tolerance": tolerance if target is not None else None,
+            "textures_by_slot": images, "faces": faces, "summary_uv": statistics_uv,
+            "skipped_faces": dict(skipped), "collapsed_uv_faces": sum(face["collapsed_uv"] for face in faces),
+            "faces_outside_target": len(unexpected), "exceptions_outside_target": len(outside) - len(unexpected),
+            "concentrations": by_part}
+
+
+def inspect_model(path, target=None, tolerance=0.2, pairs=(), exceptions=()):
+    report = {"model": str(path), "format_version": None, "geometry": None, "density": None, "issues": []}
+    try:
+        model = json.loads(path.read_text(encoding="utf-8-sig"))
+        require(isinstance(model, dict) and isinstance(model.get("meta"), dict), "Expected a .bbmodel project")
+        version = model["meta"].get("format_version")
+        report["format_version"] = version
+        require(isinstance(version, str) and version.partition(".")[0] == "5" and model["meta"].get("model_format") == "free",
+                "Expected a Blockbench Generic (free) .bbmodel in file format 5.x")
+        cubes, hidden = visible_cubes(model, report)
+    except (OSError, ValueError, OverflowError, RecursionError) as error:
+        issue(report, "model", "project", error)
+    else:
+        try:
+            report["geometry"] = measure_geometry(cubes, hidden, pairs, report)
+        except (ValueError, OverflowError) as error:
+            issue(report, "geometry", "project", error)
+        try:
+            report["density"] = measure_density(cubes, model, path, target, tolerance, exceptions, report)
+        except (ValueError, OverflowError) as error:
+            issue(report, "density", "project", error)
+    report["status"] = "incomplete" if report["issues"] else "complete"
+    return report
+
+
+def pair_text(measurement):
+    first, second = (entry["path"] for entry in measurement["elements"])
+    relation = measurement["relation"].replace("_", " ")
+    if measurement["axis_gap_model_units"]:
+        relation += f", axis gap {measurement['axis_gap_model_units']:.5g} model units"
+    return f"{first} / {second} ({relation})"
+
+
+def print_summary(report):
+    print(f"{report['model']} [{report['status']}]")
+    geometry = report["geometry"]
+    if geometry:
+        components = sorted(geometry["components"], key=lambda entry: -len(entry["members"]))
+        print(f"Geometry: {geometry['cuboids']} visible cuboids in {len(components)} components; {len(geometry['hidden'])} hidden.")
+        for component in components[:8]:
+            paths = [member["path"] for member in component["members"]]
+            extra = f" (+{len(paths) - 6} more)" if len(paths) > 6 else ""
+            print(f"  {component['id']}. {', '.join(paths[:6])}{extra}")
+            if "nearest_witness" in component:
+                print(f"     Nearest witness: {pair_text(component['nearest_witness'])}")
+        if len(components) > 8:
+            print(f"  {len(components) - 8} additional components (see --json).")
+        contacts = geometry["edge_or_point_contacts"]
+        if contacts:
+            print(f"  {len(contacts)} edge, point, or unresolved contacts (see --json).")
+            for measurement in contacts[:3]:
+                print(f"     {pair_text(measurement)}")
+        for measurement in geometry["requested_pairs"]:
+            print(f"  Requested pair: {pair_text(measurement)}")
+    density = report["density"]
+    if density:
+        faces = density["faces"]
+        print(f"UV density: {len(faces)} measured mapped faces, {density['collapsed_uv_faces']} with collapsed UVs.")
+        fallback_count = sum(bool(texture.get("unavailable_links")) for texture in density["textures_by_slot"].values())
+        if fallback_count:
+            print(f"  Used alternate saved PNG sources for {fallback_count} textures with unavailable links (see --json).")
+        for axis, summary in zip("UV", density["summary_uv"]):
+            print(f"  {axis}: {summary['min']:.5g} to {summary['max']:.5g} texels/model unit (median {summary['median']:.5g})")
+        target = density["target_texels_per_model_unit"]
+        if target is not None:
+            fraction = density["relative_tolerance"]
+            print(f"  Target {target:g} +/-{fraction:.0%}: {density['faces_outside_target']} faces outside range, "
+                  f"{density['exceptions_outside_target']} outside range with declared exceptions.")
+            for entry in density["concentrations"][:5]:
+                print(f"     {entry['path']}: {entry['faces_outside_target']} faces outside range")
+        ranked = [face for face in faces if not face["target_exception"]]
+        if target is None:
+            ranked.sort(key=lambda face: (face["collapsed_uv"], face["anisotropy"] or 0), reverse=True)
+            ranked = [face for face in ranked if face["collapsed_uv"] or face["anisotropy"] > 1 + ANGLE_PRECISION]
+        else:
+            ranked = [face for face in ranked if any(axis != "in_range" for axis in face["target_comparison_uv"])]
+            ranked.sort(key=lambda face: max(abs(value / target - 1) for value in face["texels_per_model_unit_uv"]), reverse=True)
+        for face in ranked[:5]:
+            u, v = face["texels_per_model_unit_uv"]
+            print(f"     {face['element']['path']}/{face['side']}: U={u:.5g}, V={v:.5g} texels/model unit")
+    for entry in report["issues"][:10]:
+        print(f"  {entry['area']} / {entry['location']}: {entry['message']}")
+    if len(report["issues"]) > 10:
+        print(f"  {len(report['issues']) - 10} additional issues (see --json).")
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(
+        description="Measure cuboid contact and UV density in a saved Blockbench Generic v5 .bbmodel.",
+        epilog="A component joins overlapping volume or positive-area contact. Axis gap is a model-unit lower bound. "
+               "Findings require design interpretation. Exit 0 means measurements completed; exit 2 means incomplete coverage or invalid arguments.",
+    )
+    parser.add_argument("model", type=Path, help="saved .bbmodel file")
+    parser.add_argument("--json", action="store_true", help="emit the full machine-readable report")
+    parser.add_argument("--target", type=float, metavar="TEXELS_PER_UNIT", help="expected physical texels per model unit on both UV axes")
+    parser.add_argument("--relative-tolerance", type=float, default=0.2, metavar="FRACTION", help="target comparison tolerance (default: 0.2)")
+    parser.add_argument("--pair", action="append", default=[], nargs=2, metavar=("ELEMENT", "ELEMENT"),
+                        help="measure a named pair; repeat as needed, with exact names, outliner paths, or UUIDs")
+    parser.add_argument("--allow-density", action="append", default=[], metavar="ELEMENT_OR_FACE",
+                        help="annotate an intentional target deviation by cuboid selector or cuboid/face; repeat as needed")
+    args = parser.parse_args(argv)
+    if args.target is not None and (not math.isfinite(args.target) or args.target <= 0):
+        parser.error("--target must be finite and positive")
+    if not 0 <= args.relative_tolerance < 1:
+        parser.error("--relative-tolerance must be at least 0 and below 1")
+    if args.allow_density and args.target is None:
+        parser.error("--allow-density requires --target")
+    report = inspect_model(args.model, args.target, args.relative_tolerance, args.pair, args.allow_density)
+    if args.json:
+        print(json.dumps(report, ensure_ascii=True, allow_nan=False, indent=2))
+    else:
+        print_summary(report)
+    return 0 if report["status"] == "complete" else 2
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(errors="backslashreplace")
+    raise SystemExit(main())
