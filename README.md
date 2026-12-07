@@ -21,7 +21,11 @@ English is the source language. Each Markdown document has a Japanese translatio
 
 Follow completed trials and changes to the modeling instructions in the [commit history](https://github.com/NPJigaK/minecraft-modeling-skill/commits/main/). Maintainers push each completed trial or coherent change to the guidance and update this table when the verification status changes.
 
-For a finished small prop, see the **Finished model** panel of the [field satchel comparison](assets/examples/field-satchel/comparison.png). Its broad canvas flap, angular handle and brass buckle show how shape and painted materials can stay distinct at a small size.
+## Field satchel model and inventory icon
+
+The **Finished model** in the [field satchel comparison](assets/examples/field-satchel/comparison.png) shows the canvas flap, leather handle and brass buckle. For the inventory icon, Astra kept a narrow strip of the right side to show the bag’s depth. At 16 × 16, the opening in the handle stays clear and the orange patch on the left reads separately from the brass buckle on the right. [Original 16 × 16 PNG](assets/examples/field-satchel/inventory-icon.png)
+
+![Finished field satchel model alongside its inventory icon at native size and at 8× magnification](assets/examples/field-satchel/inventory-icon-preview.png)
 
 ## Choosing an AI model
 

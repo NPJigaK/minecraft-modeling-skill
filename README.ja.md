@@ -21,7 +21,11 @@ Agent Skillsの公開仕様に沿って、制作手順・参照資料・作例�
 
 完了した試験と制作手順の変更は[コミット履歴](https://github.com/NPJigaK/minecraft-modeling-skill/commits/main/)から追えます。開発では一つの試験や一まとまりの仕様変更が完了するごとにリモートへ反映し、検証状況が変わったときにこの表を更新します。
 
-小物の完成見本には、[野外用かばんの比較図](assets/examples/field-satchel/comparison.png)の **Finished model** を使います。布のかぶせの広い面、角張った持ち手、真鍮のバックルは、小さく表示しても形と材質を見分けられる例です。
+## 野外用かばんのモデルとインベントリアイコン
+
+[野外用かばんの比較図](assets/examples/field-satchel/comparison.png)の **Finished model** は、布のかぶせ、革の持ち手、真鍮のバックルを描き分けた小物の完成見本です。インベントリアイコンでは、Astraが右側面を細く残してかばんの厚みを表しました。16×16の原寸でも持ち手の穴が抜けて見え、左のオレンジのワッペンと右の真鍮のバックルを見分けられます。[原寸の16×16 PNG](assets/examples/field-satchel/inventory-icon.png)
+
+![野外用かばんの完成モデルと、インベントリアイコンの原寸・8倍表示](assets/examples/field-satchel/inventory-icon-preview.png)
 
 ## 制作に使うAIモデルの選び方
 
