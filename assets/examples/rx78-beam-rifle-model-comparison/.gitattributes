@@ -1,0 +1,4 @@
+# Preserve the submitted bytes recorded in run-record.json across host line endings.
+*.bbmodel -text whitespace=trailing-space,space-before-tab,cr-at-eol
+*.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
+*.txt -text

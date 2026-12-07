@@ -1,0 +1,238 @@
+{
+  "original_input": {
+    "subject": "SKM_WP0019_v01, Gundam Evolution",
+    "engine": "UE 4.27",
+    "reader": "The project's CUE4Parse / CUE4Parse-Conversion loose-package reader",
+    "reader_files": {
+      "ReadRifleSurface.dll": {
+        "bytes": 9216,
+        "sha256": "f10d115741239c81c224f7319ba460672a70690c35d28635400baa18f08a5522"
+      },
+      "CUE4Parse.dll": {
+        "bytes": 2787328,
+        "sha256": "288a0b666cc3aa55d1aa03ff8f9c19ddb8502d09e6e4cdf21fabd37e9652f336"
+      },
+      "CUE4Parse-Conversion.dll": {
+        "bytes": 361984,
+        "sha256": "9c4ebd76cb7ef078640d72e11f49bf949580b79bcbba06e340a642dbc65d364d"
+      }
+    },
+    "loose_inputs": {
+      "Material/MII_WP0019_v01.uasset": {
+        "bytes": 3593,
+        "sha256": "d58179d55de602e028cb282a7fe0086ba43559784f1b3256b852a7d7b612372c"
+      },
+      "Material/MII_WP0019_v01.uexp": {
+        "bytes": 1790,
+        "sha256": "7893fdfe7363ac85b8940b6e22925882b1628abcdd6d1d187e51e7d98fa8414c"
+      },
+      "SKM_WP0019_v01.uasset": {
+        "bytes": 3979,
+        "sha256": "b97d4ecd1f285610ea1e207ce028fe2b2b8eb993c28baa350a04d113052e2426"
+      },
+      "SKM_WP0019_v01.uexp": {
+        "bytes": 2200689,
+        "sha256": "0b29b2fe31240fc1de5d12751c3186145dd4b307d0a29ad0f84fb0c09a1bb80a"
+      },
+      "Texture/T_WP0019_BaseColor_v01.uasset": {
+        "bytes": 838,
+        "sha256": "b8f59311bb06283f38e2969fd11f3b30f717393a99cb82a70d967b6960f52b0a"
+      },
+      "Texture/T_WP0019_BaseColor_v01.ubulk": {
+        "bytes": 11182080,
+        "sha256": "616a8e822677323782890312bb9f07c99dc82d9bb14446f5f1dc46989bdedc08"
+      },
+      "Texture/T_WP0019_BaseColor_v01.uexp": {
+        "bytes": 3459,
+        "sha256": "eab10ccd7b121671ca6d653699efd35e6c2d4eb3bb01ff4a8808311da32073b9"
+      }
+    },
+    "decoded_reference_only": {
+      "rifle-lod0.bin": {
+        "bytes": 383896,
+        "sha256": "e31335016ec988fe2aee63f35992584d975185be7a39896993cf88ae4a7e8b0d"
+      },
+      "rifle-albedo.rgba": {
+        "bytes": 4194304,
+        "sha256": "988e65488a67adbfb8bcfc94e06eff0e9fbf999fbf30c18502c8317911787d02"
+      }
+    },
+    "lod": 0,
+    "vertices": 8276,
+    "triangles": 9922,
+    "sections": 1,
+    "sampled_base_color_mip": 2,
+    "rgba_dimensions": [
+      1024,
+      1024
+    ],
+    "surface_channels": [
+      "position",
+      "UV0",
+      "normal"
+    ],
+    "source_extents_in_reader_axes": [
+      115.399979,
+      45.520607,
+      10.934437
+    ]
+  },
+  "blockbench_desktop": "5.2.4",
+  "game_launched": false,
+  "readback": {
+    "finished": {
+      "model_sha256": "fc7aad4e24704e0c76ccd4417b0a60cfe2ef12e0243d7001a859e31418962a82",
+      "native_format": "java_block",
+      "cuboids": 454,
+      "groups": 7,
+      "textures": [
+        {
+          "size": [
+            512,
+            512
+          ],
+          "external_png_matches": true
+        }
+      ],
+      "textured_faces": 2724,
+      "textured_triangles": 5448,
+      "display_slots_verified": [
+        "thirdperson_righthand",
+        "thirdperson_lefthand",
+        "firstperson_righthand",
+        "firstperson_lefthand",
+        "gui",
+        "fixed",
+        "ground"
+      ],
+      "max_vertex_error": 1.7226179668003613e-07
+    },
+    "sol": {
+      "model_sha256": "d75e7349366e94e8a50d76ab52ff64d2f7ec49d102fb77e235bcddef124e66d2",
+      "native_format": "java_block",
+      "cuboids": 39,
+      "groups": 6,
+      "textures": [
+        {
+          "size": [
+            64,
+            64
+          ],
+          "external_png_matches": true
+        }
+      ],
+      "textured_faces": 234,
+      "textured_triangles": 468,
+      "display_slots_verified": [
+        "gui",
+        "firstperson_righthand",
+        "firstperson_lefthand",
+        "thirdperson_righthand",
+        "thirdperson_lefthand",
+        "ground",
+        "fixed"
+      ],
+      "max_vertex_error": 4.611288992752636e-07
+    },
+    "astra": {
+      "model_sha256": "b06b11703eaf657d271b520ac5dcaca87f35756fdba47d2081a32a2bc284293b",
+      "native_format": "java_block",
+      "cuboids": 135,
+      "groups": 7,
+      "textures": [
+        {
+          "size": [
+            256,
+            256
+          ],
+          "external_png_matches": true
+        }
+      ],
+      "textured_faces": 810,
+      "textured_triangles": 1620,
+      "display_slots_verified": [
+        "thirdperson_righthand",
+        "thirdperson_lefthand",
+        "firstperson_righthand",
+        "firstperson_lefthand",
+        "gui",
+        "fixed",
+        "ground"
+      ],
+      "max_vertex_error": 2.375974830597717e-07
+    }
+  },
+  "camera": {
+    "canonical_tip": [
+      -1,
+      0,
+      0
+    ],
+    "canonical_top": [
+      0,
+      1,
+      0
+    ],
+    "eye_vectors": {
+      "side": [
+        0,
+        0,
+        1
+      ],
+      "front-three-quarter": [
+        -0.66,
+        0.37,
+        1
+      ]
+    },
+    "up_hint": [
+      0,
+      1,
+      0
+    ]
+  },
+  "side_length_px": 1184,
+  "lighting": {
+    "direction_to_light_normalized": [
+      -0.4796320968792721,
+      0.6851887098275316,
+      0.5481509678620252
+    ],
+    "ambient": 0.76,
+    "directional": 0.24,
+    "transfer": "multiplicative display-sRGB diffuse; no cast shadows"
+  },
+  "finished_files": {
+    "beam_rifle.bbmodel": {
+      "bytes": 781124,
+      "sha256": "fc7aad4e24704e0c76ccd4417b0a60cfe2ef12e0243d7001a859e31418962a82"
+    },
+    "beam_rifle.png": {
+      "bytes": 31707,
+      "sha256": "2b3897a556772a6a709f985b4b35ba740d3c3e931494a57d1a62d3d7a093a98b"
+    },
+    "beam_rifle_preview.png": {
+      "bytes": 209397,
+      "sha256": "0a2dd0bf0e0109182fa81f2533c06d2704cab79bf17f746da4b462f0a63bebab"
+    },
+    "RX-78-2_Java_1.21.1.zip": {
+      "bytes": 69148,
+      "sha256": "d2a1d004c8759fca8418d503dcc15df6f983cd9e61bf30bac1edf685b1ed6078"
+    }
+  },
+  "silhouette_iou_against_original": {
+    "side": {
+      "earlier_minecraft_design": 0.9341745825632958,
+      "sol_first": 0.8229634793270348,
+      "astra_first": 0.9089564973158595,
+      "finished": 0.9742197004769544
+    },
+    "front-three-quarter": {
+      "earlier_minecraft_design": 0.9246462297592377,
+      "sol_first": 0.7703699489921687,
+      "astra_first": 0.9099477901555127,
+      "finished": 0.9388512800625061
+    }
+  },
+  "silhouette_method": "Numeric check only. Threshold candidate alpha at 128. Crop both silhouette masks, match their bounding widths at reference resolution by nearest resampling and center their bounding heights (integer pixels). Count intersection/union. The PNGs keep their specified comparison scale."
+}

@@ -12,6 +12,10 @@ English is the source language. Each Markdown document has a Japanese translatio
 
 For work where visual fidelity matters, choose a capable AI model with strong image understanding and 3D reasoning. This can improve how closely a creature's silhouette follows its concept art or how convincingly a wing folds against its body. GPT-6.2 Astra is one option if your agent offers it. [OpenAI's 3D design examples](https://openai.com/index/introducing-gpt-6-2-astra-sol/)
 
+In one matched trial, GPT-6.2 Astra and Sol both placed the raised sight and two lower grips of an RX-78-2 beam rifle correctly. Astra gave the recessed silver part more depth. Sol kept the main shapes legible with fewer cubes. The left column shows the candidate finished in a subsequent pass with the source 3D data. Only the middle and right columns used identical inputs. [Models, textures and comparison conditions](assets/examples/rx78-beam-rifle-model-comparison/README.md)
+
+![Finished candidate, Astra first draft and Sol first draft from the same side and front three-quarter cameras](assets/examples/rx78-beam-rifle-model-comparison/finished-and-first-drafts.png)
+
 ## Input support
 
 Follow the links marked **Example included** to inspect the actual files and results. **Check per project** means the agent first checks whether it can read the assets in the available environment.
@@ -24,7 +28,8 @@ Follow the links marked **Example included** to inspect the actual files and res
 | GLB (`.glb`) | The GLB and any separate textures or reference images you want the agent to use. | **Check per project.** An end-to-end modeling task with a GLB input is unverified. |
 | FBX (`.fbx`) | The FBX and its external textures. Name the motions you want to transfer. | **Check per project.** An end-to-end modeling task with an FBX input is unverified. |
 | Blockbench (`.bbmodel`) and textures | The model to revise, its current PNG, and the changes you want. | **Examples included.** Saved geometry, per-face UVs and joints were checked in the [posable bird mech](assets/examples/wing-mech/bird-mech-preview.png). Two clients also exchanged creature models and [broadened the wings](assets/examples/grassland-creature-two-clients/handoffs.png). |
-| Unity and Unreal Engine projects | The asset location and the meshes, materials, and textures it references. Include the skeleton and animations for moving parts. | **Check per project.** Direct asset extraction is unverified for both engines. For an exported model, see the row for its file format. |
+| Unreal Engine assets | The mesh, linked materials and textures, and any companion files. For a cooked asset, provide the engine version and keep its package layout. | **UE 4.27 example included.** We read one cooked skeletal mesh (`.uasset` + `.uexp`) and its material and base-color texture (including `.ubulk`), then used its 3D proportions to refine an editable, newly textured Java item. [Model and verified input path](assets/examples/rx78-beam-rifle-model-comparison/README.md#working-from-the-unreal-asset) |
+| Unity projects | The asset location, meshes, materials and textures. Include the skeleton and animations for moving parts. | **Check per project.** Direct extraction from a Unity project is unverified. For an exported model, see its file-format row. |
 
 If you can choose an export format in another engine, you can supply a `.gltf` file and its referenced files, as in the bundled example. Describe the motion you want to keep, for example “I want to be able to fold the wings” or “I want the wings to flap in-game.”
 

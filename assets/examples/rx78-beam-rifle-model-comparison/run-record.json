@@ -1,0 +1,116 @@
+{
+  "skill_revision": "a2297a9d8dee53ab34ee7cc3149c334be435defe",
+  "cli": "codex-cli 0.174.0-alpha.17",
+  "cli_sha256": "c1ef067ded4f73a84d01bef762949b2003e0d69a12d08397b362b343c199d20a",
+  "models": [
+    "gpt-6.2-astra",
+    "gpt-6.2-sol"
+  ],
+  "reasoning_effort": "high",
+  "python": "3.12.13",
+  "pillow": "13.0.0",
+  "numpy": "2.5.5",
+  "options": [
+    "exec",
+    "--disable",
+    "plugins",
+    "--disable",
+    "multi_agent",
+    "--ignore-user-config",
+    "-c",
+    "model_reasoning_effort=\"high\"",
+    "-c",
+    "approval_policy=never",
+    "-c",
+    "windows.sandbox=unelevated",
+    "--sandbox",
+    "workspace-write",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--color",
+    "never",
+    "--json"
+  ],
+  "input_files": {
+    ".agents/skills/minecraft-modeling-skill/assets/examples/field-satchel/comparison.png": "01db4b0cc2a0c3495c8c430782ae9f0618c970c5655240ea2e53ae18f5b7f56b",
+    ".agents/skills/minecraft-modeling-skill/assets/examples/field-satchel/satchel.bbmodel": "4ce3f85e693c02c8d7e866c4237aab849ff4b2f1d165853c114cb1aad2944ca3",
+    ".agents/skills/minecraft-modeling-skill/assets/examples/field-satchel/satchel.png": "8794f016207392fd5286605534fc9d5e879ad957e40091561c5eb9a26ede5d96",
+    ".agents/skills/minecraft-modeling-skill/assets/examples/java-1.21.1/lantern-placed.png": "fd7e6f51b84fea27e7bd80a347e853102cdfdcb83a2e69f343082892ce458642",
+    ".agents/skills/minecraft-modeling-skill/assets/examples/java-1.21.1/mariner-pack/assets/mariner/models/item/soundings_glass.json": "3257176a2fc8eb20445814ad9405af514d7826d4af4e1fdce5051d1fc37f17fa",
+    ".agents/skills/minecraft-modeling-skill/assets/examples/java-1.21.1/mariner-pack/assets/mariner/textures/block/harbor_lantern.png": "e95caf154b1654a1cef1abb225fc59a378974246078a6af7e93b2abb5a4ad839",
+    ".agents/skills/minecraft-modeling-skill/assets/examples/java-1.21.1/mariner-pack/assets/mariner/textures/item/soundings_glass.png": "d445dc066f60d28d61e9f1bb7f996b93884799a7959b1f723d275d012a8efdb3",
+    ".agents/skills/minecraft-modeling-skill/assets/examples/java-1.21.1/mariner-pack/assets/minecraft/models/block/lantern.json": "55fc6a3a26be01caa1bd9c0b80e953274491f478d179d5a5966af5e9093f4b83",
+    ".agents/skills/minecraft-modeling-skill/assets/examples/java-1.21.1/mariner-pack/assets/minecraft/models/item/spyglass.json": "7738dc24778183b1052feee9be1e16effe4261d8b0bec5c635bc420550f46acc",
+    ".agents/skills/minecraft-modeling-skill/assets/examples/java-1.21.1/mariner-pack/assets/minecraft/models/item/spyglass_in_hand.json": "7738dc24778183b1052feee9be1e16effe4261d8b0bec5c635bc420550f46acc",
+    ".agents/skills/minecraft-modeling-skill/assets/examples/java-1.21.1/mariner-pack/pack.mcmeta": "c2970766977e0a378489806ed9ddb41045494088b39b18e9f3bfa948c2d7bd57",
+    ".agents/skills/minecraft-modeling-skill/assets/examples/java-1.21.1/spyglass-first-person.png": "7595c517911911ddadf7422e196d8976b79aa4c979b2614a34e3c7decc6f8573",
+    ".agents/skills/minecraft-modeling-skill/assets/examples/java-1.21.1/spyglass-third-person.png": "d819769007e62e3421bec9e7b6e78d22636b60ee1bb64d3feac7f6aecb21b703",
+    ".agents/skills/minecraft-modeling-skill/assets/examples/java-1.21.1/wing-mech-fabric/generate.py": "8d27bbaada085f8c928eda1a72accba097f12d0bc4c5608f3c7c3f262e5e5169",
+    ".agents/skills/minecraft-modeling-skill/assets/examples/java-1.21.1/wing-mech-fabric/resources/assets/birdmechtrial/textures/entity/bird_mech.png": "087ff2a6c7ba9d20cb56ab36e6c53e83ee913a65bf2af7ce5bf79a5900287cf0",
+    ".agents/skills/minecraft-modeling-skill/assets/examples/java-1.21.1/wing-mech-fabric/resources/fabric.mod.json": "b1ba710c90c2c5862a356c03a20e46e05765dad97d50da02017c7db35af15d93",
+    ".agents/skills/minecraft-modeling-skill/assets/examples/java-1.21.1/wing-mech-fabric/src/trial/birdmech/BirdMechClient.java": "475b4364c69ee028bfabc6e33fca679712433792f3649b320cae7e9cfcbfae1b",
+    ".agents/skills/minecraft-modeling-skill/assets/examples/java-1.21.1/wing-mech-fabric/src/trial/birdmech/BirdMechMesh.java": "08d360822602a0df0acbdeb642f21a20a0dc843d6526b3f81bba852d2db0632c",
+    ".agents/skills/minecraft-modeling-skill/assets/examples/java-1.21.1/wing-mech-fabric/src/trial/birdmech/BirdMechModel.java": "3bfbabc1507318132d6812fbda85338429ac7fda2fc55388ad8613f33877e406",
+    ".agents/skills/minecraft-modeling-skill/assets/examples/java-1.21.1/wing-mech-folded.png": "57f903f7fdba6caca809da90b883dfce5a4cd1b2812a65a0babb80a51959ab51",
+    ".agents/skills/minecraft-modeling-skill/assets/examples/java-1.21.1/wing-mech-folding.png": "57f827959c18596e0e53ab4d22acff6a9f60c47bee8d5a0cdc12566c96956c64",
+    ".agents/skills/minecraft-modeling-skill/assets/examples/java-1.21.1/wing-mech-open.png": "ee7638a0c5533a48e318f465dfc681a81cb69dcc7d82f54f08d7059af4c11a80",
+    ".agents/skills/minecraft-modeling-skill/assets/examples/wing-mech/bird-mech-preview.png": "f0c8d6ef1847d83db95face36b1674cbb13a37fdf398965377e24850ec01cb42",
+    ".agents/skills/minecraft-modeling-skill/assets/examples/wing-mech/bird-mech.bbmodel": "b1bc872f6d64c51ce82ee191f3dc1e0232803cf2a9df5c23d33a13910731ccef",
+    ".agents/skills/minecraft-modeling-skill/assets/examples/wing-mech/bird-mech.png": "087ff2a6c7ba9d20cb56ab36e6c53e83ee913a65bf2af7ce5bf79a5900287cf0",
+    ".agents/skills/minecraft-modeling-skill/assets/examples/wing-mech/bird.gltf": "02d9875b7341ad9ad3659dd0f4f433364a8727c5aaa05d0923dcd1350dea41cf",
+    ".agents/skills/minecraft-modeling-skill/README.ja.md": "cd66b3180f518aaa164209766e99d0be16545569156aaed78c52289ceb824ab3",
+    ".agents/skills/minecraft-modeling-skill/README.md": "7a0298a33ab6f5e7e7dc231251e3bcd9845b8746616357585b76fb3e77369549",
+    ".agents/skills/minecraft-modeling-skill/references/finish-quality.ja.md": "fea744585a5361272fda57fd52d3cf9b09b1cf4fbba9aff144611182146e044e",
+    ".agents/skills/minecraft-modeling-skill/references/finish-quality.md": "83f07b3448533ff09b061288dea94260f8655f871222cc3ad4d02d5578c8961f",
+    ".agents/skills/minecraft-modeling-skill/references/modeling-decisions.ja.md": "4620db5d9ed28907fb4b71a6ac7eee3d49b4f36c6c13be578b1b394ce401506b",
+    ".agents/skills/minecraft-modeling-skill/references/modeling-decisions.md": "2a0d78021c18ff0fd799764ea4af549c055d1676285b8086aeaa21f4b8026bc8",
+    ".agents/skills/minecraft-modeling-skill/references/use-cases.ja.md": "4b6d441f20a1ec510a4a4e4bd4d515321e4d6208f6b48518c861155fc04af6d1",
+    ".agents/skills/minecraft-modeling-skill/references/use-cases.md": "80af6b78c9bb07e03963c270c659834255e2a584fe26a6a50e971dfd44c309d9",
+    ".agents/skills/minecraft-modeling-skill/scripts/check_model.py": "d37272ff051b07bc6d9fccc5ac73b3460f41dd1513b18152ebc664b8d167ee98",
+    ".agents/skills/minecraft-modeling-skill/SKILL.ja.md": "fc812c5031b797c4f48e90696010b0327a6dcf7eebc506af7c07177397ad22e6",
+    ".agents/skills/minecraft-modeling-skill/SKILL.md": "59719fa13d206b6e27c84a3d4f18a3bb0efb521e36d908f389fdfcb2ea4bf82c",
+    "comparisons/minecraft-machinery.png": "7d1081f29fb4390daef8806833e3282efa88e3bba2908875b4d49f76445dc0dc",
+    "comparisons/SOURCES.txt": "f38aede48181b53ee3e9c8508768e5f17150a1e36fe318fe35a214960bb2b723",
+    "harness.txt": "2cf013bc0feff9666ade3b94e5541d38b85cf79853044f0797e7973f6df9f7cd",
+    "reference.png": "6e2980390d530d301302293f4f023bb33e03069999226060ee1a40d0fef829a6",
+    "request.txt": "8e190d04295037a604e5c130e669e9b52e8fb9063d6c51e466f0a66c353bc76b"
+  },
+  "case": "RX-78-2 beam rifle",
+  "runs_per_model": 1,
+  "results": [
+    {
+      "model": "gpt-6.2-astra",
+      "submitted_files": {
+        "beam_rifle.bbmodel": "b06b11703eaf657d271b520ac5dcaca87f35756fdba47d2081a32a2bc284293b",
+        "beam_rifle.png": "7cf01d235131d9973c552e1e690412e9ea1daa226e1d4855f67d983787cf2276",
+        "beam_rifle_preview.png": "a382fa81e64903d7219bfeef18a651a3b619418490a35d6924e8b3f2898dd54a",
+        "RX-78-2_Java_1.21.1.zip": "a377a34aba01dae0a2ce523d3931cb5eefbadebc8ee14038ce8085defe4e8b07"
+      },
+      "archived_files": {
+        "beam_rifle.bbmodel": "b06b11703eaf657d271b520ac5dcaca87f35756fdba47d2081a32a2bc284293b",
+        "beam_rifle.png": "7cf01d235131d9973c552e1e690412e9ea1daa226e1d4855f67d983787cf2276",
+        "beam_rifle_preview.png": "a382fa81e64903d7219bfeef18a651a3b619418490a35d6924e8b3f2898dd54a",
+        "RX-78-2_Java_1.21.1.zip": "a377a34aba01dae0a2ce523d3931cb5eefbadebc8ee14038ce8085defe4e8b07"
+      },
+      "format": "java_block",
+      "format_version": "4.10"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "submitted_files": {
+        "assets/gundam_prop/models/item/rx78_beam_rifle.json": "a9abf3bd61c09482b6540a365a01f7896a1eabbcd9c4f74bca176405d71ba14e",
+        "assets/gundam_prop/textures/item/rx78_beam_rifle.png": "a04eaade60e77472d94aee6fae54784e43f1c9b6f8f32a63ab8589bbbb699d34",
+        "preview.png": "0198cf5fbd6cbae3911d900543a3b2cc56b27b5300fc36875eac862fa13d80a2",
+        "rx78_beam_rifle.bbmodel": "d75e7349366e94e8a50d76ab52ff64d2f7ec49d102fb77e235bcddef124e66d2"
+      },
+      "archived_files": {
+        "assets/gundam_prop/models/item/rx78_beam_rifle.json": "a9abf3bd61c09482b6540a365a01f7896a1eabbcd9c4f74bca176405d71ba14e",
+        "assets/gundam_prop/textures/item/rx78_beam_rifle.png": "a04eaade60e77472d94aee6fae54784e43f1c9b6f8f32a63ab8589bbbb699d34",
+        "preview.png": "0198cf5fbd6cbae3911d900543a3b2cc56b27b5300fc36875eac862fa13d80a2",
+        "rx78_beam_rifle.bbmodel": "d75e7349366e94e8a50d76ab52ff64d2f7ec49d102fb77e235bcddef124e66d2"
+      },
+      "format": "java_block",
+      "format_version": "5.0"
+    }
+  ]
+}
