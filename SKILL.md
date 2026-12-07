@@ -46,6 +46,8 @@ Use an explicitly requested texel density. Otherwise match comparable assets in 
 
 ## Finish a Posable Model
 
+For a new rig, choose a rest pose that makes the moving parts easy to select and pose. When reusing a rig, preserve the rest pose its animations depend on. Pose the saved model for the preview using its joints.
+
 Group parts that move together and put the pivots at their joints. Use descriptive editable names while preserving the names or IDs that project files and animations reference. Use source clips, when available, to understand the hierarchy and path of motion. Check representative poses and the path between them when the movement is established, even if the editable deliverable needs no playback clip. Check that mounts stay attached, parts clear one another, and revealed surfaces are textured.
 
 When a characteristic silhouette depends on several joints working together, save the representative poses by name in the editable model if its format supports it. Reopen the delivered model and recall each pose by name to check it against the reference. For a simple hinge, a clearly identified moving part and a correctly placed pivot are usually sufficient.
@@ -64,7 +66,9 @@ Reuse the existing rendering method and dependencies when they support the reque
 
 ## Deliver and Verify
 
-For standalone work, normally deliver the editable model, PNG texture, and one finished preview. Combine angles, states, or poses in a montage when needed. Include ancillary scripts or detailed quality reports when requested. For a known target, keep the editable source usable and re-export the game assets when both are needed. Use rerunnable checks to read and render the saved files without requiring Blockbench. Verify texture links, the imported or exported shape, and required poses or motion from those files. Check a specified editor when editor compatibility or playback is required.
+For standalone work, normally deliver the editable model, PNG texture, and one finished preview. When working from concept art, match the main view to its pose and camera angle so the user can compare the silhouettes directly. Include other angles, states or poses in the same image when they show something central to the request, such as spread wings beside the reference's folded pose. Use the user's chosen view if specified. Include ancillary scripts or detailed quality reports when requested.
+
+For a known target, keep the editable source usable and re-export the game assets when both are needed. Use rerunnable checks to read and render the saved files without requiring Blockbench. Verify texture links, the imported or exported shape, and required poses or motion from those files. Check a specified editor when editor compatibility or playback is required.
 
 For saved **Generic Model v5 cuboids with per-face UVs**, run the bundled [model checker](scripts/check_model.py) at the chosen baseline density to inspect attachments and U/V density. For other formats, inspect transformed geometry and UVs. Render the saved result and compare with the chosen finished example at the same world scale and typical viewpoints. Review the texture at normal display size and confirm that identifying features and materials read. Keep camera and scale fixed when comparing poses. For integration, build the target project and verify actual rendering, relevant states, and requested motion in a dedicated development environment. [Saved model checks](references/finish-quality.md#check-the-saved-model) · [Validation methods](references/modeling-decisions.md#validate-in-the-development-environment)
 
