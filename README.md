@@ -2,11 +2,24 @@
 
 [日本語](README.ja.md)
 
-An Agent Skill for creating and revising Minecraft models and textures from images, written descriptions, and existing 3D models. It covers posable mobs, placeable blocks, and handheld 3D items. Java Edition is the primary target. When working in an existing mod, the agent follows that project's rendering setup.
+An Agent Skill for creating and revising Minecraft models and textures from images, written descriptions, and existing 3D models. It covers posable mobs, placeable blocks, handheld items, wearable equipment, machines and vehicles. Java Edition is the primary target. When working in an existing mod, the agent follows that project's rendering setup.
 
 The `minecraft-modeling-skill/` folder contains the instructions, references, and examples. Load the folder using your agent's skill loading mechanism. [Agent Skills specification](https://agentskills.io/specification)
 
 English is the source language. Each Markdown document has a Japanese translation with the filename suffix `.ja.md`. Both editions share the same example models, textures, images, and code.
+
+## Development status
+
+**Pre-release.** The results below apply to the revisions used in each trial. The revised modeling instructions still need a fresh trial in both clients.
+
+| Area | Evidence and open work |
+|---|---|
+| Editable models and handoff | Both clients delivered textured lanterns and exchanged editable creature models. The lanterns’ lit glass and the creatures’ folded silhouettes still differed from their references. The creature handoff also exposed an incorrect claim about a wing marking. [Lantern retest](assets/examples/lantern-two-clients/retest/README.md) · [Creature and handoff](assets/examples/grassland-creature-two-clients/README.md) |
+| In-game display | Java 1.21.1 resource-pack and Fabric examples were checked in game. The same bird mech still needs its NeoForge check. [Outputs and target environments](#outputs-and-target-environments) |
+| Source assets | The glTF example and one cooked UE 4.27 mesh produced editable models. The UE-derived item still needs an in-game check. [Input support](#input-support) · [UE example](assets/examples/rx78-beam-rifle-model-comparison/README.md) |
+| Release trials | Both clients still need to accept good examples, explain the matching defects, and ask for missing reference material when it affects a modeling decision. [Initial release criteria](#initial-release-criteria) |
+
+Follow completed trials and changes to the modeling instructions in the [commit history](https://github.com/NPJigaK/minecraft-modeling-skill/commits/main/). Maintainers push each completed trial or coherent change to the guidance and update this table when the verification status changes.
 
 ## Choosing an AI model
 
@@ -70,7 +83,7 @@ If you want to reduce rendering cost, ask for it explicitly. The agent first pre
 
 ## Initial release criteria
 
-For each modeling task, give two independently implemented Agent Skills clients the same skill version, reference material and prompt in the same language. Have them work independently in separate workspaces.
+For the repository’s release trials, give two independently implemented Agent Skills clients the same skill version, reference material and prompt in the same language. Have them work independently in separate workspaces.
 
 When the repository is released, publish the original reference material created for the tests, the exact prompt, the skill revision, and previews from both clients. Record which criteria each result met or missed. Reuse published cases to reproduce results and check for regressions. To test how the skill handles an unfamiliar subject, use a new case and withhold its evaluation examples from the clients until the run is complete.
 
