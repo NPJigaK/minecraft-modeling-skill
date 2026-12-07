@@ -14,7 +14,7 @@ Follow the links marked **Example included** to inspect the actual files and res
 
 | Input | What to provide | Support and verification |
 |---|---|---|
-| Images and concept art | A reference image. Include side or rear views if they show distinctive features. | The agent uses the silhouette, colors, and identifying details to build the model. An image-only example has yet to be included. |
+| Images and concept art | A reference image. Include side or rear views if they show distinctive features. | **Example included.** Two clients made textured, editable lanterns from the same image. Both opened in Blockbench Desktop. Their scale, mounting details, and texture density differed. [Compare the models and reference](assets/examples/lantern-two-clients/README.md) |
 | Written descriptions and rough concepts | The subject, its purpose, and the features to keep. Include colors or movements if you have chosen them. | The agent can design a new model from the description. A text-only example has yet to be included. |
 | glTF 2.0 (`.gltf`) | The model and any externally referenced buffers or textures. | **Example included.** The [source bird mech](assets/examples/wing-mech/bird.gltf) provided the body and wing shapes, material colors, and wing rotations for the [editable model](assets/examples/wing-mech/bird-mech.bbmodel) and [PNG texture](assets/examples/wing-mech/bird-mech.png). |
 | GLB (`.glb`) | The GLB and any separate textures or reference images you want the agent to use. | **Check per project.** An end-to-end modeling task with a GLB input is unverified. |
@@ -45,10 +45,10 @@ For mod integration, provide the target project and describe where the model sho
 
 Two independently implemented Agent Skills clients must each complete the same modeling task from a single reference image. Give both clients the same version of the skill and the same prompt in the same language. Have them work independently in separate workspaces.
 
-The shared reference will show a tabletop lantern with a red clasp on one side. The prompt is “Adapt this lantern for Minecraft. I'd like an editable model and texture, and a preview that shows its size on a table.” Check each result against these criteria.
+The shared reference shows a tabletop lantern with a red clasp on one side. The prompt is “Adapt this lantern for Minecraft. I'd like an editable model and texture, and a preview that shows its size on a table.” Check each result against these criteria.
 
 - The clasp is on the same side as in the image. The opening in the handle and the color of the lamp chamber are recognizable at a normal viewing distance for the placed lantern.
 - The base touches the table. At the same scale, the pixel size and level of detail fit the surrounding blocks.
 - Each environment can read back its saved editable model and PNG and display the textured model again.
 
-**Verification status.** The two-client modeling trial is pending. When it is complete, this section will record the environments and versions, the shared input, and both sets of deliverables and previews.
+**Tested December 7, 2026.** Codex CLI `0.174.0-alpha.17` and GitHub Copilot CLI `1.0.121` each produced an editable model, an external PNG, and a tabletop preview. Both saved models loaded with the correct textures in Blockbench Desktop 5.2.4. The comparison found finer pixel detail than the surrounding block-scale surface and gaps at the handle and clasp on the Copilot model. The visual quality criterion remains open. [Shared input, both deliverables, and verification results](assets/examples/lantern-two-clients/README.md)
