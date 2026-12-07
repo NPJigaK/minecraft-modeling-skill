@@ -28,6 +28,8 @@ You can ask for **low**, **medium**, or **high** shape detail in ordinary langua
 
 The two RX-78-2 models were made before the presets existed and illustrate two possible finishes. Use an example suited to the subject and the surrounding world. Every level gets the same checks for textures, attachments, required motion and saved files. A requested texel density takes priority. Otherwise match comparable assets in the target mod. At a finer density, several neighboring texels can form one visible highlight. [Compare medium and high with and without textures](assets/examples/rx78-beam-rifle-model-comparison/shape-detail.png)
 
+You can also give feedback without naming a preset. Say “make it a bit more Minecraft-like” after seeing a **high** draft and the agent will revise its forms and paint toward **medium**, using the Astra first draft as a visual reference. It keeps the colors, part positions and texel density unless you ask to change them. An initial “make this for Minecraft” request starts at the usual **high** default.
+
 ## Input support
 
 Follow the links marked **Example included** to inspect the actual files and results. **Check per project** means the agent first checks whether it can read the assets in the available environment.
