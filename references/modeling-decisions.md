@@ -54,6 +54,8 @@ The Phantom developer says they removed the prototype’s mouth because it looke
 
 **Approach**. If a part looks different than intended in motion, revisit what it was supposed to convey. You can omit details that make a distinctive feature less clear. If the subject becomes harder to recognize or loses its character, restore a color or part and compare the result.
 
+For a local shape edit, judge the whole outline at normal play distance. In the wing-width example, the edit must preserve the shoulder attachment, wingtip and band positions. Keep visible steps if the outline still reads as one tapered wing. If the widened section looks like a separate plate, adjust just the adjoining edges until it reads as part of the wing. Compare the open underside before and after to check the outline and the positions of both bands. [Wing-width edit before and after](../assets/examples/grassland-creature-two-clients/README.md#what-survived-a-handoff)
+
 ### Adding details to an adaptation or a new design
 
 4J Studios explains that when adapting Star Wars aliens as skins, they could add geometry to make the original silhouettes readable. The Ben 10 team increased the texture resolution to distinguish the lock and chain on Kevin’s necklace. In both cases, you can trace a specific feature of the source to the way it was represented in Minecraft. The Phantom’s scarier skeletal appearance was added when the developer redesigned the new mob itself. [4J Studios on their work](https://www.starwars.com/news/minecraft-artists-on-creating-53-new-character-designs-for-the-star-wars-sequel-skin-pack) · [Ben 10 development](https://www.minecraft.net/en-us/article/ben-10-dlc--dev-q-a) · [Phantom development](https://www.minecraft.net/en-us/article/meet-phantom)
