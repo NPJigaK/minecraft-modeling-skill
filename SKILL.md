@@ -42,6 +42,8 @@ Choose and state a working texel density from the project or comparison asset at
 
 Group parts that move together and put the pivots at their joints. Use descriptive editable names while preserving the names or IDs that project files and animations reference. Use source clips, when available, to understand the hierarchy and path of motion. Check representative poses and the path between them when the movement is established, even if the editable deliverable needs no playback clip. Check that mounts stay attached, parts clear one another, and revealed surfaces are textured.
 
+When a characteristic silhouette depends on several joints working together, save the representative poses by name in the editable model if its format supports it. Reopen the delivered model and recall each pose by name to check it against the reference. For a simple hinge, a clearly identified moving part and a correctly placed pivot are usually sufficient.
+
 Create or transfer clips when playback or animation transfer is requested. Check the requested path and timing through the editor or the game's actual playback path. For a replacement, preserve the interfaces the existing motions rely on and verify those motions as well. [Joint and pose examples](references/modeling-decisions.md#check-joints-and-poses)
 
 ## Render in an Existing Project

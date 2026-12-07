@@ -44,6 +44,8 @@ Microsoft’s robot tutorial shows how to decide where each moving part should r
 
 **Approach**. Reproduce representative poses in a single editable file to check how the model moves. When the path is established, check intermediate poses for detached parts, intersections, and unpainted surfaces, including on delivery of a posable file alone. For requested playback, also verify the sequence and speed through the actual playback path.
 
+For example, a glider may fold its wings against its flanks by turning both shoulders and wrists. If the editing format supports saved poses, the next agent should be able to recall “Wings folded” and “Wings spread” from the model itself. From the same viewpoints, check where the folded tips end relative to the rump and which surface markings are visible in each pose.
+
 ## Revise a prototype
 
 The Phantom developer says they removed the prototype’s mouth because it looked puppet-like in the game and had no gameplay purpose. They also reduced the number of segments in the body and wings and exposed the skeleton to make the Phantom scarier. [Old and new Phantom models and their development](https://www.minecraft.net/en-us/article/meet-phantom)
