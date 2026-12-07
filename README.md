@@ -27,6 +27,12 @@ The **Finished model** in the [field satchel comparison](assets/examples/field-s
 
 ![Finished field satchel model alongside its inventory icon at native size and at 8× magnification](assets/examples/field-satchel/inventory-icon-preview.png)
 
+## Placeable object example
+
+Astra’s tabletop lantern stands about 13.5 units tall with the handle raised. Its feet occupy about 7 × 6 units on a 16 × 16 tabletop. Compare the front and angled views to see how the brass frame passes in front of the soft amber light behind the glass. The editable model was checked in Blockbench with the handle moving from upright to folded. [Editable Blockbench model](assets/examples/tabletop-lantern/lantern.bbmodel) · [Texture PNG](assets/examples/tabletop-lantern/lantern.png)
+
+![Tabletop lantern on a one-block table, with front and angled views of the brass handle and amber light](assets/examples/tabletop-lantern/preview.png)
+
 ## Choosing an AI model
 
 For work where visual fidelity matters, choose a capable AI model with strong image understanding and 3D reasoning. This can improve how closely a creature's silhouette follows its concept art or how convincingly a wing folds against its body. GPT-6.2 Astra is one option if your agent offers it. [OpenAI's 3D design examples](https://openai.com/index/introducing-gpt-6-2-astra-sol/)

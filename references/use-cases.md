@@ -20,6 +20,8 @@ In the game screenshots, the mob on the left stays seated while the mob on the r
 
 ## Placeable blocks
 
+The [finished tabletop lantern](../README.md#placeable-object-example) shows how much space the feet occupy on one block and how the frame overlaps the light when seen at an angle.
+
 1. Choose the floor, wall, or ceiling the block will rest on or attach to as the reference surface. Compare contact, footprint, and recognizable openings from the views a player will see.
 2. Trace a similar block in the target version from its block state through the model, faces, and textures. Enable face culling where an adjacent block actually hides the face. Applying it to an interior post or a detail raised above the tabletop can hide a face that should remain visible when a neighboring block is placed.
 3. Place the block in a test world. Check how it meets the supporting surface from the side and from an angle, how large it looks beside the table or neighboring blocks, and whether any faces disappear or patterns flicker as you move the camera. Switch between the states relevant to the request, such as hanging, facing, and lit. If the silhouette changes, also check how it fits the existing selection outline and collision shape.

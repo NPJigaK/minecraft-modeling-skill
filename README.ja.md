@@ -27,6 +27,12 @@ Agent Skillsの公開仕様に沿って、制作手順・参照資料・作例�
 
 ![野外用かばんの完成モデルと、インベントリアイコンの原寸・8倍表示](assets/examples/field-satchel/inventory-icon-preview.png)
 
+## 置けるオブジェクトの完成見本
+
+Astraが制作した卓上ランタンは、取っ手を起こすと全高約13.5単位です。16×16単位の天板に対して、脚が占める広さは約7×6単位です。正面と斜めから見比べると、ガラスの奥の柔らかな琥珀色の灯りに、手前の真鍮枠がどう重なるかが分かります。編集用モデルはBlockbenchで開き、取っ手を起こした状態から倒すまでの動きを確認しました。[編集用Blockbenchモデル](assets/examples/tabletop-lantern/lantern.bbmodel)・[テクスチャPNG](assets/examples/tabletop-lantern/lantern.png)
+
+![1ブロックの天板に置いた卓上ランタンと、真鍮の取っ手と琥珀色の灯りを正面・斜めから見た様子](assets/examples/tabletop-lantern/preview.png)
+
 ## 制作に使うAIモデルの選び方
 
 見た目の再現度を重視する制作では、画像の読み取りや立体の位置関係を捉えるのが得意な上位のAIモデルを選ぶと、仕上がりの向上が期待できます。たとえば、設定画に描かれた生き物の輪郭を捉える作業や、翼が体に沿って自然に畳まれる形を作る作業です。利用するエージェントで選択できる場合は、GPT-6.2 Astraも候補の一つです。[OpenAIによる3D制作の作例](https://openai.com/index/introducing-gpt-6-2-astra-sol/)
