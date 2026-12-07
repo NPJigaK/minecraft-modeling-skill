@@ -21,6 +21,8 @@ English is the source language. Each Markdown document has a Japanese translatio
 
 Follow completed trials and changes to the modeling instructions in the [commit history](https://github.com/NPJigaK/minecraft-modeling-skill/commits/main/). Maintainers push each completed trial or coherent change to the guidance and update this table when the verification status changes.
 
+For a finished small prop, see the **Finished model** panel of the [field satchel comparison](assets/examples/field-satchel/comparison.png). Its broad canvas flap, angular handle and brass buckle show how shape and painted materials can stay distinct at a small size.
+
 ## Choosing an AI model
 
 For work where visual fidelity matters, choose a capable AI model with strong image understanding and 3D reasoning. This can improve how closely a creature's silhouette follows its concept art or how convincingly a wing folds against its body. GPT-6.2 Astra is one option if your agent offers it. [OpenAI's 3D design examples](https://openai.com/index/introducing-gpt-6-2-astra-sol/)

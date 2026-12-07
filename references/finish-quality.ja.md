@@ -24,7 +24,7 @@ Cobblemonのポリゴン２は具体例になる。突き出たくちばしは4 
 
 元の題材で光る部位があり、導入先が発光描画に対応しているなら、既存のレイヤー、材質、マスクを使う。関係する状態を同じ照明で比べ、光って見える範囲を確かめる。[OritechのAssemblerの発光マスク](https://github.com/Rearth/Oritech/blob/bc305674d0356791a4002db2449314afb2c11c41/src/main/resources/assets/oritech/textures/models/assembler_glowmask.png)・[Tremorzillaの描画処理](https://github.com/AlexModGuy/AlexsCaves/blob/4718f4287c65b810aecb211789b45f54d405a94d/src/main/java/com/github/alexmodguy/alexscaves/client/render/entity/TremorzillaRenderer.java)
 
-下の野外用かばんでは、かぶせの折り返しが布地に暗い帯を落とし、短いハイライトが真鍮のバックルの角を回る。高さ32ピクセルでも小さな暖色のワッペンを目印にできる。拡大した部分のドット密度は本体と同じ。[編集用のかばん](../assets/examples/field-satchel/satchel.bbmodel)と[描画済みアトラス](../assets/examples/field-satchel/satchel.png)を一緒に開くと、持ち手の両端と台座の接し方も確かめられる。
+小物の造形と材質の塗りを決めるときは、下図の **Finished model** を完成見本として参照できる。この野外用かばんでは、かぶせの折り返しが布地に暗い帯を落とし、短いハイライトが真鍮のバックルの角を回る。高さ32ピクセルでも小さな暖色のワッペンを目印にできる。拡大した部分のドット密度は本体と同じ。[編集用のかばん](../assets/examples/field-satchel/satchel.bbmodel)と[描画済みアトラス](../assets/examples/field-satchel/satchel.png)を一緒に開くと、持ち手の両端と台座の接し方も確かめられる。
 
 ![同じかばんの概形と完成品、高さ32ピクセルでの姿、布地とバックルのドットを拡大した比較](../assets/examples/field-satchel/comparison.png)
 
