@@ -55,6 +55,14 @@ Java 1.21.1では同じ望遠鏡でも通常のアイテムモデルと手に持
 
 ## 機械・乗り物
 
+資料にブースト中の機体が写っている場合は、依頼文から作る状態を選ぶ。
+
+| 依頼 | 作るものと確認する点 |
+| --- | --- |
+| 「この機体をモデルにして」 | 噴射口まで作る。導入先のMODにブースト演出があれば、それを使う。ゲーム内で静止時とブースト時を見比べ、炎が噴射口の開口部から、その口が向く方向へ出るかを確かめる。 |
+| 「ブースト中の姿で飾りたい」 | 指定のポーズで見える噴射炎も含める。展示モデルを横から見て、炎の根元が噴射口につながり、向きが合っているかを確かめる。 |
+| 「噴射の動きも作って」 | 動きの資料や導入先の既存演出を基に、点火、噴射中の様子、炎が消えるまでを作る。最後まで再生し、炎が見えている間は根元と向きが噴射口に合っているかを確かめる。 |
+
 - 関節のある機械はCreateのMechanical Armを開き、どの部品が分かれているかを見る。関節が見える角度から台座・腕・先端を見比べ、作業に使う可動域で接合が保たれるか確かめる。[Mechanical Armの部品](https://github.com/Creators-of-Create/Create/tree/37ea4afcfe5bf85875d4b0749798a45330070a1f/src/main/resources/assets/create/models/block/mechanical_arm)
 - 筐体内で動く機械はOritechのAssemblerのモデルと動作を開き、状態ごとにどの部品が動くかを見る。待機時と稼働時などプレイ中に現れる状態を同じ角度から比較し、筐体越しに可動部を追えるか、発光する部位が光源として読み取れるかを確かめる。[Assemblerのモデル](https://github.com/Rearth/Oritech/blob/bc305674d0356791a4002db2449314afb2c11c41/src/main/resources/assets/oritech/geckolib/models/block/models/assembler.geo.json)・[Assemblerの動作](https://github.com/Rearth/Oritech/blob/bc305674d0356791a4002db2449314afb2c11c41/src/main/resources/assets/oritech/geckolib/animations/block/models/assembler.animation.json)
 - 脚や装備が動く乗り物では、Armisticeの脚部と胴体の原本を開き、脚の階層と装備の取り付け位置を見る。普段のプレイ距離で静止姿勢と代表動作を比べる。部品の重なりを避けた横や斜めから、どの部品が関節に追従し、どの装備が胴に固定されるかを確かめる。[Sahelanthの脚部原本](https://github.com/SpiritGameStudios/Armistice/blob/79832039d0e1911990bfaed4dccea2e248fe35c0/src/main/resources/assets/armistice/mecha_models/chassis/sahelanth.bbmodel)・[Observationの胴体原本](https://github.com/SpiritGameStudios/Armistice/blob/79832039d0e1911990bfaed4dccea2e248fe35c0/src/main/resources/assets/armistice/mecha_models/hull/observation.bbmodel)

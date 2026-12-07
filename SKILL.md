@@ -29,6 +29,8 @@ Derive overall scale and any part-specific adjustments from the intended use. Us
 
 ## Build from Reference Material
 
+When a reference shows a temporary effect such as exhaust or sparks, use the requested state to decide what to build. A normal model includes the physical source of the effect. A display of the active state includes the visible effect, and a request for motion includes its changes over time. [Matching an existing boost effect to a nozzle](references/use-cases.md#machines-and-vehicles)
+
 - **Revision or adaptation.** Inspect the supplied model and texture from several angles. Preserve usable source geometry, UVs, textures, and rig parts and edit what the request or its dependencies require. For an adaptation, start from the source silhouette, colors, and equipment. Adjust geometry or painted details to retain its identifying features at play distance. Add anatomy or equipment only when supported by the source or requested, including painted details that would read as new parts. If the user asks to reduce rendering cost, follow the [optimization and measurement procedure](references/modeling-decisions.md#when-asked-to-reduce-rendering-cost).
 - **Existing subject named without a reference.** Find and view its standard official depiction. Use a different form when the user specifies it. Follow the user's instructions when different references serve different purposes.
 - **Original design from text or a sketch.** Produce one coherent first draft when the purpose is clear. Add details that serve that purpose and check that the visible parts imply the intended function. [Adding details to an adaptation or a new design](references/modeling-decisions.md#adding-details-to-an-adaptation-or-a-new-design)

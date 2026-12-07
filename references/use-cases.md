@@ -55,6 +55,14 @@ Check the equipment on its wearer from the front and side. For a broad hat, comp
 
 ## Machines and vehicles
 
+For a machine shown boosting in a reference, use the request to choose the result.
+
+| Request | What to build and check |
+| --- | --- |
+| “Model this machine.” | Build the nozzle. If the target mod already renders boost exhaust, reuse it. Check the machine at rest and while boosting in-game. The plume should start at the nozzle opening and point in the direction the nozzle faces. |
+| “Show it on display, mid-boost.” | Include the visible plume in the requested pose. Check that it meets the nozzle and points in the right direction when the display is viewed from the side. |
+| “Animate the exhaust.” | Use the motion reference or the target's existing effect to establish how the plume ignites, looks during boost, and disappears. Play the sequence through to the end and check the plume's attachment and direction while it is visible. |
+
 - For articulated tools, use Create's Mechanical Arm to see which pieces are modeled separately. Compare the base, arm and tool tip from an angle that shows the joint, then check whether the joint holds across the working range. [Mechanical Arm parts](https://github.com/Creators-of-Create/Create/tree/37ea4afcfe5bf85875d4b0749798a45330070a1f/src/main/resources/assets/create/models/block/mechanical_arm)
 - For enclosed machinery, use Oritech's Assembler model and clips to see which parts move in each state. Compare the states the player sees, such as idle and working, from the same angle. Check that the casing frames the moving part and that each emitting part reads as the source of its light. [Assembler model](https://github.com/Rearth/Oritech/blob/bc305674d0356791a4002db2449314afb2c11c41/src/main/resources/assets/oritech/geckolib/models/block/models/assembler.geo.json) · [Assembler clips](https://github.com/Rearth/Oritech/blob/bc305674d0356791a4002db2449314afb2c11c41/src/main/resources/assets/oritech/geckolib/animations/block/models/assembler.animation.json)
 - For a vehicle with articulated running gear or attachments, use Armistice's separate chassis and hull files to inspect the leg hierarchy and equipment mounts. Compare rest and a representative action at play distance, using an unobstructed side or oblique view to check which parts follow each joint and which stay attached to the hull. [Sahelanth chassis](https://github.com/SpiritGameStudios/Armistice/blob/79832039d0e1911990bfaed4dccea2e248fe35c0/src/main/resources/assets/armistice/mecha_models/chassis/sahelanth.bbmodel) · [Observation hull](https://github.com/SpiritGameStudios/Armistice/blob/79832039d0e1911990bfaed4dccea2e248fe35c0/src/main/resources/assets/armistice/mecha_models/hull/observation.bbmodel)
