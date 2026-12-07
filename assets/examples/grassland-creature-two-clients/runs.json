@@ -1,0 +1,126 @@
+{
+  "runs": [
+    {
+      "case": "codex",
+      "client": "codex",
+      "cli_version": "0.174.0-alpha.17",
+      "models": [
+        "gpt-6.2-sol"
+      ],
+      "skill_revision": "a824700df08f602ba813d0689bc6f7a43cc0f28b",
+      "exit": 0,
+      "request_sha256": "40c35c8d59364a7e85a82a920ed1f10005e50321750f603a1dd8e8b9880d42f8",
+      "harness_sha256": "838ca694d33ebab1129640f3253ff965c412f3718ac46cc8a03a09cad6511886",
+      "skill_manifest_sha256": "98800a6f6f994e1ebb86ef41b46f57fa4c884b3ea3f2e1fa539dd1e604278c75",
+      "files": {
+        "meadow_glider.bbmodel": "b6ea50c84490f3460c7410801beb34ad60a10f48509cc0760dc8c694671931ca",
+        "meadow_glider.png": "babe16b59df90ed304caf375be44079d19a1a534d666889d817d916bb91738cf",
+        "meadow_glider_preview.png": "bc72129f7b9debc0b693d1bdea2cd2f6ccbac9cccbf48d5026e9652d24e6124e"
+      },
+      "reference_sha256": "7cdc8056a6ba26bc3054b61e1dd6da28c593edfe916d145c2b25420b9bb1319d"
+    },
+    {
+      "case": "copilot",
+      "client": "copilot",
+      "cli_version": "1.0.121",
+      "models": [
+        "gpt-6-luna"
+      ],
+      "skill_revision": "a824700df08f602ba813d0689bc6f7a43cc0f28b",
+      "exit": 0,
+      "request_sha256": "40c35c8d59364a7e85a82a920ed1f10005e50321750f603a1dd8e8b9880d42f8",
+      "harness_sha256": "838ca694d33ebab1129640f3253ff965c412f3718ac46cc8a03a09cad6511886",
+      "skill_manifest_sha256": "98800a6f6f994e1ebb86ef41b46f57fa4c884b3ea3f2e1fa539dd1e604278c75",
+      "files": {
+        "grassland_glider.bbmodel": "e4e9955e73fb90b0fff179e8d0d13997250f0d44c521b2dacfb88db28ff026dc",
+        "grassland_glider.png": "700595a6fddf226b58858062424f242f9ecfaa20bebc2cc83b758122c8adc4c3",
+        "grassland_glider_preview.png": "7baaa08f249e708c7b6456a0b84e21f20be42263837cc6365796f51d7b617fc3"
+      },
+      "reference_sha256": "7cdc8056a6ba26bc3054b61e1dd6da28c593edfe916d145c2b25420b9bb1319d"
+    },
+    {
+      "case": "codex-edits-copilot",
+      "client": "codex",
+      "cli_version": "0.174.0-alpha.17",
+      "models": [
+        "gpt-6.2-sol"
+      ],
+      "skill_revision": "a824700df08f602ba813d0689bc6f7a43cc0f28b",
+      "exit": 0,
+      "request_sha256": "0e604f9222b6453821e747fc137d0e718083182156fcb66637c2cea4f4dccba3",
+      "harness_sha256": "838ca694d33ebab1129640f3253ff965c412f3718ac46cc8a03a09cad6511886",
+      "skill_manifest_sha256": "98800a6f6f994e1ebb86ef41b46f57fa4c884b3ea3f2e1fa539dd1e604278c75",
+      "files": {
+        "grassland_glider.bbmodel": "e9d6f26c164e6f4b8aba03d97aa6da866cd62d3afe39356b3d969df277abf462",
+        "grassland_glider.png": "e3c54b9a69a7a50040d901d9a1c719a1a56c45736d10d6dad2ef22830cf5321f",
+        "grassland_glider_preview.png": "1270955b3c132bd57aa871484effa1d53287f733d86c954e475f9f784e4de0e5"
+      },
+      "received_files": {
+        "grassland_glider.bbmodel": "e4e9955e73fb90b0fff179e8d0d13997250f0d44c521b2dacfb88db28ff026dc",
+        "grassland_glider.png": "700595a6fddf226b58858062424f242f9ecfaa20bebc2cc83b758122c8adc4c3",
+        "grassland_glider_preview.png": "7baaa08f249e708c7b6456a0b84e21f20be42263837cc6365796f51d7b617fc3"
+      }
+    },
+    {
+      "case": "copilot-edits-codex",
+      "client": "copilot",
+      "cli_version": "1.0.121",
+      "models": [
+        "gpt-6-luna"
+      ],
+      "skill_revision": "a824700df08f602ba813d0689bc6f7a43cc0f28b",
+      "exit": 0,
+      "request_sha256": "0e604f9222b6453821e747fc137d0e718083182156fcb66637c2cea4f4dccba3",
+      "harness_sha256": "838ca694d33ebab1129640f3253ff965c412f3718ac46cc8a03a09cad6511886",
+      "skill_manifest_sha256": "98800a6f6f994e1ebb86ef41b46f57fa4c884b3ea3f2e1fa539dd1e604278c75",
+      "files": {
+        "meadow_glider.bbmodel": "8d37a369c2e1a06a2ff9a9c1c2574b394d7cf5eab90a81f4dea31cbde6f2fd9e",
+        "meadow_glider.png": "babe16b59df90ed304caf375be44079d19a1a534d666889d817d916bb91738cf",
+        "meadow_glider_preview.png": "172cfd62402b2e375f353c3fe992821b34f9f5dac48e21ca6d584adf4b61a4d3"
+      },
+      "received_files": {
+        "meadow_glider.bbmodel": "b6ea50c84490f3460c7410801beb34ad60a10f48509cc0760dc8c694671931ca",
+        "meadow_glider.png": "babe16b59df90ed304caf375be44079d19a1a534d666889d817d916bb91738cf",
+        "meadow_glider_preview.png": "bc72129f7b9debc0b693d1bdea2cd2f6ccbac9cccbf48d5026e9652d24e6124e"
+      }
+    },
+    {
+      "case": "fixed-comparisons/codex",
+      "client": "codex",
+      "cli_version": "0.174.0-alpha.17",
+      "models": [
+        "gpt-6.2-sol"
+      ],
+      "skill_revision": "a50facef6b05006cac7d51ea430164fed34fa0f9",
+      "exit": 0,
+      "request_sha256": "40c35c8d59364a7e85a82a920ed1f10005e50321750f603a1dd8e8b9880d42f8",
+      "harness_sha256": "69e62151ebc83a2040bd72ad31e474ddcf59f94797186067bf19d3054863b3e3",
+      "skill_manifest_sha256": "91a29e3e4aa4336a537df5378b296d13151086abfe32d1e8bfd39b8d0d279ab5",
+      "files": {
+        "meadow-glider-preview.png": "5f715995d4032e9b8a052501f1b604881f97bae652bc1486478e60051678e4c9",
+        "meadow-glider.bbmodel": "2fef9a1f3b04152bb0714181917f9dde54d4263cc54c6dfc8f3616ecd4830d5b",
+        "meadow-glider.png": "af375ce9cb18b37d9e401584ac228076264994f0c7ddb3ce6bfe5a5527fdcd69"
+      },
+      "reference_sha256": "7cdc8056a6ba26bc3054b61e1dd6da28c593edfe916d145c2b25420b9bb1319d"
+    },
+    {
+      "case": "fixed-comparisons/copilot",
+      "client": "copilot",
+      "cli_version": "1.0.121",
+      "models": [
+        "gpt-6-luna"
+      ],
+      "skill_revision": "a50facef6b05006cac7d51ea430164fed34fa0f9",
+      "exit": 0,
+      "request_sha256": "40c35c8d59364a7e85a82a920ed1f10005e50321750f603a1dd8e8b9880d42f8",
+      "harness_sha256": "69e62151ebc83a2040bd72ad31e474ddcf59f94797186067bf19d3054863b3e3",
+      "skill_manifest_sha256": "91a29e3e4aa4336a537df5378b296d13151086abfe32d1e8bfd39b8d0d279ab5",
+      "files": {
+        "dunewing-preview.png": "6a9820e818ad8a7f951ac91ba111dbdcc8f3924d1496c261a348184b5e8ab560",
+        "dunewing.bbmodel": "ef738b92092abaaedf3af236984725ba4d6d2293210e925eafffadd1e6738ee8",
+        "dunewing.png": "6c33473d5966f02b61b985305d1c12b9eb7e3edf9230e098f4079d5a0cd58b14"
+      },
+      "reference_sha256": "7cdc8056a6ba26bc3054b61e1dd6da28c593edfe916d145c2b25420b9bb1319d"
+    }
+  ]
+}

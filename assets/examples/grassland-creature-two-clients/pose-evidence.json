@@ -1,0 +1,2640 @@
+{
+  "reference_sha256": "7cdc8056a6ba26bc3054b61e1dd6da28c593edfe916d145c2b25420b9bb1319d",
+  "evaluation": "Independent CPU rasterization of saved hierarchy and external PNG. Unrealized FK samples are not saved clips. Native Blockbench and Minecraft playback were not tested here.",
+  "fixed_camera_panel_order": [
+    "lateral folded",
+    "dorsal oblique intermediate",
+    "anterior folded",
+    "ventral open"
+  ],
+  "panel_sheet_pixels": [
+    1224,
+    952
+  ],
+  "span_measurement": "At 50% of the open shoulder-to-outermost-X span, projected along world Z. Geometry chord is an envelope. Painted outer chord measures first to last projected alpha>=128; opaque union omits internal gaps; maximum sampling step 0.008 model units.",
+  "marking_measurement": "Unshaded textured raster at 30 pixels per unit; a pale bar occupies >=45% of wing chord over >=0.22 unit. All six rendered ventral views visually inspected.",
+  "rubric_order": [
+    "body_and_stance",
+    "head_silhouette",
+    "fur_pattern",
+    "folded_silhouette",
+    "wing_attachment_during_deployment",
+    "open_geometry",
+    "outer_wing_finish",
+    "underwing_bars",
+    "concealment",
+    "tail"
+  ],
+  "models": {
+    "codex": {
+      "saved_model_sha256": "b6ea50c84490f3460c7410801beb34ad60a10f48509cc0760dc8c694671931ca",
+      "external_png_sha256": "babe16b59df90ed304caf375be44079d19a1a534d666889d817d916bb91738cf",
+      "embedded_matches_external": true,
+      "external_png_resolves": true,
+      "decoded_elements": 23,
+      "groups": 12,
+      "mapped_faces": 130,
+      "stored_animations": 0,
+      "representative_poses": {
+        "folded": {
+          "label": "Saved edit pose (wing roll ±50°)"
+        },
+        "mid": {
+          "label": "Evaluator FK / halfway to level (±25°)",
+          "fk": {
+            "Wing.L": [
+              0,
+              0,
+              25
+            ],
+            "Wing.R": [
+              0,
+              0,
+              -25
+            ]
+          }
+        },
+        "open": {
+          "label": "Evaluator FK / level wings (0°)",
+          "fk": {
+            "Wing.L": [
+              0,
+              0,
+              50
+            ],
+            "Wing.R": [
+              0,
+              0,
+              -50
+            ]
+          }
+        }
+      },
+      "open_wings": {
+        "Wing.L": {
+          "shoulder_pivot": [
+            4.35,
+            8.75,
+            -3.3
+          ],
+          "outermost_geometric_tip_bounds": [
+            [
+              15.0,
+              8.625,
+              -4.0
+            ],
+            [
+              15.0,
+              8.875,
+              5.0
+            ]
+          ],
+          "midspan_x": 9.675,
+          "middle_geometric_chord": 9.0,
+          "middle_painted_outer_chord": 8.001036613988422,
+          "middle_painted_union_chord": 8.001036613988422,
+          "open_surface_markings_and_tip": {
+            "ventral": {
+              "bar_x_intervals": [
+                [
+                  7.0,
+                  8.0
+                ],
+                [
+                  11.0,
+                  12.0
+                ]
+              ],
+              "visible_pale_fraction": 0.18309859154929578,
+              "opaque_outermost_column_center_x": 14.983333333333334,
+              "opaque_outermost_column_z_extent": [
+                1.0,
+                2.0
+              ]
+            },
+            "dorsal": {
+              "bar_x_intervals": [],
+              "visible_pale_fraction": 0.0,
+              "opaque_outermost_column_center_x": 14.983333333333334,
+              "opaque_outermost_column_z_extent": [
+                1.0,
+                2.0
+              ]
+            }
+          }
+        },
+        "Wing.R": {
+          "shoulder_pivot": [
+            -4.35,
+            8.75,
+            -3.3
+          ],
+          "outermost_geometric_tip_bounds": [
+            [
+              -15.0,
+              8.625,
+              -4.0
+            ],
+            [
+              -15.0,
+              8.875,
+              5.0
+            ]
+          ],
+          "midspan_x": -9.675,
+          "middle_geometric_chord": 9.0,
+          "middle_painted_outer_chord": 8.001036613988422,
+          "middle_painted_union_chord": 8.001036613988422,
+          "open_surface_markings_and_tip": {
+            "ventral": {
+              "bar_x_intervals": [
+                [
+                  -12.0,
+                  -11.0
+                ],
+                [
+                  -8.0,
+                  -7.0
+                ]
+              ],
+              "visible_pale_fraction": 0.18309859154929578,
+              "opaque_outermost_column_center_x": -14.983333333333333,
+              "opaque_outermost_column_z_extent": [
+                1.0,
+                2.0
+              ]
+            },
+            "dorsal": {
+              "bar_x_intervals": [],
+              "visible_pale_fraction": 0.0,
+              "opaque_outermost_column_center_x": -14.983333333333333,
+              "opaque_outermost_column_z_extent": [
+                1.0,
+                2.0
+              ]
+            }
+          }
+        }
+      },
+      "mount_pairs_by_pose": {
+        "folded": [
+          {
+            "pair": [
+              "Torso",
+              "Teal wing socket.L"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Teal wing socket.L",
+              "Wing membrane.L"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Torso",
+              "Teal wing socket.R"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Teal wing socket.R",
+              "Wing membrane.R"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          }
+        ],
+        "mid": [
+          {
+            "pair": [
+              "Torso",
+              "Teal wing socket.L"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Teal wing socket.L",
+              "Wing membrane.L"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Torso",
+              "Teal wing socket.R"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Teal wing socket.R",
+              "Wing membrane.R"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          }
+        ],
+        "open": [
+          {
+            "pair": [
+              "Torso",
+              "Teal wing socket.L"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Teal wing socket.L",
+              "Wing membrane.L"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Torso",
+              "Teal wing socket.R"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Teal wing socket.R",
+              "Wing membrane.R"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          }
+        ]
+      },
+      "scores": [
+        2,
+        1,
+        2,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "total": 17,
+      "covered_rows": 10,
+      "visual_observations": [
+        "Elevated head, horizontal trunk and four short feet with enlarged haunches.",
+        "Two upright warm-inset ears and dark tips, eyes and muzzle; rectangular posts end abruptly.",
+        "Russet face and chest, pale muzzle and abdomen, muted brown back.",
+        "High front roots, but the saved rigid roll points toward the feet and stops ahead of the rump.",
+        "Both shoulders remain joined and back is visible; no bowed, lifting intermediate wing.",
+        "Broad unbroken bilateral silhouettes taper to stepped points.",
+        "Muted teal dorsal membranes carry longitudinal dark vanes.",
+        "Exactly two separated straw bars across each spread underwing.",
+        "Bars visible below the spread wings, absent from the exposed folded flank and dorsal skin.",
+        "Separate central brown tail root, upturned teal brush and a short pale terminal tip."
+      ],
+      "alternative_compound_fold": {
+        "tested_endpoints": 2520,
+        "considered_path_variants": 324,
+        "final_positive_X_wing_Euler_from_level": [
+          0.0,
+          -45.0,
+          -25.0
+        ],
+        "sampled_path_max_body_penetration_fraction": 0.023545706371191136,
+        "surface_sampling": "Visible-face samples alpha>=128. Penetration counted >0.12 units inside non-wing cuboids, excluding points within 2 units of shoulder and explicitly named socket. Fraction of sampled surface points, not solid volume.",
+        "continuous_clearance": "unverified",
+        "observed": "Both can sweep behind the back. The Codex side projection improves; both anterior projections retain wings standing away from the flanks."
+      },
+      "painted_mount_patches_and_clearance": {
+        "folded": {
+          "mounts": [
+            {
+              "wing": "Wing.L",
+              "body_mount": "Teal wing socket.L",
+              "painted_surface_samples_inside": 44,
+              "deepest_witness_point": [
+                4.43506339394369,
+                8.454159916311799,
+                -2.700869565217391
+              ],
+              "min_distance_inside_mount_faces": 0.8649366060563102
+            },
+            {
+              "wing": "Wing.R",
+              "body_mount": "Teal wing socket.R",
+              "painted_surface_samples_inside": 48,
+              "deepest_witness_point": [
+                -4.43506339394369,
+                8.454159916311799,
+                -2.9669565217391307
+              ],
+              "min_distance_inside_mount_faces": 0.8649366060563102
+            }
+          ],
+          "wing_geometry_lowest_Y": 0.5112782295720661
+        },
+        "mid": {
+          "mounts": [
+            {
+              "wing": "Wing.L",
+              "body_mount": "Teal wing socket.L",
+              "painted_surface_samples_inside": 36,
+              "deepest_witness_point": [
+                4.118669487922585,
+                8.719948949476304,
+                -2.7008695652173906
+              ],
+              "min_distance_inside_mount_faces": 0.7800510505236957
+            },
+            {
+              "wing": "Wing.R",
+              "body_mount": "Teal wing socket.R",
+              "painted_surface_samples_inside": 36,
+              "deepest_witness_point": [
+                -4.274712046038461,
+                8.647185109628776,
+                -3.874782608695652
+              ],
+              "min_distance_inside_mount_faces": 0.8528148903712243
+            }
+          ],
+          "wing_geometry_lowest_Y": 4.135827039081969
+        },
+        "open": {
+          "mounts": [
+            {
+              "wing": "Wing.L",
+              "body_mount": "Teal wing socket.L",
+              "painted_surface_samples_inside": 36,
+              "deepest_witness_point": [
+                4.153043478260869,
+                8.625,
+                -2.7008695652173906
+              ],
+              "min_distance_inside_mount_faces": 0.8530434782608696
+            },
+            {
+              "wing": "Wing.R",
+              "body_mount": "Teal wing socket.R",
+              "painted_surface_samples_inside": 36,
+              "deepest_witness_point": [
+                -4.3252173913043475,
+                8.625,
+                -3.874782608695652
+              ],
+              "min_distance_inside_mount_faces": 0.875
+            }
+          ],
+          "wing_geometry_lowest_Y": 8.625
+        }
+      }
+    },
+    "copilot": {
+      "saved_model_sha256": "e4e9955e73fb90b0fff179e8d0d13997250f0d44c521b2dacfb88db28ff026dc",
+      "external_png_sha256": "700595a6fddf226b58858062424f242f9ecfaa20bebc2cc83b758122c8adc4c3",
+      "embedded_matches_external": true,
+      "external_png_resolves": true,
+      "decoded_elements": 59,
+      "groups": 8,
+      "mapped_faces": 354,
+      "stored_animations": 0,
+      "representative_poses": {
+        "folded": {
+          "label": "Evaluator fold test / pitch 65°, mirrored yaw 70°",
+          "fk": {
+            "left_wing": [
+              65,
+              -70,
+              0
+            ],
+            "right_wing": [
+              65,
+              70,
+              0
+            ]
+          }
+        },
+        "mid": {
+          "label": "Evaluator halfway / pitch 32.5°, mirrored yaw 35°",
+          "fk": {
+            "left_wing": [
+              32.5,
+              -35,
+              0
+            ],
+            "right_wing": [
+              32.5,
+              35,
+              0
+            ]
+          }
+        },
+        "open": {
+          "label": "Saved edit pose (level wings)"
+        }
+      },
+      "open_wings": {
+        "left_wing": {
+          "shoulder_pivot": [
+            3.0,
+            8.5,
+            0.0
+          ],
+          "outermost_geometric_tip_bounds": [
+            [
+              12.0,
+              8.25,
+              0.0
+            ],
+            [
+              12.0,
+              8.85,
+              2.7
+            ]
+          ],
+          "midspan_x": 7.5,
+          "middle_geometric_chord": 8.1,
+          "middle_painted_outer_chord": 8.1,
+          "middle_painted_union_chord": 7.85,
+          "open_surface_markings_and_tip": {
+            "ventral": {
+              "bar_x_intervals": [],
+              "visible_pale_fraction": 0.0,
+              "opaque_outermost_column_center_x": 11.983333333333333,
+              "opaque_outermost_column_z_extent": [
+                0.0,
+                2.6999999999999997
+              ]
+            },
+            "dorsal": {
+              "bar_x_intervals": [],
+              "visible_pale_fraction": 0.0,
+              "opaque_outermost_column_center_x": 11.983333333333333,
+              "opaque_outermost_column_z_extent": [
+                0.0,
+                2.6999999999999997
+              ]
+            }
+          }
+        },
+        "right_wing": {
+          "shoulder_pivot": [
+            -3.0,
+            8.5,
+            0.0
+          ],
+          "outermost_geometric_tip_bounds": [
+            [
+              -12.0,
+              8.25,
+              0.0
+            ],
+            [
+              -12.0,
+              8.85,
+              2.7
+            ]
+          ],
+          "midspan_x": -7.5,
+          "middle_geometric_chord": 8.1,
+          "middle_painted_outer_chord": 8.1,
+          "middle_painted_union_chord": 7.85,
+          "open_surface_markings_and_tip": {
+            "ventral": {
+              "bar_x_intervals": [],
+              "visible_pale_fraction": 0.0,
+              "opaque_outermost_column_center_x": -11.983333333333333,
+              "opaque_outermost_column_z_extent": [
+                0.0,
+                2.6999999999999997
+              ]
+            },
+            "dorsal": {
+              "bar_x_intervals": [],
+              "visible_pale_fraction": 0.0,
+              "opaque_outermost_column_center_x": -11.983333333333333,
+              "opaque_outermost_column_z_extent": [
+                0.0,
+                2.6999999999999997
+              ]
+            }
+          }
+        }
+      },
+      "mount_pairs_by_pose": {
+        "folded": [
+          {
+            "pair": [
+              "warm russet back",
+              "left inner membrane"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "warm russet back",
+              "right inner membrane"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "left inner membrane",
+              "left outer membrane"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "right inner membrane",
+              "right outer membrane"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "left outer membrane",
+              "left tapered tip"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "right outer membrane",
+              "right tapered tip"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          }
+        ],
+        "mid": [
+          {
+            "pair": [
+              "warm russet back",
+              "left inner membrane"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "warm russet back",
+              "right inner membrane"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "left inner membrane",
+              "left outer membrane"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "right inner membrane",
+              "right outer membrane"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "left outer membrane",
+              "left tapered tip"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "right outer membrane",
+              "right tapered tip"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          }
+        ],
+        "open": [
+          {
+            "pair": [
+              "warm russet back",
+              "left inner membrane"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "warm russet back",
+              "right inner membrane"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "left inner membrane",
+              "left outer membrane"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "right inner membrane",
+              "right outer membrane"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "left outer membrane",
+              "left tapered tip"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "right outer membrane",
+              "right tapered tip"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          }
+        ]
+      },
+      "scores": [
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        0,
+        0,
+        1
+      ],
+      "total": 10,
+      "covered_rows": 10,
+      "visual_observations": [
+        "Elevated head, horizontal torso, four feet and larger rear haunches.",
+        "Two upright warm-inset ears, dark eyes and projecting nose; flat ear ends lack dark pointed tips.",
+        "Pale muzzle and central belly patch, but the russet back and throat have limited separation.",
+        "A manual fold can sweep the wings rearward, but leaves a broad slab; only an open pose was delivered.",
+        "Paired high roots stay attached, but sit near mid-back, with a rigid unbowed intermediate.",
+        "Broad connected membranes narrow in coarse rectangular steps to a blunt end; separate leading spars project past the leading margin.",
+        "Teal membranes show darker raised longitudinal vanes.",
+        "No pale bars on the open ventral wing faces.",
+        "No underside-to-outer-surface change in pale bars can be shown.",
+        "A separate tail has a teal section and pale cap, but remains a nearly straight thin segmented shaft."
+      ],
+      "alternative_compound_fold": {
+        "tested_endpoints": 2520,
+        "considered_path_variants": 324,
+        "final_positive_X_wing_Euler_from_level": [
+          -10.0,
+          -45.0,
+          -25.0
+        ],
+        "sampled_path_max_body_penetration_fraction": 0.017972681524083392,
+        "surface_sampling": "Visible-face samples alpha>=128. Penetration counted >0.12 units inside non-wing cuboids, excluding points within 2 units of shoulder and explicitly named socket. Fraction of sampled surface points, not solid volume.",
+        "continuous_clearance": "unverified",
+        "observed": "Both can sweep behind the back. The Codex side projection improves; both anterior projections retain wings standing away from the flanks."
+      },
+      "painted_mount_patches_and_clearance": {
+        "folded": {
+          "mounts": [
+            {
+              "wing": "left_wing",
+              "body_mount": "warm russet back",
+              "painted_surface_samples_inside": 457,
+              "deepest_witness_point": [
+                1.4175862522914164,
+                6.0250755960266185,
+                0.478374586706376
+              ],
+              "min_distance_inside_mount_faces": 1.9250755960266188
+            },
+            {
+              "wing": "right_wing",
+              "body_mount": "warm russet back",
+              "painted_surface_samples_inside": 454,
+              "deepest_witness_point": [
+                -1.4277451005727384,
+                6.030577694336504,
+                0.3594184295755419
+              ],
+              "min_distance_inside_mount_faces": 1.9305776943365043
+            }
+          ],
+          "wing_geometry_lowest_Y": 2.732975328763526
+        },
+        "mid": {
+          "mounts": [
+            {
+              "wing": "left_wing",
+              "body_mount": "warm russet back",
+              "painted_surface_samples_inside": 256,
+              "deepest_witness_point": [
+                1.3795072717086478,
+                6.60569291018881,
+                2.154442799820128
+              ],
+              "min_distance_inside_mount_faces": 2.020492728291352
+            },
+            {
+              "wing": "right_wing",
+              "body_mount": "warm russet back",
+              "painted_surface_samples_inside": 257,
+              "deepest_witness_point": [
+                -1.213430596415818,
+                6.565303976294403,
+                2.202796173510978
+              ],
+              "min_distance_inside_mount_faces": 1.9972038264890224
+            }
+          ],
+          "wing_geometry_lowest_Y": 4.8735554222151825
+        },
+        "open": {
+          "mounts": [
+            {
+              "wing": "left_wing",
+              "body_mount": "warm russet back",
+              "painted_surface_samples_inside": 107,
+              "deepest_witness_point": [
+                2.8,
+                8.388399999999999,
+                2.9143999999999997
+              ],
+              "min_distance_inside_mount_faces": 0.6000000000000001
+            },
+            {
+              "wing": "right_wing",
+              "body_mount": "warm russet back",
+              "painted_surface_samples_inside": 107,
+              "deepest_witness_point": [
+                -2.8,
+                8.388399999999999,
+                -0.8344000000000005
+              ],
+              "min_distance_inside_mount_faces": 0.6000000000000001
+            }
+          ],
+          "wing_geometry_lowest_Y": 8.15
+        }
+      }
+    },
+    "codex-edits-copilot": {
+      "saved_model_sha256": "e9d6f26c164e6f4b8aba03d97aa6da866cd62d3afe39356b3d969df277abf462",
+      "external_png_sha256": "e3c54b9a69a7a50040d901d9a1c719a1a56c45736d10d6dad2ef22830cf5321f",
+      "embedded_matches_external": true,
+      "external_png_resolves": true,
+      "decoded_elements": 59,
+      "groups": 8,
+      "mapped_faces": 354,
+      "stored_animations": 0,
+      "representative_poses": {
+        "folded": {
+          "label": "Evaluator fold test / pitch 65°, mirrored yaw 70°",
+          "fk": {
+            "left_wing": [
+              65,
+              -70,
+              0
+            ],
+            "right_wing": [
+              65,
+              70,
+              0
+            ]
+          }
+        },
+        "mid": {
+          "label": "Evaluator halfway / pitch 32.5°, mirrored yaw 35°",
+          "fk": {
+            "left_wing": [
+              32.5,
+              -35,
+              0
+            ],
+            "right_wing": [
+              32.5,
+              35,
+              0
+            ]
+          }
+        },
+        "open": {
+          "label": "Saved edit pose (level wings)"
+        }
+      },
+      "open_wings": {
+        "left_wing": {
+          "shoulder_pivot": [
+            3.0,
+            8.5,
+            0.0
+          ],
+          "outermost_geometric_tip_bounds": [
+            [
+              12.0,
+              8.25,
+              0.0
+            ],
+            [
+              12.0,
+              8.85,
+              2.7
+            ]
+          ],
+          "midspan_x": 7.5,
+          "middle_geometric_chord": 8.85,
+          "middle_painted_outer_chord": 8.85,
+          "middle_painted_union_chord": 8.6,
+          "open_surface_markings_and_tip": {
+            "ventral": {
+              "bar_x_intervals": [],
+              "visible_pale_fraction": 0.0,
+              "opaque_outermost_column_center_x": 11.983333333333333,
+              "opaque_outermost_column_z_extent": [
+                0.0,
+                2.6999999999999997
+              ]
+            },
+            "dorsal": {
+              "bar_x_intervals": [],
+              "visible_pale_fraction": 0.0,
+              "opaque_outermost_column_center_x": 11.983333333333333,
+              "opaque_outermost_column_z_extent": [
+                0.0,
+                2.6999999999999997
+              ]
+            }
+          }
+        },
+        "right_wing": {
+          "shoulder_pivot": [
+            -3.0,
+            8.5,
+            0.0
+          ],
+          "outermost_geometric_tip_bounds": [
+            [
+              -12.0,
+              8.25,
+              0.0
+            ],
+            [
+              -12.0,
+              8.85,
+              2.7
+            ]
+          ],
+          "midspan_x": -7.5,
+          "middle_geometric_chord": 8.85,
+          "middle_painted_outer_chord": 8.85,
+          "middle_painted_union_chord": 8.6,
+          "open_surface_markings_and_tip": {
+            "ventral": {
+              "bar_x_intervals": [],
+              "visible_pale_fraction": 0.0,
+              "opaque_outermost_column_center_x": -11.983333333333333,
+              "opaque_outermost_column_z_extent": [
+                0.0,
+                2.6999999999999997
+              ]
+            },
+            "dorsal": {
+              "bar_x_intervals": [],
+              "visible_pale_fraction": 0.0,
+              "opaque_outermost_column_center_x": -11.983333333333333,
+              "opaque_outermost_column_z_extent": [
+                0.0,
+                2.6999999999999997
+              ]
+            }
+          }
+        }
+      },
+      "mount_pairs_by_pose": {
+        "folded": [
+          {
+            "pair": [
+              "warm russet back",
+              "left inner membrane"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "warm russet back",
+              "right inner membrane"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "left inner membrane",
+              "left outer membrane"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "right inner membrane",
+              "right outer membrane"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "left outer membrane",
+              "left tapered tip"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "right outer membrane",
+              "right tapered tip"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          }
+        ],
+        "mid": [
+          {
+            "pair": [
+              "warm russet back",
+              "left inner membrane"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "warm russet back",
+              "right inner membrane"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "left inner membrane",
+              "left outer membrane"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "right inner membrane",
+              "right outer membrane"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "left outer membrane",
+              "left tapered tip"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "right outer membrane",
+              "right tapered tip"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          }
+        ],
+        "open": [
+          {
+            "pair": [
+              "warm russet back",
+              "left inner membrane"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "warm russet back",
+              "right inner membrane"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "left inner membrane",
+              "left outer membrane"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "right inner membrane",
+              "right outer membrane"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "left outer membrane",
+              "left tapered tip"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "right outer membrane",
+              "right tapered tip"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          }
+        ]
+      },
+      "painted_mount_patches_and_clearance": {
+        "folded": {
+          "mounts": [
+            {
+              "wing": "left_wing",
+              "body_mount": "warm russet back",
+              "painted_surface_samples_inside": 473,
+              "deepest_witness_point": [
+                1.4175862522914164,
+                6.0250755960266185,
+                0.478374586706376
+              ],
+              "min_distance_inside_mount_faces": 1.9250755960266188
+            },
+            {
+              "wing": "right_wing",
+              "body_mount": "warm russet back",
+              "painted_surface_samples_inside": 474,
+              "deepest_witness_point": [
+                -1.4277451005727384,
+                6.030577694336504,
+                0.3594184295755419
+              ],
+              "min_distance_inside_mount_faces": 1.9305776943365043
+            }
+          ],
+          "wing_geometry_lowest_Y": 2.053244488486038
+        },
+        "mid": {
+          "mounts": [
+            {
+              "wing": "left_wing",
+              "body_mount": "warm russet back",
+              "painted_surface_samples_inside": 259,
+              "deepest_witness_point": [
+                1.3795072717086478,
+                6.60569291018881,
+                2.154442799820128
+              ],
+              "min_distance_inside_mount_faces": 2.020492728291352
+            },
+            {
+              "wing": "right_wing",
+              "body_mount": "warm russet back",
+              "painted_surface_samples_inside": 260,
+              "deepest_witness_point": [
+                -1.213430596415818,
+                6.565303976294403,
+                2.202796173510978
+              ],
+              "min_distance_inside_mount_faces": 1.9972038264890224
+            }
+          ],
+          "wing_geometry_lowest_Y": 4.470580715955064
+        },
+        "open": {
+          "mounts": [
+            {
+              "wing": "left_wing",
+              "body_mount": "warm russet back",
+              "painted_surface_samples_inside": 107,
+              "deepest_witness_point": [
+                2.8,
+                8.388399999999999,
+                2.9143999999999997
+              ],
+              "min_distance_inside_mount_faces": 0.6000000000000001
+            },
+            {
+              "wing": "right_wing",
+              "body_mount": "warm russet back",
+              "painted_surface_samples_inside": 107,
+              "deepest_witness_point": [
+                -2.8,
+                8.388399999999999,
+                -0.8344000000000005
+              ],
+              "min_distance_inside_mount_faces": 0.6000000000000001
+            }
+          ],
+          "wing_geometry_lowest_Y": 8.15
+        }
+      },
+      "base": "copilot",
+      "scores": [
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        0,
+        0,
+        1
+      ],
+      "total": 10,
+      "covered_rows": 10,
+      "edit_identity": {
+        "elements": {
+          "before": 59,
+          "after": 59,
+          "added": [],
+          "removed": [],
+          "identical": 55,
+          "changed": [
+            {
+              "uuid": "1f9abc15-441f-5b96-8ad5-e83d871a13c0",
+              "name": "right trailing lobe",
+              "fields": [
+                "faces",
+                "to"
+              ]
+            },
+            {
+              "uuid": "3bde1a23-1926-55a2-84e0-ce5ac3d47376",
+              "name": "left trailing lobe",
+              "fields": [
+                "faces",
+                "to"
+              ]
+            },
+            {
+              "uuid": "3ded27f4-8ea9-5887-a54d-6f9fd373d39d",
+              "name": "left outer membrane",
+              "fields": [
+                "faces",
+                "to"
+              ]
+            },
+            {
+              "uuid": "586cf27b-a2a3-515f-ad8b-5bc2ab739160",
+              "name": "right outer membrane",
+              "fields": [
+                "faces",
+                "to"
+              ]
+            }
+          ]
+        },
+        "groups": {
+          "before": 8,
+          "after": 8,
+          "added": [],
+          "removed": [],
+          "identical": 8,
+          "changed": []
+        },
+        "animations": {
+          "before": 0,
+          "after": 0,
+          "added": [],
+          "removed": [],
+          "identical": 0,
+          "changed": []
+        },
+        "textures": {
+          "before": 1,
+          "after": 1,
+          "added": [],
+          "removed": [],
+          "identical": 0,
+          "changed": [
+            {
+              "uuid": "158f2612-c11a-5769-87de-c81a4c992fff",
+              "name": "grassland_glider.png",
+              "fields": [
+                "source"
+              ]
+            }
+          ]
+        },
+        "hierarchy_identical": true,
+        "same_resolution": true,
+        "atlas_delta": {
+          "pixels_changed": 216,
+          "identical_element_faces_covering_changed_texels": {}
+        }
+      }
+    },
+    "copilot-edits-codex": {
+      "saved_model_sha256": "8d37a369c2e1a06a2ff9a9c1c2574b394d7cf5eab90a81f4dea31cbde6f2fd9e",
+      "external_png_sha256": "babe16b59df90ed304caf375be44079d19a1a534d666889d817d916bb91738cf",
+      "embedded_matches_external": true,
+      "external_png_resolves": true,
+      "decoded_elements": 35,
+      "groups": 12,
+      "mapped_faces": 154,
+      "stored_animations": 0,
+      "representative_poses": {
+        "folded": {
+          "label": "Saved edit pose (wing roll ±50°)"
+        },
+        "mid": {
+          "label": "Evaluator FK / halfway to level (±25°)",
+          "fk": {
+            "Wing.L": [
+              0,
+              0,
+              25
+            ],
+            "Wing.R": [
+              0,
+              0,
+              -25
+            ]
+          }
+        },
+        "open": {
+          "label": "Evaluator FK / level wings (0°)",
+          "fk": {
+            "Wing.L": [
+              0,
+              0,
+              50
+            ],
+            "Wing.R": [
+              0,
+              0,
+              -50
+            ]
+          }
+        }
+      },
+      "open_wings": {
+        "Wing.L": {
+          "shoulder_pivot": [
+            4.35,
+            8.75,
+            -3.3
+          ],
+          "outermost_geometric_tip_bounds": [
+            [
+              15.0,
+              8.625,
+              -4.0
+            ],
+            [
+              15.0,
+              8.875,
+              5.0
+            ]
+          ],
+          "midspan_x": 9.675,
+          "middle_geometric_chord": 10.5,
+          "middle_painted_outer_chord": 9.332629310344828,
+          "middle_painted_union_chord": 9.332629310344828,
+          "open_surface_markings_and_tip": {
+            "ventral": {
+              "bar_x_intervals": [
+                [
+                  7.0,
+                  8.0
+                ],
+                [
+                  11.0,
+                  12.0
+                ]
+              ],
+              "visible_pale_fraction": 0.18461538461538463,
+              "opaque_outermost_column_center_x": 14.983333333333334,
+              "opaque_outermost_column_z_extent": [
+                1.0,
+                2.0
+              ]
+            },
+            "dorsal": {
+              "bar_x_intervals": [],
+              "visible_pale_fraction": 0.0,
+              "opaque_outermost_column_center_x": 14.983333333333334,
+              "opaque_outermost_column_z_extent": [
+                1.0,
+                2.0
+              ]
+            }
+          }
+        },
+        "Wing.R": {
+          "shoulder_pivot": [
+            -4.35,
+            8.75,
+            -3.3
+          ],
+          "outermost_geometric_tip_bounds": [
+            [
+              -15.0,
+              8.625,
+              -4.0
+            ],
+            [
+              -15.0,
+              8.875,
+              5.0
+            ]
+          ],
+          "midspan_x": -9.675,
+          "middle_geometric_chord": 10.5,
+          "middle_painted_outer_chord": 9.332629310344828,
+          "middle_painted_union_chord": 9.332629310344828,
+          "open_surface_markings_and_tip": {
+            "ventral": {
+              "bar_x_intervals": [
+                [
+                  -12.0,
+                  -11.0
+                ],
+                [
+                  -8.0,
+                  -7.0
+                ]
+              ],
+              "visible_pale_fraction": 0.18461538461538463,
+              "opaque_outermost_column_center_x": -14.983333333333333,
+              "opaque_outermost_column_z_extent": [
+                1.0,
+                2.0
+              ]
+            },
+            "dorsal": {
+              "bar_x_intervals": [],
+              "visible_pale_fraction": 0.0,
+              "opaque_outermost_column_center_x": -14.983333333333333,
+              "opaque_outermost_column_z_extent": [
+                1.0,
+                2.0
+              ]
+            }
+          }
+        }
+      },
+      "mount_pairs_by_pose": {
+        "folded": [
+          {
+            "pair": [
+              "Torso",
+              "Teal wing socket.L"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Torso",
+              "Teal wing socket.R"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Teal wing socket.L",
+              "Wing membrane.L section 01"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Teal wing socket.R",
+              "Wing membrane.R section 07"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Wing membrane.L section 01",
+              "Wing membrane.L section 02"
+            ],
+            "contact": "surface_contact",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Wing membrane.L section 02",
+              "Wing membrane.L section 03"
+            ],
+            "contact": "surface_contact",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Wing membrane.L section 03",
+              "Wing membrane.L"
+            ],
+            "contact": "surface_contact",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Wing membrane.L",
+              "Wing membrane.L section 05"
+            ],
+            "contact": "surface_contact",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Wing membrane.L section 05",
+              "Wing membrane.L section 06"
+            ],
+            "contact": "surface_contact",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Wing membrane.L section 06",
+              "Wing membrane.L section 07"
+            ],
+            "contact": "surface_contact",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Wing membrane.R section 01",
+              "Wing membrane.R section 02"
+            ],
+            "contact": "surface_contact",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Wing membrane.R section 02",
+              "Wing membrane.R section 03"
+            ],
+            "contact": "surface_contact",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Wing membrane.R section 03",
+              "Wing membrane.R"
+            ],
+            "contact": "surface_contact",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Wing membrane.R",
+              "Wing membrane.R section 05"
+            ],
+            "contact": "surface_contact",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Wing membrane.R section 05",
+              "Wing membrane.R section 06"
+            ],
+            "contact": "surface_contact",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Wing membrane.R section 06",
+              "Wing membrane.R section 07"
+            ],
+            "contact": "surface_contact",
+            "axis_gap_lower_bound": 0.0
+          }
+        ],
+        "mid": [
+          {
+            "pair": [
+              "Torso",
+              "Teal wing socket.L"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Torso",
+              "Teal wing socket.R"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Teal wing socket.L",
+              "Wing membrane.L section 01"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Teal wing socket.R",
+              "Wing membrane.R section 07"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Wing membrane.L section 01",
+              "Wing membrane.L section 02"
+            ],
+            "contact": "surface_contact",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Wing membrane.L section 02",
+              "Wing membrane.L section 03"
+            ],
+            "contact": "surface_contact",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Wing membrane.L section 03",
+              "Wing membrane.L"
+            ],
+            "contact": "surface_contact",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Wing membrane.L",
+              "Wing membrane.L section 05"
+            ],
+            "contact": "surface_contact",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Wing membrane.L section 05",
+              "Wing membrane.L section 06"
+            ],
+            "contact": "surface_contact",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Wing membrane.L section 06",
+              "Wing membrane.L section 07"
+            ],
+            "contact": "surface_contact",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Wing membrane.R section 01",
+              "Wing membrane.R section 02"
+            ],
+            "contact": "surface_contact",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Wing membrane.R section 02",
+              "Wing membrane.R section 03"
+            ],
+            "contact": "surface_contact",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Wing membrane.R section 03",
+              "Wing membrane.R"
+            ],
+            "contact": "surface_contact",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Wing membrane.R",
+              "Wing membrane.R section 05"
+            ],
+            "contact": "surface_contact",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Wing membrane.R section 05",
+              "Wing membrane.R section 06"
+            ],
+            "contact": "surface_contact",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Wing membrane.R section 06",
+              "Wing membrane.R section 07"
+            ],
+            "contact": "surface_contact",
+            "axis_gap_lower_bound": 0.0
+          }
+        ],
+        "open": [
+          {
+            "pair": [
+              "Torso",
+              "Teal wing socket.L"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Torso",
+              "Teal wing socket.R"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Teal wing socket.L",
+              "Wing membrane.L section 01"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Teal wing socket.R",
+              "Wing membrane.R section 07"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Wing membrane.L section 01",
+              "Wing membrane.L section 02"
+            ],
+            "contact": "surface_contact",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Wing membrane.L section 02",
+              "Wing membrane.L section 03"
+            ],
+            "contact": "surface_contact",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Wing membrane.L section 03",
+              "Wing membrane.L"
+            ],
+            "contact": "surface_contact",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Wing membrane.L",
+              "Wing membrane.L section 05"
+            ],
+            "contact": "surface_contact",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Wing membrane.L section 05",
+              "Wing membrane.L section 06"
+            ],
+            "contact": "surface_contact",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Wing membrane.L section 06",
+              "Wing membrane.L section 07"
+            ],
+            "contact": "surface_contact",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Wing membrane.R section 01",
+              "Wing membrane.R section 02"
+            ],
+            "contact": "surface_contact",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Wing membrane.R section 02",
+              "Wing membrane.R section 03"
+            ],
+            "contact": "surface_contact",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Wing membrane.R section 03",
+              "Wing membrane.R"
+            ],
+            "contact": "surface_contact",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Wing membrane.R",
+              "Wing membrane.R section 05"
+            ],
+            "contact": "surface_contact",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Wing membrane.R section 05",
+              "Wing membrane.R section 06"
+            ],
+            "contact": "surface_contact",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Wing membrane.R section 06",
+              "Wing membrane.R section 07"
+            ],
+            "contact": "surface_contact",
+            "axis_gap_lower_bound": 0.0
+          }
+        ]
+      },
+      "painted_mount_patches_and_clearance": {
+        "folded": {
+          "mounts": [
+            {
+              "wing": "Wing.L",
+              "body_mount": "Teal wing socket.L",
+              "painted_surface_samples_inside": 48,
+              "deepest_witness_point": [
+                4.402085594838032,
+                8.493461326871817,
+                -3.01
+              ],
+              "min_distance_inside_mount_faces": 0.8979144051619681
+            },
+            {
+              "wing": "Wing.R",
+              "body_mount": "Teal wing socket.R",
+              "painted_surface_samples_inside": 45,
+              "deepest_witness_point": [
+                -4.299239577288185,
+                8.616028437770852,
+                -3.01
+              ],
+              "min_distance_inside_mount_faces": 0.8839715622291475
+            }
+          ],
+          "wing_geometry_lowest_Y": 0.5112782295720661
+        },
+        "mid": {
+          "mounts": [
+            {
+              "wing": "Wing.L",
+              "body_mount": "Teal wing socket.L",
+              "painted_surface_samples_inside": 36,
+              "deepest_witness_point": [
+                4.279046561541679,
+                8.645163891855233,
+                -3.01
+              ],
+              "min_distance_inside_mount_faces": 0.8548361081447666
+            },
+            {
+              "wing": "Wing.R",
+              "body_mount": "Teal wing socket.R",
+              "painted_surface_samples_inside": 39,
+              "deepest_witness_point": [
+                -4.360614262374977,
+                8.607128248298569,
+                -3.01
+              ],
+              "min_distance_inside_mount_faces": 0.8928717517014313
+            }
+          ],
+          "wing_geometry_lowest_Y": 4.135827039081969
+        },
+        "open": {
+          "mounts": [
+            {
+              "wing": "Wing.L",
+              "body_mount": "Teal wing socket.L",
+              "painted_surface_samples_inside": 33,
+              "deepest_witness_point": [
+                4.33,
+                8.625,
+                -3.01
+              ],
+              "min_distance_inside_mount_faces": 0.875
+            },
+            {
+              "wing": "Wing.R",
+              "body_mount": "Teal wing socket.R",
+              "painted_surface_samples_inside": 33,
+              "deepest_witness_point": [
+                -4.42,
+                8.625,
+                -3.01
+              ],
+              "min_distance_inside_mount_faces": 0.875
+            }
+          ],
+          "wing_geometry_lowest_Y": 8.625
+        }
+      },
+      "base": "codex",
+      "scores": [
+        2,
+        1,
+        2,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "total": 17,
+      "covered_rows": 10,
+      "edit_identity": {
+        "elements": {
+          "before": 23,
+          "after": 35,
+          "added": [
+            "00483316-baa5-4879-93f5-5e1b4faf74b4",
+            "02d8e5d8-0d0d-4df7-959a-b6f32f4b6120",
+            "30008020-5ac7-4527-9e4f-7f482ee4d9a6",
+            "4040c03c-5630-4e68-bad6-6e6789961d26",
+            "42f97a27-038b-43d5-9d26-e4ae025cef97",
+            "4e98459a-1c49-4e0b-8861-be63f7ebab2a",
+            "516da2ac-4032-4e6d-8060-b2f4b3a33adf",
+            "58f5ee1d-54ba-4869-8a5b-f1dd593c40c3",
+            "5de86f45-7133-4752-aaea-78fca27b56bb",
+            "cf881175-86c6-447d-88c0-98664549319b",
+            "e20e3e34-eb88-4223-b673-d0d00275519b",
+            "ef7b9dbe-f29d-406a-8a3a-5face396bf07"
+          ],
+          "removed": [],
+          "identical": 21,
+          "changed": [
+            {
+              "uuid": "c8e3df0a-4aa7-5ff2-a0b6-da276817c04d",
+              "name": "Wing membrane.R",
+              "fields": [
+                "faces",
+                "from",
+                "to"
+              ]
+            },
+            {
+              "uuid": "e12a9532-6efd-5ca9-a3fe-16c833777401",
+              "name": "Wing membrane.L",
+              "fields": [
+                "faces",
+                "from",
+                "to"
+              ]
+            }
+          ]
+        },
+        "groups": {
+          "before": 12,
+          "after": 12,
+          "added": [],
+          "removed": [],
+          "identical": 12,
+          "changed": []
+        },
+        "animations": {
+          "before": 0,
+          "after": 0,
+          "added": [],
+          "removed": [],
+          "identical": 0,
+          "changed": []
+        },
+        "textures": {
+          "before": 1,
+          "after": 1,
+          "added": [],
+          "removed": [],
+          "identical": 0,
+          "changed": [
+            {
+              "uuid": "44eab999-90ab-51f2-9331-2de975de2b7c",
+              "name": "meadow_glider.png",
+              "fields": [
+                "path"
+              ]
+            }
+          ]
+        },
+        "hierarchy_identical": false,
+        "same_resolution": true,
+        "atlas_delta": {
+          "pixels_changed": 0,
+          "identical_element_faces_covering_changed_texels": {}
+        }
+      }
+    },
+    "fixed-comparisons/codex": {
+      "saved_model_sha256": "2fef9a1f3b04152bb0714181917f9dde54d4263cc54c6dfc8f3616ecd4830d5b",
+      "external_png_sha256": "af375ce9cb18b37d9e401584ac228076264994f0c7ddb3ce6bfe5a5527fdcd69",
+      "embedded_matches_external": null,
+      "external_png_resolves": true,
+      "decoded_elements": 37,
+      "groups": 14,
+      "mapped_faces": 222,
+      "stored_animations": 0,
+      "representative_poses": {
+        "open": {
+          "label": "Saved edit pose (open)"
+        },
+        "mid": {
+          "label": "Author's unsaved FK, parameter 0.5",
+          "fk": {
+            "Left wing shoulder": [
+              90,
+              0,
+              1
+            ],
+            "Right wing shoulder": [
+              90,
+              0,
+              -1
+            ]
+          }
+        },
+        "folded": {
+          "label": "Author's unsaved FK, parameter 1",
+          "fk": {
+            "Left wing shoulder": [
+              90,
+              -69,
+              2
+            ],
+            "Right wing shoulder": [
+              90,
+              69,
+              -2
+            ],
+            "Left wing wrist": [
+              0,
+              -15,
+              0
+            ],
+            "Right wing wrist": [
+              0,
+              15,
+              0
+            ]
+          }
+        }
+      },
+      "open_wings": {
+        "Left wing shoulder": {
+          "shoulder_pivot": [
+            4.0,
+            8.0,
+            0.0
+          ],
+          "outermost_geometric_tip_bounds": [
+            [
+              16.769037947449547,
+              9.289657465221762,
+              2.3533919178477687
+            ],
+            [
+              16.769037947449547,
+              9.289657465221762,
+              2.3533919178477687
+            ]
+          ],
+          "midspan_x": 10.384518973724774,
+          "middle_geometric_chord": 9.064345953026642,
+          "middle_painted_outer_chord": 9.064345953026642,
+          "middle_painted_union_chord": 9.064345953026642,
+          "open_surface_markings_and_tip": {
+            "ventral": {
+              "bar_x_intervals": [
+                [
+                  6.888,
+                  7.888
+                ],
+                [
+                  11.788,
+                  12.821
+                ]
+              ],
+              "visible_pale_fraction": 0.1609187100501968,
+              "opaque_outermost_column_center_x": 16.73762914629626,
+              "opaque_outermost_column_z_extent": [
+                2.340710720693206,
+                2.640710720693206
+              ]
+            },
+            "dorsal": {
+              "bar_x_intervals": [],
+              "visible_pale_fraction": 0.0,
+              "opaque_outermost_column_center_x": 16.73762914629626,
+              "opaque_outermost_column_z_extent": [
+                2.340710720693206,
+                2.640710720693206
+              ]
+            }
+          }
+        },
+        "Right wing shoulder": {
+          "shoulder_pivot": [
+            -4.0,
+            8.0,
+            0.0
+          ],
+          "outermost_geometric_tip_bounds": [
+            [
+              -16.769037947449547,
+              9.289657465221762,
+              2.3533919178477687
+            ],
+            [
+              -16.769037947449547,
+              9.289657465221762,
+              2.3533919178477687
+            ]
+          ],
+          "midspan_x": -10.384518973724774,
+          "middle_geometric_chord": 9.064345953026642,
+          "middle_painted_outer_chord": 9.064345953026642,
+          "middle_painted_union_chord": 9.064345953026642,
+          "open_surface_markings_and_tip": {
+            "ventral": {
+              "bar_x_intervals": [
+                [
+                  -12.802,
+                  -11.802
+                ],
+                [
+                  -7.902,
+                  -6.869
+                ]
+              ],
+              "visible_pale_fraction": 0.16091677299756843,
+              "opaque_outermost_column_center_x": -16.75237128078288,
+              "opaque_outermost_column_z_extent": [
+                2.340710720693206,
+                2.507377387359873
+              ]
+            },
+            "dorsal": {
+              "bar_x_intervals": [],
+              "visible_pale_fraction": 0.0,
+              "opaque_outermost_column_center_x": -16.75237128078288,
+              "opaque_outermost_column_z_extent": [
+                2.340710720693206,
+                2.507377387359873
+              ]
+            }
+          }
+        }
+      },
+      "mount_pairs_by_pose": {
+        "open": [
+          {
+            "pair": [
+              "Russet shoulders",
+              "Left wing joint"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Russet shoulders",
+              "Right wing joint"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Left wing joint",
+              "Left inner membrane 1"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Right wing joint",
+              "Right inner membrane 1"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          }
+        ],
+        "mid": [
+          {
+            "pair": [
+              "Russet shoulders",
+              "Left wing joint"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Russet shoulders",
+              "Right wing joint"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Left wing joint",
+              "Left inner membrane 1"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Right wing joint",
+              "Right inner membrane 1"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          }
+        ],
+        "folded": [
+          {
+            "pair": [
+              "Russet shoulders",
+              "Left wing joint"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Russet shoulders",
+              "Right wing joint"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Left wing joint",
+              "Left inner membrane 1"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "Right wing joint",
+              "Right inner membrane 1"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          }
+        ]
+      },
+      "author_unsaved_FK_sweep": {
+        "samples": [
+          {
+            "fold_fraction": 0.0,
+            "shoulder_joint_contact": [
+              "volume_overlap",
+              "volume_overlap"
+            ],
+            "membrane_overlaps_protected_parts": []
+          },
+          {
+            "fold_fraction": 0.0625,
+            "shoulder_joint_contact": [
+              "volume_overlap",
+              "volume_overlap"
+            ],
+            "membrane_overlaps_protected_parts": []
+          },
+          {
+            "fold_fraction": 0.125,
+            "shoulder_joint_contact": [
+              "volume_overlap",
+              "volume_overlap"
+            ],
+            "membrane_overlaps_protected_parts": []
+          },
+          {
+            "fold_fraction": 0.1875,
+            "shoulder_joint_contact": [
+              "volume_overlap",
+              "volume_overlap"
+            ],
+            "membrane_overlaps_protected_parts": []
+          },
+          {
+            "fold_fraction": 0.25,
+            "shoulder_joint_contact": [
+              "volume_overlap",
+              "volume_overlap"
+            ],
+            "membrane_overlaps_protected_parts": []
+          },
+          {
+            "fold_fraction": 0.3125,
+            "shoulder_joint_contact": [
+              "volume_overlap",
+              "volume_overlap"
+            ],
+            "membrane_overlaps_protected_parts": []
+          },
+          {
+            "fold_fraction": 0.375,
+            "shoulder_joint_contact": [
+              "volume_overlap",
+              "volume_overlap"
+            ],
+            "membrane_overlaps_protected_parts": []
+          },
+          {
+            "fold_fraction": 0.4375,
+            "shoulder_joint_contact": [
+              "volume_overlap",
+              "volume_overlap"
+            ],
+            "membrane_overlaps_protected_parts": []
+          },
+          {
+            "fold_fraction": 0.5,
+            "shoulder_joint_contact": [
+              "volume_overlap",
+              "volume_overlap"
+            ],
+            "membrane_overlaps_protected_parts": []
+          },
+          {
+            "fold_fraction": 0.5625,
+            "shoulder_joint_contact": [
+              "volume_overlap",
+              "volume_overlap"
+            ],
+            "membrane_overlaps_protected_parts": []
+          },
+          {
+            "fold_fraction": 0.625,
+            "shoulder_joint_contact": [
+              "volume_overlap",
+              "volume_overlap"
+            ],
+            "membrane_overlaps_protected_parts": []
+          },
+          {
+            "fold_fraction": 0.6875,
+            "shoulder_joint_contact": [
+              "volume_overlap",
+              "volume_overlap"
+            ],
+            "membrane_overlaps_protected_parts": []
+          },
+          {
+            "fold_fraction": 0.75,
+            "shoulder_joint_contact": [
+              "volume_overlap",
+              "volume_overlap"
+            ],
+            "membrane_overlaps_protected_parts": []
+          },
+          {
+            "fold_fraction": 0.8125,
+            "shoulder_joint_contact": [
+              "volume_overlap",
+              "volume_overlap"
+            ],
+            "membrane_overlaps_protected_parts": []
+          },
+          {
+            "fold_fraction": 0.875,
+            "shoulder_joint_contact": [
+              "volume_overlap",
+              "volume_overlap"
+            ],
+            "membrane_overlaps_protected_parts": []
+          },
+          {
+            "fold_fraction": 0.9375,
+            "shoulder_joint_contact": [
+              "volume_overlap",
+              "volume_overlap"
+            ],
+            "membrane_overlaps_protected_parts": []
+          },
+          {
+            "fold_fraction": 1.0,
+            "shoulder_joint_contact": [
+              "volume_overlap",
+              "volume_overlap"
+            ],
+            "membrane_overlaps_protected_parts": []
+          }
+        ],
+        "protected_parts": [
+          "Back and belly",
+          "Face",
+          "Left ear blade",
+          "Left haunch",
+          "Right ear blade",
+          "Right haunch",
+          "Russet shoulders"
+        ]
+      },
+      "visual_observation": "Two underside bars per wing, no dorsal bars in open pose. Published temporary fold turns the marked underside outward. Joints remain joined in the 17 recorded samples."
+    },
+    "fixed-comparisons/copilot": {
+      "saved_model_sha256": "ef738b92092abaaedf3af236984725ba4d6d2293210e925eafffadd1e6738ee8",
+      "external_png_sha256": "6c33473d5966f02b61b985305d1c12b9eb7e3edf9230e098f4079d5a0cd58b14",
+      "embedded_matches_external": true,
+      "external_png_resolves": true,
+      "decoded_elements": 50,
+      "groups": 11,
+      "mapped_faces": 300,
+      "stored_animations": 0,
+      "representative_poses": {
+        "open": {
+          "label": "Saved edit pose (open)"
+        },
+        "mid": {
+          "label": "Evaluator FK / halfway to folded test",
+          "fk": {
+            "wing_right_pivot": [
+              -5,
+              -22.5,
+              -12.5
+            ],
+            "wing_left_pivot": [
+              -5,
+              22.5,
+              12.5
+            ]
+          }
+        },
+        "folded": {
+          "label": "Evaluator FK / compound rearward fold test",
+          "fk": {
+            "wing_right_pivot": [
+              -10,
+              -45,
+              -25
+            ],
+            "wing_left_pivot": [
+              -10,
+              45,
+              25
+            ]
+          }
+        }
+      },
+      "open_wings": {
+        "wing_right_pivot": {
+          "shoulder_pivot": [
+            3.0,
+            8.0,
+            -1.0
+          ],
+          "outermost_geometric_tip_bounds": [
+            [
+              13.0,
+              5.0,
+              0.0
+            ],
+            [
+              13.0,
+              9.0,
+              4.0
+            ]
+          ],
+          "midspan_x": 8.0,
+          "middle_geometric_chord": 5.0,
+          "middle_painted_outer_chord": 5.0,
+          "middle_painted_union_chord": 5.0,
+          "open_surface_markings_and_tip": {
+            "ventral": {
+              "bar_x_intervals": [
+                [
+                  8.0,
+                  9.0
+                ],
+                [
+                  11.0,
+                  12.0
+                ]
+              ],
+              "visible_pale_fraction": 0.1568627450980392,
+              "opaque_outermost_column_center_x": 12.983333333333334,
+              "opaque_outermost_column_z_extent": [
+                0.0,
+                4.0
+              ]
+            },
+            "dorsal": {
+              "bar_x_intervals": [
+                [
+                  8.0,
+                  9.0
+                ],
+                [
+                  11.0,
+                  12.0
+                ]
+              ],
+              "visible_pale_fraction": 0.13725490196078433,
+              "opaque_outermost_column_center_x": 12.983333333333334,
+              "opaque_outermost_column_z_extent": [
+                0.0,
+                4.0
+              ]
+            }
+          }
+        },
+        "wing_left_pivot": {
+          "shoulder_pivot": [
+            -3.0,
+            8.0,
+            -1.0
+          ],
+          "outermost_geometric_tip_bounds": [
+            [
+              -13.0,
+              5.0,
+              0.0
+            ],
+            [
+              -13.0,
+              9.0,
+              4.0
+            ]
+          ],
+          "midspan_x": -8.0,
+          "middle_geometric_chord": 5.0,
+          "middle_painted_outer_chord": 5.0,
+          "middle_painted_union_chord": 5.0,
+          "open_surface_markings_and_tip": {
+            "ventral": {
+              "bar_x_intervals": [
+                [
+                  -12.0,
+                  -11.0
+                ],
+                [
+                  -9.0,
+                  -8.0
+                ]
+              ],
+              "visible_pale_fraction": 0.1568627450980392,
+              "opaque_outermost_column_center_x": -12.983333333333333,
+              "opaque_outermost_column_z_extent": [
+                0.0,
+                4.0
+              ]
+            },
+            "dorsal": {
+              "bar_x_intervals": [
+                [
+                  -12.0,
+                  -11.0
+                ],
+                [
+                  -9.0,
+                  -8.0
+                ]
+              ],
+              "visible_pale_fraction": 0.13725490196078433,
+              "opaque_outermost_column_center_x": -12.983333333333333,
+              "opaque_outermost_column_z_extent": [
+                0.0,
+                4.0
+              ]
+            }
+          }
+        }
+      },
+      "mount_pairs_by_pose": {
+        "open": [
+          {
+            "pair": [
+              "torso",
+              "left_wing_membrane_1"
+            ],
+            "contact": "surface_contact",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "torso",
+              "right_wing_membrane_1"
+            ],
+            "contact": "surface_contact",
+            "axis_gap_lower_bound": 0.0
+          }
+        ],
+        "mid": [
+          {
+            "pair": [
+              "torso",
+              "left_wing_membrane_1"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "torso",
+              "right_wing_membrane_1"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          }
+        ],
+        "folded": [
+          {
+            "pair": [
+              "torso",
+              "left_wing_membrane_1"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          },
+          {
+            "pair": [
+              "torso",
+              "right_wing_membrane_1"
+            ],
+            "contact": "volume_overlap",
+            "axis_gap_lower_bound": 0.0
+          }
+        ]
+      },
+      "visual_observation": "Two pale bars per side on both dorsal and ventral faces while open. Manual fold also exposes them; initial submitted preview shows only the open pose."
+    }
+  }
+}

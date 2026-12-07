@@ -1,0 +1,247 @@
+{
+  "method": "Blockbench Desktop opened the unmodified .bbmodel from a new folder containing only the model and its supplied PNGs. The report checks the PNG URL used by the editor. The editor image and the supplied PNG were decoded in the same Chromium renderer and compared channel by channel. Visible faces belong to editor-visible elements and exclude explicitly disabled faces.",
+  "cases": [
+    {
+      "case": "codex",
+      "pass": true,
+      "editor_version": "5.2.4",
+      "model": {
+        "filename": "meadow_glider.bbmodel",
+        "sha256": "b6ea50c84490f3460c7410801beb34ad60a10f48509cc0760dc8c694671931ca",
+        "format_version": "5.0"
+      },
+      "format": "free",
+      "elements": 23,
+      "groups": 12,
+      "hierarchy_matches": true,
+      "faces": {
+        "textured": 130,
+        "visible_textured": 130,
+        "visible_untextured": 0,
+        "visible_missing_texture": 0,
+        "disabled": 8
+      },
+      "load_fault_count": 0,
+      "atlases": [
+        {
+          "name": "meadow_glider.png",
+          "size": [
+            128,
+            64
+          ],
+          "loaded_from_relocated_png": true,
+          "decoded_rgba_equal": true,
+          "texture_error": 0
+        }
+      ],
+      "copied_pngs": [
+        {
+          "filename": "meadow_glider.png",
+          "sha256": "babe16b59df90ed304caf375be44079d19a1a534d666889d817d916bb91738cf"
+        }
+      ]
+    },
+    {
+      "case": "copilot",
+      "pass": true,
+      "editor_version": "5.2.4",
+      "model": {
+        "filename": "grassland_glider.bbmodel",
+        "sha256": "e4e9955e73fb90b0fff179e8d0d13997250f0d44c521b2dacfb88db28ff026dc",
+        "format_version": "5.0"
+      },
+      "format": "free",
+      "elements": 59,
+      "groups": 8,
+      "hierarchy_matches": true,
+      "faces": {
+        "textured": 354,
+        "visible_textured": 354,
+        "visible_untextured": 0,
+        "visible_missing_texture": 0,
+        "disabled": 0
+      },
+      "load_fault_count": 0,
+      "atlases": [
+        {
+          "name": "grassland_glider.png",
+          "size": [
+            128,
+            128
+          ],
+          "loaded_from_relocated_png": true,
+          "decoded_rgba_equal": true,
+          "texture_error": 0
+        }
+      ],
+      "copied_pngs": [
+        {
+          "filename": "grassland_glider.png",
+          "sha256": "700595a6fddf226b58858062424f242f9ecfaa20bebc2cc83b758122c8adc4c3"
+        }
+      ]
+    },
+    {
+      "case": "codex-edits-copilot",
+      "pass": true,
+      "editor_version": "5.2.4",
+      "model": {
+        "filename": "grassland_glider.bbmodel",
+        "sha256": "e9d6f26c164e6f4b8aba03d97aa6da866cd62d3afe39356b3d969df277abf462",
+        "format_version": "5.0"
+      },
+      "format": "free",
+      "elements": 59,
+      "groups": 8,
+      "hierarchy_matches": true,
+      "faces": {
+        "textured": 354,
+        "visible_textured": 354,
+        "visible_untextured": 0,
+        "visible_missing_texture": 0,
+        "disabled": 0
+      },
+      "load_fault_count": 0,
+      "atlases": [
+        {
+          "name": "grassland_glider.png",
+          "size": [
+            128,
+            128
+          ],
+          "loaded_from_relocated_png": true,
+          "decoded_rgba_equal": true,
+          "texture_error": 0
+        }
+      ],
+      "copied_pngs": [
+        {
+          "filename": "grassland_glider.png",
+          "sha256": "e3c54b9a69a7a50040d901d9a1c719a1a56c45736d10d6dad2ef22830cf5321f"
+        }
+      ]
+    },
+    {
+      "case": "copilot-edits-codex",
+      "pass": true,
+      "editor_version": "5.2.4",
+      "model": {
+        "filename": "meadow_glider.bbmodel",
+        "sha256": "8d37a369c2e1a06a2ff9a9c1c2574b394d7cf5eab90a81f4dea31cbde6f2fd9e",
+        "format_version": "5.0"
+      },
+      "format": "free",
+      "elements": 35,
+      "groups": 12,
+      "hierarchy_matches": true,
+      "faces": {
+        "textured": 154,
+        "visible_textured": 154,
+        "visible_untextured": 0,
+        "visible_missing_texture": 0,
+        "disabled": 56
+      },
+      "load_fault_count": 0,
+      "atlases": [
+        {
+          "name": "meadow_glider.png",
+          "size": [
+            128,
+            64
+          ],
+          "loaded_from_relocated_png": true,
+          "decoded_rgba_equal": true,
+          "texture_error": 0
+        }
+      ],
+      "copied_pngs": [
+        {
+          "filename": "meadow_glider.png",
+          "sha256": "babe16b59df90ed304caf375be44079d19a1a534d666889d817d916bb91738cf"
+        }
+      ]
+    }
+  ],
+  "fixed_comparison_diagnostics": [
+    {
+      "case": "fixed-codex",
+      "pass": true,
+      "editor_version": "5.2.4",
+      "model": {
+        "filename": "meadow-glider.bbmodel",
+        "sha256": "2fef9a1f3b04152bb0714181917f9dde54d4263cc54c6dfc8f3616ecd4830d5b",
+        "format_version": "5.0"
+      },
+      "format": "free",
+      "elements": 37,
+      "groups": 14,
+      "hierarchy_matches": true,
+      "faces": {
+        "textured": 222,
+        "visible_textured": 222,
+        "visible_untextured": 0,
+        "visible_missing_texture": 0,
+        "disabled": 0
+      },
+      "load_fault_count": 0,
+      "atlases": [
+        {
+          "name": "meadow-glider.png",
+          "size": [
+            128,
+            64
+          ],
+          "loaded_from_relocated_png": true,
+          "decoded_rgba_equal": true,
+          "texture_error": 0
+        }
+      ],
+      "copied_pngs": [
+        {
+          "filename": "meadow-glider.png",
+          "sha256": "af375ce9cb18b37d9e401584ac228076264994f0c7ddb3ce6bfe5a5527fdcd69"
+        }
+      ]
+    },
+    {
+      "case": "fixed-copilot",
+      "pass": true,
+      "editor_version": "5.2.4",
+      "model": {
+        "filename": "dunewing.bbmodel",
+        "sha256": "ef738b92092abaaedf3af236984725ba4d6d2293210e925eafffadd1e6738ee8",
+        "format_version": "5.0"
+      },
+      "format": "free",
+      "elements": 50,
+      "groups": 11,
+      "hierarchy_matches": true,
+      "faces": {
+        "textured": 300,
+        "visible_textured": 300,
+        "visible_untextured": 0,
+        "visible_missing_texture": 0,
+        "disabled": 0
+      },
+      "load_fault_count": 0,
+      "atlases": [
+        {
+          "name": "dunewing.png",
+          "size": [
+            128,
+            128
+          ],
+          "loaded_from_relocated_png": true,
+          "decoded_rgba_equal": true,
+          "texture_error": 0
+        }
+      ],
+      "copied_pngs": [
+        {
+          "filename": "dunewing.png",
+          "sha256": "6c33473d5966f02b61b985305d1c12b9eb7e3edf9230e098f4079d5a0cd58b14"
+        }
+      ]
+    }
+  ]
+}

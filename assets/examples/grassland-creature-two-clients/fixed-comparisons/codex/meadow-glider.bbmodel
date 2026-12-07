@@ -1,0 +1,3656 @@
+{
+  "meta": {
+    "format_version": "5.0",
+    "model_format": "free",
+    "box_uv": false
+  },
+  "name": "Meadow Glider",
+  "resolution": {
+    "width": 128,
+    "height": 64
+  },
+  "elements": [
+    {
+      "name": "Back and belly",
+      "uuid": "f94bd497-1ab3-5b7f-a493-45effdb41f17",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "to": [
+        3.5,
+        9,
+        8
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "east": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            71,
+            1,
+            78,
+            7
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            80,
+            1,
+            87,
+            7
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            41,
+            1,
+            48,
+            8
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            50,
+            1,
+            57,
+            8
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            89,
+            1,
+            96,
+            7
+          ]
+        },
+        "north": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            98,
+            1,
+            105,
+            7
+          ]
+        }
+      },
+      "from": [
+        -3.5,
+        3,
+        1
+      ]
+    },
+    {
+      "name": "Russet shoulders",
+      "uuid": "bd029739-6ebf-5cb4-97a4-a8b3397b516c",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "to": [
+        3,
+        10,
+        1
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "east": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            31,
+            12,
+            35,
+            18
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            37,
+            12,
+            41,
+            18
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            41,
+            20,
+            47,
+            24
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            49,
+            20,
+            55,
+            24
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            1,
+            12,
+            7,
+            18
+          ]
+        },
+        "north": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            9,
+            12,
+            15,
+            18
+          ]
+        }
+      },
+      "from": [
+        -3,
+        4,
+        -3
+      ]
+    },
+    {
+      "name": "Face",
+      "uuid": "8f4f2d84-e8fa-54e5-bf4f-4035f0951e9d",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "to": [
+        3.5,
+        12,
+        -2
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "east": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            17,
+            12,
+            22,
+            18
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            24,
+            12,
+            29,
+            18
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            53,
+            12,
+            60,
+            17
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            62,
+            12,
+            69,
+            17
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            107,
+            1,
+            114,
+            7
+          ]
+        },
+        "north": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            116,
+            1,
+            123,
+            7
+          ]
+        }
+      },
+      "from": [
+        -3.5,
+        6,
+        -7
+      ]
+    },
+    {
+      "name": "Cream muzzle",
+      "uuid": "7ca0dc0d-fada-532f-b387-1c5f2c366aac",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "to": [
+        2.5,
+        9,
+        -6
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "east": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            15,
+            27,
+            18,
+            30
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            15,
+            27,
+            18,
+            30
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            109,
+            20,
+            114,
+            23
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            116,
+            20,
+            121,
+            23
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            1,
+            27,
+            6,
+            30
+          ]
+        },
+        "north": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            8,
+            27,
+            13,
+            30
+          ]
+        }
+      },
+      "from": [
+        -2.5,
+        6,
+        -9
+      ]
+    },
+    {
+      "name": "Tail root",
+      "uuid": "6e960cd1-4a6b-5f1b-9766-6f991e331e8f",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "to": [
+        1,
+        6,
+        11
+      ],
+      "origin": [
+        0,
+        5,
+        7
+      ],
+      "rotation": [
+        13,
+        0,
+        0
+      ],
+      "faces": {
+        "east": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            86,
+            27,
+            90,
+            29
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            92,
+            27,
+            96,
+            29
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            77,
+            20,
+            79,
+            24
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            81,
+            20,
+            83,
+            24
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            26,
+            32,
+            28,
+            34
+          ]
+        },
+        "north": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            30,
+            32,
+            32,
+            34
+          ]
+        }
+      },
+      "from": [
+        -1,
+        4,
+        7
+      ]
+    },
+    {
+      "name": "Teal brush",
+      "uuid": "d39a4ca1-0e7f-50a2-8568-98afd83af4cf",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "to": [
+        1.5,
+        5.4,
+        15.5
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "east": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            70,
+            27,
+            76,
+            29
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            78,
+            27,
+            84,
+            29
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            43,
+            12,
+            46,
+            18
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            48,
+            12,
+            51,
+            18
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            122,
+            27,
+            125,
+            29
+          ]
+        },
+        "north": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            1,
+            32,
+            4,
+            34
+          ]
+        }
+      },
+      "from": [
+        -1.5,
+        3.4,
+        9.5
+      ]
+    },
+    {
+      "name": "Cream tail tip",
+      "uuid": "06a0c935-ed0f-5343-9727-1ede05d23287",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "to": [
+        1,
+        5.4,
+        17.5
+      ],
+      "origin": [
+        0,
+        4.4,
+        15.5
+      ],
+      "rotation": [
+        -15,
+        0,
+        0
+      ],
+      "faces": {
+        "east": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            34,
+            32,
+            36,
+            34
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            34,
+            32,
+            36,
+            34
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            38,
+            32,
+            40,
+            34
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            42,
+            32,
+            44,
+            34
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            34,
+            32,
+            36,
+            34
+          ]
+        },
+        "north": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            34,
+            32,
+            36,
+            34
+          ]
+        }
+      },
+      "from": [
+        -1,
+        3.4,
+        15.5
+      ]
+    },
+    {
+      "name": "Left ear blade",
+      "uuid": "77c61179-2110-587c-9a28-f214eadc0ac5",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "to": [
+        3,
+        16,
+        -3.5
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "east": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            11,
+            20,
+            13,
+            25
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            15,
+            20,
+            17,
+            25
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            46,
+            32,
+            48,
+            34
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            50,
+            32,
+            52,
+            34
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            19,
+            20,
+            21,
+            25
+          ]
+        },
+        "north": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            23,
+            20,
+            25,
+            25
+          ]
+        }
+      },
+      "from": [
+        1,
+        11,
+        -5.5
+      ]
+    },
+    {
+      "name": "Left ear tip",
+      "uuid": "0b949ee9-1f4e-5fcb-bbad-26a99c400058",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "to": [
+        3,
+        17,
+        -4.5
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "east": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            17,
+            42,
+            18,
+            43
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            20,
+            42,
+            21,
+            43
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            86,
+            39,
+            88,
+            40
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            86,
+            39,
+            88,
+            40
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            86,
+            39,
+            88,
+            40
+          ]
+        },
+        "north": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            90,
+            39,
+            92,
+            40
+          ]
+        }
+      },
+      "from": [
+        1,
+        16,
+        -5.5
+      ]
+    },
+    {
+      "name": "Left front shin",
+      "uuid": "27f6731f-53ac-5b23-b090-314706cade5e",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "to": [
+        3,
+        5,
+        0
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "east": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            85,
+            20,
+            87,
+            24
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            89,
+            20,
+            91,
+            24
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            54,
+            32,
+            56,
+            34
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            58,
+            32,
+            60,
+            34
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            93,
+            20,
+            95,
+            24
+          ]
+        },
+        "north": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            97,
+            20,
+            99,
+            24
+          ]
+        }
+      },
+      "from": [
+        1,
+        1,
+        -2
+      ]
+    },
+    {
+      "name": "Left front paw",
+      "uuid": "0c79bc6b-7e0a-5a79-95a0-782a74584da4",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "to": [
+        3,
+        1,
+        0
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "east": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            1,
+            39,
+            4,
+            40
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            6,
+            39,
+            9,
+            40
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            40,
+            27,
+            42,
+            30
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            40,
+            27,
+            42,
+            30
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            94,
+            39,
+            96,
+            40
+          ]
+        },
+        "north": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            98,
+            39,
+            100,
+            40
+          ]
+        }
+      },
+      "from": [
+        1,
+        0,
+        -3
+      ]
+    },
+    {
+      "name": "Left haunch",
+      "uuid": "64fa0aef-df40-55f9-825a-07fb88be8c4b",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "to": [
+        4.5,
+        6,
+        8
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "east": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            71,
+            12,
+            76,
+            17
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            78,
+            12,
+            83,
+            17
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            99,
+            12,
+            102,
+            17
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            104,
+            12,
+            107,
+            17
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            109,
+            12,
+            112,
+            17
+          ]
+        },
+        "north": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            114,
+            12,
+            117,
+            17
+          ]
+        }
+      },
+      "from": [
+        1.5,
+        1,
+        3
+      ]
+    },
+    {
+      "name": "Left hind paw",
+      "uuid": "a724b11f-2fa7-5b08-9b91-c3a64978439b",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "to": [
+        4.5,
+        1,
+        6
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "east": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            11,
+            39,
+            14,
+            40
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            16,
+            39,
+            19,
+            40
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            20,
+            27,
+            23,
+            30
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            25,
+            27,
+            28,
+            30
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            21,
+            39,
+            24,
+            40
+          ]
+        },
+        "north": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            26,
+            39,
+            29,
+            40
+          ]
+        }
+      },
+      "from": [
+        1.5,
+        0,
+        3
+      ]
+    },
+    {
+      "name": "Left wing joint",
+      "uuid": "f0c3107b-9750-52c0-bcbe-41bf0d57de1a",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "to": [
+        5,
+        9,
+        1
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "east": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            98,
+            27,
+            102,
+            29
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            104,
+            27,
+            108,
+            29
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            57,
+            20,
+            60,
+            24
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            62,
+            20,
+            65,
+            24
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            6,
+            32,
+            9,
+            34
+          ]
+        },
+        "north": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            11,
+            32,
+            14,
+            34
+          ]
+        }
+      },
+      "from": [
+        2,
+        7,
+        -3
+      ]
+    },
+    {
+      "name": "Left inner membrane 1",
+      "uuid": "b252aee5-0296-55e1-a2db-755594a2aaca",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "to": [
+        6,
+        8.5,
+        2
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "east": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            31,
+            39,
+            34,
+            40
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            36,
+            39,
+            39,
+            40
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            44,
+            27,
+            46,
+            30
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            48,
+            27,
+            50,
+            30
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            102,
+            39,
+            104,
+            40
+          ]
+        },
+        "north": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            106,
+            39,
+            108,
+            40
+          ]
+        }
+      },
+      "from": [
+        4,
+        7.5,
+        -1
+      ]
+    },
+    {
+      "name": "Left inner membrane 2",
+      "uuid": "68789335-2952-5c4d-b2b7-5c6f7255232f",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "to": [
+        8,
+        8.5,
+        5
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "east": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            23,
+            36,
+            31,
+            37
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            33,
+            36,
+            41,
+            37
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            25,
+            1,
+            27,
+            9
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            29,
+            1,
+            31,
+            9
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            110,
+            39,
+            112,
+            40
+          ]
+        },
+        "north": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            114,
+            39,
+            116,
+            40
+          ]
+        }
+      },
+      "from": [
+        6,
+        7.5,
+        -3
+      ]
+    },
+    {
+      "name": "Left inner membrane 3",
+      "uuid": "61066d66-7d72-59e7-b1a9-f3e4d080a239",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "to": [
+        10,
+        8.5,
+        6
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "east": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            78,
+            32,
+            87,
+            33
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            89,
+            32,
+            98,
+            33
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            1,
+            1,
+            3,
+            10
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            5,
+            1,
+            7,
+            10
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            118,
+            39,
+            120,
+            40
+          ]
+        },
+        "north": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            118,
+            39,
+            120,
+            40
+          ]
+        }
+      },
+      "from": [
+        8,
+        7.5,
+        -3
+      ]
+    },
+    {
+      "name": "Left outer membrane 1",
+      "uuid": "9b1d96c1-d5e7-5c1c-bbeb-2e55f8553712",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "to": [
+        12,
+        8.5,
+        6
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "east": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            100,
+            32,
+            109,
+            33
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            111,
+            32,
+            120,
+            33
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            9,
+            1,
+            11,
+            10
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            13,
+            1,
+            15,
+            10
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            122,
+            39,
+            124,
+            40
+          ]
+        },
+        "north": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            122,
+            39,
+            124,
+            40
+          ]
+        }
+      },
+      "from": [
+        10,
+        7.5,
+        -3
+      ]
+    },
+    {
+      "name": "Left outer membrane 2",
+      "uuid": "cfcbda2d-1d34-5eb1-b374-5af00b5284a3",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "to": [
+        14,
+        8.5,
+        5
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "east": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            63,
+            36,
+            70,
+            37
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            72,
+            36,
+            79,
+            37
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            59,
+            1,
+            61,
+            8
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            63,
+            1,
+            65,
+            8
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            118,
+            39,
+            120,
+            40
+          ]
+        },
+        "north": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            110,
+            39,
+            112,
+            40
+          ]
+        }
+      },
+      "from": [
+        12,
+        7.5,
+        -2
+      ]
+    },
+    {
+      "name": "Left outer membrane 3",
+      "uuid": "0840fc6f-ad7a-54ca-b0c8-e3cef20eb11f",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "to": [
+        15,
+        8.5,
+        4
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "east": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            99,
+            36,
+            104,
+            37
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            106,
+            36,
+            111,
+            37
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            35,
+            20,
+            36,
+            25
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            38,
+            20,
+            39,
+            25
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            23,
+            42,
+            24,
+            43
+          ]
+        },
+        "north": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            26,
+            42,
+            27,
+            43
+          ]
+        }
+      },
+      "from": [
+        14,
+        7.5,
+        -1
+      ]
+    },
+    {
+      "name": "Left outer membrane 4",
+      "uuid": "c247a59c-1b79-53f3-baaf-91f83339e67c",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "to": [
+        16,
+        8.5,
+        3
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "east": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            41,
+            39,
+            44,
+            40
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            46,
+            39,
+            49,
+            40
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            64,
+            27,
+            65,
+            30
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            67,
+            27,
+            68,
+            30
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            29,
+            42,
+            30,
+            43
+          ]
+        },
+        "north": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            23,
+            42,
+            24,
+            43
+          ]
+        }
+      },
+      "from": [
+        15,
+        7.5,
+        0
+      ]
+    },
+    {
+      "name": "Left outer membrane 5",
+      "uuid": "be988464-1769-5711-a2c2-b420893d11f0",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "to": [
+        17,
+        8.5,
+        2
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "east": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            26,
+            42,
+            27,
+            43
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            26,
+            42,
+            27,
+            43
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            32,
+            42,
+            33,
+            43
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            35,
+            42,
+            36,
+            43
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            38,
+            42,
+            39,
+            43
+          ]
+        },
+        "north": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            26,
+            42,
+            27,
+            43
+          ]
+        }
+      },
+      "from": [
+        16,
+        7.5,
+        1
+      ]
+    },
+    {
+      "name": "Right ear blade",
+      "uuid": "c59600ab-7662-5255-b62f-0cec01eed1a2",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "to": [
+        -1,
+        16,
+        -3.5
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "east": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            15,
+            20,
+            17,
+            25
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            11,
+            20,
+            13,
+            25
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            62,
+            32,
+            64,
+            34
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            66,
+            32,
+            68,
+            34
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            27,
+            20,
+            29,
+            25
+          ]
+        },
+        "north": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            31,
+            20,
+            33,
+            25
+          ]
+        }
+      },
+      "from": [
+        -3,
+        11,
+        -5.5
+      ]
+    },
+    {
+      "name": "Right ear tip",
+      "uuid": "ac7a193e-1ede-56db-99bd-7472cdee8552",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "to": [
+        -1,
+        17,
+        -4.5
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "east": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            20,
+            42,
+            21,
+            43
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            17,
+            42,
+            18,
+            43
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            90,
+            39,
+            92,
+            40
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            90,
+            39,
+            92,
+            40
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            90,
+            39,
+            92,
+            40
+          ]
+        },
+        "north": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            86,
+            39,
+            88,
+            40
+          ]
+        }
+      },
+      "from": [
+        -3,
+        16,
+        -5.5
+      ]
+    },
+    {
+      "name": "Right front shin",
+      "uuid": "a68c62a1-db9d-567f-a6a6-6c7118608862",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "to": [
+        -1,
+        5,
+        0
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "east": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            89,
+            20,
+            91,
+            24
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            85,
+            20,
+            87,
+            24
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            70,
+            32,
+            72,
+            34
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            74,
+            32,
+            76,
+            34
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            101,
+            20,
+            103,
+            24
+          ]
+        },
+        "north": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            105,
+            20,
+            107,
+            24
+          ]
+        }
+      },
+      "from": [
+        -3,
+        1,
+        -2
+      ]
+    },
+    {
+      "name": "Right front paw",
+      "uuid": "841bb194-ee4b-5c8c-a81a-17a8307bb106",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "to": [
+        -1,
+        1,
+        0
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "east": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            6,
+            39,
+            9,
+            40
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            1,
+            39,
+            4,
+            40
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            52,
+            27,
+            54,
+            30
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            52,
+            27,
+            54,
+            30
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            1,
+            42,
+            3,
+            43
+          ]
+        },
+        "north": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            5,
+            42,
+            7,
+            43
+          ]
+        }
+      },
+      "from": [
+        -3,
+        0,
+        -3
+      ]
+    },
+    {
+      "name": "Right haunch",
+      "uuid": "42cb88fe-360c-509b-a3b1-a7a28b477e7a",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "to": [
+        -1.5,
+        6,
+        8
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "east": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            85,
+            12,
+            90,
+            17
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            92,
+            12,
+            97,
+            17
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            119,
+            12,
+            122,
+            17
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            124,
+            12,
+            127,
+            17
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            1,
+            20,
+            4,
+            25
+          ]
+        },
+        "north": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            6,
+            20,
+            9,
+            25
+          ]
+        }
+      },
+      "from": [
+        -4.5,
+        1,
+        3
+      ]
+    },
+    {
+      "name": "Right hind paw",
+      "uuid": "a206ef92-caf6-5a1c-9ab4-d09d468a223c",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "to": [
+        -1.5,
+        1,
+        6
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "east": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            16,
+            39,
+            19,
+            40
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            51,
+            39,
+            54,
+            40
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            30,
+            27,
+            33,
+            30
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            35,
+            27,
+            38,
+            30
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            56,
+            39,
+            59,
+            40
+          ]
+        },
+        "north": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            61,
+            39,
+            64,
+            40
+          ]
+        }
+      },
+      "from": [
+        -4.5,
+        0,
+        3
+      ]
+    },
+    {
+      "name": "Right wing joint",
+      "uuid": "54374990-bc25-51c1-8ddb-bd4219a5fbca",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "to": [
+        -2,
+        9,
+        1
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "east": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            110,
+            27,
+            114,
+            29
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            116,
+            27,
+            120,
+            29
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            67,
+            20,
+            70,
+            24
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            72,
+            20,
+            75,
+            24
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            16,
+            32,
+            19,
+            34
+          ]
+        },
+        "north": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            21,
+            32,
+            24,
+            34
+          ]
+        }
+      },
+      "from": [
+        -5,
+        7,
+        -3
+      ]
+    },
+    {
+      "name": "Right inner membrane 1",
+      "uuid": "8e4e2d1b-f694-57c6-ad42-39cc0f18aae3",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "to": [
+        -4,
+        8.5,
+        2
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "east": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            66,
+            39,
+            69,
+            40
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            71,
+            39,
+            74,
+            40
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            56,
+            27,
+            58,
+            30
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            60,
+            27,
+            62,
+            30
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            9,
+            42,
+            11,
+            43
+          ]
+        },
+        "north": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            13,
+            42,
+            15,
+            43
+          ]
+        }
+      },
+      "from": [
+        -6,
+        7.5,
+        -1
+      ]
+    },
+    {
+      "name": "Right inner membrane 2",
+      "uuid": "4c655c68-86d4-590a-8fe9-7888c06ccf7c",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "to": [
+        -6,
+        8.5,
+        5
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "east": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            43,
+            36,
+            51,
+            37
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            53,
+            36,
+            61,
+            37
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            33,
+            1,
+            35,
+            9
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            37,
+            1,
+            39,
+            9
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            110,
+            39,
+            112,
+            40
+          ]
+        },
+        "north": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            114,
+            39,
+            116,
+            40
+          ]
+        }
+      },
+      "from": [
+        -8,
+        7.5,
+        -3
+      ]
+    },
+    {
+      "name": "Right inner membrane 3",
+      "uuid": "ae33af20-d1b5-571c-9808-f0558522723b",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "to": [
+        -8,
+        8.5,
+        6
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "east": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            1,
+            36,
+            10,
+            37
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            111,
+            32,
+            120,
+            33
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            17,
+            1,
+            19,
+            10
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            5,
+            1,
+            7,
+            10
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            118,
+            39,
+            120,
+            40
+          ]
+        },
+        "north": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            118,
+            39,
+            120,
+            40
+          ]
+        }
+      },
+      "from": [
+        -10,
+        7.5,
+        -3
+      ]
+    },
+    {
+      "name": "Right outer membrane 1",
+      "uuid": "fdf5329b-f6fe-55bd-b88e-7d8570cc7a84",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "to": [
+        -10,
+        8.5,
+        6
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "east": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            78,
+            32,
+            87,
+            33
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            12,
+            36,
+            21,
+            37
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            21,
+            1,
+            23,
+            10
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            13,
+            1,
+            15,
+            10
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            122,
+            39,
+            124,
+            40
+          ]
+        },
+        "north": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            122,
+            39,
+            124,
+            40
+          ]
+        }
+      },
+      "from": [
+        -12,
+        7.5,
+        -3
+      ]
+    },
+    {
+      "name": "Right outer membrane 2",
+      "uuid": "b499e028-3fe8-597b-a399-0d10f3faabaf",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "to": [
+        -12,
+        8.5,
+        5
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "east": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            81,
+            36,
+            88,
+            37
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            90,
+            36,
+            97,
+            37
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            59,
+            1,
+            61,
+            8
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            67,
+            1,
+            69,
+            8
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            118,
+            39,
+            120,
+            40
+          ]
+        },
+        "north": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            110,
+            39,
+            112,
+            40
+          ]
+        }
+      },
+      "from": [
+        -14,
+        7.5,
+        -2
+      ]
+    },
+    {
+      "name": "Right outer membrane 3",
+      "uuid": "99204e7c-e379-5508-96c4-0eee5c562586",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "to": [
+        -14,
+        8.5,
+        4
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "east": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            113,
+            36,
+            118,
+            37
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            120,
+            36,
+            125,
+            37
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            35,
+            20,
+            36,
+            25
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            38,
+            20,
+            39,
+            25
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            23,
+            42,
+            24,
+            43
+          ]
+        },
+        "north": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            26,
+            42,
+            27,
+            43
+          ]
+        }
+      },
+      "from": [
+        -15,
+        7.5,
+        -1
+      ]
+    },
+    {
+      "name": "Right outer membrane 4",
+      "uuid": "e3d3d920-eba7-596f-96e1-e9d2e1535d0d",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "to": [
+        -15,
+        8.5,
+        3
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "east": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            76,
+            39,
+            79,
+            40
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            81,
+            39,
+            84,
+            40
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            64,
+            27,
+            65,
+            30
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            67,
+            27,
+            68,
+            30
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            29,
+            42,
+            30,
+            43
+          ]
+        },
+        "north": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            23,
+            42,
+            24,
+            43
+          ]
+        }
+      },
+      "from": [
+        -16,
+        7.5,
+        0
+      ]
+    },
+    {
+      "name": "Right outer membrane 5",
+      "uuid": "a3bcb40a-6763-5aa7-831c-2c0335309091",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "to": [
+        -16,
+        8.5,
+        2
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "east": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            26,
+            42,
+            27,
+            43
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            26,
+            42,
+            27,
+            43
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            32,
+            42,
+            33,
+            43
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            35,
+            42,
+            36,
+            43
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            38,
+            42,
+            39,
+            43
+          ]
+        },
+        "north": {
+          "texture": 0,
+          "rotation": 0,
+          "uv": [
+            26,
+            42,
+            27,
+            43
+          ]
+        }
+      },
+      "from": [
+        -17,
+        7.5,
+        1
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "name": "Body",
+      "uuid": "fedcc99b-97a4-56b8-9fc3-4c1df9b8cf03",
+      "origin": [
+        0,
+        6,
+        2
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0
+    },
+    {
+      "name": "Head",
+      "uuid": "fff38fb7-4a76-5021-98db-6149e4d46f52",
+      "origin": [
+        0,
+        8,
+        -2
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 1
+    },
+    {
+      "name": "Tail base",
+      "uuid": "73932057-45a7-55f8-b6cb-276da84ae0bc",
+      "origin": [
+        0,
+        5,
+        7
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 2
+    },
+    {
+      "name": "Tail brush",
+      "uuid": "80e39049-204a-58a5-a08b-f6f997a46a6e",
+      "origin": [
+        0,
+        4.4,
+        10
+      ],
+      "rotation": [
+        -14,
+        0,
+        0
+      ],
+      "color": 3
+    },
+    {
+      "name": "Left ear",
+      "uuid": "c7c6fe5f-1317-59cb-8cfd-806e07d7b5f7",
+      "origin": [
+        2,
+        11,
+        -4
+      ],
+      "rotation": [
+        10,
+        0,
+        -13
+      ],
+      "color": 4
+    },
+    {
+      "name": "Left foreleg",
+      "uuid": "c8e8cc3d-be66-51d2-8b6e-c1a9b38e114d",
+      "origin": [
+        2,
+        5,
+        -1
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 5
+    },
+    {
+      "name": "Left hind leg",
+      "uuid": "4df89957-f2d6-552e-96ca-6b5b3bc50582",
+      "origin": [
+        2,
+        5,
+        5
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 6
+    },
+    {
+      "name": "Left wing shoulder",
+      "uuid": "8e7308be-9da3-5b16-8282-83066d756b89",
+      "origin": [
+        4,
+        8,
+        0
+      ],
+      "rotation": [
+        0,
+        -6,
+        8
+      ],
+      "color": 7
+    },
+    {
+      "name": "Left wing wrist",
+      "uuid": "230392ea-3c0b-5956-b326-238ef69567d5",
+      "origin": [
+        10,
+        8,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0
+    },
+    {
+      "name": "Right ear",
+      "uuid": "9b97723c-f933-5975-a432-dcf9c12378f0",
+      "origin": [
+        -2,
+        11,
+        -4
+      ],
+      "rotation": [
+        10,
+        0,
+        13
+      ],
+      "color": 1
+    },
+    {
+      "name": "Right foreleg",
+      "uuid": "a1094667-c4fb-5f94-a183-3a6a89eea3c0",
+      "origin": [
+        -2,
+        5,
+        -1
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 2
+    },
+    {
+      "name": "Right hind leg",
+      "uuid": "1158c23a-bad6-5508-b19e-b548be9549c4",
+      "origin": [
+        -2,
+        5,
+        5
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 3
+    },
+    {
+      "name": "Right wing shoulder",
+      "uuid": "b868f826-6d2e-5f0b-82bb-0e63c26b7c93",
+      "origin": [
+        -4,
+        8,
+        0
+      ],
+      "rotation": [
+        0,
+        6,
+        -8
+      ],
+      "color": 4
+    },
+    {
+      "name": "Right wing wrist",
+      "uuid": "a26cdbcc-9f9f-5476-a84e-2bfa7b191caa",
+      "origin": [
+        -10,
+        8,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 5
+    }
+  ],
+  "outliner": [
+    {
+      "uuid": "fedcc99b-97a4-56b8-9fc3-4c1df9b8cf03",
+      "isOpen": false,
+      "children": [
+        "f94bd497-1ab3-5b7f-a493-45effdb41f17",
+        "bd029739-6ebf-5cb4-97a4-a8b3397b516c",
+        {
+          "uuid": "fff38fb7-4a76-5021-98db-6149e4d46f52",
+          "isOpen": false,
+          "children": [
+            "8f4f2d84-e8fa-54e5-bf4f-4035f0951e9d",
+            "7ca0dc0d-fada-532f-b387-1c5f2c366aac",
+            {
+              "uuid": "c7c6fe5f-1317-59cb-8cfd-806e07d7b5f7",
+              "isOpen": false,
+              "children": [
+                "77c61179-2110-587c-9a28-f214eadc0ac5",
+                "0b949ee9-1f4e-5fcb-bbad-26a99c400058"
+              ]
+            },
+            {
+              "uuid": "9b97723c-f933-5975-a432-dcf9c12378f0",
+              "isOpen": false,
+              "children": [
+                "c59600ab-7662-5255-b62f-0cec01eed1a2",
+                "ac7a193e-1ede-56db-99bd-7472cdee8552"
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "73932057-45a7-55f8-b6cb-276da84ae0bc",
+          "isOpen": false,
+          "children": [
+            "6e960cd1-4a6b-5f1b-9766-6f991e331e8f",
+            {
+              "uuid": "80e39049-204a-58a5-a08b-f6f997a46a6e",
+              "isOpen": false,
+              "children": [
+                "d39a4ca1-0e7f-50a2-8568-98afd83af4cf",
+                "06a0c935-ed0f-5343-9727-1ede05d23287"
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "c8e8cc3d-be66-51d2-8b6e-c1a9b38e114d",
+          "isOpen": false,
+          "children": [
+            "27f6731f-53ac-5b23-b090-314706cade5e",
+            "0c79bc6b-7e0a-5a79-95a0-782a74584da4"
+          ]
+        },
+        {
+          "uuid": "4df89957-f2d6-552e-96ca-6b5b3bc50582",
+          "isOpen": false,
+          "children": [
+            "64fa0aef-df40-55f9-825a-07fb88be8c4b",
+            "a724b11f-2fa7-5b08-9b91-c3a64978439b"
+          ]
+        },
+        {
+          "uuid": "8e7308be-9da3-5b16-8282-83066d756b89",
+          "isOpen": false,
+          "children": [
+            "f0c3107b-9750-52c0-bcbe-41bf0d57de1a",
+            "b252aee5-0296-55e1-a2db-755594a2aaca",
+            "68789335-2952-5c4d-b2b7-5c6f7255232f",
+            "61066d66-7d72-59e7-b1a9-f3e4d080a239",
+            {
+              "uuid": "230392ea-3c0b-5956-b326-238ef69567d5",
+              "isOpen": false,
+              "children": [
+                "9b1d96c1-d5e7-5c1c-bbeb-2e55f8553712",
+                "cfcbda2d-1d34-5eb1-b374-5af00b5284a3",
+                "0840fc6f-ad7a-54ca-b0c8-e3cef20eb11f",
+                "c247a59c-1b79-53f3-baaf-91f83339e67c",
+                "be988464-1769-5711-a2c2-b420893d11f0"
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "a1094667-c4fb-5f94-a183-3a6a89eea3c0",
+          "isOpen": false,
+          "children": [
+            "a68c62a1-db9d-567f-a6a6-6c7118608862",
+            "841bb194-ee4b-5c8c-a81a-17a8307bb106"
+          ]
+        },
+        {
+          "uuid": "1158c23a-bad6-5508-b19e-b548be9549c4",
+          "isOpen": false,
+          "children": [
+            "42cb88fe-360c-509b-a3b1-a7a28b477e7a",
+            "a206ef92-caf6-5a1c-9ab4-d09d468a223c"
+          ]
+        },
+        {
+          "uuid": "b868f826-6d2e-5f0b-82bb-0e63c26b7c93",
+          "isOpen": false,
+          "children": [
+            "54374990-bc25-51c1-8ddb-bd4219a5fbca",
+            "8e4e2d1b-f694-57c6-ad42-39cc0f18aae3",
+            "4c655c68-86d4-590a-8fe9-7888c06ccf7c",
+            "ae33af20-d1b5-571c-9808-f0558522723b",
+            {
+              "uuid": "a26cdbcc-9f9f-5476-a84e-2bfa7b191caa",
+              "isOpen": false,
+              "children": [
+                "fdf5329b-f6fe-55bd-b88e-7d8570cc7a84",
+                "b499e028-3fe8-597b-a399-0d10f3faabaf",
+                "99204e7c-e379-5508-96c4-0eee5c562586",
+                "e3d3d920-eba7-596f-96e1-e9d2e1535d0d",
+                "a3bcb40a-6763-5aa7-831c-2c0335309091"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "textures": [
+    {
+      "name": "meadow-glider.png",
+      "path": "meadow-glider.png",
+      "relative_path": "meadow-glider.png",
+      "id": "0",
+      "uuid": "44eab999-90ab-51f2-9331-2de975de2b7c",
+      "width": 128,
+      "height": 64,
+      "uv_width": 128,
+      "uv_height": 64,
+      "internal": false
+    }
+  ]
+}

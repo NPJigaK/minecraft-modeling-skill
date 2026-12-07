@@ -14,12 +14,12 @@ Follow the links marked **Example included** to inspect the actual files and res
 
 | Input | What to provide | Support and verification |
 |---|---|---|
-| Images and concept art | A reference image. Include side or rear views if they show distinctive features. | **Example included.** Two clients made textured, editable lanterns from the same image. Both opened in Blockbench Desktop. Their scale, mounting details, and texture density differed. [Compare the original and revised trials](assets/examples/lantern-two-clients/retest/README.md) |
+| Images and concept art | A reference image. Include side or rear views if they show distinctive features. | **Examples included.** Two clients made textured, editable models from a lantern image and from an original creature sheet. Compare [lantern scale and texture density](assets/examples/lantern-two-clients/retest/README.md) and [the creature's wing poses and markings](assets/examples/grassland-creature-two-clients/README.md). |
 | Written descriptions and rough concepts | The subject, its purpose, and the features to keep. Include colors or movements if you have chosen them. | The agent can design a new model from the description. A text-only example has yet to be included. |
 | glTF 2.0 (`.gltf`) | The model and any externally referenced buffers or textures. | **Example included.** The [source bird mech](assets/examples/wing-mech/bird.gltf) provided the body and wing shapes, material colors, and wing rotations for the [editable model](assets/examples/wing-mech/bird-mech.bbmodel) and [PNG texture](assets/examples/wing-mech/bird-mech.png). |
 | GLB (`.glb`) | The GLB and any separate textures or reference images you want the agent to use. | **Check per project.** An end-to-end modeling task with a GLB input is unverified. |
 | FBX (`.fbx`) | The FBX and its external textures. Name the motions you want to transfer. | **Check per project.** An end-to-end modeling task with an FBX input is unverified. |
-| Blockbench (`.bbmodel`) and textures | The model to revise, its current PNG, and the changes you want. | **Example included.** The saved Generic Model project (file format 5.0) and PNG were read back to check geometry, per-face UVs, joints, and [both wing poses](assets/examples/wing-mech/bird-mech-preview.png). |
+| Blockbench (`.bbmodel`) and textures | The model to revise, its current PNG, and the changes you want. | **Examples included.** Saved geometry, per-face UVs and joints were checked in the [posable bird mech](assets/examples/wing-mech/bird-mech-preview.png). Two clients also exchanged creature models and [broadened the wings](assets/examples/grassland-creature-two-clients/handoffs.png). |
 | Unity and Unreal Engine projects | The asset location and the meshes, materials, and textures it references. Include the skeleton and animations for moving parts. | **Check per project.** Direct asset extraction is unverified for both engines. For an exported model, see the row for its file format. |
 
 If you can choose an export format in another engine, you can supply a `.gltf` file and its referenced files, as in the bundled example. Describe the motion you want to keep, for example “I want to be able to fold the wings” or “I want the wings to flap in-game.”
@@ -59,9 +59,11 @@ The shared reference shows a tabletop lantern with a red clasp on one side. The 
 
 ### Original creature and handoff between clients
 
-**Pending.** Give both clients the same unseen concept sheet and describe only the intended use and deliverables. Each client chooses a relevant finished model to study. Before the run, record the identifying features and proportions visible in the sheet separately from the prompt. Check each saved model against those features at its intended display size. Pose it at both extremes and move its joints between them to check the attachments.
+**Tested December 7, 2026.** Both clients made a textured, editable mob from the same original four-view concept sheet. Codex retained the two pale bars under each wing. Copilot omitted them. Both struggled to reproduce the swept-back folded silhouette. In a second pair of runs with the same comparison models assigned, both produced the bars, but exposed them when the wings folded. [Concept sheet, first drafts and comparison views](assets/examples/grassland-creature-two-clients/README.md)
 
-In fresh sessions, have the clients exchange their normal deliverables and make the same localized edit to each other's model. Check the requested change, the texture on the edited part and the motion of the existing joints. For each mandatory art rule, both clients must also accept a good example and identify the reason for rejecting a counterpart with one deliberate defect.
+In fresh sessions both clients broadened the middle of the other client's wings while preserving the shoulders and tips. The client that received the unmarked wings reported preserving two bars. The underside was unmarked before and after the edit. All six saved models reopened with their PNGs in Blockbench Desktop 5.2.4. [Before and after the handoff](assets/examples/grassland-creature-two-clients/handoffs.png)
+
+The separate test of mandatory art rules is pending. For each rule, both clients must accept a good example and identify the reason for rejecting a counterpart with one deliberate defect.
 
 ### Deciding when to ask for more reference material
 
