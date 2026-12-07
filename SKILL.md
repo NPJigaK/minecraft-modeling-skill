@@ -52,6 +52,8 @@ Use an explicitly requested texel density. Otherwise match comparable assets in 
 
 For a new rig, choose a rest pose that makes the moving parts easy to select and pose. When reusing a rig, preserve the rest pose its animations depend on. Pose the saved model for the preview using its joints.
 
+For a flexible part such as a tail, use the skeleton the target requires. When building a new rig, choose the joint positions and count from the curves in the reference poses. Check the silhouette at normal play distance in those poses and partway between them. If a gentle curve looks like a sharp kink, spread the bend along the part.
+
 Group parts that move together and put the pivots at their joints. Use descriptive editable names while preserving the names or IDs that project files and animations reference. Use source clips, when available, to understand the hierarchy and path of motion. Check representative poses and the path between them when the movement is established, even if the editable deliverable needs no playback clip. Check that mounts stay attached, parts clear one another, and revealed surfaces are textured.
 
 When a characteristic silhouette depends on several joints working together, save the representative poses by name in the editable model if its format supports it. Reopen the delivered model and recall each pose by name to check it against the reference. For a simple hinge, a clearly identified moving part and a correctly placed pivot are usually sufficient.
