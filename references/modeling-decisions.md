@@ -16,7 +16,7 @@ Use galleries to compare the finished appearance in context. To draw conclusions
 
 The first frog model was too big to fit on a lily pad once it was in the game. The team shrank its body and kept its large eyes. The axolotl developer explains that making the mob larger than the real animal made it easier to give it personality and to interact with it on a touchscreen. [Frog development](https://www.minecraft.net/en-us/article/mob-menagerie--frog) · [Axolotl developer Q&A](https://www.minecraft.net/en-us/article/caves---cliffs--part-i--dev-q-a)
 
-**Approach**. When testing size, decide what to compare the model with and how it should look next to it. For a scout drone, place it next to the player’s shoulder to check that it reads as a small aircraft and that the wings are easy to make out. You can adjust both the wingspan and the wing thickness. If the request specifies a wingspan, keep it and use wing thickness or a color difference between the wings and body to make the silhouette readable.
+**Approach**. Compare the model with the parts of the scene that establish its scale. Check that its identifying features still read at that size. Keep required dimensions and use other shape or color cues to improve recognition within them.
 
 ## Preserve the source design
 
@@ -28,7 +28,7 @@ A 4J Studios artist explains that they modeled the Star Wars aliens to make thei
 
 Before production, 4J Studios established each character’s features and colors along with a style for the whole pack. Individual artists used different workflows, and the team checked the finished work against the references, colors, style, and modeling, among other criteria. In the horse development account, the level of detail next to other animals was also a reason to revisit the model. [4J Studios production process](https://www.starwars.com/news/minecraft-artists-on-creating-53-new-character-designs-for-the-star-wars-sequel-skin-pack) · [Horse development](https://www.minecraft.net/en-us/article/meet-horse)
 
-**Approach**. When comparing versions of the same subject, use the same references, style example, viewpoint, and display size. For a spyglass distinguished by a teal lens, a stepped brass barrel, and a leather grip, check whether their arrangement is clear in hand, the steps in the barrel are visible from the side, and the level of detail fits next to other tools. A thin seam can meet these criteria whether you model it in geometry or paint it into the texture. Revise the relevant detail if the steps disappear and the barrel looks like a stick, or if small, realistic reflections flicker and draw more attention than the lens.
+**Approach**. When comparing versions of the same subject, use the same references, style example, viewpoint, and display size. Look for missing shape cues and details that compete with identifying features, such as fine highlights that shimmer in motion. For details like seams, choose geometry or paint by what each contributes to the silhouette and surface at the intended size.
 
 For a series or batch, follow the active project's requirements for shared proportions, pixel scale, naming, export, and review. Before repeating a new setup, check a representative asset at its intended scale and verify that the saved model and any requested game output load through their intended paths. Use the result to decide which choices to share across the batch. [4J Studios production process](https://www.starwars.com/news/minecraft-artists-on-creating-53-new-character-designs-for-the-star-wars-sequel-skin-pack) · [Editing color variants](finish-quality.md#keep-color-variants-editable)
 
@@ -42,11 +42,9 @@ In the pinned version of Cobblemon’s Porygon2 model, its bill is a cuboid 4 un
 
 Microsoft’s robot tutorial shows how to decide where each moving part should rotate and place the bone pivot there. The Cobblemon modeling wiki explains parent-child relationships using Sceptile’s arm. [Microsoft robot tutorial](https://learn.microsoft.com/ja-jp/minecraft/creator/documents/entitymodelingandanimation?view=minecraft-bedrock-stable) · [Cobblemon modeling guide, Step 4](https://wiki.cobblemon.com/index.php/Tutorials/Creating_A_Model)
 
-**Approach**. Reproduce representative poses in a single editable file to check how the model moves. When the path is established, check intermediate poses for detached parts, intersections, and unpainted surfaces, including on delivery of a posable file alone. For requested playback, also verify the sequence and speed through the actual playback path.
+**Approach**. Use the same articulated parts across representative free poses so markings move with their surfaces. Reopen the saved model and inspect the representative poses and the motion between them where the path is known. Check for detached parts, intersections, and unpainted surfaces, including areas visible only partway through the movement. When several joints define a pose, save it by name if the format supports this and verify that it can be recalled. For requested playback, verify the full sequence and timing through the intended playback path. Separate static displays can each use geometry shaped for their own pose.
 
-For a freely posable model, prefer folding and spreading the same wings. In the glider example, the concept places two pale bands on each wing's underside. Check the open wing from above and below, then fold it while watching from the side. A band can show while its surface faces the viewer and should disappear as that surface folds against the body. If a band appears on top of the open wing, inspect the paint and face UVs. If it appears only on the underside when open but faces outward when folded, inspect the shoulder and wrist rotations. Both problems occurred in the [glider trials](../assets/examples/grassland-creature-two-clients/README.md#what-changed-with-assigned-comparisons).
-
-From the same viewpoint as the reference, compare where the folded tips end relative to the rump. If the format supports saved poses, check that the next agent can recall “Wings folded” and “Wings spread” from the editable model. When the request calls for two separate static display pieces, each can use geometry shaped for its own pose.
+The glider trials illustrate two reasons an underside marking can appear on the wrong side. The texture or face UV can place it on the wrong surface in the open pose. A joint rotation can also expose the correctly marked surface when it is meant to fold against the body. Comparing views of the same part in multiple poses helps locate the problem. [Glider trials](../assets/examples/grassland-creature-two-clients/README.md#what-changed-with-assigned-comparisons)
 
 ## Revise a prototype
 
@@ -54,7 +52,7 @@ The Phantom developer says they removed the prototype’s mouth because it looke
 
 **Approach**. If a part looks different than intended in motion, revisit what it was supposed to convey. You can omit details that make a distinctive feature less clear. If the subject becomes harder to recognize or loses its character, restore a color or part and compare the result.
 
-For a local shape edit, judge the whole outline at normal play distance. In the wing-width example, the edit must preserve the shoulder attachment, wingtip and band positions. Keep visible steps if the outline still reads as one tapered wing. If the widened section looks like a separate plate, adjust just the adjoining edges until it reads as part of the wing. Compare the open underside before and after to check the outline and the positions of both bands. [Wing-width edit before and after](../assets/examples/grassland-creature-two-clients/README.md#what-survived-a-handoff)
+For a local shape edit, compare the whole outline before and after at normal play distance. Preserve the details and attachments that the requested change leaves in place. In the wing-width trial, the open underside view showed how the wider section fit into the outline and whether the bands stayed in place. [Wing-width edit before and after](../assets/examples/grassland-creature-two-clients/README.md#what-survived-a-handoff)
 
 ### Adding details to an adaptation or a new design
 
@@ -62,23 +60,23 @@ For a local shape edit, judge the whole outline at normal play distance. In the 
 
 The team rejected a woollier lamb prototype in part because it looked like players could shear it, a mechanic baby sheep lack. The example shows how an added visual feature can shape what players expect. [Explanation from the lamb’s artist](https://www.minecraft.net/ja-jp/article/first-features-minecraft-cutest-drop-yet-jp)
 
-**Approach**. If an antenna visible in the source disappears in the game, try thickening it or adding a cuboid to show it. To add a beak or landing gear to an existing bird-shaped design, look for evidence of that feature or a request to redesign it. Apply the same test to a painted mark if it looks like a new organ or piece of equipment.
+**Approach**. In an adaptation, use shape and texture to retain features supported by the source. An addition that reads as new anatomy or equipment needs source support or a design brief that calls for it, including when the addition is painted. For a new design, judge added details by the intended character and function.
 
 ### When asked to reduce rendering cost
 
-Start this work only when the user asks to reduce rendering cost. Preserve the chosen appearance and motion while simplifying, for example by removing faces that stay hidden in every required pose. If a further change would be visible at normal play distance, show both versions from the same view at that size and ask before adopting it. Report a rendering improvement only when measured in-game with the same number of instances, scene, camera and settings before and after. If measurement is unavailable, report the asset changes you verified.
+When reducing rendering cost is in scope, preserve the chosen appearance and motion. Faces hidden in every required pose may be candidates for removal. Show visible trade-offs from the same view at normal play size and ask before adopting changes to the chosen appearance. Report a rendering improvement only when measured in-game with the same number of instances, scene, camera, and settings before and after. If measurement is unavailable, report the asset changes you verified.
 
 ## Choose texture resolution and dimensions
 
 The pinned Ghast model maps a 16×16 UV region to a 72×72 face. Step 6 of the Cobblemon modeling wiki uses Charmander to explain how to create textures and set the texel density for that project. The Blockbench style guide illustrates mismatched pixel sizes across parts and UV stretching. [Ghast model definition](https://github.com/Mojang/bedrock-samples/blob/15701fa9c13923f12662984c32c124327e40e3d3/resource_pack/models/entity/ghast.geo.json) · [Cobblemon modeling guide, Step 6](https://wiki.cobblemon.com/index.php/Tutorials/Creating_A_Model) · [Blockbench’s illustrated guide](https://www.blockbench.net/wiki/guides/minecraft-style-guide/)
 
-**Approach**. Distinguish overall image resolution, the UVs assigned to each face, and the visible pixel size in the game. Use the requested texel density or the target project's usual density when none is specified. Follow the project's naming and export conventions. Check the visible result at the chosen density before revising the resolution. [Choosing the working pixel scale](finish-quality.md#paint-at-the-working-pixel-scale)
+**Approach**. Distinguish overall image resolution, the UVs assigned to each face, and the visible pixel size in the game. Check the visible result at the chosen density before revising the resolution. [Choosing the working pixel scale](finish-quality.md#paint-at-the-working-pixel-scale)
 
 ## Choose an editable format
 
 According to Blockbench’s format comparison, Java Block/Item, Bedrock Model, and Generic Model can all save editable projects as `.bbmodel` files. The Generic Model format ID is `free`. In Blockbench 5.2.4, the implementation supports cuboid rotation, bones, and animation. [Official format comparison](https://blockbench.net/wiki/blockbench/formats/) · [Generic Model definition (5.2.4)](https://github.com/JannisX11/blockbench/blob/v5.2.4/js/formats/generic.ts)
 
-**Approach**. Use Generic Model and its features for the editable source of a new model whose target is still undecided. When the target is known, work within that format’s constraints for rotation, articulation, and UVs from the start. The comparison table describes what each format is for and what it supports. The default follows from the format’s suitability for the intended use.
+**Approach**. Use Generic Model for the editable source of a new model whose target is still undecided. When the target is known, work within its constraints for rotation, articulation, and UVs from the start.
 
 ## Check the in-game output
 
@@ -90,9 +88,9 @@ Blockbench saves editable projects as `.bbmodel` files. The Fabric mob example c
 
 A `.bbmodel` file is JSON. Blockbench’s official documentation records changes between format versions, including how groups are stored and the direction of rotation keys. Inspect and render the file using the format and version it declares. [Blockbench save format and change history](https://blockbench.net/wiki/docs/bbmodel/)
 
-Use methods that can be rerun on the saved files without Blockbench. For requests that specify an editor, verify the required behavior there as well.
+Prefer checks that can be rerun on the saved files without Blockbench. A repeatable check in an editor is also appropriate when it supports a feature the other methods cannot verify. When an editor is specified, check the required behavior there.
 
-- **Data integrity**. Inspect the saved data to check that the faces in use resolve to textures and that the hierarchy references existing parts. If the model moves, compare the pivots, start and end poses, and playback duration with the source material. Standard JSON and image libraries can perform these checks.
+- **Data integrity**. Inspect the saved data to check that faces resolve to textures and that the hierarchy references existing parts. For movable parts, check pivots, fit, and clearance in representative poses. When playback is required, also verify the sequence and any timing established by the source, target, or brief. Standard JSON and image libraries can inspect file relationships and stored values.
 - **Appearance**. Render using the geometry, UVs, textures, and parent-child transforms in the saved files. If you use an intermediate format, check that the parts, poses, and materials you want to compare survive the conversion. If any feature that the renderer cannot handle affects the appearance, state what the renderer covers.
 - **Behavior in the target environment**. Use the target editor for requests that call for playback in an editor and the project’s development client for requests that call for display in an existing mod. Report whether you verified the data, previewed the model, and tested actual loading or playback.
 

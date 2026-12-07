@@ -4,25 +4,25 @@
 
 ## プレイヤーに何が見えるべきかを決める
 
-縮尺と描き込みを比較できる実在の作例を選ぶ。何を残せば原作らしく見えるかは依頼に添えられた資料から取る。くちばしの長い生き物なら、斜めの輪郭でも突き出た長さが見えるか。目元の模様で見分ける生き物なら、その形と位置がプレイ時の大きさでも読めるか。握りが片側に張り出した道具なら、外形と、握りの奥に空く穴を見比べる。細部を詰める前に、保存したモデルを参考画像と同じ向きから描画し、比率を確かめる。
+縮尺と描き込みは比較用の作例を基準にし、題材を見分ける特徴は元資料から取る。細部を詰める前に、保存したモデルと元資料の向きと表示サイズをそろえ、比率、開口部、模様を見比べる。
 
 Cobblemonのポリゴン２は具体例になる。突き出たくちばしは4 × 2 × 5の立体で、目・瞳・閉じ目の部品には板を使っている。別の作品で固定の模様を表現するなら、胴体に直接描く方法もある。何を突き出させるか、動かすか、表情で切り替えるかによって表現を選ぶ。Cobblemonのヒトカゲの教材ではテクスチャ作成時にドット密度を16×に設定する。これは同プロジェクトでの制作手順である。[固定版のポリゴン２のモデル](https://gitlab.com/cable-mc/cobblemon/-/raw/b2167a99028f940acdbfa99be7e12d4faa5d902b/common/src/main/resources/assets/cobblemon/bedrock/pokemon/models/0233_porygon2/porygon2.geo.json)・[Cobblemonの制作教材・Step 4と6](https://wiki.cobblemon.com/index.php/Tutorials/Creating_A_Model)
 
 ## 基準のドット密度で描く
 
-顔を塗ったら、元絵と同じ角度から普段のプレイ距離で表情を見比べる。たとえば眠たげな顔が怒って見えるなら、ドット密度を保ったまま目尻や口元のドットを少しずらし、もう一度見比べる。顔立ちと、片目だけ低いといった個体を見分ける左右差を保ちながら、元絵の表情に見える配置を選ぶ。
+元資料と同じ角度で、普段のプレイ距離から表情を確かめる。違う表情に見えたら、顔立ちや特徴的な左右差を保ちながら、基準のドット密度で関係するドットの配置を変えて比べる。
 
-モデルの識別や読み取りに必要な文字は、元の位置と大きさを保ち、モデルに採用したドット密度でまず線と字間を整える。想定の距離からモデルを見て、たとえばロッカー番号の「07」がまだ「01」に見えるなら、位置と密度を保って数字を少し大きくし、もう一度読む。文面を読む用途のない小さな点検票なら、紙の色と数行の印字に簡略化してよい。
+文字はテクスチャを貼ったモデルで、想定の距離から確かめる。識別や読み取りに必要な文字は、元の位置と大きさから始め、基準のドット密度で文字の線、字間、大きさを必要に応じて調整する。装飾の文字は色と簡略化した印字の列でも表現できる。
 
-装飾の細線を残すときは、二つの大きさで見る。普段の表示サイズでは、その部位を見分ける色面と目印を保つ。近くでは細線も見えるかを確かめる。RX-78-2のレンズなら、まず黄色い面と中央の暗い点が読めることを優先する。面を横切る線は、黄色が一続きに見える細さに留める。[RX-78-2のレンズの比較記録](../assets/examples/rx78-beam-rifle-model-comparison/README.ja.md#unreal-engineのアセットから仕上げる)
+細かな装飾は、近くと想定の表示サイズで見る。RX-78-2のレンズでは、装飾の細線の見え方と、広い黄色の面や中央の暗い点の読み取りやすさを比べている。[RX-78-2のレンズの比較記録](../assets/examples/rx78-beam-rifle-model-comparison/README.ja.md#unreal-engineのアセットから仕上げる)
 
 指定されたドット密度を使う。指定がなければ、同じ縮尺で並べた比較相手の密度に合わせる。その密度で輪郭と主な色面を作り、想定の表示サイズで見る。その面の密度に指定がなく、形や色を調整しても識別点や材質の手掛かりが消えるときは、該当する面のドットを細かくした案を比べる。『ベン10』の錠と鎖は、これで描き分けられた原作の細部の例。[Blockbenchのスタイルガイド](https://www.blockbench.net/wiki/guides/minecraft-style-guide/)・[『ベン10』の開発者Q&A](https://www.minecraft.net/en-us/article/ben-10-dlc--dev-q-a)
 
-仕上げと同じ照明で小さな範囲を試し塗りする。金属なら、縁に沿って短く段のついたハイライトを置くと面の折れを読ませられる。染めた布なら、暗いドットのまとまりを折り目や重なりに置く。発光素材なら光の芯をつくり、周縁を一段暗くして枠を読みやすくする。広い面には描き込まない余白も残せる。縮小しても見せたいアクセントを見つけられるか、隣の面につながる光や縫い目の位置が合うかを確かめる。形と材質に応じてドットの置き方を変える。本編のキツネ担当者はドットをまとめて描く方法を、Athina Lauは小さな特徴に色で視線を導く方法を説明している。[キツネ担当者への取材](https://www.minecraft.net/en-us/article/foxes--suspicious-stew--and-more-bedrock0)・[Lauへの取材](https://www.minecraft.net/en-us/article/everyday-genius)・[Blockbenchのスタイルガイド](https://www.blockbench.net/wiki/guides/minecraft-style-guide/)
+仕上げと同じ照明で、材質の手掛かりを試す。短く段のついたハイライトで金属の縁を、暗いドットのまとまりで布の折り目を、明るい芯と暗めの周縁で発光部を表現できる。プレイ時の大きさでもアクセントが読めるか、隣の面につながるハイライトや縫い目の位置が合うかを確かめる。本編のキツネ担当者はドットをまとめて描く方法を、Athina Lauは小さな特徴に色で視線を導く方法を説明している。[キツネ担当者への取材](https://www.minecraft.net/en-us/article/foxes--suspicious-stew--and-more-bedrock0)・[Lauへの取材](https://www.minecraft.net/en-us/article/everyday-genius)・[Blockbenchのスタイルガイド](https://www.blockbench.net/wiki/guides/minecraft-style-guide/)
 
-写真を使うときは、材質や形に沿う色の変化と、撮影時の照明や周囲の映り込みを見分ける。描いたハイライトを別の角度と完成時の照明で見直す。中身の見えるガラスは、表示サイズをそろえて正面と斜めから比べる。外枠や縁に内側の面や芯が隠れる範囲と、広い明部や縁の反射でガラスに見える部分を確かめる。各面の中央に明るい印を置くと、描かれた紋章にも見える。材質や光源が読み取りづらい箇所は、部品の重なり、形、塗りを見直す。[ランタンのモデル比較](../assets/examples/lantern-two-clients/retest/README.ja.md)
+写真を使うときは、材質や形に由来する特徴と、撮影時の照明や周囲の映り込みを見分ける。描いたハイライトは完成時の照明と複数の角度で見直す。透明な材質は、表面を伝える手掛かりと、中身が何に隠れるかを必要な視点から比べる。ランタンの比較では、枠、光の芯、描いた反射の見え方によって、ガラス面と光源の読み取りやすさが変わる。[ランタンのモデル比較](../assets/examples/lantern-two-clients/retest/README.ja.md)
 
-元の題材で光る部位があり、導入先が発光描画に対応しているなら、既存のレイヤー、材質、マスクを使う。該当する状態を同じ照明で比べ、どこからどこまで光るかを確かめる。周囲を照らす処理などゲーム上の挙動は、依頼とプロジェクトの既存仕様に従う。[OritechのAssemblerの発光マスク](https://github.com/Rearth/Oritech/blob/bc305674d0356791a4002db2449314afb2c11c41/src/main/resources/assets/oritech/textures/models/assembler_glowmask.png)・[Tremorzillaの描画処理](https://github.com/AlexModGuy/AlexsCaves/blob/4718f4287c65b810aecb211789b45f54d405a94d/src/main/java/com/github/alexmodguy/alexscaves/client/render/entity/TremorzillaRenderer.java)
+元の題材で光る部位があり、導入先が発光描画に対応しているなら、既存のレイヤー、材質、マスクを使う。関係する状態を同じ照明で比べ、光って見える範囲を確かめる。[OritechのAssemblerの発光マスク](https://github.com/Rearth/Oritech/blob/bc305674d0356791a4002db2449314afb2c11c41/src/main/resources/assets/oritech/textures/models/assembler_glowmask.png)・[Tremorzillaの描画処理](https://github.com/AlexModGuy/AlexsCaves/blob/4718f4287c65b810aecb211789b45f54d405a94d/src/main/java/com/github/alexmodguy/alexscaves/client/render/entity/TremorzillaRenderer.java)
 
 下の野外用かばんでは、かぶせの折り返しが布地に暗い帯を落とし、短いハイライトが真鍮のバックルの角を回る。高さ32ピクセルでも小さな暖色のワッペンを目印にできる。拡大した部分のドット密度は本体と同じ。[編集用のかばん](../assets/examples/field-satchel/satchel.bbmodel)と[描画済みアトラス](../assets/examples/field-satchel/satchel.png)を一緒に開くと、持ち手の両端と台座の接し方も確かめられる。
 
