@@ -64,7 +64,7 @@ The team rejected a woollier lamb prototype in part because it looked like playe
 
 The pinned Ghast model maps a 16×16 UV region to a 72×72 face. Step 6 of the Cobblemon modeling wiki uses Charmander to explain how to create textures and set the texel density for that project. The Blockbench style guide illustrates mismatched pixel sizes across parts and UV stretching. [Ghast model definition](https://github.com/Mojang/bedrock-samples/blob/15701fa9c13923f12662984c32c124327e40e3d3/resource_pack/models/entity/ghast.geo.json) · [Cobblemon modeling guide, Step 6](https://wiki.cobblemon.com/index.php/Tutorials/Creating_A_Model) · [Blockbench’s illustrated guide](https://www.blockbench.net/wiki/guides/minecraft-style-guide/)
 
-**Approach**. Distinguish overall image resolution, the UVs assigned to each face, and the visible pixel size in the game. Follow any existing project conventions for texel density, naming, and export. Check the visible result at the comparison density before revising the resolution. [Choosing the working pixel scale](finish-quality.md#paint-at-the-working-pixel-scale)
+**Approach**. Distinguish overall image resolution, the UVs assigned to each face, and the visible pixel size in the game. Use the requested texel density or the target project's usual density when none is specified. Follow the project's naming and export conventions. Check the visible result at the chosen density before revising the resolution. [Choosing the working pixel scale](finish-quality.md#paint-at-the-working-pixel-scale)
 
 ## Choose an editable format
 

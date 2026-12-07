@@ -64,7 +64,7 @@ Microsoftのロボット教材は、動く部位ごとにどこを中心に回�
 
 固定版のガストには、72×72の面へ16×16のUV領域を対応させる定義がある。Cobblemonの制作WikiのStep 6は、ヒトカゲの例でテクスチャの作成手順と対象プロジェクト用の密度設定を説明している。Blockbenchのスタイルガイドでは、部位ごとのドットの大きさがずれる例やUVの伸びを図で確認できる。[ガストのモデル定義](https://github.com/Mojang/bedrock-samples/blob/15701fa9c13923f12662984c32c124327e40e3d3/resource_pack/models/entity/ghast.geo.json)・[Cobblemonの制作ガイド・Step 6](https://wiki.cobblemon.com/index.php/Tutorials/Creating_A_Model)・[Blockbenchの図解](https://www.blockbench.net/wiki/guides/minecraft-style-guide/)
 
-**採用する判断**　画像全体の解像度、面ごとのUV、ゲーム内で見えるドットの大きさを区別する。各プロジェクトに既存の密度や命名・書き出し規約がある場合はそこで適用する。解像度を見直す前に、比較相手のドット密度で見え方を確かめる。[基準のドット密度の決め方](finish-quality.ja.md#基準のドット密度で描く)
+**採用する判断**　画像全体の解像度、面ごとのUV、ゲーム内で見えるドットの大きさを区別する。依頼に指定されたドット密度を使い、指定がなければ導入先で使われている密度に合わせる。命名と書き出しはプロジェクトの規約に従う。解像度を見直す前に、選んだ密度で見え方を確かめる。[基準のドット密度の決め方](finish-quality.ja.md#基準のドット密度で描く)
 
 ## 編集形式を選ぶ
 

@@ -10,7 +10,7 @@ Cobblemonのポリゴン２は具体例になる。突き出たくちばしは4 
 
 ## 基準のドット密度で描く
 
-比較相手のドット密度と、モデル上で見える各面の実寸から、制作に使う密度を決める。その密度で輪郭と主な色面を作り、想定の表示サイズで見る。形や色を調整しても識別点や材質の手掛かりが消えるときは、該当する面のドットを細かくした案を比べる。『ベン10』の錠と鎖は、これで描き分けられた原作の細部の例。[Blockbenchのスタイルガイド](https://www.blockbench.net/wiki/guides/minecraft-style-guide/)・[『ベン10』の開発者Q&A](https://www.minecraft.net/en-us/article/ben-10-dlc--dev-q-a)
+指定されたドット密度を使う。指定がなければ、同じ縮尺で並べた比較相手の密度に合わせる。その密度で輪郭と主な色面を作り、想定の表示サイズで見る。その面の密度に指定がなく、形や色を調整しても識別点や材質の手掛かりが消えるときは、該当する面のドットを細かくした案を比べる。『ベン10』の錠と鎖は、これで描き分けられた原作の細部の例。[Blockbenchのスタイルガイド](https://www.blockbench.net/wiki/guides/minecraft-style-guide/)・[『ベン10』の開発者Q&A](https://www.minecraft.net/en-us/article/ben-10-dlc--dev-q-a)
 
 仕上げと同じ照明で小さな範囲を試し塗りする。金属なら、縁に沿って短く段のついたハイライトを置くと面の折れを読ませられる。染めた布なら、暗いドットのまとまりを折り目や重なりに置く。発光素材なら光の芯をつくり、周縁を一段暗くして枠を読みやすくする。広い面には描き込まない余白も残せる。縮小しても見せたいアクセントを見つけられるか、隣の面につながる光や縫い目の位置が合うかを確かめる。形と材質に応じてドットの置き方を変える。本編のキツネ担当者はドットをまとめて描く方法を、Athina Lauは小さな特徴に色で視線を導く方法を説明している。[キツネ担当者への取材](https://www.minecraft.net/en-us/article/foxes--suspicious-stew--and-more-bedrock0)・[Lauへの取材](https://www.minecraft.net/en-us/article/everyday-genius)・[Blockbenchのスタイルガイド](https://www.blockbench.net/wiki/guides/minecraft-style-guide/)
 

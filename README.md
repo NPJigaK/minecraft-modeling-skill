@@ -18,15 +18,15 @@ In one matched trial, GPT-6.2 Astra and Sol both placed the raised sight and two
 
 ## Shape detail
 
-You can ask for **low**, **medium**, or **high** shape detail in ordinary language. For example, “Make this creature with medium shape detail. Keep the broad planes of its wings and the stripe on the underside.” The preset controls how the artist describes a form in 3D at its intended display size.
+You can ask for **low**, **medium**, or **high** shape detail in ordinary language. For example, “Make this creature with medium shape detail. Keep the broad planes of its wings and the stripe on the underside.” The preset guides the shape at its intended display size. Medium also specifies how to paint the visible surfaces.
 
 | Preset | What to expect |
 |---|---|
 | **High** (default for new models) | Follow distinctive curves, tapers and recesses more closely where they remain visible. The finished RX-78-2 prop is one example. Its lens reads as round and the front section narrows gradually. |
-| **Medium** | Describe curves with a few broad planes and deliberate steps. In the Astra first draft, the stepped lens surround and angular front section remain visible even with the texture hidden. |
+| **Medium** | Describe curves with broad planes and visible steps. Paint highlights and shadows in distinct pixel clusters that read at play size. The Astra first draft shows both in the stepped lens surround and the blocks of yellow on the lens. |
 | **Low** | Reduce each major part to its simplest recognizable volume. Keep defining projections, openings and moving parts. Surface marks can carry secondary details. |
 
-The two RX-78-2 models were made before the presets existed and illustrate two possible finishes. Use an example suited to the subject and the surrounding world. Every level gets the same checks for textures, attachments, required motion and saved files. Texel density still follows the target style. [Compare medium and high with and without textures](assets/examples/rx78-beam-rifle-model-comparison/shape-detail.png)
+The two RX-78-2 models were made before the presets existed and illustrate two possible finishes. Use an example suited to the subject and the surrounding world. Every level gets the same checks for textures, attachments, required motion and saved files. A requested texel density takes priority. Otherwise match comparable assets in the target mod. At a finer density, several neighboring texels can form one visible highlight. [Compare medium and high with and without textures](assets/examples/rx78-beam-rifle-model-comparison/shape-detail.png)
 
 ## Input support
 
