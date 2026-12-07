@@ -8,6 +8,10 @@ The `minecraft-modeling-skill/` folder contains the instructions, references, an
 
 English is the source language. Each Markdown document has a Japanese translation with the filename suffix `.ja.md`. Both editions share the same example models, textures, images, and code.
 
+## Choosing an AI model
+
+For work where visual fidelity matters, choose a capable AI model with strong image understanding and 3D reasoning. This can improve how closely a creature's silhouette follows its concept art or how convincingly a wing folds against its body. GPT-6.2 Astra is one option if your agent offers it. [OpenAI's 3D design examples](https://openai.com/index/introducing-gpt-6-2-astra-sol/)
+
 ## Input support
 
 Follow the links marked **Example included** to inspect the actual files and results. **Check per project** means the agent first checks whether it can read the assets in the available environment.

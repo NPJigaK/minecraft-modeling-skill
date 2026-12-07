@@ -61,3 +61,5 @@ For saved **Generic Model v5 cuboids with per-face UVs**, run the bundled [model
 With the deliverables, briefly report the comparison example and what you verified. Note consequential assumptions, density adjustments, and any unresolved gaps in the source evidence or verification. If an external source materially informed a decision, link directly to the primary source and include the revision or timestamp when relevant.
 
 If a check reveals an unmet requirement, revise the model and check the saved result again. If you still cannot meet the requirement, hand over the editable model and its texture as a **draft requiring revision**. In the delivery message, briefly state what you verified and what still differs from the requirement. Identify the part, view, or pose where the next agent can see the issue.
+
+When a replacement still requires revision, deliver it as a separate editable candidate. After testing, a normal game launch should still display the existing model with its texture. If the user explicitly asks to see the work in progress in-game, enable the candidate in the project's development environment and tell them how to view it there.
