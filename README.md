@@ -64,6 +64,8 @@ If you can choose an export format in another engine, you can supply a `.gltf` f
 
 For mod integration, provide the target project and describe where the model should appear in-game. The skill includes [modeling instructions](SKILL.md) and the [reasoning behind its geometry, texture, and rigging decisions](references/modeling-decisions.md).
 
+If you want to reduce rendering cost, ask for it explicitly. The agent first preserves the appearance and motion. If further changes would be visible at normal play distance, it shows a comparison for your approval. A reported performance gain requires an in-game comparison with the same number of instances. [Rendering optimization](references/modeling-decisions.md#when-asked-to-reduce-rendering-cost)
+
 ## Initial release criteria
 
 For each modeling task, give two independently implemented Agent Skills clients the same skill version, reference material and prompt in the same language. Have them work independently in separate workspaces.

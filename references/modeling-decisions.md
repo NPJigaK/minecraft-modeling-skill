@@ -60,6 +60,10 @@ The team rejected a woollier lamb prototype in part because it looked like playe
 
 **Approach**. If an antenna visible in the source disappears in the game, try thickening it or adding a cuboid to show it. To add a beak or landing gear to an existing bird-shaped design, look for evidence of that feature or a request to redesign it. Apply the same test to a painted mark if it looks like a new organ or piece of equipment.
 
+### When asked to reduce rendering cost
+
+Start this work only when the user asks to reduce rendering cost. Preserve the chosen appearance and motion while simplifying, for example by removing faces that stay hidden in every required pose. If a further change would be visible at normal play distance, show both versions from the same view at that size and ask before adopting it. Report a rendering improvement only when measured in-game with the same number of instances, scene, camera and settings before and after. If measurement is unavailable, report the asset changes you verified.
+
 ## Choose texture resolution and dimensions
 
 The pinned Ghast model maps a 16×16 UV region to a 72×72 face. Step 6 of the Cobblemon modeling wiki uses Charmander to explain how to create textures and set the texel density for that project. The Blockbench style guide illustrates mismatched pixel sizes across parts and UV stretching. [Ghast model definition](https://github.com/Mojang/bedrock-samples/blob/15701fa9c13923f12662984c32c124327e40e3d3/resource_pack/models/entity/ghast.geo.json) · [Cobblemon modeling guide, Step 6](https://wiki.cobblemon.com/index.php/Tutorials/Creating_A_Model) · [Blockbench’s illustrated guide](https://www.blockbench.net/wiki/guides/minecraft-style-guide/)
