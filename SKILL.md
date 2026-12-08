@@ -92,6 +92,8 @@ With the deliverables, briefly report the comparison example and what you verifi
 
 When marking a candidate for revision, identify the requested feature, intended use or aspect of the project's style or conventions that the difference compromises. Accept variations that preserve those requirements at the intended viewing size. If a further adjustment would be a matter of taste, describe it as optional.
 
+When reviewing a saved model, open the candidate preview and a comparable finished example. For visible fittings that should be attached, locate the mounting face and its support on the candidate. Check contact in the geometry or from an angle that shows any gap. If a measurement skips a part or a tool fails, try another available view or measurement and identify any contact you still cannot verify. Require an extra preview only when the intended use depends on what it would show.
+
 If a check reveals an unmet requirement, revise the model and check the saved result again. If you still cannot meet the requirement, hand over the editable model and its texture as a **draft requiring revision**. In the delivery message, briefly state what you verified and what still differs from the requirement. Identify the part, view, or pose where the next agent can see the issue.
 
 When a replacement still requires revision, deliver it as a separate editable candidate. After testing, a normal game launch should still display the existing model with its texture. If the user explicitly asks to see the work in progress in-game, enable the candidate in the project's development environment and tell them how to view it there.
