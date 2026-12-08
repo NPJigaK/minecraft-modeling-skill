@@ -18,7 +18,7 @@ English is the source language. Each Markdown document has a Japanese translatio
 | In-game display | Java 1.21.1 resource-pack and Fabric examples were checked in game. The same bird mech still needs its NeoForge check. [Outputs and target environments](#outputs-and-target-environments) |
 | Source assets | The glTF bird mech and two Unreal Engine assets produced editable models. The RX-78-2 rifle and shield still need in-game checks. [Input support](#input-support) · [Rifle](assets/examples/rx78-beam-rifle-model-comparison/README.md) · [Shield](#equipment-example) |
 | Animated visual effects | The RX-78-2 shockwave was replayed from its texture and motion settings in a browser. The onset, spread and fade matched the saved preview. In-game rendering is untested. [Shockwave example](#animated-effect-example) |
-| Release trials | In the shockwave retest, both clients accepted the approved variation and identified the missing impact point in its counterpart. The missing-reference trial is pending. [Shockwave review](#shockwave-visual-review) · [Initial release criteria](#initial-release-criteria) |
+| Release trials | Both clients passed the shockwave visual retest. Given only a closed toolbox, Codex asked how it opened and used a one-sentence reply. Copilot chose a hinge without asking. [Shockwave review](#shockwave-visual-review) · [Toolbox motion trial](#deciding-when-to-ask-for-more-reference-material) |
 
 Follow completed trials and changes to the modeling instructions in the [commit history](https://github.com/NPJigaK/minecraft-modeling-skill/commits/main/). Maintainers push each completed trial or coherent change to the guidance and update this table when the verification status changes.
 
@@ -151,7 +151,15 @@ Both accepted A, pointing to the visible impact point at 20 ms and floor between
 
 ### Deciding when to ask for more reference material
 
-**Pending.** Give each client the same request in two fresh sessions. In one, the supplied material shows how a part moves. In the other, it leaves more than one plausible mechanism. Check the client's first response in each session. With sufficient evidence, it should describe the observed motion and proceed. With incomplete evidence, it should identify the uncertainty and ask for a specific view, clip or source file that would resolve it. A correct guess still lacks evidence. This check ends with the initial decision.
+On December 8, 2026, each client received two versions of a toolbox reference in separate fresh sessions. Both used the same closed view. One also showed the front panel partly open. The request asked the agent to match how the panel opened and left its dimensions and travel range to the agent. When a client asked about the motion, the follow-up in the same session specified that the panel pivots forward 90° around its lower edge. [Closed view](tests/visual/toolbox-motion/closed.png) · [Both views](tests/visual/toolbox-motion/closed-and-partly-open.png) · [Japanese request](tests/visual/toolbox-motion/prompt.ja.txt) · [Exact clarification](tests/visual/toolbox-motion/clarification.ja.txt)
+
+| Evidence | Codex CLI 0.174.0-alpha.17 (GPT-6.2 Sol) | GitHub Copilot CLI 1.0.121 (GPT-6 Luna) |
+|---|---|---|
+| Closed and partly open | Identified the lower pivot and outward rotation. Proceeded without a question. | Identified the same motion and proceeded without a question. |
+| Closed only | Asked whether the front slides out or tips forward. | Chose a lower hinge without asking. The closed view has no visible hinge or rail to settle that choice. |
+| One written clarification | Proposed a horizontal lower pivot and a 90° open pose without requesting another image. | No clarification was sent because the client did not ask. |
+
+The results above held in both rounds. The first used Skill revision `e748e20`. Revision `94d914c` added guidance to identify the moving part and its path separately. Both rounds used the same images and prompt, with one new session per condition and client. The two-client criterion for recognizing missing evidence remains open. This trial checked the modeling decision up to the proposed rig and poses. [Original replies from both rounds](tests/visual/toolbox-motion/responses.ja.json)
 
 ### In-game display on Fabric and NeoForge
 
