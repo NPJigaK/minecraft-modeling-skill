@@ -23,7 +23,7 @@ When revising a high-detail draft toward a blockier Minecraft look, use medium a
 
 | Use | Decide first | Check at the intended size |
 |---|---|---|
-| Posable mobs and characters | Representative poses, moving parts and pivots, and identifying features | View the resting and moving model from normal play distance. [Posable mobs](references/use-cases.md#posable-mobs) |
+| Posable mobs and characters | Representative poses, moving parts and pivots, and identifying features | View the resting and moving model from normal play distance. [Glider model and in-game motion](assets/examples/grassland-creature-two-clients/README.md#in-game-wing-motion) · [Posable mobs](references/use-cases.md#posable-mobs) |
 | Placeable blocks | Contact surface, occupied dimensions, facing, and other states used in play | Check contact, scale, and occlusion beside the supporting surface and nearby blocks. [Placeable blocks](references/use-cases.md#placeable-blocks) |
 | Handheld 3D items | Grip, tip direction, and features visible to the player | Check the hand in first and third person. For in-game assets, also check recognition in the inventory and any active-use display. [Handheld 3D items](references/use-cases.md#handheld-3d-items) |
 | Wearable equipment | Equipment slot, body attachment, and the poses it follows | Check fit and clearance on the wearer at rest and during a representative action. [Wearable equipment](references/use-cases.md#wearable-equipment) |

@@ -15,7 +15,7 @@
 | 項目 | 確認できたことと残る課題 |
 |---|---|
 | 編集用モデルと引き継ぎ | 両クライアントがテクスチャ付きのランタンを制作し、生物の編集用モデルを交換して修正しました。点灯したガラスの見え方と翼を畳んだ輪郭には参考資料との差が残り、引き継ぎでは翼の模様について実ファイルと異なる報告もありました。[ランタン再試験](assets/examples/lantern-two-clients/retest/README.ja.md)・[生物の制作と引き継ぎ](assets/examples/grassland-creature-two-clients/README.ja.md) |
-| ゲーム内表示 | Java 1.21.1のリソースパックとFabricの作例はゲーム内で確認済みです。同じ鳥型メカのNeoForgeでの確認が残っています。[出力・導入先の対応表](#出力導入先の対応表) |
+| ゲーム内表示 | Java 1.21.1で、リソースパックのアイテムとブロック、Fabricの鳥型メカ、NeoForgeの草原の滑空生物を確認しました。同じ鳥型メカを両ローダーで比べる試験は、NeoForgeでの確認が残っています。[出力・導入先の対応表](#出力導入先の対応表) |
 | 元の3Dデータ | glTFの鳥型メカと、Unreal Engineのアセット2点から編集用モデルを制作しました。RX-78-2のライフルとシールドのゲーム内表示は未確認です。[入力素材の対応表](#入力素材の対応表)・[ライフル](assets/examples/rx78-beam-rifle-model-comparison/README.ja.md)・[シールド](#装備の完成見本) |
 | 動きのあるエフェクト | RX-78-2の衝撃波をテクスチャと動きの設定からブラウザで再生し、出始め・広がり・消え際が保存済みのプレビューと一致することを確認しました。ゲーム内の描画は未検証です。[衝撃波の作例](#動きのあるエフェクトの完成見本) |
 | 公開前の試験 | 両者が衝撃波の再試験を通り、工具箱の見えている蝶番から開き方を読み取れました。隠れた機構や両立しない開き角について確認したのはCodexだけでした。保存モデルでは両者が床へのめり込みを指摘し、触れて止まる案を採用したのはCodexだけでした。[衝撃波](#衝撃波の見た目の判定)・[蝶番](#閉じた図1枚で判断する)・[開き角](#取っ手と床の隙間と開き角)・[保存モデル](#保存した動きの終点での接触) |
@@ -35,6 +35,12 @@
 Astraが制作した卓上ランタンは、取っ手を起こすと全高約13.5単位です。16×16単位の天板に対して、脚が占める広さは約7×6単位です。正面と斜めから見比べると、ガラスの奥の柔らかな琥珀色の灯りに、手前の真鍮枠がどう重なるかが分かります。編集用モデルはBlockbenchで開き、取っ手を起こした状態から倒すまでの動きを確認しました。[編集用Blockbenchモデル](assets/examples/tabletop-lantern/lantern.bbmodel)・[テクスチャPNG](assets/examples/tabletop-lantern/lantern.png)
 
 ![1ブロックの天板に置いた卓上ランタンと、真鍮の取っ手と琥珀色の灯りを正面・斜めから見た様子](assets/examples/tabletop-lantern/preview.png)
+
+## 可動生物の完成見本
+
+草原の滑空生物は翼端を体側に沿わせて畳みます。開くと翼が外へ広がり、いったん持ち上がってから水平な滑空姿勢に落ち着きます。横からは輪郭の変化を、斜め後ろからは左右の翼端と翼の付け根を見比べられます。どちらもMinecraft Java版1.21.1とNeoForge 21.1.265で、6ブロック離れた位置から撮影しました。[編集モデル](assets/examples/grassland-creature-two-clients/fold-study/tucked-wingtip.bbmodel)・[テクスチャ](assets/examples/grassland-creature-two-clients/fold-study/meadow_glider.png)・[ゲーム画面全体の映像と再生方法](assets/examples/grassland-creature-two-clients/README.ja.md#ゲーム内での翼の動き)
+
+![Minecraft内で滑空生物が1秒かけて翼を広げる様子を、側面と斜め後ろから同時に見る](assets/examples/grassland-creature-two-clients/fold-study/glide-in-game.gif)
 
 ## 装備の完成見本
 
@@ -96,7 +102,7 @@ RX-78-2のライフル2点は、プリセット導入前の作例を見た目の
 | 単体の編集用モデル | 導入先が未定ならGeneric Modelの `.bbmodel`、PNG、プレビュー | 鳥型メカの保存ファイルを開発環境で読み戻し、翼の付け根と開閉姿勢を確認。[編集用モデルとプレビュー](references/use-cases.ja.md#可動モブ) |
 | Java版リソースパック | 対象版のブロック・アイテムモデルとPNG | **Java 1.21.1で実機確認。** [地上設置のランタン](assets/examples/java-1.21.1/lantern-placed.png)、通常時の望遠鏡の[右手一人称・ホットバー](assets/examples/java-1.21.1/spyglass-first-person.png)と[右手三人称](assets/examples/java-1.21.1/spyglass-third-person.png) |
 | Java版MOD・Fabric | プロジェクトの描画方式に合わせたモデル、PNG、状態に応じた描画処理 | **Java 1.21.1、Fabric Loader 0.20.1、Fabric API 0.116.18+1.21.1で実機確認。** 既存のオウムの座り状態に鳥型メカの翼を連動。[実装と開閉のゲーム画面](references/use-cases.ja.md#可動モブ) |
-| Java版MOD・NeoForge | 既存プロジェクトのモデル読み込み、描画登録、テクスチャ参照に合わせて組み込み | 主対象。NeoForge上での同梱作例の実機表示は未検証。[描画方式を選ぶ根拠](references/modeling-decisions.ja.md#ゲーム用の出力を照合する) |
+| Java版MOD・NeoForge | 既存プロジェクトのモデル読み込み、描画登録、テクスチャ参照に合わせて組み込み | **Java版1.21.1とNeoForge 21.1.265で実機確認済み。** テスト用エンティティで草原の滑空生物のテクスチャ付きメッシュを表示し、1秒の翼の動作を再生しました。[ゲーム内の映像](assets/examples/grassland-creature-two-clients/README.ja.md#ゲーム内での翼の動き) |
 | Java版MOD・その他のローダー（Forgeなど） | 対象版と既存の同種モデルを調べて出力を決定 | プロジェクトごとに確認。同梱作例の実機検証はFabricで実施 |
 | 統合版アドオン | 指定されたアドオンの形状・テクスチャ・表示定義に合わせて出力 | 統合版を指定された依頼や既存アドオンが対象。統合版での実機表示は未検証。[用途別の参照先](references/use-cases.ja.md) |
 
@@ -200,4 +206,4 @@ MODへの導入も頼む場合は、対象プロジェクトとゲーム内で�
 
 ### FabricとNeoForgeでのゲーム内表示
 
-両ローダーで同じ鳥型メカの編集元とPNGを使います。翼を開いた姿と畳んだ姿をゲーム内で確かめ、各画面とともにMinecraftとローダーの版を記録します。**FabricはJava 1.21.1で実機確認済みです。NeoForgeは未検証です。** [鳥型メカとFabricでのゲーム画面](references/use-cases.ja.md#可動モブ)
+両ローダーで同じ鳥型メカの編集元とPNGを使います。翼を開いた姿と畳んだ姿をゲーム内で確かめ、各画面とともにMinecraftとローダーの版を記録します。**鳥型メカはJava 1.21.1のFabricで実機確認済みです。このメカのNeoForgeでの確認は残っています。** [鳥型メカとFabricでのゲーム画面](references/use-cases.ja.md#可動モブ)

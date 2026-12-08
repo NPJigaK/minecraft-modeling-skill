@@ -15,7 +15,7 @@ English is the source language. Each Markdown document has a Japanese translatio
 | Area | Evidence and open work |
 |---|---|
 | Editable models and handoff | Both clients delivered textured lanterns and exchanged editable creature models. The lanterns’ lit glass and the creatures’ folded silhouettes still differed from their references. The creature handoff also exposed an incorrect claim about a wing marking. [Lantern retest](assets/examples/lantern-two-clients/retest/README.md) · [Creature and handoff](assets/examples/grassland-creature-two-clients/README.md) |
-| In-game display | Java 1.21.1 resource-pack and Fabric examples were checked in game. The same bird mech still needs its NeoForge check. [Outputs and target environments](#outputs-and-target-environments) |
+| In-game display | Java 1.21.1 checks cover resource-pack items and blocks, the Fabric bird mech, and the NeoForge grassland glider. The bird mech's cross-loader comparison still needs its NeoForge run. [Outputs and target environments](#outputs-and-target-environments) |
 | Source assets | The glTF bird mech and two Unreal Engine assets produced editable models. The RX-78-2 rifle and shield still need in-game checks. [Input support](#input-support) · [Rifle](assets/examples/rx78-beam-rifle-model-comparison/README.md) · [Shield](#equipment-example) |
 | Animated visual effects | The RX-78-2 shockwave was replayed from its texture and motion settings in a browser. The onset, spread and fade matched the saved preview. In-game rendering is untested. [Shockwave example](#animated-effect-example) |
 | Release trials | Both clients passed the shockwave retest and read the visible toolbox hinges. Only Codex asked about the hidden joint and the conflicting angle requirement. On the saved toolbox clips, both flagged penetration, but only Codex accepted contact. [Shockwave](#shockwave-visual-review) · [Hinges](#one-closed-view) · [Opening angle](#floor-clearance-and-opening-angle) · [Saved clips](#contact-at-the-end-of-a-saved-motion) |
@@ -35,6 +35,12 @@ For the inventory icon, Astra kept a narrow strip of the right side to show the 
 Astra’s tabletop lantern stands about 13.5 units tall with the handle raised. Its feet occupy about 7 × 6 units on a 16 × 16 tabletop. Compare the front and angled views to see how the brass frame passes in front of the soft amber light behind the glass. The editable model was checked in Blockbench with the handle moving from upright to folded. [Editable Blockbench model](assets/examples/tabletop-lantern/lantern.bbmodel) · [Texture PNG](assets/examples/tabletop-lantern/lantern.png)
 
 ![Tabletop lantern on a one-block table, with front and angled views of the brass handle and amber light](assets/examples/tabletop-lantern/preview.png)
+
+## Posable creature example
+
+The grassland glider tucks its wingtips against its flanks. When it opens them, the wings sweep out, lift and settle into a flat glide. The side view shows the changing silhouette. The rear view shows both wingtips and where the wings join the body. Both cameras were six blocks away in Minecraft Java 1.21.1 with NeoForge 21.1.265. [Editable model](assets/examples/grassland-creature-two-clients/fold-study/tucked-wingtip.bbmodel) · [Texture](assets/examples/grassland-creature-two-clients/fold-study/meadow_glider.png) · [Full game footage and playback notes](assets/examples/grassland-creature-two-clients/README.md#in-game-wing-motion)
+
+![The glider opens its wings over one second, seen from the side and rear in Minecraft](assets/examples/grassland-creature-two-clients/fold-study/glide-in-game.gif)
 
 ## Equipment example
 
@@ -96,7 +102,7 @@ If you can choose an export format in another engine, you can supply a `.gltf` f
 | Standalone editable model | When the target is undecided, a Generic Model `.bbmodel`, a PNG texture, and a preview. | The saved bird mech was read back in a development environment to check the wing pivots and the open and folded poses. [Editable model and preview](references/use-cases.md#posable-mobs) |
 | Java Edition resource pack | Block and item models for the target version, with PNG textures. | **Tested in Java Edition 1.21.1.** A [lantern placed on a surface](assets/examples/java-1.21.1/lantern-placed.png) and a spyglass held normally in the right hand, in [first person with the hotbar visible](assets/examples/java-1.21.1/spyglass-first-person.png) and in [third person](assets/examples/java-1.21.1/spyglass-third-person.png). |
 | Java Edition mod on Fabric | Model, PNG texture, and state-driven rendering that match the project's renderer. | **Tested in Java Edition 1.21.1 with Fabric Loader 0.20.1 and Fabric API 0.116.18+1.21.1.** The bird mech folds its wings in response to the existing parrot's sitting state. [Implementation and in-game wing poses](references/use-cases.md#posable-mobs) |
-| Java Edition mod on NeoForge | Integration with the project's model loading, renderer registration, and texture references. | A primary target. In-game rendering of the bundled examples on NeoForge is unverified. [How to choose the rendering path](references/modeling-decisions.md#check-the-in-game-output) |
+| Java Edition mod on NeoForge | Integration with the project's model loading, renderer registration, and texture references. | **Tested on Java 1.21.1 with NeoForge 21.1.265.** A test entity renders the grassland glider's textured mesh and plays its one-second wing motion. [In-game footage](assets/examples/grassland-creature-two-clients/README.md#in-game-wing-motion) |
 | Java Edition mod on another loader, such as Forge | Output chosen for the target version and comparable models in the project. | Check per project. The bundled mod example was tested in-game on Fabric. |
 | Bedrock Edition add-on | Geometry, textures, and display definitions following the target add-on's conventions. | For requests that specify Bedrock Edition or use an existing add-on. In-game rendering on Bedrock Edition is unverified. [References by use case](references/use-cases.md) |
 
@@ -200,4 +206,4 @@ Each client received one neutrally named model, its PNG and the same request per
 
 ### In-game display on Fabric and NeoForge
 
-Use the same editable bird mech and PNG on both loaders. Check the open and folded wings in game and record the Minecraft and loader versions alongside each view. **Fabric has been checked** on Java 1.21.1. **The NeoForge check is pending.** [Bird mech and Fabric in-game views](references/use-cases.md#posable-mobs)
+Use the same editable bird mech and PNG on both loaders. Check the open and folded wings in game and record the Minecraft and loader versions alongside each view. **The bird mech has been checked on Fabric** with Java 1.21.1. **Its NeoForge check is pending.** [Bird mech and Fabric in-game views](references/use-cases.md#posable-mobs)

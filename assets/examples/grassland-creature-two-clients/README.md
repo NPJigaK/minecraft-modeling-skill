@@ -97,4 +97,14 @@ At six blocks, several teal points still showed above the base of the tail. Astr
 
 These are center crops from a Blockbench perspective render. The study assumes 16 model units per block, a 1080-pixel viewport height and a 70° vertical field of view. The camera looks toward the torso from the concept's side-view direction at each distance. At four and six blocks the taper is visible above the tail. At eight blocks the difference is subtle.
 
-In Blockbench 5.2.4, the open underside matched the previous model pixel for pixel, including both pale bars on each wing. The open outlines also matched from the side, front and oblique views. Across 41 sampled poses, the tips stayed connected and folded without crossing the other, nonadjacent panels. The small overlap at the haunch measured the same as before. Minecraft playback remains untested.
+In Blockbench 5.2.4, the open underside matched the previous model pixel for pixel, including both pale bars on each wing. The open outlines also matched from the side, front and oblique views. Across 41 sampled poses, the tips stayed connected and folded without crossing the other, nonadjacent panels. The small overlap at the haunch measured the same as before.
+
+### In-game wing motion
+
+The tucked-wingtip model is the finished posable creature example. To inspect the same motion in Blockbench, open the model beside its PNG, select `fold_motion` and scrub from 1.0 seconds back to 0.0. The saved `folded` and `open` poses give the two endpoints. [Editable glider](fold-study/tucked-wingtip.bbmodel) · [Texture PNG](fold-study/meadow_glider.png)
+
+![Native-pixel crops of the same wing positions from the side and rear in Minecraft](fold-study/glide-in-game.gif)
+
+The full recording shows the same animal from the rear, side and front at an angle. Each camera was six blocks from the torso with a 70° vertical field of view. From the side the folded wing clears the hind foot and lifts before settling. From behind, both roots remain attached and each wing reads as one continuous surface through the turn. [Seven-second full-frame game recording, 1600 × 900 MP4](fold-study/glide-in-game.mp4)
+
+The test ran in a dedicated Java 1.21.1 plains world with NeoForge 21.1.265. A test entity rendered the model's textured triangles using Minecraft's cutout material and world lighting. Its renderer played 61 poses sampled from the existing clip over 20 game ticks. The MP4 uses live game frames. The synchronized preview pairs native-size crops of the two views at matching animation times. The animal stood in place so the camera distance stayed fixed throughout the wing motion.
