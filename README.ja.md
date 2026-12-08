@@ -66,6 +66,12 @@ Astraが『GUNDAM EVOLUTION』の同じRX-78-2の原作Unreal Engineメッシュ
 
 各ファイルとも、Blockbenchのアニメーションタブで `arms_down` と `arms_forward` を選ぶと同じポーズを呼び出せます。低では `mannequin` を非表示にすると、防具だけを確認できます。低の4つの装備枠は、両ポーズを8方向から照合し、Java版1.21.1の鉄防具と表示される輪郭が一致しました。腕を下ろしたときの両肩の幅は、中で18.4モデル単位、高で24.0モデル単位です。3モデルともBlockbench 5.2.4で開き直して確認しました。ゲーム内での装着は未検証です。
 
+## 作業台脇の小型整備アームの初稿
+
+待機中は腕を床置きの台座の上に畳み、作業時は二本の爪を開いたまま、高さ1ブロックの作業台の上へ伸ばします。左右のパッドで銅色の部品を両側から挟み、4分の1ブロック持ち上げます。Blockbenchで `pick_and_lift` を再生すると、一連の動きを確認できます。編集用モデルにはアームと部品が入っています。プレビューには大きさを見比べられるよう作業台を添えました。[編集用モデル](assets/examples/workbench-service-arm/service-arm.bbmodel)・[ドットテクスチャ](assets/examples/workbench-service-arm/service-arm.png)
+
+![床置きの整備アームが待機する姿、爪を開いて部品の両側に下ろす姿、部品を作業台から持ち上げた姿を同じ縮尺で比較](assets/examples/workbench-service-arm/service-arm-poses.png)
+
 ## 動きのあるエフェクトの完成見本
 
 『GUNDAM EVOLUTION』のRX-78-2がハイパー・ハンマーを金属床に当てたときの白い筋を、Astraが再現しました。3コマは同じ衝撃波の20・154・321ミリ秒の姿です。数本の細い筋が着弾点で合流し、大きく広がった瞬間にも太い筋の間から床の継ぎ目が見えます。手元のブラウザで再生すると、向き・伸び・消えるまでの時間を変えて試せます。[オフライン再生と編集方法](assets/examples/rx78-hammer-shockwave/README.ja.md)・[白い筋の透過PNG](assets/examples/rx78-hammer-shockwave/air-streaks.png)・[動きの設定](assets/examples/rx78-hammer-shockwave/shockwave.js)
@@ -113,7 +119,7 @@ RX-78-2のライフル2点は、プリセット導入前の作例を見た目の
 | 入力 | 渡すもの | 対応・検証範囲 |
 |---|---|---|
 | 画像・設定画 | 参考画像。側面や背面に固有の特徴があれば、その角度も | **作例あり。** 2つのクライアントがランタンの画像とオリジナル生物の設定画から、それぞれテクスチャ付きの編集用モデルを制作。[ランタンの縮尺とドット密度](assets/examples/lantern-two-clients/retest/README.ja.md)と、[生物の翼の姿勢と模様](assets/examples/grassland-creature-two-clients/README.ja.md)を比較できる。 |
-| 文章・ラフな構想 | 題材、使い道、残したい特徴。決まっていれば色や動きも | 新規デザインの制作対象。文章だけを起点にした作例は未収録 |
+| 文章・ラフな構想 | 題材、使い道、残したい特徴。決まっていれば色や動きも | [作業台脇の小型整備アーム](#作業台脇の小型整備アームの初稿)は文章での依頼から始め、床置きの位置と腕が届く範囲を側面図で確かめてからモデルを制作しました。 |
 | glTF 2.0（`.gltf`） | モデル本体。バッファやテクスチャが外部参照ならそれらも | **作例あり。** [鳥型メカの入力](assets/examples/wing-mech/bird.gltf)から胴と翼の形・材質色・翼の回転を読み取り、[編集用モデル](assets/examples/wing-mech/bird-mech.bbmodel)と[PNG](assets/examples/wing-mech/bird-mech.png)を制作 |
 | GLB（`.glb`） | GLB本体と、別に渡したいテクスチャや参考画像 | 個別確認。GLB実ファイルからの制作は未検証 |
 | FBX（`.fbx`） | FBX本体と外部テクスチャ。動きを移したい場合は対象の動作名も | 個別確認。FBX実ファイルからの制作は未検証 |
