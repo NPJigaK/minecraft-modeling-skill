@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RX-78 Hyper Hammer | Air shockwave</title>
+<style>
+  * { box-sizing: border-box }
+  :root { color-scheme: dark; font-family: "Yu Gothic UI", Meiryo, sans-serif; background: #191b1c; color: #f5f2eb }
+  body { margin: 0 }
+  main { width: min(100% - 32px, 960px); margin: 30px auto }
+  header { display: flex; align-items: baseline; justify-content: space-between; gap: 1em; flex-wrap: wrap; margin-bottom: 12px }
+  h1 { margin: 0; font-size: clamp(17px, 3vw, 24px); font-weight: 650 }
+  header span, output { font: 13px ui-monospace, monospace; color: #c8c4bd }
+  canvas { display: block; width: 100%; aspect-ratio: 960 / 529; background: #6b6b6b }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 16px 0 }
+  button { border: 1px solid #646361; background: #303233; color: inherit; font: inherit; padding: 5px 12px; border-radius: 3px; cursor: pointer }
+  button:hover, button[aria-pressed=true] { border-color: #f2c48b; color: #f2c48b }
+  input { accent-color: #efc38a }
+  #time { min-width: 130px; flex: 1 }
+  #readout { width: 7ch; text-align: right }
+  details { border-top: 1px solid #434546; padding-top: 12px; color: #cfcdc6 }
+  summary { cursor: pointer; width: fit-content }
+  .parameters { display: grid; grid-template-columns: repeat(auto-fit,minmax(195px,1fr)); gap: 8px 22px; margin-top: 14px }
+  .parameters label { display: grid; grid-template-columns: 1fr auto; gap: 4px; font-size: 13px }
+  .parameters input { grid-column: 1/-1; width: 100% }
+  #status { color: #f2c48b }
+  .frame main { width: 960px; margin: 0 }
+  .frame header, .frame section, .frame details { display:none }
+</style>
+<main>
+  <header><h1 data-text="heading">Hyper Hammer air shockwave</h1><span>RX-78 / METAL / SKIN 08</span></header>
+  <canvas id="stage" width="960" height="529" aria-label="A white shockwave on a metal block floor"></canvas>
+  <section class="controls" aria-label="Playback controls">
+    <button id="play">Play</button>
+    <input id="time" type="range" min="0" max="400" value="154" aria-label="Time">
+    <output id="readout"></output>
+    <button data-time="20" data-text="onset">Onset</button><button data-time="154" data-text="spread">Spread</button><button data-time="321" data-text="fade">Fade</button>
+    <button id="floor" data-text="floor" aria-pressed="false">Floor only</button>
+  </section>
+  <details><summary data-text="adjust">Adjust strokes</summary><div class="parameters">
+    <label><span data-text="direction">Direction</span><output id="angleValue"></output><input id="angle" type="range" min="-180" max="180" value="0"></label>
+    <label><span data-text="reach">Length</span><output id="lengthValue"></output><input id="length" type="range" min="40" max="170" value="100"></label>
+    <label><span data-text="lifetime">Fade duration</span><output id="lifeValue"></output><input id="life" type="range" min="55" max="160" value="100"></label>
+  </div></details>
+  <p id="status" role="alert" hidden></p>
+</main>
+<script src="shockwave.js"></script>
+<script src="player.js"></script>
+</html>
