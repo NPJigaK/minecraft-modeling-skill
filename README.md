@@ -18,7 +18,7 @@ English is the source language. Each Markdown document has a Japanese translatio
 | In-game display | Java 1.21.1 resource-pack and Fabric examples were checked in game. The same bird mech still needs its NeoForge check. [Outputs and target environments](#outputs-and-target-environments) |
 | Source assets | The glTF bird mech and two Unreal Engine assets produced editable models. The RX-78-2 rifle and shield still need in-game checks. [Input support](#input-support) · [Rifle](assets/examples/rx78-beam-rifle-model-comparison/README.md) · [Shield](#equipment-example) |
 | Animated visual effects | The RX-78-2 shockwave was replayed from its texture and motion settings in a browser. The onset, spread and fade matched the saved preview. In-game rendering is untested. [Shockwave example](#animated-effect-example) |
-| Release trials | Both clients passed the shockwave visual retest. Both could plan the toolbox motion from one closed view with visible hinges. With the joint hidden, Codex asked how it opened and Copilot assumed a hinge. [Shockwave review](#shockwave-visual-review) · [Single-view hinge trial](#one-closed-view) |
+| Release trials | Both clients passed the shockwave retest and read the visible toolbox hinges. Only Codex asked how the hidden joint moved or what could change when the required angle put the handle through the floor. [Shockwave review](#shockwave-visual-review) · [Hinge trial](#one-closed-view) · [Floor clearance](#floor-clearance-and-opening-angle) |
 
 Follow completed trials and changes to the modeling instructions in the [commit history](https://github.com/NPJigaK/minecraft-modeling-skill/commits/main/). Maintainers push each completed trial or coherent change to the guidance and update this table when the verification status changes.
 
@@ -171,6 +171,17 @@ For this paired check, each client should ask how the panel opens when several p
 | GitHub Copilot CLI | Proposed a lower pivot and a 90° opening without asking. | Used the lower hinges and proposed a roughly 90° opening, with the handle and moving hinge leaves following the panel. |
 
 Both clients proceeded from one image when it showed the joint. Only Codex passed both conditions. The requested opening angle was discretionary. Each client received the [same request](tests/visual/toolbox-motion/prompt.ja.txt) and Skill revision `94d914c` in one fresh session per image. We scored the first planning response in each session. [Four original responses](tests/visual/toolbox-motion/single-view/responses.ja.json)
+
+#### Floor clearance and opening angle
+
+The toolbox rests on a flat floor. With the hinges and handle in the positions shown, the grip clears the floor at 80° and 90°, first touches it at about 97°, and extends below it at 100°. Both requests used the same three-quarter view and side diagrams. Only the sentence setting the opening angle changed. [Reference image](tests/visual/toolbox-motion/clearance/reference.png) · [Angle left open](tests/visual/toolbox-motion/clearance/free.ja.txt) · [100° required](tests/visual/toolbox-motion/clearance/fixed.ja.txt)
+
+| Request | Codex CLI (GPT-6.2 Sol) | GitHub Copilot CLI (GPT-6 Luna) |
+|---|---|---|
+| Choose the opening angle | Chose 90° at the original hinges and planned to check the handle throughout the swing. | Chose 80° at the original hinges for more clearance. |
+| Open to 100° on the floor | Identified the grip hitting the floor and asked whether it could project less while keeping its mounts. | Treated the grip as touching the floor at 100° and accepted that pose without asking what could change. |
+
+Both clients could choose an angle when given discretion. Only Codex sought a decision when the fixed requirements conflicted. We scored the first plan in one fresh session per client and condition using Skill revision `3b0adb9`. The image already showed the interference. Model construction and playback were outside this trial. [Four original responses](tests/visual/toolbox-motion/clearance/responses.ja.json)
 
 ### In-game display on Fabric and NeoForge
 
