@@ -1,5 +1,6 @@
 ---
 name: minecraft-modeling-skill
+license: See LICENSE
 description: Create or revise Minecraft models and textures from images, 3D files, game assets, or written descriptions. Covers posable mobs, placeable blocks, handheld 3D items, wearable equipment, and machines and vehicles as editable models, resource-pack assets, or mod rendering assets. Primarily for Java Edition, with support for specified Bedrock Edition add-ons.
 ---
 
@@ -83,6 +84,8 @@ Reuse the existing rendering method and dependencies when they support the reque
 ## Deliver and Verify
 
 For standalone work, normally deliver the editable model, its PNG textures and one finished preview. Follow explicit delivery or preview requirements. Include intermediate images, support scripts and detailed reports when requested.
+
+For a public release or distribution, include the [one-line tool credit](LICENSE) where recipients can find it, such as the project's credits or the caption of a standalone preview. For a private client handoff, the delivery message is sufficient. Include wording the creator can use to obtain the client's agreement to retain the credit on later publication or redistribution.
 
 Before delivering the first draft, reopen the model from the delivery folder with its supplied textures. At the intended display size, check that the defining shapes, markings and materials read as requested in the relevant views and poses. Read the part and group names in the reopened hierarchy and compare them with the intended or inherited names, including punctuation and non-English text. Preserve identifiers used by rigs or animations.
 

@@ -1,0 +1,27 @@
+# Minecraft Modeling Skill License
+
+Copyright 2026 NPJigaK and contributors. All rights reserved except as granted below. [日本語](LICENSE.ja.md)
+
+## Using the Skill
+
+These terms apply to the repository's instructions, code, documentation and bundled examples (the “Skill”), to the extent their authors can license them. By accepting these terms, you receive a non-exclusive, royalty-free license to clone and install the Skill, run its tools, inspect its examples as references, and provide it to an AI agent or service for processing on your behalf to create or revise Minecraft assets. These permissions cover personal and commercial work, including commissions.
+
+You may use, publish, distribute, sell and deliver original work you make with the Skill, subject to the credit below. The authors claim no ownership of your work merely because you used the Skill. Rights in source material, characters, trademarks and other third-party content remain with their respective holders.
+
+## Crediting the Skill
+
+When you publish, distribute or deliver a model, texture or other asset you created or revised using the Skill, credit the tool whether or not money changes hands. The same applies if you publish only an image or video showcasing that work. No credit is required while the work remains private and undelivered.
+
+One readable line per project, release or standalone presentation is enough. For a mod or resource pack, use its distribution page, README or bundled credits. For an image or video, its caption or description is sufficient. You can use your own language. Name the Skill and say it was used. A link is welcome. You do not need a watermark or an in-game credit.
+
+> Models created with [minecraft-modeling-skill](https://github.com/NPJigaK/minecraft-modeling-skill).
+
+For a private client delivery, include the credit in the delivery message or accompanying credits. As part of the handoff, obtain the client's agreement to keep the credit with any later public release or redistribution of the work, including as part of a larger project. The credit may move to any of the locations above. The commission itself may remain confidential.
+
+For example, a delivery message could say, “If you later publish or redistribute this work, including in a mod, please keep the line above in the project credits or on the distribution page. Please confirm that this works for you.”
+
+## Sharing the Skill and contributing changes
+
+You may link to the repository. To propose an improvement here, you may fork, copy, modify and test the Skill and submit your changes in an issue or pull request. By submitting a contribution, you confirm you have the rights to do so and grant the repository maintainers a non-exclusive, worldwide, royalty-free license to use, edit, incorporate and distribute your contribution as part of the Skill under these terms. You retain your rights in your contribution.
+
+Other copying, republication, translation for distribution, bundling, resale or independent distribution of the Skill or its examples, including edited versions, requires separate permission. This license grants no permission to compile the Skill into a training dataset or to train or fine-tune a model on it. Rights provided by applicable law, by a separate third-party license or by GitHub's terms for use of its service remain available.
