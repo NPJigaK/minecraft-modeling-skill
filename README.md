@@ -16,7 +16,7 @@ English is the source language. Each Markdown document has a Japanese translatio
 |---|---|
 | Editable models and handoff | Both clients delivered textured lanterns and exchanged editable creature models. The lanterns’ lit glass and the creatures’ folded silhouettes still differed from their references. The creature handoff also exposed an incorrect claim about a wing marking. [Lantern retest](assets/examples/lantern-two-clients/retest/README.md) · [Creature and handoff](assets/examples/grassland-creature-two-clients/README.md) |
 | In-game display | Java 1.21.1 checks cover resource-pack items and blocks, the Fabric bird mech, and the NeoForge grassland glider. The bird mech's cross-loader comparison still needs its NeoForge run. [Outputs and target environments](#outputs-and-target-environments) |
-| Source assets | The glTF bird mech and three Unreal Engine assets produced editable models. In-game checks remain for the RX-78-2 rifle, shield and wearable armor. [Input support](#input-support) · [Rifle](assets/examples/rx78-beam-rifle-model-comparison/README.md) · [Shield](#equipment-example) · [Wearable armor draft](#wearable-armor-draft) |
+| Source assets | The glTF bird mech and three Unreal Engine assets produced editable models. In-game checks remain for the RX-78-2 rifle, shield and wearable armor. [Input support](#input-support) · [Rifle](assets/examples/rx78-beam-rifle-model-comparison/README.md) · [Shield](#equipment-example) · [Wearable armor examples](#wearable-armor-examples) |
 | Animated visual effects | The RX-78-2 shockwave was replayed from its texture and motion settings in a browser. The onset, spread and fade matched the saved preview. In-game rendering is untested. [Shockwave example](#animated-effect-example) |
 | Release trials | Both clients passed the shockwave retest and read the visible toolbox hinges. Only Codex asked about the hidden joint and the conflicting angle requirement. On the saved toolbox clips, both flagged penetration, but only Codex accepted contact. [Shockwave](#shockwave-visual-review) · [Hinges](#one-closed-view) · [Opening angle](#floor-clearance-and-opening-angle) · [Saved clips](#contact-at-the-end-of-a-saved-motion) |
 
@@ -50,9 +50,11 @@ In the preview, a 32-unit-tall player holds the shield in the left hand, lowered
 
 ![The RX-78-2 shield held at the player's left side and raised in front of the left eye, at the same scale](assets/examples/rx78-shield/left-hand-fit.png)
 
-## Wearable armor draft
+<a name="wearable-armor-draft"></a>
 
-Astra adapted the same *Gundam Evolution* RX-78-2 body for a classic 32-unit Minecraft player in three silhouettes, using the original Unreal mesh and base colors. Read across a row to compare the armor at the same scale. Read down a column to see what happens to the shoulders and yellow chest vents when both arms swing forward 80°.
+## Wearable armor examples
+
+Astra adapted the same *Gundam Evolution* RX-78-2 body for a classic 32-unit Minecraft player in three silhouettes, using the original Unreal mesh and base colors. These are the finished examples for low, medium and high wearable silhouettes. Adapt the shoulder width, plate thickness and other details to the subject and the user's request. Read across a row to compare the armor at the same scale. Read down a column to see what happens to the shoulders and yellow chest vents when both arms swing forward 80°.
 
 ![Low, medium and high RX-78-2 armor on the same player build. Both arms are lowered in the first row and raised in the second.](assets/examples/rx78-wearable/preset-poses.png)
 
@@ -102,7 +104,7 @@ For armor and other equipment worn on the body, choose how much the gear changes
 | **Medium** (default) | Keep the player's build recognizable. Let features such as shoulder caps project a little where they identify the design. Astra's RX-78-2 shows how the caps extend past the upper arms while leaving the face and chest vents visible as the arms rise. [Editable model](assets/examples/rx78-wearable/rx78-armor.bbmodel) · [Matched poses](assets/examples/rx78-wearable/shoulder-poses.png) |
 | **High** | Build a distinctive outline that can make the wearer look broader, taller or deeper at play distance. Give the design's characteristic armor parts enough volume to do that. Cataclysm's Ignitium Armor shows how layered torso armor, horned headgear and shoulder spikes can change several parts of the outline. [Author's armor model](https://github.com/lender544/new1.20.1/blob/819937203e22b4fa72fdeccc6c56ad415d65eeef/src/main/java/com/github/L_Ender/cataclysm/client/model/armor/Ignitium_Armor_Model.java) |
 
-The same player proportions and joints underlie all three levels. For example, “low silhouette, high shape detail” keeps the vanilla helmet shape and puts the detail into its texture. Handheld shields and weapons use the usual shape-detail presets. [Compare the three RX-78-2 models and inspect their textures](#wearable-armor-draft)
+The same player proportions and joints underlie all three levels. For example, “low silhouette, high shape detail” keeps the vanilla helmet shape and puts the detail into its texture. Handheld shields and weapons use the usual shape-detail presets. [Compare the three RX-78-2 models and inspect their textures](#wearable-armor-examples)
 
 ## Input support
 
