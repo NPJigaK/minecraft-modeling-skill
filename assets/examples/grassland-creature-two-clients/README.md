@@ -68,3 +68,11 @@ Each row contains the three files delivered by that client. Keep the model and i
 Blockbench Desktop 5.2.4 reopened all six models in fresh folders containing only the model and external PNG. For each one, the editor loaded the relocated PNG, every decoded RGBA pixel matched the supplied image, and the group hierarchy and pivots matched the saved file. Visible textured faces had no missing texture assignments. Some Copilot sessions used JavaScript for local structural checks because their sandbox could not run the supplied Python. The bundled checker also skips two whiskers with reversed Y bounds in the first Copilot model. The independent reader handled their signed extents, and Blockbench loaded them. [Desktop readback](blockbench-readback.json) · [Independent measurements](pose-evidence.json)
 
 These were standalone editable-model deliveries. All six files contain poseable groups and zero saved animation clips. The sampled poses establish what the rigs can show. Some tested transitions in the first drafts intersected other parts. A collision-free continuous sweep, appearance at actual in-game scale and Minecraft runtime integration remain unverified.
+
+## Folding the original Codex wings
+
+This study starts with the Codex first draft. Each wing already has two pale bars on its underside and one rigid membrane attached to the shoulder. The first comparison changes only the shoulder rotations. It uses the lateral camera direction from the original concept render and keeps the camera and scale fixed between model views.
+
+![Concept, original saved pose and fold using the existing shoulders](fold-study/joints-only.png)
+
+The shoulder rotation brings the tip behind the rump and clears the hind foot. The middle of the folded wing rises above the back. In the final pose the opaque membrane spans 6.72 model units vertically. Turning the whole membrane closer to the flank makes it look deeper in profile. The original geometry, pivots, UVs and texture are identical in this variant. Open the model with the PNG beside it and select `open`, `folded` or the one-second transition `fold_trial` in Blockbench. [Shoulder-only model](fold-study/shoulders-only.bbmodel) · [Texture](fold-study/meadow_glider.png)
