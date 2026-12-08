@@ -66,9 +66,13 @@ Astra adapted the same *Gundam Evolution* RX-78-2 body for a classic 32-unit Min
 
 In Blockbench's Animate tab, select `arms_down` or `arms_forward` to recall the same poses in each file. In the low model, toggle `mannequin` to see the armor on its own. Its four slots matched the visible outlines of Java 1.21.1 iron armor across eight views in both poses. With the arms down, the medium shoulders span 18.4 model units and the high shoulders span 24.0. All three files were reopened in Blockbench 5.2.4. In-game fit is unverified.
 
-## Workbench service arm draft
+<a name="workbench-service-arm-draft"></a>
 
-The arm folds over its floor-mounted base, then reaches over a one-block-high workbench with both jaws open. The pads close on opposite sides of a copper part and lift it a quarter of a block. Play `pick_and_lift` in Blockbench to inspect the motion. The editable model includes the arm and the part. The preview adds the workbench for scale. [Editable model](assets/examples/workbench-service-arm/service-arm.bbmodel) · [Pixel texture](assets/examples/workbench-service-arm/service-arm.png)
+## Floor-mounted machine example
+
+Astra’s workbench service arm is the finished example for a floor-mounted machine. Compare the center and right panels. The gray pads first clear the sides of the copper coupling, then grip it and lift it a quarter of a block. The one-block-high workbench in the preview shows the reach from the floor.
+
+Open the editable model and play `pick_and_lift` to see when the pads meet the coupling and when it leaves the bench. The model includes the arm and the coupling. Playback was verified in Blockbench 5.2.4. In-game rendering is untested. [Editable model](assets/examples/workbench-service-arm/service-arm.bbmodel) · [Pixel texture](assets/examples/workbench-service-arm/service-arm.png)
 
 ![Floor-mounted service arm folded, reaching with open jaws, and holding the copper part above the workbench, at the same scale](assets/examples/workbench-service-arm/service-arm-poses.png)
 
@@ -119,7 +123,7 @@ Follow the links marked **Example included** to inspect the actual files and res
 | Input | What to provide | Support and verification |
 |---|---|---|
 | Images and concept art | A reference image. Include side or rear views if they show distinctive features. | **Examples included.** Two clients made textured, editable models from a lantern image and from an original creature sheet. Compare [lantern scale and texture density](assets/examples/lantern-two-clients/retest/README.md) and [the creature's wing poses and markings](assets/examples/grassland-creature-two-clients/README.md). |
-| Written descriptions and rough concepts | The subject, its purpose, and the features to keep. Include colors or movements if you have chosen them. | The [workbench service arm](#workbench-service-arm-draft) started with a written brief. A side-view sketch established the floor mount and reach before modeling. |
+| Written descriptions and rough concepts | The subject, its purpose, and the features to keep. Include colors or movements if you have chosen them. | The [workbench service arm](#floor-mounted-machine-example) started with a written brief. A side-view sketch established the floor mount and reach before modeling. |
 | glTF 2.0 (`.gltf`) | The model and any externally referenced buffers or textures. | **Example included.** The [source bird mech](assets/examples/wing-mech/bird.gltf) provided the body and wing shapes, material colors, and wing rotations for the [editable model](assets/examples/wing-mech/bird-mech.bbmodel) and [PNG texture](assets/examples/wing-mech/bird-mech.png). |
 | GLB (`.glb`) | The GLB and any separate textures or reference images you want the agent to use. | **Check per project.** An end-to-end modeling task with a GLB input is unverified. |
 | FBX (`.fbx`) | The FBX and its external textures. Name the motions you want to transfer. | **Check per project.** An end-to-end modeling task with an FBX input is unverified. |
