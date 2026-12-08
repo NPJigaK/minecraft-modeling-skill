@@ -52,11 +52,17 @@ In the preview, a 32-unit-tall player holds the shield in the left hand, lowered
 
 ## Wearable armor draft
 
-Astra adapted the RX-78-2 body from *Gundam Evolution* for a classic 32-unit Minecraft player, using the original Unreal Engine mesh and base colors. The shoulder caps extend slightly past the upper arms and taper toward the neck. Compare the face and both yellow chest vents with the arms at the sides and raised in front. Each pair uses the same camera and scale. [Editable Blockbench model](assets/examples/rx78-wearable/rx78-armor.bbmodel) · [Pixel texture](assets/examples/rx78-wearable/rx78-armor.png)
+Astra adapted the same *Gundam Evolution* RX-78-2 body for a classic 32-unit Minecraft player in three silhouettes, using the original Unreal mesh and base colors. Read across a row to compare the armor at the same scale. Read down a column to see what happens to the shoulders and yellow chest vents when both arms swing forward 80°.
 
-This draft is the reference for the **medium** wearable silhouette. In Blockbench’s Animate tab, select `arms_down` or `arms_forward` to recall the poses. Both arms pivot forward 80° in the second pose. The head, chest, legs and feet have separate equipment groups.
+![Low, medium and high RX-78-2 armor on the same player build. Both arms are lowered in the first row and raised in the second.](assets/examples/rx78-wearable/preset-poses.png)
 
-![First wearable RX-78-2 draft with both arms lowered and raised, viewed from the same angle](assets/examples/rx78-wearable/shoulder-poses.png)
+| Wearable silhouette | What to look for | Editable files |
+|---|---|---|
+| **Low** | The iron armor from Java Edition 1.21.1 supplies the worn shape and openings. The helmet leaves the wearer's face visible. The RX-78-2's colors and markings are painted on the armor. | [Blockbench model](assets/examples/rx78-wearable/low/rx78-armor-low.bbmodel) · [Texture](assets/examples/rx78-wearable/low/rx78-armor-low.png) |
+| **Medium** (default) | The shoulder caps extend just past the upper arms and taper toward the neck. The face and both chest vents remain visible when the arms rise. | [Blockbench model](assets/examples/rx78-wearable/rx78-armor.bbmodel) · [Texture](assets/examples/rx78-wearable/rx78-armor.png) · [Closer shoulder comparison](assets/examples/rx78-wearable/shoulder-poses.png) |
+| **High** | Broader shoulder armor changes the front outline. The projecting chest and backpack add depth in profile. | [Blockbench model](assets/examples/rx78-wearable/high/rx78-armor-high.bbmodel) · [Texture](assets/examples/rx78-wearable/high/rx78-armor-high.png) |
+
+In Blockbench's Animate tab, select `arms_down` or `arms_forward` to recall the same poses in each file. In the low model, toggle `mannequin` to see the armor on its own. Its four slots matched the visible outlines of Java 1.21.1 iron armor across eight views in both poses. With the arms down, the medium shoulders span 18.4 model units and the high shoulders span 24.0. All three files were reopened in Blockbench 5.2.4. In-game fit is unverified.
 
 ## Animated effect example
 
@@ -96,7 +102,7 @@ For armor and other equipment worn on the body, choose how much the gear changes
 | **Medium** (default) | Keep the player's build recognizable. Let features such as shoulder caps project a little where they identify the design. Astra's RX-78-2 shows how the caps extend past the upper arms while leaving the face and chest vents visible as the arms rise. [Editable model](assets/examples/rx78-wearable/rx78-armor.bbmodel) · [Matched poses](assets/examples/rx78-wearable/shoulder-poses.png) |
 | **High** | Build a distinctive outline that can make the wearer look broader, taller or deeper at play distance. Give the design's characteristic armor parts enough volume to do that. Cataclysm's Ignitium Armor shows how layered torso armor, horned headgear and shoulder spikes can change several parts of the outline. [Author's armor model](https://github.com/lender544/new1.20.1/blob/819937203e22b4fa72fdeccc6c56ad415d65eeef/src/main/java/com/github/L_Ender/cataclysm/client/model/armor/Ignitium_Armor_Model.java) |
 
-The same player and joints underlie all three levels. For example, “low silhouette, high shape detail” keeps the vanilla helmet shape and puts the detail into its texture. Handheld shields and weapons use the usual shape-detail presets.
+The same player proportions and joints underlie all three levels. For example, “low silhouette, high shape detail” keeps the vanilla helmet shape and puts the detail into its texture. Handheld shields and weapons use the usual shape-detail presets. [Compare the three RX-78-2 models and inspect their textures](#wearable-armor-draft)
 
 ## Input support
 

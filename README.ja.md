@@ -52,11 +52,17 @@ Astraが『GUNDAM EVOLUTION』のRX-78-2シールドを制作しました。見�
 
 ## 着用装備の初稿
 
-Astraが『GUNDAM EVOLUTION』のRX-78-2の原作Unreal Engineメッシュと地色をもとに、機体の全身を身長32単位のMinecraftのクラシック体型に合わせました。肩当ては上腕より少し外へ張り出し、首に近づくほど薄くなります。両腕を下ろした姿と前に上げた姿で、顔と胸の左右にある黄色いダクトを見比べられます。各組のカメラと縮尺は共通です。[編集用Blockbenchモデル](assets/examples/rx78-wearable/rx78-armor.bbmodel)・[ドットテクスチャ](assets/examples/rx78-wearable/rx78-armor.png)
+Astraが『GUNDAM EVOLUTION』の同じRX-78-2の原作Unreal Engineメッシュと地色をもとに、身長32単位のMinecraftのクラシック体型に合わせて3段階の着用装備を制作しました。横に見比べると、同じ縮尺で装備の輪郭の違いが分かります。縦に見比べると、両腕を前へ80度上げたときの肩と胸の黄色いダクトの見え方を確認できます。
 
-この初稿を、着用時の輪郭 **中** の基準にしています。Blockbenchのアニメーションタブで `arms_down` または `arms_forward` を選ぶと、各ポーズを呼び出せます。後者では両肩を支点に腕を前へ80度上げます。頭・胴・脚・足の装備は別々のグループに分けています。
+![同じ体格に着せたRX-78-2の低・中・高を左から比較。上段は両腕を下ろした姿、下段は前に上げた姿。](assets/examples/rx78-wearable/preset-poses.png)
 
-![RX-78-2の着用装備初稿で、両腕を下ろした姿と前に上げた姿を同じ角度から比較](assets/examples/rx78-wearable/shoulder-poses.png)
+| 着用時の輪郭 | 見比べるところ | 編集用ファイル |
+|---|---|---|
+| **低** | 着用時の形と開口はJava版1.21.1の鉄防具に合わせています。兜から着用者の顔が見え、装甲面にRX-78-2の配色と模様を描いています。 | [Blockbenchモデル](assets/examples/rx78-wearable/low/rx78-armor-low.bbmodel)・[テクスチャ](assets/examples/rx78-wearable/low/rx78-armor-low.png) |
+| **中**（既定） | 肩先が上腕より少し外へ出て、首元に向かって薄くなります。腕を上げても顔と胸の左右のダクトが見えます。 | [Blockbenchモデル](assets/examples/rx78-wearable/rx78-armor.bbmodel)・[テクスチャ](assets/examples/rx78-wearable/rx78-armor.png)・[肩を大きく見られる比較図](assets/examples/rx78-wearable/shoulder-poses.png) |
+| **高** | 正面では広い肩装甲が輪郭を変え、横からは前にせり出す胸板と背中のランドセルが厚みを作ります。 | [Blockbenchモデル](assets/examples/rx78-wearable/high/rx78-armor-high.bbmodel)・[テクスチャ](assets/examples/rx78-wearable/high/rx78-armor-high.png) |
+
+各ファイルとも、Blockbenchのアニメーションタブで `arms_down` と `arms_forward` を選ぶと同じポーズを呼び出せます。低では `mannequin` を非表示にすると、防具だけを確認できます。低の4つの装備枠は、両ポーズを8方向から照合し、Java版1.21.1の鉄防具と表示される輪郭が一致しました。腕を下ろしたときの両肩の幅は、中で18.4モデル単位、高で24.0モデル単位です。3モデルともBlockbench 5.2.4で開き直して確認しました。ゲーム内での装着は未検証です。
 
 ## 動きのあるエフェクトの完成見本
 
@@ -96,7 +102,7 @@ RX-78-2のライフル2点は、プリセット導入前の作例を見た目の
 | **中**（既定） | プレイヤー本来の体格が読み取れる範囲で、肩当てなど、その装備を見分ける部分を少し張り出させます。AstraのRX-78-2では、肩先が上腕より外へ出ていても、腕を前に上げたときに顔と胸のダクトが見えます。[編集用モデル](assets/examples/rx78-wearable/rx78-armor.bbmodel)・[同じ角度でのポーズ比較](assets/examples/rx78-wearable/shoulder-poses.png) |
 | **高** | 普段のプレイ距離でも、装備によって着用者の横幅・高さ・奥行きがひと回り大きく見えるところまで、特徴的な部位に量感を持たせられます。CataclysmのIgnitium Armorは、胴の重ね装甲、兜の角、肩当ての突起で各部の輪郭を変える作例です。[作者の防具モデル](https://github.com/lender544/new1.20.1/blob/819937203e22b4fa72fdeccc6c56ad415d65eeef/src/main/java/com/github/L_Ender/cataclysm/client/model/armor/Ignitium_Armor_Model.java) |
 
-どの段階も、着用者の体格と関節位置は共通です。たとえば「着用時の輪郭は低、造形の細かさは高」なら、バニラの兜の形を保ち、細部をテクスチャに描き込みます。手持ちの盾や武器には、通常の造形の細かさを使います。
+どの段階も、着用者の体格と関節位置は共通です。たとえば「着用時の輪郭は低、造形の細かさは高」なら、バニラの兜の形を保ち、細部をテクスチャに描き込みます。手持ちの盾や武器には、通常の造形の細かさを使います。[RX-78-2の3つの装着モデルとテクスチャを見比べる](#着用装備の初稿)
 
 ## 入力素材の対応表
 
