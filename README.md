@@ -16,7 +16,7 @@ English is the source language. Each Markdown document has a Japanese translatio
 |---|---|
 | Editable models and handoff | Both clients delivered textured lanterns and exchanged editable creature models. The lanterns’ lit glass and the creatures’ folded silhouettes still differed from their references. The creature handoff also exposed an incorrect claim about a wing marking. [Lantern retest](assets/examples/lantern-two-clients/retest/README.md) · [Creature and handoff](assets/examples/grassland-creature-two-clients/README.md) |
 | In-game display | Java 1.21.1 checks cover resource-pack items and blocks, the Fabric bird mech, and the NeoForge grassland glider. The bird mech's cross-loader comparison still needs its NeoForge run. [Outputs and target environments](#outputs-and-target-environments) |
-| Source assets | The glTF bird mech and two Unreal Engine assets produced editable models. The RX-78-2 rifle and shield still need in-game checks. [Input support](#input-support) · [Rifle](assets/examples/rx78-beam-rifle-model-comparison/README.md) · [Shield](#equipment-example) |
+| Source assets | The glTF bird mech and three Unreal Engine assets produced editable models. In-game checks remain for the RX-78-2 rifle, shield and wearable armor. [Input support](#input-support) · [Rifle](assets/examples/rx78-beam-rifle-model-comparison/README.md) · [Shield](#equipment-example) · [Wearable armor draft](#wearable-armor-draft) |
 | Animated visual effects | The RX-78-2 shockwave was replayed from its texture and motion settings in a browser. The onset, spread and fade matched the saved preview. In-game rendering is untested. [Shockwave example](#animated-effect-example) |
 | Release trials | Both clients passed the shockwave retest and read the visible toolbox hinges. Only Codex asked about the hidden joint and the conflicting angle requirement. On the saved toolbox clips, both flagged penetration, but only Codex accepted contact. [Shockwave](#shockwave-visual-review) · [Hinges](#one-closed-view) · [Opening angle](#floor-clearance-and-opening-angle) · [Saved clips](#contact-at-the-end-of-a-saved-motion) |
 
@@ -49,6 +49,14 @@ Astra modeled the RX-78-2 shield from *Gundam Evolution* using the original Unre
 In the preview, a 32-unit-tall player holds the shield in the left hand, lowered on the left and raised on the right. At the same scale in both poses, the shield is about 25 units tall. It clears the floor when lowered. When raised, a horizontal line from the left eye passes through the slit. Only the grip intersects the hand in either pose. The textured model was reopened in Blockbench 5.2.4. The two poses were checked offline. In-game fit is unverified.
 
 ![The RX-78-2 shield held at the player's left side and raised in front of the left eye, at the same scale](assets/examples/rx78-shield/left-hand-fit.png)
+
+## Wearable armor draft
+
+Astra adapted the RX-78-2 body from *Gundam Evolution* for a classic 32-unit Minecraft player, using the original Unreal Engine mesh and base colors. The shoulder caps extend slightly past the upper arms and taper toward the neck. Compare the face and both yellow chest vents with the arms at the sides and raised in front. Each pair uses the same camera and scale. [Editable Blockbench model](assets/examples/rx78-wearable/rx78-armor.bbmodel) · [Pixel texture](assets/examples/rx78-wearable/rx78-armor.png)
+
+In Blockbench’s Animate tab, select `arms_down` or `arms_forward` to recall the poses. Both arms pivot forward 80° in the second pose. The head, chest, legs and feet have separate equipment groups.
+
+![First wearable RX-78-2 draft with both arms lowered and raised, viewed from the same angle](assets/examples/rx78-wearable/shoulder-poses.png)
 
 ## Animated effect example
 
