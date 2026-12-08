@@ -143,7 +143,7 @@ On December 8, 2026, two fresh CLI sessions each reviewed the same labeled image
 | **A — revise.** Eight thin strokes start farther out, leaving the impact point empty. | Revise. Bring a few thin strokes back to the point and keep the gaps outside. | Revise. Close the square gap at the center and preserve the floor between the rays. |
 | **B — accept.** Twelve broad strokes turn by 11–13°. The thin strokes still meet at the point, and floor shows between the groups. | Revise. The origin reads, but the thick strokes on the right at 154 ms look too crowded. | Accept. The origin reads at 20 ms, floor shows at 154 ms and the burst fades by 321 ms. |
 
-Both clients explained A's defect. Only Copilot accepted B, so the two-client criterion remains open for this case. At 154 ms A was closer to the reference in overall pixel values, despite having the defect. This trial covers one pair of examples and one review per client.
+Both clients explained A's defect. Only Copilot accepted B in this trial. The project's art reviewer then confirmed that B was acceptable as shown. Widening the gaps on the right was an optional refinement. At 154 ms A was closer to the reference in overall pixel values, despite having the defect. This trial covers one pair of examples and one review per client.
 
 ### Deciding when to ask for more reference material
 
