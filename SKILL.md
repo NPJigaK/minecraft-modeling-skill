@@ -40,7 +40,7 @@ Derive overall scale and any part-specific adjustments from the intended use. Us
 
 For a revision, inspect the textured surface in a pose that shows the feature to retain. Compare that view before and after editing. If the received asset lacks the requested feature, say what is present and ask whether to restore it. [Model handoff trials](assets/examples/grassland-creature-two-clients/README.md#what-survived-a-handoff)
 
-Fill unseen surfaces from adjacent material when the design is clear. Where missing or conflicting evidence would change an identifying feature, silhouette or requested motion, ask for the smallest useful view, clip or part export. Continue on the supported portions while that choice is open.
+Fill unseen surfaces from adjacent material when the design is clear. If missing or conflicting evidence changes an identifying feature, silhouette or requested motion, ask the smallest question that resolves the choice. A written description of what moves and how is enough when it defines the requested poses. Ask for a specific view, clip or part export when matching the appearance or construction still depends on it. Continue on the supported portions while the choice is open.
 
 Model and texture the surfaces visible in normal use, in the requested poses and between them. Include a temporary effect or a concealed mechanism when the requested display state, animation or cutaway shows it. Preserve usable existing parts during revisions. [Operating states](references/use-cases.md#machines-and-vehicles)
 
