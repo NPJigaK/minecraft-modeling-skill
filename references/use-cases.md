@@ -55,6 +55,8 @@ For a 3D shape that appears when equipped in Bedrock Edition, trace how an exist
 
 ## Wearable equipment
 
+For a **low** silhouette, start with the equipped vanilla model for the target slot and version. Use its visible parts, layer thickness and openings. If rebuilding it in another format, overlay the two on the same wearer from the front and side at the same scale. At **medium** and **high**, compare the armor's projections on that same body at normal play distance. For an adaptation, choose projections that belong to the supplied design. [Wearable silhouette presets](../README.md#wearable-silhouette)
+
 Check the equipment on its wearer from the front and side. For a broad hat, compare how far the brim extends and how the tip bends, as in the Pyromancer Armor from Iron’s Spells ’n Spellbooks. For armor crossing a joint, follow the body part each plate is attached to. Cataclysm's Ignitium Armor provides an upper-arm example. Compare the neutral pose with an action that matters for the equipment, such as raising the arm. Check that the plate moves with its mount and clears the body and neighboring equipment. For game integration, use the target's equipped rendering path for these checks. [Pyromancer Armor model](https://github.com/iron431/irons-spells-n-spellbooks/blob/3d6165c75f374e2924016201699f4aa1f573baea/src/main/resources/assets/irons_spellbooks/geo/pyromancer_armor.geo.json) · [Ignitium Armor model](https://github.com/lender544/new1.20.1/blob/819937203e22b4fa72fdeccc6c56ad415d65eeef/src/main/java/com/github/L_Ender/cataclysm/client/model/armor/Ignitium_Armor_Model.java)
 
 ## Machines and vehicles

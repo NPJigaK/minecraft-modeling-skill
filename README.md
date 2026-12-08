@@ -54,7 +54,7 @@ In the preview, a 32-unit-tall player holds the shield in the left hand, lowered
 
 Astra adapted the RX-78-2 body from *Gundam Evolution* for a classic 32-unit Minecraft player, using the original Unreal Engine mesh and base colors. The shoulder caps extend slightly past the upper arms and taper toward the neck. Compare the face and both yellow chest vents with the arms at the sides and raised in front. Each pair uses the same camera and scale. [Editable Blockbench model](assets/examples/rx78-wearable/rx78-armor.bbmodel) · [Pixel texture](assets/examples/rx78-wearable/rx78-armor.png)
 
-In Blockbench’s Animate tab, select `arms_down` or `arms_forward` to recall the poses. Both arms pivot forward 80° in the second pose. The head, chest, legs and feet have separate equipment groups.
+This draft is the reference for the **medium** wearable silhouette. In Blockbench’s Animate tab, select `arms_down` or `arms_forward` to recall the poses. Both arms pivot forward 80° in the second pose. The head, chest, legs and feet have separate equipment groups.
 
 ![First wearable RX-78-2 draft with both arms lowered and raised, viewed from the same angle](assets/examples/rx78-wearable/shoulder-poses.png)
 
@@ -84,7 +84,19 @@ You can ask for **low**, **medium**, or **high** shape detail in ordinary langua
 
 The two RX-78-2 rifle models were made before the presets existed and illustrate two possible finishes. Use an example suited to the subject and the surrounding world. Every level gets the same checks for textures, attachments, required motion and saved files. A requested texel density takes priority. Otherwise match comparable assets in the target mod. At a finer density, several neighboring texels can form one visible highlight. [Compare medium and high with and without textures](assets/examples/rx78-beam-rifle-model-comparison/shape-detail.png)
 
-You can also give feedback without naming a preset. Say “make it a bit more Minecraft-like” after seeing a **high** draft and the agent will revise its forms and paint toward **medium**, using the Astra first draft as a visual reference. It keeps the colors, part positions and texel density unless you ask to change them. An initial “make this for Minecraft” request starts at the usual **high** default.
+You can also give feedback without naming a preset. Say “make it a bit more Minecraft-like” after seeing a **high** draft and the agent will revise its forms and paint toward **medium**, using the Astra first draft as a visual reference. It keeps the colors, part positions and texel density unless you ask to change them.
+
+## Wearable silhouette
+
+For armor and other equipment worn on the body, choose how much the gear changes the player's outline. “Make this into wearable armor” starts at **medium**. In a request such as “use low for this armor,” the level selects the worn silhouette. You can specify shape detail or texel density separately.
+
+| Preset | What it looks like on the player |
+|---|---|
+| **Low** | Use the exact equipped shape and size of the corresponding vanilla armor piece for the target version and slot. Paint the subject's colors, vents and markings onto those surfaces. An RX-78-2 helmet at this level would carry its V as a painted marking. |
+| **Medium** (default) | Keep the player's build recognizable. Let features such as shoulder caps project a little where they identify the design. Astra's RX-78-2 shows how the caps extend past the upper arms while leaving the face and chest vents visible as the arms rise. [Editable model](assets/examples/rx78-wearable/rx78-armor.bbmodel) · [Matched poses](assets/examples/rx78-wearable/shoulder-poses.png) |
+| **High** | Build a distinctive outline that can make the wearer look broader, taller or deeper at play distance. Give the design's characteristic armor parts enough volume to do that. Cataclysm's Ignitium Armor shows how layered torso armor, horned headgear and shoulder spikes can change several parts of the outline. [Author's armor model](https://github.com/lender544/new1.20.1/blob/819937203e22b4fa72fdeccc6c56ad415d65eeef/src/main/java/com/github/L_Ender/cataclysm/client/model/armor/Ignitium_Armor_Model.java) |
+
+The same player and joints underlie all three levels. For example, “low silhouette, high shape detail” keeps the vanilla helmet shape and puts the detail into its texture. Handheld shields and weapons use the usual shape-detail presets.
 
 ## Input support
 

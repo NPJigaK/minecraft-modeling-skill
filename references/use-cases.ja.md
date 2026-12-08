@@ -55,6 +55,8 @@ Java 1.21.1では同じ望遠鏡でも通常のアイテムモデルと手に持
 
 ## 身につける装備
 
+着用時の輪郭が **低** なら、対象の装備枠・バージョンのバニラ装着モデルを基準に、表示される部位、装甲の厚み、開口を合わせる。別形式で組み直す場合は、同じ着用者・縮尺で両方を重ね、正面と側面の輪郭が一致するかを見る。**中** と **高** では、同じ体型に着せ、普段のプレイ距離で装備のどこがどれだけ張り出して見えるかを比べる。元資料のある題材では、そのデザインにある部位を選んで張り出させる。[着用時の輪郭のプリセット](../README.ja.md#着用時の輪郭)
+
 着用状態を正面と側面から確認する。つばの広い帽子なら、Iron’s Spells ’n SpellbooksのPyromancer Armorを参考に、つばの張り出しと先端の折れ方を見る。関節にかかる装甲は、何に取り付くかをたどる。CataclysmのIgnitium Armorは上腕への取り付け例になる。自然に立った姿勢と、腕を上げるなど装備の形に関わる動作を比べ、装甲が取り付け先と一緒に動き、体や隣の装備にめり込まないかを見る。ゲームに組み込む場合は、対象の装備時の描画経路で確かめる。[Pyromancer Armorのモデル](https://github.com/iron431/irons-spells-n-spellbooks/blob/3d6165c75f374e2924016201699f4aa1f573baea/src/main/resources/assets/irons_spellbooks/geo/pyromancer_armor.geo.json)・[Ignitium Armorのモデル](https://github.com/lender544/new1.20.1/blob/819937203e22b4fa72fdeccc6c56ad415d65eeef/src/main/java/com/github/L_Ender/cataclysm/client/model/armor/Ignitium_Armor_Model.java)
 
 ## 機械・乗り物
