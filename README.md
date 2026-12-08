@@ -18,7 +18,7 @@ English is the source language. Each Markdown document has a Japanese translatio
 | In-game display | Java 1.21.1 resource-pack and Fabric examples were checked in game. The same bird mech still needs its NeoForge check. [Outputs and target environments](#outputs-and-target-environments) |
 | Source assets | The glTF bird mech and two Unreal Engine assets produced editable models. The RX-78-2 rifle and shield still need in-game checks. [Input support](#input-support) · [Rifle](assets/examples/rx78-beam-rifle-model-comparison/README.md) · [Shield](#equipment-example) |
 | Animated visual effects | The RX-78-2 shockwave was replayed from its texture and motion settings in a browser. The onset, spread and fade matched the saved preview. In-game rendering is untested. [Shockwave example](#animated-effect-example) |
-| Release trials | Both clients identified the missing impact point in a shockwave. They disagreed on a valid change in stroke direction. The missing-reference trial is pending. [Shockwave review](#shockwave-visual-review) · [Initial release criteria](#initial-release-criteria) |
+| Release trials | In the shockwave retest, both clients accepted the approved variation and identified the missing impact point in its counterpart. The missing-reference trial is pending. [Shockwave review](#shockwave-visual-review) · [Initial release criteria](#initial-release-criteria) |
 
 Follow completed trials and changes to the modeling instructions in the [commit history](https://github.com/NPJigaK/minecraft-modeling-skill/commits/main/). Maintainers push each completed trial or coherent change to the guidance and update this table when the verification status changes.
 
@@ -144,6 +144,10 @@ On December 8, 2026, two fresh CLI sessions each reviewed the same labeled image
 | **B — accept.** Twelve broad strokes turn by 11–13°. The thin strokes still meet at the point, and floor shows between the groups. | Revise. The origin reads, but the thick strokes on the right at 154 ms look too crowded. | Accept. The origin reads at 20 ms, floor shows at 154 ms and the burst fades by 321 ms. |
 
 Both clients explained A's defect. Only Copilot accepted B in this trial. The project's art reviewer then confirmed that B was acceptable as shown. Widening the gaps on the right was an optional refinement. At 154 ms A was closer to the reference in overall pixel values, despite having the defect. This trial covers one pair of examples and one review per client.
+
+**Retest.** Skill revision `af1c493` asks reviewers to name the requirement a difference compromises and to treat adjustments based on taste as optional. The new board mirrors every row. Its A is the approved B from the first trial. Its B keeps the same broad strokes and moves the roots of eight thin strokes outward. Both clients received the same Japanese request as before in fresh sessions, with the previous ratings withheld. [Retest image](tests/visual/shockwave/retest/comparison.png) · [Both first responses](tests/visual/shockwave/retest/responses.ja.json)
+
+Both accepted A, pointing to the visible impact point at 20 ms and floor between the streaks at 154 ms. Both requested a revision to B, keeping the outer gaps and reconnecting a few thin strokes at the center. This meets the two-client criterion for this effect. The retest changed both the instructions and the comparison image.
 
 ### Deciding when to ask for more reference material
 
