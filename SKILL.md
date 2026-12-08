@@ -42,6 +42,8 @@ For a revision, inspect the textured surface in a pose that shows the feature to
 
 Fill unseen surfaces from adjacent material when the design is clear. If missing or conflicting evidence changes an identifying feature, silhouette or requested motion, ask the smallest question that resolves the choice. A written description of what moves and how is enough when it defines the requested poses. Ask for a specific view, clip or part export when matching the appearance or construction still depends on it. Continue on the supported portions while the choice is open.
 
+When matching an existing mechanism, identify the moving part and its path separately. A visible joint, a change of pose or a description can distinguish plausible paths. If several paths still fit a single pose, ask which motion to use before choosing the rig. A request to choose dimensions or range of travel gives discretion over those details.
+
 Model and texture the surfaces visible in normal use, in the requested poses and between them. Include a temporary effect or a concealed mechanism when the requested display state, animation or cutaway shows it. Preserve usable existing parts during revisions. [Operating states](references/use-cases.md#machines-and-vehicles)
 
 Block out the main shapes and colors. Compare the draft with the source from a similar viewpoint at equal subject height. Check proportions, openings, and which side and part each distinguishing feature attaches to. Account for perspective in single images. Use geometry for projections that change the silhouette. For thin parts, try supported planes or transparency and inspect both sides in the required poses.
