@@ -1,0 +1,40 @@
+name: Public records
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  public-records:
+    if: github.event_name == 'pull_request' || !github.event.deleted
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check public records and commit history
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          PUSH_AFTER: ${{ github.event.after }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        shell: bash
+        run: |
+          if [[ "$EVENT_NAME" == pull_request ]]; then
+            # The checkout includes GitHub's test merge and both parents.
+            git merge-base --is-ancestor "$PR_HEAD" HEAD
+            python3 -B scripts/check_public_records.py --base "$PR_BASE" --head HEAD
+          else
+            # A new ref or a force push can leave the old commit unavailable.
+            if ! git cat-file -e "${PUSH_BEFORE}^{commit}" 2>/dev/null; then
+              PUSH_BEFORE=0000000000000000000000000000000000000000
+            fi
+            python3 -B scripts/check_public_records.py --base "$PUSH_BEFORE" --head "$PUSH_AFTER"
+          fi
+      - name: Run tests
+        run: python3 -B -m unittest discover -s tests
