@@ -1,0 +1,309 @@
+{
+  "editor": "Blockbench Desktop 5.2.4, Generic Model",
+  "scope": "Offline editor appearance and editable model. No Minecraft runtime test.",
+  "capture": {
+    "projection": "orthographic",
+    "raw_frame_px": [
+      888,
+      658
+    ],
+    "vertical_extent_units": 21.6,
+    "target": [
+      0,
+      6.05,
+      0
+    ],
+    "reference_view": [
+      -0.37,
+      0.25,
+      -1
+    ],
+    "front_left_view": [
+      0.57,
+      0.22,
+      -1
+    ],
+    "model_rotation_degrees": 0,
+    "tabletop_units": [
+      16,
+      16
+    ],
+    "tabletop_y": 0,
+    "common_crop": [
+      87,
+      16,
+      801,
+      642
+    ],
+    "panel_resolution": [
+      444,
+      389
+    ],
+    "displayed_pixels_per_model_unit": 18.943355119825707
+  },
+  "light_check": "Hide the identified internal light surfaces and count raw pixels changing by more than two levels on any RGBA channel. Also repeat with the panes hidden. Small run-to-run differences are possible.",
+  "clients": {
+    "codex": {
+      "first_model_sha256": "0dd594e27ff42f137f1715c55baea5a23484a9281eb7d13b6f042fbc1442b2fa",
+      "files": {
+        "amber_lantern.bbmodel": {
+          "bytes": 795483,
+          "sha256": "050fc32ae22008a14e222e636b78ab88055df4ccd58789f7be0dee589fdcba7f"
+        },
+        "amber_lantern.png": {
+          "bytes": 39501,
+          "sha256": "7e631a2ac2be87d9ec131c4ae0e5a237d7fdee164b0feffdd71b86e9d243f39b"
+        },
+        "amber_lantern_falloff_additive.png": {
+          "bytes": 2232,
+          "sha256": "9de0417315caa7a982be1c9da2b5076ad3f77a5302fc43186a25675362474e91"
+        },
+        "amber_lantern_opal_emissive.png": {
+          "bytes": 1378,
+          "sha256": "a3b9ffbfb168bd72a6dced8afdcee4b6a584954798dcbc2c7c8d82bf723ecaea"
+        },
+        "amber_lantern_preview.png": {
+          "bytes": 115646,
+          "sha256": "9faddb2f5ca976619367bc6fcd96016687b7c67abca5c12605debc7eaecb3cce"
+        }
+      },
+      "format": "free",
+      "reopened_elements": 57,
+      "reopened_at_relocated_path": true,
+      "textures": [
+        {
+          "name": "amber_lantern.png",
+          "width": 256,
+          "height": 256,
+          "sourceType": "external-file",
+          "fromPair": true,
+          "rgbaEqual": true,
+          "bytesEqual": true
+        },
+        {
+          "name": "amber_lantern_opal_emissive.png",
+          "width": 256,
+          "height": 256,
+          "sourceType": "external-file",
+          "fromPair": true,
+          "rgbaEqual": true,
+          "bytesEqual": true
+        },
+        {
+          "name": "amber_lantern_falloff_additive.png",
+          "width": 256,
+          "height": 256,
+          "sourceType": "external-file",
+          "fromPair": true,
+          "rgbaEqual": true,
+          "bytesEqual": true
+        }
+      ],
+      "mount_and_size": {
+        "plane_y": 5.1,
+        "plate": "Left pillar wrap plate",
+        "post": "Left front pillar",
+        "mount_overlap_sq_units": 0.210972,
+        "mount_distance_to_left_post": 0.0,
+        "mount_distance_to_right_post": 6.44588,
+        "lever_support_overlap_sq_units": 0.1902,
+        "bounds": [
+          [
+            -4.33,
+            0.0,
+            -3.85
+          ],
+          [
+            4.473,
+            15.4,
+            3.85
+          ]
+        ],
+        "footprint_dimensions": [
+          7.68,
+          6.84
+        ]
+      },
+      "first_front_left": {
+        "throughGlass": 0,
+        "withoutGlass": 1635
+      },
+      "revision_light_counts_by_view": {
+        "reference": {
+          "throughGlass": 3282,
+          "withoutGlass": 3032
+        },
+        "frontLeft": {
+          "throughGlass": 3534,
+          "withoutGlass": 3411
+        }
+      },
+      "revision_light_surfaces": [
+        "Recessed opal diffuser",
+        "Internal amber falloff"
+      ],
+      "revision_glass_surfaces": [
+        "Front rolled amber pane",
+        "Rear rolled amber pane",
+        "Left rolled amber pane",
+        "Right rolled amber pane"
+      ],
+      "revision_comparison_frame_sha256": {
+        "reference_angle": "5e745edf3a32e41b8a74341e54474c971e0f0d6352efd6bc097c4d066523dc2d",
+        "front_left": "8502e2b96d6ea0f3384cf8654d58371894230a29ae042e54a1c545b4ee657e91"
+      },
+      "comparison_sha256": "5c573f4b149bbe29b692d0c879a78941e17d57d93e1ae7867e1e2821246e2c9e",
+      "rendered_view_differences_above_two_rgb_levels": {
+        "reference": 30708,
+        "front_left": 31015
+      },
+      "front_left_core_brightness": {
+        "crop_xyxy_right_bottom_exclusive": [
+          434,
+          391,
+          454,
+          421
+        ],
+        "background_rgb": [
+          220,
+          225,
+          216
+        ],
+        "measure": "Mean Rec. 709 weighted 8-bit sRGB (luma)",
+        "lit": 189.91,
+        "hidden": 153.81
+      }
+    },
+    "copilot": {
+      "first_model_sha256": "5855cf47465f03d8c67862aeafca5d8c978f407b116030759410d8e76b49523c",
+      "files": {
+        "lantern.bbmodel": {
+          "bytes": 1230603,
+          "sha256": "aff9ba5346f9c05e5628096bb3620472169f78c81b0cae86f859a8eef58247bf"
+        },
+        "lantern.png": {
+          "bytes": 43579,
+          "sha256": "f82ab309c8ccd866f29cc96999d0604b5f19ea6c426063f4919fb8b3f1580ee3"
+        },
+        "preview.png": {
+          "bytes": 115829,
+          "sha256": "4b45a166435e4b187c09c87dbed6bd44f0a5ac884a85491b9621a755fd5f3490"
+        }
+      },
+      "format": "free",
+      "reopened_elements": 175,
+      "reopened_at_relocated_path": true,
+      "textures": [
+        {
+          "name": "lantern.png",
+          "width": 256,
+          "height": 256,
+          "sourceType": "external-file",
+          "fromPair": true,
+          "rgbaEqual": true,
+          "bytesEqual": true
+        }
+      ],
+      "mount_and_size": {
+        "plane_y": 4.49,
+        "plate": "Clasp backing plate",
+        "post": "Left front upright",
+        "mount_overlap_sq_units": 0.026715,
+        "mount_distance_to_left_post": 0.0,
+        "mount_distance_to_right_post": 5.803,
+        "lever_support_overlap_sq_units": 0.22895,
+        "bounds": [
+          [
+            -3.7,
+            0.0,
+            -3.17
+          ],
+          [
+            3.7,
+            13.5,
+            3.17
+          ]
+        ],
+        "footprint_dimensions": [
+          7.0,
+          6.0
+        ]
+      },
+      "first_front_left": {
+        "throughGlass": 8483,
+        "withoutGlass": 9315
+      },
+      "revision_light_counts_by_view": {
+        "reference": {
+          "throughGlass": 9816,
+          "withoutGlass": 11031
+        },
+        "frontLeft": {
+          "throughGlass": 8477,
+          "withoutGlass": 9318
+        }
+      },
+      "revision_light_surfaces": [
+        "Flame · ember heel",
+        "Flame · ember heel near",
+        "Flame · ember heel far",
+        "Flame · course 02",
+        "Flame · course 02 near",
+        "Flame · course 02 far",
+        "Flame · course 03",
+        "Flame · course 03 near",
+        "Flame · course 03 far",
+        "Flame · course 04",
+        "Flame · course 04 near",
+        "Flame · course 04 far",
+        "Flame · course 05",
+        "Flame · course 05 near",
+        "Flame · course 05 far",
+        "Flame · course 06",
+        "Flame · course 06 near",
+        "Flame · course 06 far",
+        "Flame · course 07",
+        "Flame · course 07 near",
+        "Flame · course 07 far",
+        "Flame · course 08",
+        "Flame · course 08 near",
+        "Flame · course 08 far",
+        "Flame · course 09",
+        "Flame · course 09 near",
+        "Flame · course 09 far",
+        "Flame · course 10",
+        "Flame · course 10 near",
+        "Flame · course 10 far",
+        "Wick radiance · section 1",
+        "Wick radiance · section 2",
+        "Wick radiance · section 3",
+        "Wick radiance · section 4",
+        "Wick radiance · section 5",
+        "Wick radiance · section 6"
+      ],
+      "revision_glass_surfaces": [
+        "Front rolled pane",
+        "Back rolled pane",
+        "Right rolled pane",
+        "Left rolled pane"
+      ],
+      "revision_comparison_frame_sha256": {
+        "reference_angle": "4e90de498d55555c61a5f4f2e22391954901b881db01dc4f2ba9e9e11f1a64bd",
+        "front_left": "47de692f89e31831fb2f2da5e5d692b81562e5dacf6d584f1d89fa6fb16e3fee"
+      },
+      "renamed_elements": 73,
+      "renamed_groups": 1,
+      "all_other_model_fields_match_first_draft": true,
+      "external_png_byte_identical_to_first_draft": true,
+      "delivered_preview_source_frames": {
+        "reference-angle.png": "7ad30cc33160ef758e3c627c55a5197c17ef2738ffc47d4d3a92478d983a4188",
+        "left-clasp.png": "034fe6cfc5823991cd949576a2ff8250873c5d53ea111854822a9788409876f6"
+      },
+      "comparison_sha256": "7461d33d6a699e3c5b84eb97d8c81e9d894eaf9ca0304dfb93cc004a2b413c0b",
+      "rendered_view_differences_above_two_rgb_levels": {
+        "reference": 16,
+        "front_left": 9
+      }
+    }
+  }
+}

@@ -4,6 +4,8 @@
 
 Both clients delivered an editable model with the red clasp on the near left, opposite its position in the reference. The models differ most in how the light reads when reopened. The center of the Codex lantern looks faint in Blockbench. The light and its base are visible through the glass in the Copilot model.
 
+See the [revisions at the same scale](revision/README.md) for the light in the reopened Codex model and the corrected names and new preview from GitHub Copilot.
+
 ![Reference photo, Codex first delivery and GitHub Copilot first delivery. The two model columns show the same two Blockbench views at the same scale.](comparison.png)
 
 The photo has no known physical scale. The top row shows the models from the photo side. The lower row shows the left-front mounts. We opened the first deliveries in Blockbench Desktop 5.2.4 and photographed each with the same orthographic camera, lighting and 16 × 16 model-unit oak top. Both models retain their saved size and orientation.
