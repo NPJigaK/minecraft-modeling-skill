@@ -4,7 +4,7 @@
 
 Both clients delivered an editable model with the red clasp on the near left, opposite its position in the reference. The models differ most in how the light reads when reopened. The center of the Codex lantern looks faint in Blockbench. The light and its base are visible through the glass in the Copilot model.
 
-See the [revisions at the same scale](revision/README.md) for the light in the reopened Codex model and the corrected names and new preview from GitHub Copilot.
+See the [revisions at the same scale](revision/README.md) for the light in the reopened Codex model and the corrected names and new preview from GitHub Copilot. The [fresh-session repeat](fresh-sessions/README.md) compares first deliveries made with the updated skill and the same inputs.
 
 ![Reference photo, Codex first delivery and GitHub Copilot first delivery. The two model columns show the same two Blockbench views at the same scale.](comparison.png)
 

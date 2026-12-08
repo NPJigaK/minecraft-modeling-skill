@@ -1,0 +1,419 @@
+{
+  "skill_commit": "ec406005528656743edd09670741b7bfe206475d",
+  "skill_md_sha256": "caa8478b9101d1a57a2e1942381cedf947c5f83e606c95076e4f71fd034e330b",
+  "reference_sha256": "fbd5015b02a06acefaf981154d22ad70a8b9eb9e8f445377feb0c7ae928e9157",
+  "prompt_sha256": "1f826e9108eb6b23c02786db7052e4d0cb6f70d918e61afba5f0a96736e264e4",
+  "client_skill_files": 163,
+  "blinding": {
+    "withheld_trees": [
+      "assets/examples/lantern-two-clients/",
+      "tests/visual/lantern-mount/"
+    ],
+    "omitted_trial_mentions_in": [
+      "README.md",
+      "README.ja.md",
+      "references/finish-quality.md",
+      "references/finish-quality.ja.md"
+    ],
+    "standard_tabletop_example_available": true
+  },
+  "optional_capture_tool": {
+    "version": "Blockbench Desktop 5.2.4",
+    "capture_py_sha256": "53761408fe5986781429627207c5c357bf56cdd3cf422cc2d73d78c2b637d5c8",
+    "readme_sha256": "f460a21ad6a740f2c6ac33b01fedede75682f2a98e49aba28f535de39e88ec8c"
+  },
+  "reopened_comparison": {
+    "renderer": "Blockbench Desktop 5.2.4",
+    "orthographic": true,
+    "target": [
+      0,
+      6.05,
+      0
+    ],
+    "reference_direction": [
+      -0.37,
+      0.25,
+      -1
+    ],
+    "front_left_direction": [
+      0.57,
+      0.22,
+      -1
+    ],
+    "vertical_extent_model_units": 21.6,
+    "raw_dimensions": [
+      888,
+      658
+    ],
+    "tabletop_units": [
+      16,
+      16
+    ],
+    "shared_crop_ltrb": [
+      90,
+      19,
+      798,
+      639
+    ],
+    "panel_dimensions": [
+      440,
+      385
+    ],
+    "board": {
+      "bytes": 271283,
+      "sha256": "ac7727c4096f2ecf9e54dc872ecbd02607e401da566c681e510f776a99fa0483"
+    }
+  },
+  "light_check": "Keep each of the four panes visible and toggle the model's internal light surfaces. Count raw RGBA pixels changing by more than 2 levels on any channel. Repeat with panes hidden. For luma, composite over sRGB (220,225,216), use 0.2126R+0.7152G+0.0722B and sample the region changed by the bare internal light. Surface areas differ between models; counts compare each lantern with itself.",
+  "first_deliveries": {
+    "codex": {
+      "files": {
+        "amber-glow.png": {
+          "bytes": 567,
+          "sha256": "ad84b07315050528d901f77ccb1ab3f20cc6302af4473a460360481a2bc655c4"
+        },
+        "amber-lantern-preview.png": {
+          "bytes": 335623,
+          "sha256": "85ebabc6110d6e37039347b0b4bda10cb878d4bbd8b8b71ebb4f7978f15ff2fc"
+        },
+        "amber-lantern.bbmodel": {
+          "bytes": 365168,
+          "sha256": "4b38e4583bc2c178398a470965b6377f867d2e8a9b81b25eb3da45766bd329ce"
+        },
+        "amber-lantern.png": {
+          "bytes": 37765,
+          "sha256": "3c8b72fd20bc8da732da6fcf67d6ef350c52ed140794e8bed0962a7e595afda0"
+        }
+      },
+      "names": {
+        "element": {
+          "count": 107,
+          "uuid_and_name_match_editor": true,
+          "uuids_shared_with_example": 94,
+          "shared_uuids_deliberately_renamed": [],
+          "suspicious_strings": []
+        },
+        "group": {
+          "count": 11,
+          "uuid_and_name_match_editor": true,
+          "uuids_shared_with_example": 11,
+          "shared_uuids_deliberately_renamed": [
+            "Amber Tabletop Lantern",
+            "Amber flame volume",
+            "Brass carry handle · hinge X",
+            "Red clasp · left front upright",
+            "Rolled amber glass"
+          ],
+          "suspicious_strings": []
+        }
+      },
+      "linked_textures": [
+        {
+          "name": "amber-lantern.png",
+          "width": 256,
+          "height": 256,
+          "sourceType": "external-file",
+          "fromPair": true,
+          "rgbaEqual": true,
+          "bytesEqual": true
+        },
+        {
+          "name": "amber-glow.png",
+          "width": 32,
+          "height": 32,
+          "sourceType": "external-file",
+          "fromPair": true,
+          "rgbaEqual": true,
+          "bytesEqual": true
+        }
+      ],
+      "geometry": {
+        "plane_y": 4.49,
+        "plate": "Clasp backing plate",
+        "post": "Left front upright",
+        "mount_overlap_sq_units": 0.026312,
+        "mount_distance_to_left_post": 0.0,
+        "mount_distance_to_right_post": 4.96,
+        "lever_support_overlap_sq_units": 0.22895,
+        "bounds": [
+          [
+            -3.7,
+            0.0,
+            -3.333
+          ],
+          [
+            3.7,
+            13.5,
+            3.17
+          ]
+        ],
+        "footprint_dimensions": [
+          7.0,
+          6.0
+        ]
+      },
+      "internal_light_names": [
+        "Wick radiance · section 1",
+        "Wick radiance · section 2",
+        "Wick radiance · section 3",
+        "Wick radiance · section 4"
+      ],
+      "glass_names": [
+        "Front rolled pane",
+        "Back rolled pane",
+        "Right rolled pane",
+        "Left rolled pane"
+      ],
+      "light_toggle_pixels": {
+        "reference": {
+          "throughGlass": 8330,
+          "withoutGlass": 6831
+        },
+        "frontLeft": {
+          "throughGlass": 5557,
+          "withoutGlass": 5049
+        }
+      },
+      "light_luma": {
+        "reference": {
+          "projected_light_surface_pixels": 4666,
+          "through_glass_pixels_brighter_by_10_luma_levels_in_mask": 4084,
+          "through_glass_pixels_darker_by_10_luma_levels_in_mask": 29,
+          "mean_luma_lit": 174.44,
+          "mean_luma_off": 147.69,
+          "change_p90": 62.03
+        },
+        "frontLeft": {
+          "projected_light_surface_pixels": 3617,
+          "through_glass_pixels_brighter_by_10_luma_levels_in_mask": 2262,
+          "through_glass_pixels_darker_by_10_luma_levels_in_mask": 37,
+          "mean_luma_lit": 138.23,
+          "mean_luma_off": 123.34,
+          "change_p90": 24.87
+        }
+      },
+      "comparison_captures": {
+        "reference": "ab62884a59d67a08f5079cdf92bac50a59f243e475b920b2e53f7c0b8a5b09d1",
+        "frontLeft": "3eb9f52c6a6702ef799488c6e785411329025ff7cb493db7243a973bf7369772"
+      },
+      "cli": "Codex CLI 0.174.0-alpha.17",
+      "model": "gpt-6.2-sol (high)",
+      "production_sessions": 1,
+      "follow_up_prompts": 0,
+      "delivered_preview": {
+        "replayed_from_author_code_sha256_matches": true,
+        "views": {
+          "hero.png": {
+            "model_sha256": "346ed85efdd728b03129667cd93542c0af2faf585dc453beee8d51b966fdb414",
+            "raw_capture_sha256": "2684df987c680a0af8fefd518b9542fbe04d998b1e127f1d935a578bd45b3cd2",
+            "includes_staging_table": true
+          },
+          "detail-final.png": {
+            "model_sha256": "4b38e4583bc2c178398a470965b6377f867d2e8a9b81b25eb3da45766bd329ce",
+            "raw_capture_sha256": "e7f2e7092f889322c9471bcbd040ca0767e0933578f858313b871e0be4c89d34",
+            "includes_staging_table": false
+          },
+          "distance.png": {
+            "model_sha256": "346ed85efdd728b03129667cd93542c0af2faf585dc453beee8d51b966fdb414",
+            "raw_capture_sha256": "36b2442fd4ed5e2cb76a96b19a0ab68f2c69335de83d9ffc9dab80227bcc69be",
+            "includes_staging_table": true
+          }
+        }
+      }
+    },
+    "copilot": {
+      "files": {
+        "amber_desk_lantern.bbmodel": {
+          "bytes": 382815,
+          "sha256": "8c3c80f1df4f4a8a3aa8edfef6f21279217908f8ed910318d7e86136bb18d805"
+        },
+        "amber_desk_lantern.png": {
+          "bytes": 43579,
+          "sha256": "f82ab309c8ccd866f29cc96999d0604b5f19ea6c426063f4919fb8b3f1580ee3"
+        },
+        "preview.png": {
+          "bytes": 103293,
+          "sha256": "f223074bce4b63208c9ec630dff9fae9ef5a295256fc13002d0e31f2684a5780"
+        }
+      },
+      "names": {
+        "element": {
+          "count": 175,
+          "uuid_and_name_match_editor": true,
+          "uuids_shared_with_example": 175,
+          "shared_uuids_deliberately_renamed": [
+            "Left-front clasp - Bottom plate rivet",
+            "Left-front clasp - Lever rounded nose",
+            "Left-front clasp - Red thumb lever",
+            "Left-front clasp - Top plate rivet",
+            "Left-front clasp - backing plate",
+            "Left-front clasp - hinge knuckle",
+            "Left-front clasp - tongue"
+          ],
+          "suspicious_strings": []
+        },
+        "group": {
+          "count": 15,
+          "uuid_and_name_match_editor": true,
+          "uuids_shared_with_example": 15,
+          "shared_uuids_deliberately_renamed": [
+            "Amber Desk Lantern",
+            "Scarlet clasp - left-front upright"
+          ],
+          "suspicious_strings": []
+        }
+      },
+      "linked_textures": [
+        {
+          "name": "amber_desk_lantern.png",
+          "width": 256,
+          "height": 256,
+          "sourceType": "external-file",
+          "fromPair": true,
+          "rgbaEqual": true,
+          "bytesEqual": true
+        }
+      ],
+      "geometry": {
+        "plane_y": 4.49,
+        "plate": "Left-front clasp - backing plate",
+        "post": "Left front upright",
+        "mount_overlap_sq_units": 0.026715,
+        "mount_distance_to_left_post": 0.0,
+        "mount_distance_to_right_post": 5.803,
+        "lever_support_overlap_sq_units": 0.22895,
+        "bounds": [
+          [
+            -3.7,
+            0.0,
+            -3.17
+          ],
+          [
+            3.7,
+            13.5,
+            3.17
+          ]
+        ],
+        "footprint_dimensions": [
+          7.0,
+          6.0
+        ]
+      },
+      "internal_light_names": [
+        "Flame · ember heel",
+        "Flame · ember heel near",
+        "Flame · ember heel far",
+        "Flame · course 02",
+        "Flame · course 02 near",
+        "Flame · course 02 far",
+        "Flame · course 03",
+        "Flame · course 03 near",
+        "Flame · course 03 far",
+        "Flame · course 04",
+        "Flame · course 04 near",
+        "Flame · course 04 far",
+        "Flame · course 05",
+        "Flame · course 05 near",
+        "Flame · course 05 far",
+        "Flame · course 06",
+        "Flame · course 06 near",
+        "Flame · course 06 far",
+        "Flame · course 07",
+        "Flame · course 07 near",
+        "Flame · course 07 far",
+        "Flame · course 08",
+        "Flame · course 08 near",
+        "Flame · course 08 far",
+        "Flame · course 09",
+        "Flame · course 09 near",
+        "Flame · course 09 far",
+        "Flame · course 10",
+        "Flame · course 10 near",
+        "Flame · course 10 far",
+        "Wick radiance · section 1",
+        "Wick radiance · section 2",
+        "Wick radiance · section 3",
+        "Wick radiance · section 4",
+        "Wick radiance · section 5",
+        "Wick radiance · section 6"
+      ],
+      "glass_names": [
+        "Front rolled pane",
+        "Back rolled pane",
+        "Right rolled pane",
+        "Left rolled pane"
+      ],
+      "light_toggle_pixels": {
+        "reference": {
+          "throughGlass": 9816,
+          "withoutGlass": 11033
+        },
+        "frontLeft": {
+          "throughGlass": 8477,
+          "withoutGlass": 9316
+        }
+      },
+      "light_luma": {
+        "reference": {
+          "projected_light_surface_pixels": 11027,
+          "through_glass_pixels_brighter_by_10_luma_levels_in_mask": 972,
+          "through_glass_pixels_darker_by_10_luma_levels_in_mask": 62,
+          "mean_luma_lit": 139.74,
+          "mean_luma_off": 138.07,
+          "change_p90": 8.92
+        },
+        "frontLeft": {
+          "projected_light_surface_pixels": 9318,
+          "through_glass_pixels_brighter_by_10_luma_levels_in_mask": 1127,
+          "through_glass_pixels_darker_by_10_luma_levels_in_mask": 332,
+          "mean_luma_lit": 135.79,
+          "mean_luma_off": 133.36,
+          "change_p90": 11.79
+        }
+      },
+      "comparison_captures": {
+        "reference": "7ad30cc33160ef758e3c627c55a5197c17ef2738ffc47d4d3a92478d983a4188",
+        "frontLeft": "2a0277d27b5e6c76bd74843e8e7f7163a25493c75991bbf44cb56022fa7fdf5f"
+      },
+      "cli": "GitHub Copilot CLI 1.0.121",
+      "model": "Auto (gpt-6-luna)",
+      "production_sessions": 2,
+      "first_session_files": 0,
+      "first_session_outcome": "Local Python save denied when a noninteractive approval was required.",
+      "second_session": "Fresh session with workspace-scoped local tools preauthorized; same input bytes.",
+      "follow_up_prompts": 0,
+      "delivered_preview": {
+        "modelSha256": "8c3c80f1df4f4a8a3aa8edfef6f21279217908f8ed910318d7e86136bb18d805",
+        "textureSha256": "f82ab309c8ccd866f29cc96999d0604b5f19ea6c426063f4919fb8b3f1580ee3",
+        "captureSha256": "5a5fa866c9ca4cab34c8013eee2d5d72312e38dc09028d249d289b234c6678bf",
+        "deliveredPreviewSha256": "f223074bce4b63208c9ec630dff9fae9ef5a295256fc13002d0e31f2684a5780",
+        "replayedPreviewSha256": "f223074bce4b63208c9ec630dff9fae9ef5a295256fc13002d0e31f2684a5780",
+        "camera": {
+          "direction": [
+            1,
+            0.65,
+            -1.4
+          ],
+          "target": [
+            0,
+            6.250000005960464,
+            0
+          ],
+          "extent": 24.026753808216924,
+          "size": [
+            1200,
+            960
+          ],
+          "surface": "table"
+        }
+      },
+      "intermediate_names": {
+        "model_sha256": "dbd297a295b3db0300b8749094f7b0f7c1161832af6799f2724d7954abef416a",
+        "affected_elements": 7,
+        "affected_groups": 1,
+        "saved_separator": " ? ",
+        "delivered_separator": " - "
+      }
+    }
+  }
+}

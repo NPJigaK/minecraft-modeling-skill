@@ -14,7 +14,7 @@
 
 | 項目 | 確認できたことと残る課題 |
 |---|---|
-| 画像からの制作 | 両環境とも赤い留め具を元絵と反対側の支柱に取り付けました。修正後は、Codex版ではBlockbenchでもガラス越しに柔らかな灯りが見え、Copilot版は74件の名前を復元し、保存モデルから撮り直したプレビューを納品しました。[初稿](assets/examples/lantern-two-clients/left-clasp/README.ja.md)・[同縮尺の修正前後比較と編集モデル](assets/examples/lantern-two-clients/left-clasp/revision/README.ja.md) |
+| 画像からの制作 | 両環境とも赤い留め具を反対側の支柱に取り付けました。更新後のSkillでは、最初の納品からガラス越しの灯り・読める部品名・プレビューの撮影元を確認できました。Copilotは保存許可で1回未納となり、新規セッションで再実行しました。[新規セッションの初稿比較](assets/examples/lantern-two-clients/left-clasp/fresh-sessions/README.ja.md)・[前回の初稿](assets/examples/lantern-two-clients/left-clasp/README.ja.md)・[前回の修正版](assets/examples/lantern-two-clients/left-clasp/revision/README.ja.md) |
 | 保存モデルのレビュー | 改訂後はCodexとGitHub Copilotがともに留め具の付いたランタンを採用し、浮いた案では1.36単位の隙間を特定しました。Copilotは初回にこの浮きを見落としていました。[共通入力・初回回答・再試験の結果](tests/visual/lantern-mount/README.ja.md) |
 | 編集用モデルと引き継ぎ | 両クライアントがテクスチャ付きのランタンを制作し、生物の編集用モデルを交換して修正しました。点灯したガラスの見え方と翼を畳んだ輪郭には参考資料との差が残り、引き継ぎでは翼の模様について実ファイルと異なる報告もありました。[ランタン再試験](assets/examples/lantern-two-clients/retest/README.ja.md)・[生物の制作と引き継ぎ](assets/examples/grassland-creature-two-clients/README.ja.md) |
 | ゲーム内表示 | Java 1.21.1で、リソースパックのアイテムとブロック、Fabricの鳥型メカ、NeoForgeの草原の滑空生物を確認しました。同じ鳥型メカを両ローダーで比べる試験は、NeoForgeでの確認が残っています。[出力・導入先の対応表](#出力導入先の対応表) |

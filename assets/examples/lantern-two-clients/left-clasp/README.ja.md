@@ -4,7 +4,7 @@
 
 両環境とも、元絵と反対の左手前に赤い留め具を付けた編集モデルを納品しました。大きな差は、開き直したときの灯りに出ました。BlockbenchのCodex版では中央の灯りが淡く、Copilot版ではガラスの奥に灯りとその台座が見えます。
 
-両クライアントに修正を依頼した結果は、[初稿と修正版の同縮尺比較](revision/README.ja.md)で確認できます。Codex版ではガラス越しの灯り、GitHub Copilot版では部品名と撮り直したプレビューを検証しました。
+両クライアントに修正を依頼した結果は、[初稿と修正版の同縮尺比較](revision/README.ja.md)で確認できます。Codex版ではガラス越しの灯り、GitHub Copilot版では部品名と撮り直したプレビューを検証しました。 同じ入力で新規セッションに依頼した[更新後のSkillでの初稿比較](fresh-sessions/README.ja.md)もあります。
 
 ![左は元絵、中央はCodexの初稿、右はGitHub Copilotの初稿。モデル2列はBlockbenchで同じ2方向から同じ縮尺で撮影したもの。](comparison.png)
 
