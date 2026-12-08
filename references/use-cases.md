@@ -20,7 +20,7 @@ In the game screenshots, the mob on the left stays seated while the mob on the r
 
 ## Placeable blocks
 
-The [finished tabletop lantern](../README.md#placeable-object-example) shows how much space the feet occupy on one block and how the frame overlaps the light when seen at an angle.
+The [finished tabletop lantern](../docs/examples.md#placeable-object-example) shows how much space the feet occupy on one block and how the frame overlaps the light when seen at an angle.
 
 1. Choose the floor, wall, or ceiling the block will rest on or attach to as the reference surface. Compare contact, footprint, and recognizable openings from the views a player will see.
 2. Trace a similar block in the target version from its block state through the model, faces, and textures. Enable face culling where an adjacent block actually hides the face. Applying it to an interior post or a detail raised above the tabletop can hide a face that should remain visible when a neighboring block is placed.
@@ -41,9 +41,9 @@ For an item ready to use in the game, finish both the handheld and inventory app
 1. Trace the models the target item loads while held, while in use, and in the inventory. In first person, judge framing by whether the player can recognize the item, tell where it points, and see ahead. Minor cropping can be acceptable under those conditions. In third person, check that the hand meets the grip, the item points as intended, and the model clears the body. Include the other hand and any separate active-use display when relevant. Use each context's rotation, translation, and scale to address view-specific framing or grip issues.
 2. Check recognition at actual inventory slot size. Keep a dedicated icon if it still identifies the revised item. If it suggests a different item, show it beside the revised model at slot size and ask whether to redraw it. For items displayed as 3D models in the slot, compare views that reveal the identifying features. A dedicated icon is also an option where supported by the project's conventions. Verify appearance in both contexts after changing either.
 
-The [field satchel and its 16 × 16 inventory icon](../README.md#field-satchel-model-and-inventory-icon) show how the same open handle, patch and buckle read on the model and in the slot.
+The [field satchel and its 16 × 16 inventory icon](../docs/examples.md#field-satchel-model-and-inventory-icon) show how the same open handle, patch and buckle read on the model and in the slot.
 
-The [RX-78-2 shield](../README.md#equipment-example) shows how to check fit in the left hand. Compare the lower edge with the floor when the shield is down, then check the opening against the player’s eye when the shield is raised.
+The [RX-78-2 shield](../docs/examples.md#equipment-example) shows how to check fit in the left hand. Compare the lower edge with the floor when the shield is down, then check the opening against the player’s eye when the shield is raised.
 
 For compact tools, Exposure's camera shows separate in-hand transforms and an inventory model. Use the in-hand view to check the grip and the profile of the lens, then check that the identifying shape still reads at slot size. [Exposure camera display transforms](https://github.com/mortuusars/Exposure/blob/6b757575c097165fd7526185c86c8b4ba71b6391/common/src/main/resources/assets/exposure/models/item/camera.json) · [Exposure inventory model](https://github.com/mortuusars/Exposure/blob/6b757575c097165fd7526185c86c8b4ba71b6391/common/src/main/resources/assets/exposure/models/item/camera_gui.json)
 
@@ -55,7 +55,7 @@ For a 3D shape that appears when equipped in Bedrock Edition, trace how an exist
 
 ## Wearable equipment
 
-For a **low** silhouette, start with the equipped vanilla model for the target slot and version. Use its visible parts, layer thickness and openings. If rebuilding it in another format, overlay the two on the same wearer from the front and side at the same scale. At **medium** and **high**, compare the armor's projections on that same body at normal play distance. For an adaptation, choose projections that belong to the supplied design. [Wearable silhouette presets](../README.md#wearable-silhouette)
+For a **low** silhouette, start with the equipped vanilla model for the target slot and version. Use its visible parts, layer thickness and openings. If rebuilding it in another format, overlay the two on the same wearer from the front and side at the same scale. At **medium** and **high**, compare the armor's projections on that same body at normal play distance. For an adaptation, choose projections that belong to the supplied design. [Wearable silhouette presets](../docs/examples.md#wearable-silhouette)
 
 Check the equipment on its wearer from the front and side. For a broad hat, compare how far the brim extends and how the tip bends, as in the Pyromancer Armor from Iron’s Spells ’n Spellbooks. For armor crossing a joint, follow the body part each plate is attached to. Cataclysm's Ignitium Armor provides an upper-arm example. Compare the neutral pose with an action that matters for the equipment, such as raising the arm. Check that the plate moves with its mount and clears the body and neighboring equipment. For game integration, use the target's equipped rendering path for these checks. [Pyromancer Armor model](https://github.com/iron431/irons-spells-n-spellbooks/blob/3d6165c75f374e2924016201699f4aa1f573baea/src/main/resources/assets/irons_spellbooks/geo/pyromancer_armor.geo.json) · [Ignitium Armor model](https://github.com/lender544/new1.20.1/blob/819937203e22b4fa72fdeccc6c56ad415d65eeef/src/main/java/com/github/L_Ender/cataclysm/client/model/armor/Ignitium_Armor_Model.java)
 

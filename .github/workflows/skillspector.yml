@@ -1,0 +1,41 @@
+name: SkillSpector
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Scan skills
+        id: skillspector
+        uses: NPJigaK/skillspector-action@69eb745a0286aea42a25892f3cafd44e57a5749c # v1.1.1
+        with:
+          path: .
+          fail-on: none
+          llm: 'false'
+          upload-sarif: 'false'
+      - name: Verify scan execution
+        env:
+          SKILLSPECTOR_REPORT: ${{ steps.skillspector.outputs.json }}
+        run: |
+          python3 - "$SKILLSPECTOR_REPORT" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          summary = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+          reports = summary["reports"]
+          if not reports or summary["scanned_count"] != len(reports):
+              sys.exit("SkillSpector did not report a valid scan count.")
+          if any(report.get("execution_successful") is not True for report in reports):
+              sys.exit("SkillSpector did not complete every scan.")
+          PY

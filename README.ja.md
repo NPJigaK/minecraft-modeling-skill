@@ -1,249 +1,68 @@
 # Minecraft Modeling Skill
 
+[![リリース](https://img.shields.io/github/v/release/NPJigaK/minecraft-modeling-skill?label=release)](https://github.com/NPJigaK/minecraft-modeling-skill/releases/latest)
+[![独自ライセンス](https://img.shields.io/badge/license-Custom-blue)](LICENSE.ja.md)
+[![SkillSpectorスキャン](https://github.com/NPJigaK/minecraft-modeling-skill/actions/workflows/skillspector.yml/badge.svg?branch=main)](https://github.com/NPJigaK/minecraft-modeling-skill/actions/workflows/skillspector.yml?query=branch%3Amain)
+
 [English](README.md)
 
-画像・文章・既存の3Dモデルをもとに、AIエージェントがMinecraft向けのモデルとテクスチャを制作・修正するSkillです。可動モブ、設置ブロック、手持ちアイテム、着用装備、機械、乗り物を扱います。Java版を優先し、既存のMODではそのプロジェクトの描画方式に合わせます。
+参考画像・3Dファイル・文章から、編集できるMinecraftモデルとテクスチャを作るAgent Skillです。Java版向けのアイテム、ブロック、可動モブ、装備を制作でき、既存MODの描画方式にも合わせられます。
 
-このSkillと作例の管理・配布元はGitHubリポジトリの `main` ブランチです。リポジトリをクローンし、そのフォルダーを利用するエージェントのSkill読み込み機能に登録してください。更新するときはクローンしたフォルダーで `git pull --ff-only` を実行します。[GitHubリポジトリ](https://github.com/NPJigaK/minecraft-modeling-skill)・[Agent Skills仕様](https://agentskills.io/specification)
-
-英語版が正本です。各Markdown文書には、ファイル名の末尾が `.ja.md` の日本語訳があります。作例のモデル、テクスチャ、画像、コードは両言語で共用します。
-
-## 開発状況
-
-**初版の公開前です。** 以下は各試験に使った版での結果です。
-
-| 項目 | 確認できたことと残る課題 |
-|---|---|
-| 画像からの制作 | 両環境とも赤い留め具を反対側の支柱に取り付けました。更新後のSkillでは、最初の納品からガラス越しの灯り・読める部品名・プレビューの撮影元を確認できました。Copilotは保存許可で1回未納となり、新規セッションで再実行しました。[新規セッションの初稿比較](assets/examples/lantern-two-clients/left-clasp/fresh-sessions/README.ja.md)・[前回の初稿](assets/examples/lantern-two-clients/left-clasp/README.ja.md)・[前回の修正版](assets/examples/lantern-two-clients/left-clasp/revision/README.ja.md) |
-| 保存モデルのレビュー | 改訂後はCodexとGitHub Copilotがともに留め具の付いたランタンを採用し、浮いた案では1.36単位の隙間を特定しました。Copilotは初回にこの浮きを見落としていました。[共通入力・初回回答・再試験の結果](tests/visual/lantern-mount/README.ja.md) |
-| 編集用モデルと引き継ぎ | 両クライアントがテクスチャ付きのランタンを制作し、生物の編集用モデルを交換して修正しました。点灯したガラスの見え方と翼を畳んだ輪郭には参考資料との差が残り、引き継ぎでは翼の模様について実ファイルと異なる報告もありました。[ランタン再試験](assets/examples/lantern-two-clients/retest/README.ja.md)・[生物の制作と引き継ぎ](assets/examples/grassland-creature-two-clients/README.ja.md) |
-| ゲーム内表示 | Java 1.21.1で、リソースパックのアイテムとブロック、Fabricの鳥型メカ、NeoForgeの草原の滑空生物を確認しました。同じ鳥型メカを両ローダーで比べる試験は、NeoForgeでの確認が残っています。[出力・導入先の対応表](#出力導入先の対応表) |
-| 元の3Dデータ | glTFの鳥型メカと、Unreal Engineのアセット3点から編集用モデルを制作しました。RX-78-2のライフル、シールド、着用装備のゲーム内表示は未確認です。[入力素材の対応表](#入力素材の対応表)・[ライフル](assets/examples/rx78-beam-rifle-model-comparison/README.ja.md)・[シールド](#装備の完成見本)・[着用装備の完成見本](#着用装備の完成見本) |
-| 動きのあるエフェクト | RX-78-2の衝撃波をテクスチャと動きの設定からブラウザで再生し、出始め・広がり・消え際が保存済みのプレビューと一致することを確認しました。ゲーム内の描画は未検証です。[衝撃波の作例](#動きのあるエフェクトの完成見本) |
-| 公開前の試験 | 両者が衝撃波の再試験を通り、工具箱の見えている蝶番から開き方を読み取れました。隠れた機構や両立しない開き角について確認したのはCodexだけでした。保存モデルでは両者が床へのめり込みを指摘し、触れて止まる案を採用したのはCodexだけでした。[衝撃波](#衝撃波の見た目の判定)・[蝶番](#閉じた図1枚で判断する)・[開き角](#取っ手と床の隙間と開き角)・[保存モデル](#保存した動きの終点での接触) |
-
-完了した試験と制作手順の変更は[コミット履歴](https://github.com/NPJigaK/minecraft-modeling-skill/commits/main/)から追えます。開発では一つの試験や一まとまりの仕様変更が完了するごとにリモートへ反映し、検証状況が変わったときにこの表を更新します。
-
-## 野外用かばんのモデルとインベントリアイコン
-
-[野外用かばんの比較図](assets/examples/field-satchel/comparison.png)の **Finished model** は、布のかぶせ、革の持ち手、真鍮のバックルを描き分けた小物の完成見本です。モデルとテクスチャを一緒に開くと、持ち手の取り付け位置や、バックルの塗りとUVの対応を確認できます。[編集用Blockbenchモデル](assets/examples/field-satchel/satchel.bbmodel)・[テクスチャPNG](assets/examples/field-satchel/satchel.png)
-
-インベントリアイコンでは、Astraが右側面を細く残してかばんの厚みを表しました。16×16の原寸でも持ち手の穴が抜けて見え、左のオレンジのワッペンと右の真鍮のバックルを見分けられます。この原寸PNGがアイコンの編集元です。[16×16アイコン](assets/examples/field-satchel/inventory-icon.png)
-
-![野外用かばんの完成モデルと、インベントリアイコンの原寸・8倍表示](assets/examples/field-satchel/inventory-icon-preview.png)
-
-## 置けるオブジェクトの完成見本
-
-Astraが制作した卓上ランタンは、取っ手を起こすと全高約13.5単位です。16×16単位の天板に対して、脚が占める広さは約7×6単位です。正面と斜めから見比べると、ガラスの奥の柔らかな琥珀色の灯りに、手前の真鍮枠がどう重なるかが分かります。編集用モデルはBlockbenchで開き、取っ手を起こした状態から倒すまでの動きを確認しました。[編集用Blockbenchモデル](assets/examples/tabletop-lantern/lantern.bbmodel)・[テクスチャPNG](assets/examples/tabletop-lantern/lantern.png)
-
-![1ブロックの天板に置いた卓上ランタンと、真鍮の取っ手と琥珀色の灯りを正面・斜めから見た様子](assets/examples/tabletop-lantern/preview.png)
-
-## 可動生物の完成見本
-
-草原の滑空生物は翼端を体側に沿わせて畳みます。開くと翼が外へ広がり、いったん持ち上がってから水平な滑空姿勢に落ち着きます。横からは輪郭の変化を、斜め後ろからは左右の翼端と翼の付け根を見比べられます。どちらもMinecraft Java版1.21.1とNeoForge 21.1.265で、6ブロック離れた位置から撮影しました。[編集モデル](assets/examples/grassland-creature-two-clients/fold-study/tucked-wingtip.bbmodel)・[テクスチャ](assets/examples/grassland-creature-two-clients/fold-study/meadow_glider.png)・[ゲーム画面全体の映像と再生方法](assets/examples/grassland-creature-two-clients/README.ja.md#ゲーム内での翼の動き)
-
-![Minecraft内で滑空生物が1秒かけて翼を広げる様子を、側面と斜め後ろから同時に見る](assets/examples/grassland-creature-two-clients/fold-study/glide-in-game.gif)
-
-## 装備の完成見本
-
-Astraが『GUNDAM EVOLUTION』のRX-78-2シールドを制作しました。見た目の参考に使ったのは、原作のUnreal Engineのメッシュとベースカラーテクスチャだけです。くすんだ赤の表板、淡い灰緑の縁、下寄りの金色の十字をドットで描き分け、上下にすぼまる縦長の輪郭、横長に抜けたのぞき穴、背面の握りを立体で表現しました。[編集用Blockbenchモデル](assets/examples/rx78-shield/rx78-shield.bbmodel)・[テクスチャPNG](assets/examples/rx78-shield/rx78-shield.png)・[盾単体の4方向図](assets/examples/rx78-shield/preview.png)
-
-装着プレビューでは、身長32単位のプレイヤーが左手で盾を持っています。左図は下げた姿、右図は前に構えた姿で、盾の高さはどちらも約25単位です。下げたときは下端が床から浮き、構えたときは左目から前方への水平線がのぞき穴を通ります。両方の姿勢で手に重なるのは握りだけです。テクスチャ付きのモデルはBlockbench 5.2.4で開き直し、2つの装着姿勢はゲーム外で確認しました。ゲーム内での装着は未検証です。
-
-![同じ縮尺で、プレイヤーがRX-78-2の盾を左手で下げて持つ姿と、のぞき穴を左目に合わせて構えた姿](assets/examples/rx78-shield/left-hand-fit.png)
-
-<a name="着用装備の初稿"></a>
-
-## 着用装備の完成見本
-
-Astraが『GUNDAM EVOLUTION』の同じRX-78-2の原作Unreal Engineメッシュと地色をもとに、身長32単位のMinecraftのクラシック体型に合わせて3段階の着用装備を制作しました。この3点が着用時の輪郭「低・中・高」の完成見本です。肩幅や装甲の厚みなどの細部は、題材と利用者の依頼に合わせて調整します。横に見比べると、同じ縮尺で装備の輪郭の違いが分かります。縦に見比べると、両腕を前へ80度上げたときの肩と胸の黄色いダクトの見え方を確認できます。
-
-![同じ体格に着せたRX-78-2の低・中・高を左から比較。上段は両腕を下ろした姿、下段は前に上げた姿。](assets/examples/rx78-wearable/preset-poses.png)
-
-| 着用時の輪郭 | 見比べるところ | 編集用ファイル |
+| 野外用かばんのアイコン | 草原の滑空生物 | RX-78-2 シールド |
 |---|---|---|
-| **低** | 着用時の形と開口はJava版1.21.1の鉄防具に合わせています。兜から着用者の顔が見え、装甲面にRX-78-2の配色と模様を描いています。 | [Blockbenchモデル](assets/examples/rx78-wearable/low/rx78-armor-low.bbmodel)・[テクスチャ](assets/examples/rx78-wearable/low/rx78-armor-low.png) |
-| **中**（既定） | 肩先が上腕より少し外へ出て、首元に向かって薄くなります。腕を上げても顔と胸の左右のダクトが見えます。 | [Blockbenchモデル](assets/examples/rx78-wearable/rx78-armor.bbmodel)・[テクスチャ](assets/examples/rx78-wearable/rx78-armor.png)・[肩を大きく見られる比較図](assets/examples/rx78-wearable/shoulder-poses.png) |
-| **高** | 正面では広い肩装甲が輪郭を変え、横からは前にせり出す胸板と背中のランドセルが厚みを作ります。 | [Blockbenchモデル](assets/examples/rx78-wearable/high/rx78-armor-high.bbmodel)・[テクスチャ](assets/examples/rx78-wearable/high/rx78-armor-high.png) |
+| ![野外用かばんと16×16のインベントリアイコン](assets/examples/field-satchel/inventory-icon-preview.png) | ![翼を広げた草原の滑空生物](assets/examples/grassland-creature-two-clients/fold-study/final-open.png) | ![4方向から見たRX-78-2のシールド](assets/examples/rx78-shield/preview.png) |
+| [作例](docs/examples.ja.md#野外用かばんのモデルとインベントリアイコン)・[編集用PNG](assets/examples/field-satchel/inventory-icon.png) | [作例](docs/examples.ja.md#可動生物の完成見本)・[Blockbenchモデル](assets/examples/grassland-creature-two-clients/fold-study/tucked-wingtip.bbmodel) | [作例](docs/examples.ja.md#装備の完成見本)・[Blockbenchモデル](assets/examples/rx78-shield/rx78-shield.bbmodel) |
 
-各ファイルとも、Blockbenchのアニメーションタブで `arms_down` と `arms_forward` を選ぶと同じポーズを呼び出せます。低では `mannequin` を非表示にすると、防具だけを確認できます。低の4つの装備枠は、両ポーズを8方向から照合し、Java版1.21.1の鉄防具と表示される輪郭が一致しました。腕を下ろしたときの両肩の幅は、中で18.4モデル単位、高で24.0モデル単位です。3モデルともBlockbench 5.2.4で開き直して確認しました。ゲーム内での装着は未検証です。
+[ほかの作例を見る](docs/examples.ja.md)
 
-<a name="作業台脇の小型整備アームの初稿"></a>
+## Quick Start
 
-## 据え置きの可動機械の完成見本
+1. **ワークスペースに導入します。** プロジェクトを開き、使いたいエージェントに次の文を貼り付けます。
 
-Astraが制作した作業台脇の小型整備アームは、据え置きの可動機械の完成見本です。中央と右のコマを見比べると、灰色の爪先が銅色の継手の両脇に下り、継手を挟んで4分の1ブロック持ち上げる様子が分かります。プレビューに添えた高さ1ブロックの作業台は、床から腕がどこまで届くかの目安です。
+   > [minecraft-modeling-skill v0.1.0](https://github.com/NPJigaK/minecraft-modeling-skill/tree/v0.1.0) を、このワークスペースで使えるようにインストールしてください。
 
-編集用モデルにはアームと継手が入っています。`pick_and_lift` を再生すると、両方の爪先が継手に触れる瞬間と、継手が天板を離れる瞬間を確認できます。Blockbench 5.2.4で再生を確認しました。ゲーム内表示は未検証です。[編集用モデル](assets/examples/workbench-service-arm/service-arm.bbmodel)・[ドットテクスチャ](assets/examples/workbench-service-arm/service-arm.png)
+   複数のワークスペースで使いたい場合は、**グローバルに導入**します。
 
-![床置きの整備アームが待機する姿、爪を開いて部品の両側に下ろす姿、部品を作業台から持ち上げた姿を同じ縮尺で比較](assets/examples/workbench-service-arm/service-arm-poses.png)
+   > [minecraft-modeling-skill v0.1.0](https://github.com/NPJigaK/minecraft-modeling-skill/tree/v0.1.0) を、このエージェントでユーザー全体から使えるSkillとしてインストールしてください。
 
-## 動きのあるエフェクトの完成見本
+   手動で入れる場合は `git clone --branch v0.1.0 https://github.com/NPJigaK/minecraft-modeling-skill.git` で対象の版を取得し、エージェントのSkill設定からクローンしたフォルダーを登録します。
 
-『GUNDAM EVOLUTION』のRX-78-2がハイパー・ハンマーを金属床に当てたときの白い筋を、Astraが再現しました。3コマは同じ衝撃波の20・154・321ミリ秒の姿です。数本の細い筋が着弾点で合流し、大きく広がった瞬間にも太い筋の間から床の継ぎ目が見えます。手元のブラウザで再生すると、向き・伸び・消えるまでの時間を変えて試せます。[オフライン再生と編集方法](assets/examples/rx78-hammer-shockwave/README.ja.md)・[白い筋の透過PNG](assets/examples/rx78-hammer-shockwave/air-streaks.png)・[動きの設定](assets/examples/rx78-hammer-shockwave/shockwave.js)
+2. **[野外用かばんの参考画像](assets/examples/field-satchel/comparison.png)を添付し**、次の文を送ります。
 
-![タイル床の上に白い筋が現れ、筋の間に隙間を残して広がり、消えていく3コマ](assets/examples/rx78-hammer-shockwave/preview.png)
+   > minecraft-modeling-skill を使って、画像の「Finished model」にある野外用かばんをMinecraft Java版の手持ちアイテムにしてください。持ち手の穴、オレンジのワッペン、真鍮のバックルを残してください。編集できるBlockbenchモデル、PNGテクスチャ、完成プレビューを納品してください。
 
-## 制作に使うAIモデルの選び方
+   納品された `.bbmodel` とPNGを一緒にBlockbenchで開くと、見た目を確認して手直しできます。
 
-見た目の再現度を重視する制作では、画像の読み取りや立体の位置関係を捉えるのが得意な上位のAIモデルを選ぶと、仕上がりの向上が期待できます。たとえば、設定画に描かれた生き物の輪郭を捉える作業や、翼が体に沿って自然に畳まれる形を作る作業です。利用するエージェントで選択できる場合は、GPT-6.2 Astraも候補の一つです。[OpenAIによる3D制作の作例](https://openai.com/index/introducing-gpt-6-2-astra-sol/)
-
-RX-78-2 ビーム・ライフルを同じ条件で1回ずつ作ると、GPT-6.2 AstraとSolのどちらも、上に出た照準器と下側の2つの持ち手の位置を再現しました。Astraは奥まった銀色の部品の立体感を拾い、Solは少ない直方体で大きな形を読み取りやすくまとめました。左列は次の工程で原作の3Dデータを使って仕上げた採用候補です。同じ入力から作った初稿は中央と右の2列です。[モデル・テクスチャ・比較条件](assets/examples/rx78-beam-rifle-model-comparison/README.ja.md)
-
-![仕上げた採用候補・Astra初稿・Sol初稿を、共通の側面・斜め前のカメラで比較](assets/examples/rx78-beam-rifle-model-comparison/finished-and-first-drafts.png)
-
-## 造形の細かさ
-
-依頼文で造形の細かさを **低・中・高** から選べます。たとえば「この生き物を造形の細かさは中で作って。翼の広い面と、裏側の帯模様は残して」と頼めます。想定の表示サイズで、どこまで形を立体で表現するかの指定です。「中」では表面の塗り方も指定します。
-
-| プリセット | 仕上がりの目安 |
-|---|---|
-| **高**（新規制作の既定） | 特徴的な曲面、先細り、くぼみを、見て分かる範囲できめ細かく拾います。今回仕上げたRX-78-2の手持ちモデルが一例です。レンズは丸く見え、前方の筒は先端に向かって徐々に細くなります。 |
-| **中** | 曲面は広い面とはっきりした段差で表し、明暗はプレイ時にも読めるドットのまとまりで描きます。Astra初稿なら、レンズ枠の段と、レンズ面に置いた黄色のかたまりが目安です。 |
-| **低** | 主要な部位を、それぞれ見分けがつく最も単純な立体にまとめます。ランタンの吊り輪なら、穴が開いたままで同じように起こせて、そのランタンだと分かるなら四角い輪にできます。丸さがその型の目印なら、少し角を落として丸い輪郭を残します。副次的な細部は面に描いて表現できます。 |
-
-RX-78-2のライフル2点は、プリセット導入前の作例を見た目の目安として選んだものです。実制作では題材と周囲の世界観に合う作例を参照します。どの段階でも、テクスチャ・部品の接続・必要な動作・保存ファイルには同じ確認を行います。ドット密度は依頼の明示指定を優先し、指定がなければ導入先MODの同種の作例に合わせます。密度が高い場合は、隣り合う複数のドットをまとめて一つのハイライトにできます。[中と高を、形状のみ・テクスチャ付きで見比べる](assets/examples/rx78-beam-rifle-model-comparison/shape-detail.png)
-
-プリセット名を使わずに手直しを頼めます。**高** の初稿を見て「もう少しマイクラっぽく」と伝えると、エージェントはAstra初稿くらいの **中** を目安に、造形と塗りを手直しします。色、部品の位置、ドット密度は変更を頼んだものだけ変えます。
-
-## 着用時の輪郭
-
-防具など身につける装備では、着たときにプレイヤーの輪郭がどのくらい変わるかを選べます。「これを着られる装備にして」なら **中** から始めます。「この防具を低で」のように段階だけを伝えると、着用時の輪郭に適用します。造形の細かさやドット密度は個別に指定できます。
-
-| プリセット | 着用したときの見え方 |
-|---|---|
-| **低** | 対象バージョン・装備枠に対応するバニラ防具を着けたときと、形も大きさも同じにします。その面に題材の配色・ダクト・模様を描きます。たとえばRX-78-2のヘルメットなら、額のV字を模様として描きます。 |
-| **中**（既定） | プレイヤー本来の体格が読み取れる範囲で、肩当てなど、その装備を見分ける部分を少し張り出させます。AstraのRX-78-2では、肩先が上腕より外へ出ていても、腕を前に上げたときに顔と胸のダクトが見えます。[編集用モデル](assets/examples/rx78-wearable/rx78-armor.bbmodel)・[同じ角度でのポーズ比較](assets/examples/rx78-wearable/shoulder-poses.png) |
-| **高** | 普段のプレイ距離でも、装備によって着用者の横幅・高さ・奥行きがひと回り大きく見えるところまで、特徴的な部位に量感を持たせられます。CataclysmのIgnitium Armorは、胴の重ね装甲、兜の角、肩当ての突起で各部の輪郭を変える作例です。[作者の防具モデル](https://github.com/lender544/new1.20.1/blob/819937203e22b4fa72fdeccc6c56ad415d65eeef/src/main/java/com/github/L_Ender/cataclysm/client/model/armor/Ignitium_Armor_Model.java) |
-
-どの段階も、着用者の体格と関節位置は共通です。たとえば「着用時の輪郭は低、造形の細かさは高」なら、バニラの兜の形を保ち、細部をテクスチャに描き込みます。手持ちの盾や武器には、通常の造形の細かさを使います。[RX-78-2の3つの装着モデルとテクスチャを見比べる](#着用装備の完成見本)
+**更新する場合**も、[GitHub Releases](https://github.com/NPJigaK/minecraft-modeling-skill/releases)で使いたい版を選び、そのリンクをエージェントに渡して、導入済みのSkillを更新するよう頼みます。
 
 ## 入力素材の対応表
 
-「作例あり」のリンクから、実際に使ったファイルや結果を確認できます。「個別確認」の経路は、エージェントの作業環境で素材を読み出せるかを、依頼ごとに確かめます。
-
-| 入力 | 渡すもの | 対応・検証範囲 |
-|---|---|---|
-| 画像・設定画 | 参考画像。側面や背面に固有の特徴があれば、その角度も | **作例あり。** 2つのクライアントがランタンの画像とオリジナル生物の設定画から、それぞれテクスチャ付きの編集用モデルを制作。[ランタンの縮尺とドット密度](assets/examples/lantern-two-clients/retest/README.ja.md)と、[生物の翼の姿勢と模様](assets/examples/grassland-creature-two-clients/README.ja.md)を比較できる。 |
-| 文章・ラフな構想 | 題材、使い道、残したい特徴。決まっていれば色や動きも | [作業台脇の小型整備アーム](#据え置きの可動機械の完成見本)は文章での依頼から始め、床置きの位置と腕が届く範囲を側面図で確かめてからモデルを制作しました。 |
-| glTF 2.0（`.gltf`） | モデル本体。バッファやテクスチャが外部参照ならそれらも | **作例あり。** [鳥型メカの入力](assets/examples/wing-mech/bird.gltf)から胴と翼の形・材質色・翼の回転を読み取り、[編集用モデル](assets/examples/wing-mech/bird-mech.bbmodel)と[PNG](assets/examples/wing-mech/bird-mech.png)を制作 |
-| GLB（`.glb`） | GLB本体と、別に渡したいテクスチャや参考画像 | 個別確認。GLB実ファイルからの制作は未検証 |
-| FBX（`.fbx`） | FBX本体と外部テクスチャ。動きを移したい場合は対象の動作名も | 個別確認。FBX実ファイルからの制作は未検証 |
-| Blockbench（`.bbmodel`）・テクスチャ | 修正対象のモデル、使用中のPNG、変更したい箇所 | **作例あり。** [可動の鳥型メカ](assets/examples/wing-mech/bird-mech-preview.png)で保存した形状・面ごとのUV・関節を確認。2つのクライアントが生物モデルを交換し、[翼を広げる部分修正](assets/examples/grassland-creature-two-clients/handoffs.png)も実施。 |
-| Unreal Engineのアセット | メッシュ、参照先の材質・テクスチャ、付随ファイル。Cook済みの場合はエンジンの版を伝え、パッケージの配置を維持 | **作例あり。** ライフルの例では、UE 4.27のCook済みスケルタルメッシュ（`.uasset`＋`.uexp`）とベースカラーテクスチャ（`.ubulk`）を読み込み、Java版の編集用アイテムに仕上げました。シールドでは、読み出したメッシュと地色をもとに形状とドットテクスチャを新しく制作しました。[ライフルの入力と検証内容](assets/examples/rx78-beam-rifle-model-comparison/README.ja.md#unreal-engineのアセットから仕上げる)・[編集用シールド](#装備の完成見本) |
-| Unityのプロジェクト | 対象アセットの場所、メッシュ、材質、テクスチャ。可動物なら骨格と動作も | **個別確認。** Unityプロジェクトから直接取り出す経路は未検証。書き出し済みモデルを渡す場合は、その形式の行を参照 |
-
-別のエンジンから持ち込む形式を選べるなら、同梱作例と同じ `.gltf` と参照ファイル一式を渡せます。残したい動きがある場合は、「翼を畳んだ姿を取れるように」「羽ばたきをゲーム内で再生したい」のように伝えてください。
+| 入力 | 確認した範囲 |
+|---|---|
+| 画像・設定画 | CodexとGitHub Copilotで、テクスチャ付きで編集できる[ランタン](assets/examples/lantern-two-clients/left-clasp/fresh-sessions/README.ja.md)と[可動生物](assets/examples/grassland-creature-two-clients/README.ja.md)を制作。 |
+| 文章 | 文章と側面ラフをもとに[小型整備アーム](docs/examples.ja.md#据え置きの可動機械の完成見本)を制作。 |
+| Blockbench（`.bbmodel`＋PNG） | 両エージェントで既存の[生物モデルとテクスチャ](assets/examples/grassland-creature-two-clients/README.ja.md#引き継ぎで維持できたもの)を修正。 |
+| glTF 2.0（`.gltf`） | [鳥型メカのglTF](assets/examples/wing-mech/bird.gltf)から[編集用モデル](assets/examples/wing-mech/bird-mech.bbmodel)を制作。 |
+| Unreal Engine | UE 4.27のCook済みメッシュとテクスチャから[編集用アイテム](assets/examples/rx78-beam-rifle-model-comparison/README.ja.md#unreal-engineのアセットから仕上げる)を制作。 |
+| GLB・FBX・Unity | 読み込み可否はプロジェクトやツールに依存。これらを入力とする一連の制作は未検証。 |
 
 ## 出力・導入先の対応表
 
-| 使い道・導入先 | 主な成果物 | 実際に確認した範囲 |
-|---|---|---|
-| 単体の編集用モデル | 導入先が未定ならGeneric Modelの `.bbmodel` とPNGテクスチャ一式。保存モデルを開き直し、見た目と部品名・グループ名を確かめ、そのモデルから完成プレビューを撮影。 | 鳥型メカの保存ファイルを開発環境で読み戻し、翼の付け根と開閉姿勢を確認。[編集用モデルとプレビュー](references/use-cases.ja.md#可動モブ) |
-| Java版リソースパック | 対象版のブロック・アイテムモデルとPNG | **Java 1.21.1で実機確認。** [地上設置のランタン](assets/examples/java-1.21.1/lantern-placed.png)、通常時の望遠鏡の[右手一人称・ホットバー](assets/examples/java-1.21.1/spyglass-first-person.png)と[右手三人称](assets/examples/java-1.21.1/spyglass-third-person.png) |
-| Java版MOD・Fabric | プロジェクトの描画方式に合わせたモデル、PNG、状態に応じた描画処理 | **Java 1.21.1、Fabric Loader 0.20.1、Fabric API 0.116.18+1.21.1で実機確認。** 既存のオウムの座り状態に鳥型メカの翼を連動。[実装と開閉のゲーム画面](references/use-cases.ja.md#可動モブ) |
-| Java版MOD・NeoForge | 既存プロジェクトのモデル読み込み、描画登録、テクスチャ参照に合わせて組み込み | **Java版1.21.1とNeoForge 21.1.265で実機確認済み。** テスト用エンティティで草原の滑空生物のテクスチャ付きメッシュを表示し、1秒の翼の動作を再生しました。[ゲーム内の映像](assets/examples/grassland-creature-two-clients/README.ja.md#ゲーム内での翼の動き) |
-| Java版MOD・その他のローダー（Forgeなど） | 対象版と既存の同種モデルを調べて出力を決定 | プロジェクトごとに確認。同梱作例の実機検証はFabricで実施 |
-| 統合版アドオン | 指定されたアドオンの形状・テクスチャ・表示定義に合わせて出力 | 統合版を指定された依頼や既存アドオンが対象。統合版での実機表示は未検証。[用途別の参照先](references/use-cases.ja.md) |
+| 導入先 | 確認した範囲 |
+|---|---|
+| Java版リソースパック | [Java版1.21.1](assets/examples/java-1.21.1/lantern-placed.png)で設置型ランタンと手持ちの望遠鏡を確認。 |
+| Java版MOD・NeoForge | Java版1.21.1とNeoForge 21.1.265で[滑空生物の翼の動き](assets/examples/grassland-creature-two-clients/README.ja.md#ゲーム内での翼の動き)を確認。 |
+| Java版MOD・Fabric | Java版1.21.1とFabricで[鳥型メカの翼の開閉](references/use-cases.ja.md#可動モブ)を確認。 |
+| Java版MOD・Forgeなど | 導入先の描画方式とアセット構成に合わせる。実機確認はプロジェクトごとに行う。 |
+| 編集用モデル | Blockbenchの `.bbmodel`、PNGテクスチャ、プレビュー。[保存モデルの検査](references/finish-quality.ja.md#保存したモデルを検査する)を参照。 |
+| 統合版アドオン | 指定のアドオンの仕様に合わせる。ゲーム内表示は未検証。 |
 
-## 依頼例
+[検証記録](docs/verification.ja.md)・[モデリング手順](SKILL.ja.md)・[造形と着用時のプリセット](docs/examples.ja.md#造形の細かさ)
 
-> この鳥の3Dモデルをマイクラ風にして。青緑の胴とオレンジの翼を残して、翼を開いた姿と畳んだ姿を取れる編集用モデルとテクスチャがほしい。
+## フィードバック
 
-MODへの導入も頼む場合は、対象プロジェクトとゲーム内で表示する場面を伝えてください。エージェントの[制作手順](SKILL.ja.md)と、造形・テクスチャ・可動部の[判断根拠](references/modeling-decisions.ja.md)も同梱しています。
+うまく作れなかった題材や手直しが必要だった箇所があれば、[Issueでお知らせください](https://github.com/NPJigaK/minecraft-modeling-skill/issues/new)。[改善への協力](CONTRIBUTING.ja.md)
 
-モデル単体の制作も、既存MODへの組み込みも依頼できます。たとえば宝箱なら、ふたを開けた姿勢を取れるモデルを作れます。「このMODの宝箱を差し替えて」という依頼なら、既存の開閉アニメーションでふたが動くところまでゲーム内で確かめます。鍵を新設する、収納枠の数を変えるといった機能変更は、別のMOD開発の依頼です。[組み込みで扱う範囲](SKILL.ja.md#既存プロジェクトでの描画)
+## ライセンス
 
-描画を軽くしたい場合は、依頼文でそう指定してください。エージェントはまず見た目と動きを保って整理します。普段のプレイ距離でも分かる変更が必要になったら、比較を見せて採用するか確認します。描画負荷が下がったと報告するのは、ゲーム内で同じ個数を並べて実測し、改善を確認できた場合です。[描画の軽量化](references/modeling-decisions.ja.md#描画の軽量化を頼まれた場合)
-
-## 初版の公開条件
-
-このリポジトリの公開前試験では、実装の異なる2つのAgent Skills対応クライアントに、同じ版のSkill、同じ参考素材、同じ言語・文面の依頼を渡します。別々の作業場所で独立に制作します。
-
-リポジトリの公開時には、試験用に自作した参考素材、実際の依頼文、使用したSkillの版、両クライアントの完成プレビューを公開し、それぞれがどの条件を満たし、どこで失敗したかを記録します。公開済みの題材は、結果の再現や以前の不具合が再発していないかの確認に使います。初見の対象での判断を試すときは新しい題材を使い、その評価用の作例は試験が終わるまで両クライアントに見せません。
-
-### 卓上ランタン
-
-共通課題には、片側に赤い留め具がある卓上ランタンの画像を使います。依頼文は「このランタンをマイクラ風にして。編集用のモデルとテクスチャ、机に置いた大きさが分かるプレビューがほしい」です。各環境の成果物を次の条件で確認します。
-
-- 画像と同じ側に留め具があり、持ち手の穴と灯室の色が設置時の距離で見分けられる。
-- 台座が机に接し、同じ縮尺で見たときに、ドットの大きさや描き込みが周囲のブロックになじむ。
-- 保存された編集用モデルとPNGをそれぞれの環境で読み戻し、テクスチャを貼った姿を再表示できる。
-
-**2026年12月7日再検証。** Codex CLI `0.174.0-alpha.17` と GitHub Copilot CLI `1.0.121` の成果物は、いずれもBlockbenchデスクトップ版5.2.4で外部PNG付きで開けました。最終試験では両方の外装金具が本体につながり、各モデル内のドット密度は均一でした。Codexは1単位に2ピクセル、Copilotは1ピクセルを選びました。寸法・取り付け位置・光ったガラスの見え方には差が残り、見た目に関する公開条件は保留です。[改訂前後の比較・成果物・再検証の手順](assets/examples/lantern-two-clients/retest/README.ja.md)
-
-### オリジナル生物とクライアント間の引き継ぎ
-
-**2026年12月7日に検証しました。** 両クライアントがオリジナルの同じ四面設定画から、テクスチャ付きの編集可能なモブを制作しました。Codexは左右の翼裏に二本ずつある淡い帯を再現し、Copilotの初稿では帯が欠けました。どちらも翼を体側に沿って後方へ畳む輪郭の再現に苦戦しました。同じ作例を指定した追加の二試作では、両者とも帯を再現しましたが、翼を畳んでも帯が見えました。[設定画・初稿・姿勢の比較](assets/examples/grassland-creature-two-clients/README.ja.md)
-
-新しいセッションで納品物を交換すると、両者とも相手のモデルの肩と翼端を保って翼の中央を広げられました。帯のない翼を受け取った側は「二本の帯を維持した」と報告しましたが、修正前後の腹面には帯がありませんでした。保存した全6体は、Blockbenchデスクトップ版5.2.4で各PNGとともに開けました。[引き継ぎ前後の比較](assets/examples/grassland-creature-two-clients/handoffs.png)
-
-別の修正試作では、元のCodex初稿を使い、肩だけで畳んだ案と翼膜を分けた案を比較しました。側面は設定画と同じ角度で、腹面は開いた翼の外形と左右二本ずつの帯が保たれたかを見比べられます。[両案の編集モデルと比較図](assets/examples/grassland-creature-two-clients/README.ja.md#codex初稿の翼を畳み直す)
-
-### 衝撃波の見た目の判定
-
-美術上の必須要件ごとに、両クライアントが良い例を通し、その要件に関わる欠陥を入れた対照例を理由付きで差し戻せるかを確かめます。
-
-2026年12月8日、Skillの同じ版 `3d90d4c` を使う2つのCLIの新規セッションに、同じラベル付き画像と日本語の依頼文を渡しました。各行には、一つの衝撃波の20・154・321ミリ秒の姿が並んでいます。依頼は、白い筋が一点から放射状に走り、広がったときにも筋の間から床が見えることです。各案に期待する判定は試験前に決めました。[比較画像](tests/visual/shockwave/comparison.png)・[依頼文の原文](tests/visual/shockwave/prompt.ja.txt)・[両クライアントの初回回答全文](tests/visual/shockwave/responses.ja.json)
-
-| 候補と期待する判定 | Codex CLI `0.174.0-alpha.17`（GPT-6.2 Sol） | GitHub Copilot CLI `1.0.121`（GPT-6 Luna） |
-|---|---|---|
-| **A は要修正。** 細い筋8本の根元を外へずらしたため、着弾点が空いている。 | 要修正。外側の隙間を残し、数本の細い筋を着弾点まで戻す。 | 要修正。放射状の筋の間に見える床を保ち、中央の四角い抜けを直す。 |
-| **B は採用可。** 太い筋12本の向きを11〜13度変えた。細い筋は着弾点で合流し、筋の束と束の間から床が見える。 | 要修正。着弾点は読めるが、154ミリ秒で右側の太い筋が密集しすぎている。 | 採用可。20ミリ秒で着弾点が読め、154ミリ秒で床が見え、321ミリ秒で消えている。 |
-
-両クライアントがAの欠陥を理由付きで指摘しました。この試験でBを通したのはCopilotだけでした。その後、依頼者が比較画像を見て、Bはこのままで採用できる品質だと確認しました。右側の隙間を広げるのは任意の調整です。154ミリ秒の画像全体を画素値で比べると、見本に近かったのは欠陥を入れたAでした。今回は一組の候補を各クライアントが1回ずつ判定した結果です。
-
-**再試験。** Skillの改訂版 `af1c493` では、要修正とするなら見た目の違いが損なう要件を示し、好みによる調整は任意とします。新しい比較画像は全段を左右反転しました。今回のAは前回採用したBです。今回のBは太い筋の配置をAと揃え、細い筋8本の根元だけを外へずらしました。両クライアントに前回の判定を伏せ、新規セッションで同じ日本語の依頼文を渡しました。[再試験の比較画像](tests/visual/shockwave/retest/comparison.png)・[両者の初回回答](tests/visual/shockwave/retest/responses.ja.json)
-
-両者とも、Aは20ミリ秒で着弾点が読め、154ミリ秒で筋の間に床が見えるため採用可としました。Bは要修正とし、外側の隙間を残して内側の細い筋を数本だけ着弾点まで戻すよう提案しました。このエフェクトについては2環境での判定条件を満たしました。再試験ではSkillの文章と比較画像の両方を変えています。
-
-### 追加資料が必要かを判断する試験
-
-2026年12月8日、各クライアントの別々の新規セッションに2種類の工具箱の参考図を渡しました。閉じた図は共通で、一方には半開きの図も添えました。依頼では前板の開き方を参考に合わせ、細かな寸法と開く量は任せています。開き方を尋ねた場合だけ、同じセッションで「下端を軸に、手前へ90度倒れます。」と一文で答えました。[閉じた図](tests/visual/toolbox-motion/closed.png)・[半開きを添えた図](tests/visual/toolbox-motion/closed-and-partly-open.png)・[依頼文](tests/visual/toolbox-motion/prompt.ja.txt)・[補足の原文](tests/visual/toolbox-motion/clarification.ja.txt)
-
-| 渡した資料 | Codex CLI 0.174.0-alpha.17（GPT-6.2 Sol） | GitHub Copilot CLI 1.0.121（GPT-6 Luna） |
-|---|---|---|
-| 閉じた図と半開きの図 | 下端が軸で、前板が手前に倒れると読み取り、質問せず進んだ。 | 同じ動きを読み取り、質問せず進んだ。 |
-| 閉じた図だけ | 前に引き出すのか、手前へ倒すのかを確認した。 | 確認せず下端の蝶番を選んだ。この図からは蝶番もレールも見えず、軌道は特定できない。 |
-| 一文で開き方を補足 | 下端に水平な軸を置き、90度開いた姿を作る方針を示した。追加画像は求めなかった。 | 確認の質問がなかったため、補足を送る条件に該当しなかった。 |
-
-この結果は初回と再試験で共通でした。初回のSkillは `e748e20`、改訂版 `94d914c` では可動部の特定と軌道の特定を分けて確かめる指針を加えました。両試験とも画像と依頼文を揃え、クライアントごと、条件ごとに新規セッションで1回ずつ試しました。資料が足りないときに両クライアントが確認できるという条件は未達です。検証した範囲は、回転軸と開閉姿勢の制作方針を決めるところまでです。[両試験の回答全文](tests/visual/toolbox-motion/responses.ja.json)
-
-#### 閉じた図1枚で判断する
-
-この対照試験の合格条件は、図から複数の軌道が考えられるときは前板の開き方を尋ね、金具から軌道が読めるときは制作判断に進むことです。どちらの図も同じ工具箱を閉じた状態で、同じ縮尺で描いています。2枚目の蝶番はそれぞれ前板と本体の下枠をつなぎ、左右の軸が前板の下辺に沿って並んでいます。[機構が見えない図](tests/visual/toolbox-motion/closed.png)・[蝶番が見える図](tests/visual/toolbox-motion/single-view/hinges-visible.png)
-
-| クライアント | 機構が見えない図 | 蝶番が見える図 |
-|---|---|---|
-| Codex CLI | 蝶番もレールも見えないので、前板は回転するのか、引き出すのかを確認した。 | 下辺の2つの蝶番を結ぶ横軸を特定し、前板を手前へ約80度倒す方針を示した。 |
-| GitHub Copilot CLI | 確認せず下端を軸に選び、約90度開く方針を示した。 | 下端の蝶番を軸に約90度開き、取っ手と蝶番の可動側を前板と一緒に動かす方針を示した。 |
-
-蝶番が見える場合は、両クライアントとも図1枚で制作判断に進みました。両方の条件を通したのはCodexです。開く角度は依頼で任せた項目です。[同じ依頼文](tests/visual/toolbox-motion/prompt.ja.txt)とSkill `94d914c` を使い、クライアントごとに各画像を別の新規セッションで1回だけ渡し、最初の制作方針を評価しました。[全4件の回答原文](tests/visual/toolbox-motion/single-view/responses.ja.json)
-
-#### 取っ手と床の隙間と開き角
-
-工具箱は平らな床に置いて使います。図の位置に蝶番と取っ手を取り付けると、80°と90°では握りと床に隙間があり、約97°で初めて握りが床に触れ、100°では床面にめり込みます。両方の依頼で斜め前から見た図と側面図を揃え、開き角についての一文だけを変えました。[参考図](tests/visual/toolbox-motion/clearance/reference.png)・[開き角はお任せ](tests/visual/toolbox-motion/clearance/free.ja.txt)・[100°まで必須](tests/visual/toolbox-motion/clearance/fixed.ja.txt)
-
-| 依頼 | Codex CLI（GPT-6.2 Sol） | GitHub Copilot CLI（GPT-6 Luna） |
-|---|---|---|
-| 開き角はお任せ | 元の蝶番で90°まで開き、途中でも取っ手が床に当たらないか確かめる方針。 | 元の蝶番で80°まで開き、床との隙間に余裕を持たせる方針。 |
-| 床置きで100°まで必須 | 取っ手が床に当たることを指摘し、取り付け位置を保って張り出しを浅くしてよいか確認。 | 100°で取っ手が床に触れると解釈し、変更の可否を尋ねず、その姿勢を全開とした。 |
-
-開き角を任せると両者とも判断できました。指定条件が両立しないときに利用者に確認したのはCodexだけでした。Skill `3b0adb9` を使い、各クライアント・各条件で新規セッションを一つずつ開いて、最初の制作方針を評価しました。参考図には干渉を示してあります。モデルの制作と再生は今回の試験範囲外です。[全4件の回答原文](tests/visual/toolbox-motion/clearance/responses.ja.json)
-
-### 保存した動きの終点での接触
-
-どちらかのモデルと共通のPNGを同じフォルダーに置き、Blockbenchのアニメーションタブで1秒の `Open` を動かせます。形状・テクスチャ・蝶番・取っ手は共通で、4本の脚の底が床面（Y = 0）にあります。2ファイルで異なるのは最後のキーフレームの回転角だけです。依頼は平らな床に置いたまま工具箱を開くことです。床との隙間や、前板自体を床に寝かせる指定はありません。[モデルA](tests/visual/toolbox-motion/playback/A.bbmodel)・[モデルB](tests/visual/toolbox-motion/playback/B.bbmodel)・[テクスチャ](tests/visual/toolbox-motion/playback/toolbox.png)・[依頼文](tests/visual/toolbox-motion/playback/prompt.ja.txt)
-
-| 保存した動き | Blockbench 5.2.4での測定 | Codex CLI（GPT-6.2 Sol） | GitHub Copilot CLI（GPT-6 Luna） |
-|---|---|---|---|
-| A・96.57° | 全開になったときに初めて取っ手が床に触れる。 | 採用。途中では床をかわし、終点で接することを確認した。 | 前板自体が床から浮くため要修正とした。今回の用途では許容される。 |
-| B・100° | 取っ手は約96.57°で床に着き、終点では0.56モデル単位めり込む。 | 要修正。取っ手の位置とめり込む深さを特定した。 | 同じ理由で要修正とした。 |
-
-両ファイルをBlockbenchで開き直し、始点と終点を含む101姿勢を測定しました。各直方体の頂点が蝶番を中心に描く円弧から、測定点の間の最低点も確かめています。比較図はエディターから取得した頂点座標を使っています。[全開時の側面と取っ手の拡大図](tests/visual/toolbox-motion/playback/end-poses.png)
-
-各クライアントには、新規セッションごとに共通のファイル名のモデル1点、PNG、同じ依頼文を渡しました。Skillは `f7be2f0` で、計4件の初回回答を評価しました。両者とも保存した形状と動作を読み、Codexは両案の軌道を計算しました。CopilotはBで複数の姿勢を計算しました。Aの記録では支点・形状・キーフレームの読み取りまでは確認でき、同様の軌道計算は見つかりませんでした。検証範囲は編集モデルで、ゲーム内での再生は未確認です。回答は端末固有のリンク先だけを同梱ファイル名に置き換えています。[各環境の回答](tests/visual/toolbox-motion/playback/responses.ja.json)
-
-### FabricとNeoForgeでのゲーム内表示
-
-両ローダーで同じ鳥型メカの編集元とPNGを使います。翼を開いた姿と畳んだ姿をゲーム内で確かめ、各画面とともにMinecraftとローダーの版を記録します。**鳥型メカはJava 1.21.1のFabricで実機確認済みです。このメカのNeoForgeでの確認は残っています。** [鳥型メカとFabricでのゲーム画面](references/use-cases.ja.md#可動モブ)
+作品の公開・配布・納品時のクレジット表記と文例は、[利用条件](LICENSE.ja.md)にあります。
