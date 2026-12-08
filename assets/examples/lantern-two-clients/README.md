@@ -6,6 +6,8 @@ On December 7, 2026, both clients made an editable Blockbench Generic Model, an 
 
 The subsequent [skill retest](retest/README.md) compares these original files with two revised skill versions.
 
+In a later production trial both clients received a request to move the clasp to the opposite post. [First deliveries at the same scale](left-clasp/README.md)
+
 ![The two saved lanterns on equal one-block tabletops](comparison-table.png)
 
 ## Inputs and conditions

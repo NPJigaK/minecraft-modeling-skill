@@ -10,10 +10,11 @@ English is the source language. Each Markdown document has a Japanese translatio
 
 ## Development status
 
-**Pre-release.** The results below apply to the revisions used in each trial. Creating a new model from a brief with the revised instructions still needs a fresh two-client trial.
+**Pre-release.** The results below apply to the revisions used in each trial.
 
 | Area | Evidence and open work |
 |---|---|
+| Production from an image | Both clients delivered textured first drafts with the red clasp attached to the opposite post. In Blockbench, the Codex lamp center was hard to see. Copilot supplied a mirrored example image as its preview. [Same-scale first drafts and corrections needed](assets/examples/lantern-two-clients/left-clasp/README.md) |
 | Saved-model review | With the revised Skill, Codex and GitHub Copilot each accepted the mounted lantern clasp and flagged the 1.36-unit gap on the detached one. Copilot had missed it in the first round. [Matched inputs, first replies and retest](tests/visual/lantern-mount/README.md) |
 | Editable models and handoff | Both clients delivered textured lanterns and exchanged editable creature models. The lanterns’ lit glass and the creatures’ folded silhouettes still differed from their references. The creature handoff also exposed an incorrect claim about a wing marking. [Lantern retest](assets/examples/lantern-two-clients/retest/README.md) · [Creature and handoff](assets/examples/grassland-creature-two-clients/README.md) |
 | In-game display | Java 1.21.1 checks cover resource-pack items and blocks, the Fabric bird mech, and the NeoForge grassland glider. The bird mech's cross-loader comparison still needs its NeoForge run. [Outputs and target environments](#outputs-and-target-environments) |
