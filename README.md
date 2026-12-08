@@ -4,7 +4,7 @@
 
 An Agent Skill for creating and revising Minecraft models and textures from images, written descriptions, and existing 3D models. It covers posable mobs, placeable blocks, handheld items, wearable equipment, machines and vehicles. Java Edition is the primary target. When working in an existing mod, the agent follows that project's rendering setup.
 
-The `minecraft-modeling-skill/` folder contains the instructions, references, and examples. Load the folder using your agent's skill loading mechanism. [Agent Skills specification](https://agentskills.io/specification)
+This Skill and its examples are maintained and distributed from the GitHub repository’s `main` branch. Clone the repository, then register the cloned folder with your agent’s skill loader. To update it, run `git pull --ff-only` inside the clone. [GitHub repository](https://github.com/NPJigaK/minecraft-modeling-skill) · [Agent Skills specification](https://agentskills.io/specification)
 
 English is the source language. Each Markdown document has a Japanese translation with the filename suffix `.ja.md`. Both editions share the same example models, textures, images, and code.
 
@@ -23,7 +23,9 @@ Follow completed trials and changes to the modeling instructions in the [commit 
 
 ## Field satchel model and inventory icon
 
-The **Finished model** in the [field satchel comparison](assets/examples/field-satchel/comparison.png) shows the canvas flap, leather handle and brass buckle. For the inventory icon, Astra kept a narrow strip of the right side to show the bag’s depth. At 16 × 16, the opening in the handle stays clear and the orange patch on the left reads separately from the brass buckle on the right. [Original 16 × 16 PNG](assets/examples/field-satchel/inventory-icon.png)
+The **Finished model** in the [field satchel comparison](assets/examples/field-satchel/comparison.png) shows the canvas flap, leather handle and brass buckle. Open the model with its texture to see where the handle attaches and how the UVs map the paint onto the buckle. [Editable Blockbench model](assets/examples/field-satchel/satchel.bbmodel) · [Texture PNG](assets/examples/field-satchel/satchel.png)
+
+For the inventory icon, Astra kept a narrow strip of the right side to show the bag’s depth. At 16 × 16, the opening in the handle stays clear and the orange patch on the left reads separately from the brass buckle on the right. The native-size PNG is the editable icon. [16 × 16 icon](assets/examples/field-satchel/inventory-icon.png)
 
 ![Finished field satchel model alongside its inventory icon at native size and at 8× magnification](assets/examples/field-satchel/inventory-icon-preview.png)
 

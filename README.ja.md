@@ -4,7 +4,7 @@
 
 画像・文章・既存の3Dモデルをもとに、AIエージェントがMinecraft向けのモデルとテクスチャを制作・修正するSkillです。可動モブ、設置ブロック、手持ちアイテム、着用装備、機械、乗り物を扱います。Java版を優先し、既存のMODではそのプロジェクトの描画方式に合わせます。
 
-Agent Skillsの公開仕様に沿って、制作手順・参照資料・作例を `minecraft-modeling-skill/` にまとめています。利用するエージェントのSkill読み込み機能に、このフォルダーを登録してください。[Agent Skills仕様](https://agentskills.io/specification)
+このSkillと作例の管理・配布元はGitHubリポジトリの `main` ブランチです。リポジトリをクローンし、そのフォルダーを利用するエージェントのSkill読み込み機能に登録してください。更新するときはクローンしたフォルダーで `git pull --ff-only` を実行します。[GitHubリポジトリ](https://github.com/NPJigaK/minecraft-modeling-skill)・[Agent Skills仕様](https://agentskills.io/specification)
 
 英語版が正本です。各Markdown文書には、ファイル名の末尾が `.ja.md` の日本語訳があります。作例のモデル、テクスチャ、画像、コードは両言語で共用します。
 
@@ -23,7 +23,9 @@ Agent Skillsの公開仕様に沿って、制作手順・参照資料・作例�
 
 ## 野外用かばんのモデルとインベントリアイコン
 
-[野外用かばんの比較図](assets/examples/field-satchel/comparison.png)の **Finished model** は、布のかぶせ、革の持ち手、真鍮のバックルを描き分けた小物の完成見本です。インベントリアイコンでは、Astraが右側面を細く残してかばんの厚みを表しました。16×16の原寸でも持ち手の穴が抜けて見え、左のオレンジのワッペンと右の真鍮のバックルを見分けられます。[原寸の16×16 PNG](assets/examples/field-satchel/inventory-icon.png)
+[野外用かばんの比較図](assets/examples/field-satchel/comparison.png)の **Finished model** は、布のかぶせ、革の持ち手、真鍮のバックルを描き分けた小物の完成見本です。モデルとテクスチャを一緒に開くと、持ち手の取り付け位置や、バックルの塗りとUVの対応を確認できます。[編集用Blockbenchモデル](assets/examples/field-satchel/satchel.bbmodel)・[テクスチャPNG](assets/examples/field-satchel/satchel.png)
+
+インベントリアイコンでは、Astraが右側面を細く残してかばんの厚みを表しました。16×16の原寸でも持ち手の穴が抜けて見え、左のオレンジのワッペンと右の真鍮のバックルを見分けられます。この原寸PNGがアイコンの編集元です。[16×16アイコン](assets/examples/field-satchel/inventory-icon.png)
 
 ![野外用かばんの完成モデルと、インベントリアイコンの原寸・8倍表示](assets/examples/field-satchel/inventory-icon-preview.png)
 
