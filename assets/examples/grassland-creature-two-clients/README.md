@@ -88,3 +88,13 @@ We reopened the saved models with their external PNGs in Blockbench Desktop 5.2.
 ![Concept and the open undersides of the original and revised models](fold-study/final-open.png)
 
 Select `fold_motion` to scrub the one-second transition, or `open` and `folded` for the end poses. Across 41 sampled times, the wings stayed attached to their shoulder sockets. No nonadjacent membrane surfaces crossed outside the sockets at those times. Adjacent panels overlap at the folds, and a small area of the membrane enters the haunch by up to 0.084 model units in the sampled body check. The study covers the editable model in Blockbench. Minecraft playback is untested.
+
+### The folded wingtip at play distance
+
+At six blocks, several teal points still showed above the base of the tail. Astra gave the outer part of each wingtip a short diagonal fold. Late in the closing motion it turns inward, so the rear edge tapers up toward the tip. The larger steps along the lower edge remain. [Wingtip revision](fold-study/tucked-wingtip.bbmodel) · [Shared texture](fold-study/meadow_glider.png)
+
+![The previous fold and the inward-folding wingtip at four, six and eight blocks, at native pixel size](fold-study/play-distance.png)
+
+These are center crops from a Blockbench perspective render. The study assumes 16 model units per block, a 1080-pixel viewport height and a 70° vertical field of view. The camera looks toward the torso from the concept's side-view direction at each distance. At four and six blocks the taper is visible above the tail. At eight blocks the difference is subtle.
+
+In Blockbench 5.2.4, the open underside matched the previous model pixel for pixel, including both pale bars on each wing. The open outlines also matched from the side, front and oblique views. Across 41 sampled poses, the tips stayed connected and folded without crossing the other, nonadjacent panels. The small overlap at the haunch measured the same as before. Minecraft playback remains untested.
