@@ -132,6 +132,8 @@ The shared reference shows a tabletop lantern with a red clasp on one side. The 
 
 In fresh sessions both clients broadened the middle of the other client's wings while preserving the shoulders and tips. The client that received the unmarked wings reported preserving two bars. The underside was unmarked before and after the edit. All six saved models reopened with their PNGs in Blockbench Desktop 5.2.4. [Before and after the handoff](assets/examples/grassland-creature-two-clients/handoffs.png)
 
+A separate revision of the original Codex draft compares a shoulder-only fold with a segmented wing. The side views use the concept camera angle. The underside views show whether the open outline and the two bars on each wing survived the edit. [Editable variants and matched views](assets/examples/grassland-creature-two-clients/README.md#folding-the-original-codex-wings)
+
 ### Shockwave visual review
 
 For each mandatory art requirement, both clients should accept a sound example and explain the defect in a counterpart made to test that requirement.

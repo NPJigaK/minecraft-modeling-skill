@@ -76,3 +76,15 @@ This study starts with the Codex first draft. Each wing already has two pale bar
 ![Concept, original saved pose and fold using the existing shoulders](fold-study/joints-only.png)
 
 The shoulder rotation brings the tip behind the rump and clears the hind foot. The middle of the folded wing rises above the back. In the final pose the opaque membrane spans 6.72 model units vertically. Turning the whole membrane closer to the flank makes it look deeper in profile. The original geometry, pivots, UVs and texture are identical in this variant. Open the model with the PNG beside it and select `open`, `folded` or the one-second transition `fold_trial` in Blockbench. [Shoulder-only model](fold-study/shoulders-only.bbmodel) · [Texture](fold-study/meadow_glider.png)
+
+### A fold within the membrane
+
+Astra kept both shoulder mounts and split each membrane into three sections with two editable folds. The same sections open and close. From the side, the crest above the back is gone and the tip reaches the base of the tail. Using the same sampling method, the folded membrane spans about 4.4 model units vertically, down from 6.4 with the shoulders alone. Its stepped trailing edge and broader front view remain visible differences from the concept. [Articulated model](fold-study/articulated.bbmodel) · [Shared texture](fold-study/meadow_glider.png)
+
+![Concept, shoulder-only fold and articulated fold at the same lateral camera angle](fold-study/final-folded.png)
+
+We reopened the saved models with their external PNGs in Blockbench Desktop 5.2.4. The original and revised open undersides rendered identically with a common orthographic camera and nearest-neighbor sampling. A shared quarter-pixel framing offset avoids ambiguous samples on texel boundaries. Both pale bars on each wing retain their shapes and positions. In the folded lateral view, eight isolated pale pixels remain across both wings. The markings can still be seen from directly underneath.
+
+![Concept and the open undersides of the original and revised models](fold-study/final-open.png)
+
+Select `fold_motion` to scrub the one-second transition, or `open` and `folded` for the end poses. Across 41 sampled times, the wings stayed attached to their shoulder sockets. No nonadjacent membrane surfaces crossed outside the sockets at those times. Adjacent panels overlap at the folds, and a small area of the membrane enters the haunch by up to 0.084 model units in the sampled body check. The study covers the editable model in Blockbench. Minecraft playback is untested.
