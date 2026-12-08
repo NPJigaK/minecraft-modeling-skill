@@ -139,7 +139,7 @@ RX-78-2のライフル2点は、プリセット導入前の作例を見た目の
 
 | 使い道・導入先 | 主な成果物 | 実際に確認した範囲 |
 |---|---|---|
-| 単体の編集用モデル | 導入先が未定ならGeneric Modelの `.bbmodel`、PNG、プレビュー | 鳥型メカの保存ファイルを開発環境で読み戻し、翼の付け根と開閉姿勢を確認。[編集用モデルとプレビュー](references/use-cases.ja.md#可動モブ) |
+| 単体の編集用モデル | 導入先が未定ならGeneric Modelの `.bbmodel` とPNGテクスチャ一式。保存モデルを開き直し、見た目と部品名・グループ名を確かめ、そのモデルから完成プレビューを撮影。 | 鳥型メカの保存ファイルを開発環境で読み戻し、翼の付け根と開閉姿勢を確認。[編集用モデルとプレビュー](references/use-cases.ja.md#可動モブ) |
 | Java版リソースパック | 対象版のブロック・アイテムモデルとPNG | **Java 1.21.1で実機確認。** [地上設置のランタン](assets/examples/java-1.21.1/lantern-placed.png)、通常時の望遠鏡の[右手一人称・ホットバー](assets/examples/java-1.21.1/spyglass-first-person.png)と[右手三人称](assets/examples/java-1.21.1/spyglass-third-person.png) |
 | Java版MOD・Fabric | プロジェクトの描画方式に合わせたモデル、PNG、状態に応じた描画処理 | **Java 1.21.1、Fabric Loader 0.20.1、Fabric API 0.116.18+1.21.1で実機確認。** 既存のオウムの座り状態に鳥型メカの翼を連動。[実装と開閉のゲーム画面](references/use-cases.ja.md#可動モブ) |
 | Java版MOD・NeoForge | 既存プロジェクトのモデル読み込み、描画登録、テクスチャ参照に合わせて組み込み | **Java版1.21.1とNeoForge 21.1.265で実機確認済み。** テスト用エンティティで草原の滑空生物のテクスチャ付きメッシュを表示し、1秒の翼の動作を再生しました。[ゲーム内の映像](assets/examples/grassland-creature-two-clients/README.ja.md#ゲーム内での翼の動き) |
