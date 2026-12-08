@@ -18,7 +18,7 @@ English is the source language. Each Markdown document has a Japanese translatio
 | In-game display | Java 1.21.1 resource-pack and Fabric examples were checked in game. The same bird mech still needs its NeoForge check. [Outputs and target environments](#outputs-and-target-environments) |
 | Source assets | The glTF bird mech and two Unreal Engine assets produced editable models. The RX-78-2 rifle and shield still need in-game checks. [Input support](#input-support) · [Rifle](assets/examples/rx78-beam-rifle-model-comparison/README.md) · [Shield](#equipment-example) |
 | Animated visual effects | The RX-78-2 shockwave was replayed from its texture and motion settings in a browser. The onset, spread and fade matched the saved preview. In-game rendering is untested. [Shockwave example](#animated-effect-example) |
-| Release trials | Both clients passed the shockwave retest and read the visible toolbox hinges. Only Codex asked how the hidden joint moved or what could change when the required angle put the handle through the floor. [Shockwave review](#shockwave-visual-review) · [Hinge trial](#one-closed-view) · [Floor clearance](#floor-clearance-and-opening-angle) |
+| Release trials | Both clients passed the shockwave retest and read the visible toolbox hinges. Only Codex asked about the hidden joint and the conflicting angle requirement. On the saved toolbox clips, both flagged penetration, but only Codex accepted contact. [Shockwave](#shockwave-visual-review) · [Hinges](#one-closed-view) · [Opening angle](#floor-clearance-and-opening-angle) · [Saved clips](#contact-at-the-end-of-a-saved-motion) |
 
 Follow completed trials and changes to the modeling instructions in the [commit history](https://github.com/NPJigaK/minecraft-modeling-skill/commits/main/). Maintainers push each completed trial or coherent change to the guidance and update this table when the verification status changes.
 
@@ -182,6 +182,19 @@ The toolbox rests on a flat floor. With the hinges and handle in the positions s
 | Open to 100° on the floor | Identified the grip hitting the floor and asked whether it could project less while keeping its mounts. | Treated the grip as touching the floor at 100° and accepted that pose without asking what could change. |
 
 Both clients could choose an angle when given discretion. Only Codex sought a decision when the fixed requirements conflicted. We scored the first plan in one fresh session per client and condition using Skill revision `3b0adb9`. The image already showed the interference. Model construction and playback were outside this trial. [Four original responses](tests/visual/toolbox-motion/clearance/responses.ja.json)
+
+### Contact at the end of a saved motion
+
+Open either model with the shared PNG beside it and scrub the one-second `Open` clip in Blockbench’s Animate tab. Both files have the same textured toolbox, hinge, handle and four feet at floor height (Y = 0). Only the last rotation key differs. The request calls for opening the toolbox on a flat floor. It specifies no minimum gap and no requirement for the front panel to lie flat. [Model A](tests/visual/toolbox-motion/playback/A.bbmodel) · [Model B](tests/visual/toolbox-motion/playback/B.bbmodel) · [Texture](tests/visual/toolbox-motion/playback/toolbox.png) · [Japanese request](tests/visual/toolbox-motion/playback/prompt.ja.txt)
+
+| Saved motion | Blockbench 5.2.4 readback | Codex CLI (GPT-6.2 Sol) | GitHub Copilot CLI (GPT-6 Luna) |
+|---|---|---|---|
+| A · 96.57° | The grip first touches the floor at full opening. | Accepted. Identified contact at the end and clearance throughout the approach. | Requested a revision because the panel itself sat above the floor. The intended use permits this. |
+| B · 100° | The grip reaches the floor at about 96.57° and ends 0.56 model units below it. | Requested a revision and identified the grip and penetration depth. | Requested a revision for the same reason. |
+
+We reopened both files in Blockbench, sampled 101 positions including both ends, and checked the lowest point between samples from the cuboid corners rotating around the hinge. The diagram uses the vertices reported by the editor. [Full-open side views and close-ups](tests/visual/toolbox-motion/playback/end-poses.png)
+
+Each client received one neutrally named model, its PNG and the same request per fresh session, with Skill revision `f7be2f0`. We scored the four first replies. Both clients read the saved geometry and clip. Codex calculated the sweep in both cases. Copilot calculated several poses for B. Its A log shows reads of the pivots, geometry and keys but no comparable sweep calculation. This was an editable-model check. Game playback is untested. The replies preserve their wording, with machine-local link targets replaced by the bundled filenames. [Reviewer responses](tests/visual/toolbox-motion/playback/responses.ja.json)
 
 ### In-game display on Fabric and NeoForge
 
