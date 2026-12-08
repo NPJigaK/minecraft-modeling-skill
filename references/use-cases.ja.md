@@ -43,6 +43,8 @@ Java 1.21.1ではブロック状態がモデルを参照し、モデルが面や
 
 [野外用かばんと16×16のインベントリアイコン](../README.ja.md#野外用かばんのモデルとインベントリアイコン)を並べると、モデルの持ち手の穴、ワッペン、バックルがアイテム欄の大きさでどう見えるかを比べられる。
 
+[RX-78-2のシールド](../README.ja.md#装備の完成見本)は、左手に持つ装備をプレイヤーに合わせる作例。盾を下げたときは下端と床の間隔を、前に構えたときは目とのぞき穴の位置を確かめる。
+
 小型の道具では、Exposureのカメラが手に持つときの位置・角度と、アイテム欄用モデルを用意している。手元では握りとレンズの張り出しを確認し、アイテム欄では枠の大きさで特徴的な形を読み取れるか確かめる。[Exposureのカメラの表示設定](https://github.com/mortuusars/Exposure/blob/6b757575c097165fd7526185c86c8b4ba71b6391/common/src/main/resources/assets/exposure/models/item/camera.json)・[Exposureのアイテム欄用モデル](https://github.com/mortuusars/Exposure/blob/6b757575c097165fd7526185c86c8b4ba71b6391/common/src/main/resources/assets/exposure/models/item/camera_gui.json)
 
 Java 1.21.1では同じ望遠鏡でも通常のアイテムモデルと手に持ったときの専用モデルがある。さらにJava 1.21.4ではクライアント側のアイテム定義に新しい仕組みが入った。サンプルのファイル配置を別版で使うときは対象版の入口から確認する。[NeoForge 1.21.1のモデル解説](https://docs.neoforged.net/docs/1.21.1/resources/client/models/)・[Java 1.21.4の公式変更記録](https://www.minecraft.net/en-us/article/minecraft-java-edition-1-21-4)
