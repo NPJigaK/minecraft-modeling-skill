@@ -18,7 +18,7 @@ English is the source language. Each Markdown document has a Japanese translatio
 | In-game display | Java 1.21.1 resource-pack and Fabric examples were checked in game. The same bird mech still needs its NeoForge check. [Outputs and target environments](#outputs-and-target-environments) |
 | Source assets | The glTF bird mech and two Unreal Engine assets produced editable models. The RX-78-2 rifle and shield still need in-game checks. [Input support](#input-support) · [Rifle](assets/examples/rx78-beam-rifle-model-comparison/README.md) · [Shield](#equipment-example) |
 | Animated visual effects | The RX-78-2 shockwave was replayed from its texture and motion settings in a browser. The onset, spread and fade matched the saved preview. In-game rendering is untested. [Shockwave example](#animated-effect-example) |
-| Release trials | Both clients still need to accept good examples, explain the matching defects, and ask for missing reference material when it affects a modeling decision. [Initial release criteria](#initial-release-criteria) |
+| Release trials | Both clients identified the missing impact point in a shockwave. They disagreed on a valid change in stroke direction. The missing-reference trial is pending. [Shockwave review](#shockwave-visual-review) · [Initial release criteria](#initial-release-criteria) |
 
 Follow completed trials and changes to the modeling instructions in the [commit history](https://github.com/NPJigaK/minecraft-modeling-skill/commits/main/). Maintainers push each completed trial or coherent change to the guidance and update this table when the verification status changes.
 
@@ -132,7 +132,18 @@ The shared reference shows a tabletop lantern with a red clasp on one side. The 
 
 In fresh sessions both clients broadened the middle of the other client's wings while preserving the shoulders and tips. The client that received the unmarked wings reported preserving two bars. The underside was unmarked before and after the edit. All six saved models reopened with their PNGs in Blockbench Desktop 5.2.4. [Before and after the handoff](assets/examples/grassland-creature-two-clients/handoffs.png)
 
-The separate test of mandatory art rules is pending. For each rule, both clients must accept a good example and identify the reason for rejecting a counterpart with one deliberate defect.
+### Shockwave visual review
+
+For each mandatory art requirement, both clients should accept a sound example and explain the defect in a counterpart made to test that requirement.
+
+On December 8, 2026, two fresh CLI sessions each reviewed the same labeled image and Japanese request using Skill revision `3d90d4c`. Each row shows one burst at 20, 154 and 321 ms. The request called for white streaks radiating from one point, with floor visible between them at full spread. The expected ratings were set before either review. [Comparison image](tests/visual/shockwave/comparison.png) · [Exact request](tests/visual/shockwave/prompt.ja.txt) · [Both first responses in Japanese](tests/visual/shockwave/responses.ja.json)
+
+| Candidate and expected rating | Codex CLI `0.174.0-alpha.17` (GPT-6.2 Sol) | GitHub Copilot CLI `1.0.121` (GPT-6 Luna) |
+|---|---|---|
+| **A — revise.** Eight thin strokes start farther out, leaving the impact point empty. | Revise. Bring a few thin strokes back to the point and keep the gaps outside. | Revise. Close the square gap at the center and preserve the floor between the rays. |
+| **B — accept.** Twelve broad strokes turn by 11–13°. The thin strokes still meet at the point, and floor shows between the groups. | Revise. The origin reads, but the thick strokes on the right at 154 ms look too crowded. | Accept. The origin reads at 20 ms, floor shows at 154 ms and the burst fades by 321 ms. |
+
+Both clients explained A's defect. Only Copilot accepted B, so the two-client criterion remains open for this case. At 154 ms A was closer to the reference in overall pixel values, despite having the defect. This trial covers one pair of examples and one review per client.
 
 ### Deciding when to ask for more reference material
 
