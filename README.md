@@ -17,6 +17,7 @@ English is the source language. Each Markdown document has a Japanese translatio
 | Editable models and handoff | Both clients delivered textured lanterns and exchanged editable creature models. The lanterns’ lit glass and the creatures’ folded silhouettes still differed from their references. The creature handoff also exposed an incorrect claim about a wing marking. [Lantern retest](assets/examples/lantern-two-clients/retest/README.md) · [Creature and handoff](assets/examples/grassland-creature-two-clients/README.md) |
 | In-game display | Java 1.21.1 resource-pack and Fabric examples were checked in game. The same bird mech still needs its NeoForge check. [Outputs and target environments](#outputs-and-target-environments) |
 | Source assets | The glTF bird mech and two Unreal Engine assets produced editable models. The RX-78-2 rifle and shield still need in-game checks. [Input support](#input-support) · [Rifle](assets/examples/rx78-beam-rifle-model-comparison/README.md) · [Shield](#equipment-example) |
+| Animated visual effects | The RX-78-2 shockwave was replayed from its texture and motion settings in a browser. The onset, spread and fade matched the saved preview. In-game rendering is untested. [Shockwave example](#animated-effect-example) |
 | Release trials | Both clients still need to accept good examples, explain the matching defects, and ask for missing reference material when it affects a modeling decision. [Initial release criteria](#initial-release-criteria) |
 
 Follow completed trials and changes to the modeling instructions in the [commit history](https://github.com/NPJigaK/minecraft-modeling-skill/commits/main/). Maintainers push each completed trial or coherent change to the guidance and update this table when the verification status changes.
@@ -42,6 +43,12 @@ Astra modeled the RX-78-2 shield from *Gundam Evolution* using the original Unre
 In the preview, a 32-unit-tall player holds the shield in the left hand, lowered on the left and raised on the right. At the same scale in both poses, the shield is about 25 units tall. It clears the floor when lowered. When raised, a horizontal line from the left eye passes through the slit. Only the grip intersects the hand in either pose. The textured model was reopened in Blockbench 5.2.4. The two poses were checked offline. In-game fit is unverified.
 
 ![The RX-78-2 shield held at the player's left side and raised in front of the left eye, at the same scale](assets/examples/rx78-shield/left-hand-fit.png)
+
+## Animated effect example
+
+Astra recreated the white streaks from an RX-78-2 Hyper Hammer impact on a metal floor in *Gundam Evolution*. The three frames show the same burst at 20, 154 and 321 ms. A few thin streaks meet at the impact point. At full spread, the floor joints show through between the wider streaks. Open the local player to try a different direction, stretch or fade duration. [Offline player and editing notes](assets/examples/rx78-hammer-shockwave/README.md) · [Transparent streak texture](assets/examples/rx78-hammer-shockwave/air-streaks.png) · [Editable motion settings](assets/examples/rx78-hammer-shockwave/shockwave.js)
+
+![White shockwave streaks appear over a tiled floor, spread with gaps between them, and fade](assets/examples/rx78-hammer-shockwave/preview.png)
 
 ## Choosing an AI model
 

@@ -15,6 +15,8 @@ Follow explicit requirements first, then the actual project's conventions, then 
 
 For a bundled 3D example, use the preview to judge its appearance and inspect the `.bbmodel` with its sibling texture PNG for geometry, hierarchy, pivots and UVs. Choose the example that fits the job. [Small prop](assets/examples/field-satchel/satchel.bbmodel) · [Placeable lantern](assets/examples/tabletop-lantern/lantern.bbmodel) · [Shield](assets/examples/rx78-shield/rx78-shield.bbmodel) · [Handheld rifle](assets/examples/rx78-beam-rifle-model-comparison/finished/beam_rifle.bbmodel). For a 2D inventory icon, inspect the [native 16 × 16 PNG](assets/examples/field-satchel/inventory-icon.png).
 
+The [white shockwave example](assets/examples/rx78-hammer-shockwave/README.md) shows how a transparent sprite changes as it spreads and fades. Open the local player to compare the painted texture with its motion settings.
+
 Choose a **shape detail** preset from the request. New work defaults to **high**. At high, retain distinctive curves, tapers and recesses visible at play size. At **medium**, use broad planes, visible steps and clusters of painted pixels that describe the material. At **low**, use the simplest volumes that still read as the subject. Preserve identifying shapes, openings and required motion at every level. Apply the treatment within the project's art direction. [Visual preset examples](README.md#shape-detail)
 
 When revising a high-detail draft toward a blockier Minecraft look, use medium as the starting point. Preserve colors, part positions and texel density unless the user asks to change them.

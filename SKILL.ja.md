@@ -15,6 +15,8 @@ description: 画像、3Dファイル、ゲームのアセット、文章からMi
 
 同梱の3D作例はプレビューで外観を見比べ、形状・部品の階層・回転軸・UVは `.bbmodel` と同じフォルダーのテクスチャPNGを読み取って確かめる。用途が近いものを選ぶ。[小物のかばん](assets/examples/field-satchel/satchel.bbmodel)・[設置用ランタン](assets/examples/tabletop-lantern/lantern.bbmodel)・[装備の盾](assets/examples/rx78-shield/rx78-shield.bbmodel)・[手持ちのライフル](assets/examples/rx78-beam-rifle-model-comparison/finished/beam_rifle.bbmodel)。2Dのインベントリアイコンを作るときは[原寸の16×16 PNG](assets/examples/field-satchel/inventory-icon.png)を参照する。
 
+[白い衝撃波の作例](assets/examples/rx78-hammer-shockwave/README.ja.md)では、透過スプライトが広がって消える様子を確認できる。手元のブラウザで再生すると、描いた筋の形と動きの設定を見比べられる。
+
 依頼に合わせて**造形の細かさ**を選ぶ。新規制作の既定は**高**。高では、プレイ時の大きさで分かる特徴的な曲面・先細り・くぼみを残す。**中**では広い面と目に見える段差を使い、材質が伝わるまとまりでドットを描く。**低**では、その題材と見分けられる最も単純な立体にまとめる。どの段階でも識別に関わる形・開口・必要な動きを保ち、対象プロジェクトの作風に合わせる。[プリセットの比較作例](README.ja.md#造形の細かさ)
 
 高の初稿をさらに角張ったマイクラ調にする修正は、中を目安に進める。色、部品の位置、ドット密度は変更の指定があったものだけ変える。
