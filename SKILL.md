@@ -44,7 +44,7 @@ Fill unseen surfaces from adjacent material when the design is clear. If missing
 
 When matching an existing mechanism, identify the moving part and its path separately. A visible joint, a change of pose or a description can distinguish plausible paths. If several paths still fit a single pose, ask which motion to use before choosing the rig.
 
-Keep mounting points established by the reference or target project. If a moving part hits its surroundings, first adjust a detail the user left open, such as the range of travel, and check the motion again. If the required pose and intended placement still conflict, show where contact occurs and ask which constraint may change.
+Keep mounting points established by the reference or target project. A moving part can come to rest against a support when no gap is required and it reaches that pose without passing through the surface. If contact is hard to judge by eye, check the saved geometry against the support along the motion. For interference, first adjust a detail the user left open, such as the range of travel, and check the motion again. If the required pose and intended placement still conflict, show where contact occurs and ask which constraint may change.
 
 Model and texture the surfaces visible in normal use, in the requested poses and between them. Include a temporary effect or a concealed mechanism when the requested display state, animation or cutaway shows it. Preserve usable existing parts during revisions. [Operating states](references/use-cases.md#machines-and-vehicles)
 
