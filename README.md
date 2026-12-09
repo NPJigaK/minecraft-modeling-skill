@@ -1,45 +1,78 @@
 # Minecraft Modeling Skill
 
 [![Release](https://img.shields.io/github/v/release/NPJigaK/minecraft-modeling-skill?label=release)](https://github.com/NPJigaK/minecraft-modeling-skill/releases/latest)
-[![License: Custom](https://img.shields.io/badge/license-Custom-blue)](LICENSE)
+[![License](https://img.shields.io/badge/license-terms-blue)](LICENSE)
 [![SkillSpector scan](https://github.com/NPJigaK/minecraft-modeling-skill/actions/workflows/skillspector.yml/badge.svg?branch=main)](https://github.com/NPJigaK/minecraft-modeling-skill/actions/workflows/skillspector.yml?query=branch%3Amain)
-
-[日本語](README.ja.md)
 
 An Agent Skill for turning reference images, 3D files, and written designs into editable Minecraft models and textures. Create items, blocks, posable mobs, and equipment for Java Edition, or adapt models to the renderer of an existing mod.
 
-| Field satchel icon | Grassland glider | RX-78-2 shield |
-|---|---|---|
-| ![Field satchel and its 16 × 16 inventory icon](assets/examples/field-satchel/inventory-icon-preview.png) | ![A grassland glider with its wings spread](assets/examples/grassland-creature-two-clients/fold-study/final-open.png) | ![RX-78-2 shield shown from four angles](assets/examples/rx78-shield/preview.png) |
-| [Example](docs/examples.md#field-satchel-model-and-inventory-icon) · [Editable PNG](assets/examples/field-satchel/inventory-icon.png) | [Example](docs/examples.md#posable-creature-example) · [Blockbench model](assets/examples/grassland-creature-two-clients/fold-study/tucked-wingtip.bbmodel) | [Example](docs/examples.md#equipment-example) · [Blockbench model](assets/examples/rx78-shield/rx78-shield.bbmodel) |
-
-[See more examples](docs/examples.md)
+[Quick Start](#quick-start) · [Examples](#examples) · [Supported inputs and targets](#input-support)
 
 ## Quick Start
 
 1. **Install in your workspace.** Paste this into the agent you want to use, with your project open.
 
-   > Install [minecraft-modeling-skill v0.1.0](https://github.com/NPJigaK/minecraft-modeling-skill/tree/v0.1.0) so I can use it in this workspace.
+   > Install [minecraft-modeling-skill v0.2.0](https://github.com/NPJigaK/minecraft-modeling-skill/tree/v0.2.0) so I can use it in this workspace.
 
    **Install globally** if you want to use it across workspaces.
 
-   > Install [minecraft-modeling-skill v0.1.0](https://github.com/NPJigaK/minecraft-modeling-skill/tree/v0.1.0) as a user-level skill for this agent.
+   > Install [minecraft-modeling-skill v0.2.0](https://github.com/NPJigaK/minecraft-modeling-skill/tree/v0.2.0) as a user-level skill for this agent.
 
-   To install manually, clone the tagged version with `git clone --branch v0.1.0 https://github.com/NPJigaK/minecraft-modeling-skill.git` and register the cloned folder using your agent's skill setup.
+   To install manually, clone the tagged version with `git clone --branch v0.2.0 https://github.com/NPJigaK/minecraft-modeling-skill.git` and register the cloned folder using your agent's skill setup.
 
 2. **Attach the [field satchel reference image](assets/examples/field-satchel/comparison.png)** and send this request.
 
    > Use minecraft-modeling-skill to make the field satchel in the Finished model panel into a handheld item for Minecraft Java Edition. Keep the handle opening, the orange patch, and the brass buckle. Deliver an editable Blockbench model, its PNG texture, and a finished preview.
 
-   Open the delivered `.bbmodel` and PNG together in Blockbench to inspect or edit the model.
+   You can write your request in your usual language. Keep the PNG beside the delivered `.bbmodel` when opening it in Blockbench.
 
 **Updating** works the same way. Choose a version from [GitHub Releases](https://github.com/NPJigaK/minecraft-modeling-skill/releases) and ask the agent to update the existing installation to that link.
+
+## Examples
+
+### Field satchel
+
+The 16 × 16 inventory icon keeps the handle opening, orange patch, and brass buckle readable at slot size.
+
+![Field satchel with the inventory icon at native and enlarged scales](assets/examples/field-satchel/inventory-icon-preview.png)
+
+[Example](docs/examples.md#field-satchel-model-and-inventory-icon) · [Blockbench model](assets/examples/field-satchel/satchel.bbmodel) · [Inventory icon PNG](assets/examples/field-satchel/inventory-icon.png)
+
+### Grassland glider
+
+The same wings fold against the body and unfold for gliding. The dark bands on the underside become visible as the wings open.
+
+![Grassland glider unfolding its wings and gliding in Minecraft](assets/examples/grassland-creature-two-clients/fold-study/glide-in-game.gif)
+
+[Example](docs/examples.md#posable-creature-example) · [Blockbench model](assets/examples/grassland-creature-two-clients/fold-study/tucked-wingtip.bbmodel) · [Texture PNG](assets/examples/grassland-creature-two-clients/fold-study/meadow_glider.png)
+
+### RX-78-2 shield
+
+The shield keeps its tapered outline, viewing slot, and yellow cross. In the raised pose, the slot lines up with the player's eye.
+
+![RX-78-2 shield shown from four angles](assets/examples/rx78-shield/preview.png)
+
+[Example](docs/examples.md#equipment-example) · [Blockbench model](assets/examples/rx78-shield/rx78-shield.bbmodel) · [Texture PNG](assets/examples/rx78-shield/rx78-shield.png)
+
+### Tabletop lantern
+
+A medium-detail example for vanilla-style placeable objects. The stepped metal frame gives the lantern a blocky silhouette, and an amber light sits behind the glass.
+
+![Tabletop lantern and vanilla lantern on the same oak tabletop](assets/examples/tabletop-lantern/comparison.png)
+
+![Close-up of the amber light behind the tabletop lantern's glass](assets/examples/tabletop-lantern/close-up.png)
+
+Captured in Java Edition 1.21.1 with shaders off, at 2.5 blocks for the comparison and 1.25 blocks for the close-up.
+
+[Example](docs/examples.md#placeable-object-example) · [Blockbench model](assets/examples/tabletop-lantern/lantern.bbmodel) · [Texture PNG](assets/examples/tabletop-lantern/tabletop_lantern.png)
+
+[See more examples](docs/examples.md)
 
 ## Input support
 
 | Input | What has been checked |
 |---|---|
-| Images and concept art | Codex and GitHub Copilot produced textured, editable [lanterns](assets/examples/lantern-two-clients/left-clasp/fresh-sessions/README.md) and [posable creatures](assets/examples/grassland-creature-two-clients/README.md). |
+| Images and concept art | An illustrated reference became the [tabletop lantern](docs/examples.md#placeable-object-example). Codex and GitHub Copilot both produced textured, editable [posable creatures](assets/examples/grassland-creature-two-clients/README.md). |
 | Written descriptions | A written brief and side sketch guided the [workbench service arm](docs/examples.md#floor-mounted-machine-example). |
 | Blockbench (`.bbmodel` + PNG) | Both agents revised existing [creature models and textures](assets/examples/grassland-creature-two-clients/README.md#what-survived-a-handoff). |
 | glTF 2.0 (`.gltf`) | A [glTF bird mech](assets/examples/wing-mech/bird.gltf) became an [editable model](assets/examples/wing-mech/bird-mech.bbmodel). |
@@ -50,8 +83,8 @@ An Agent Skill for turning reference images, 3D files, and written designs into 
 
 | Target | What has been checked |
 |---|---|
-| Java resource pack | A placeable lantern and a handheld spyglass in [Java 1.21.1](assets/examples/java-1.21.1/lantern-placed.png). |
-| Java mod · NeoForge | The [glider's wing motion](assets/examples/grassland-creature-two-clients/README.md#in-game-wing-motion) in Java 1.21.1 with NeoForge 21.1.265. |
+| Java resource pack | A [handheld spyglass](assets/examples/java-1.21.1/spyglass-first-person.png) in Java 1.21.1. |
+| Java mod · NeoForge | The [glider's wing motion](assets/examples/grassland-creature-two-clients/README.md#in-game-wing-motion) and [tabletop lantern's appearance in a test scene](docs/examples.md#placeable-object-example) in Java 1.21.1 with NeoForge 21.1.265. |
 | Java mod · Fabric | The [bird mech's folded and open wings](references/use-cases.md#posable-mobs) in Java 1.21.1 on Fabric. |
 | Java mod · Forge or another loader | Follows the target project's renderer and asset layout. In-game verification depends on the project. |
 | Editable model | Blockbench `.bbmodel`, PNG textures and a preview. See the [saved-model checks](references/finish-quality.md#check-the-saved-model). |
@@ -61,8 +94,10 @@ An Agent Skill for turning reference images, 3D files, and written designs into 
 
 ## Feedback
 
-If a model needs a fix or a use case is missing, [open an issue](https://github.com/NPJigaK/minecraft-modeling-skill/issues/new). [Contributing](CONTRIBUTING.md)
+Ideas for new examples and observations from in-game use are welcome. [Open an issue](https://github.com/NPJigaK/minecraft-modeling-skill/issues/new)
+
+Pull requests to improve the Skill are welcome. [Contributing](CONTRIBUTING.md)
 
 ## License
 
-The [license](LICENSE) includes the credit to use when publishing, distributing, or delivering work.
+Credit is welcome on personal projects. The license covers client work and use of the Skill and its examples. [License terms](LICENSE)

@@ -1,7 +1,5 @@
 # Modeling decisions and evidence
 
-[日本語](modeling-decisions.ja.md)
-
 Look up examples by the feature you are deciding how to model. Each section starts with what the original sources show, followed by the approach this skill uses.
 
 ## Choose a comparison model

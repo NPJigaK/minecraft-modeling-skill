@@ -1,7 +1,5 @@
 # Finish a model at play size
 
-[日本語](finish-quality.ja.md)
-
 ## Decide what the player should see
 
 Use a comparison asset for scale and visual density, and the subject reference for identifying features. Before refining small details, compare proportions, openings, and markings in matching views of the reference and the saved model at the intended size.
@@ -20,7 +18,7 @@ Use the requested texel density or, when it is unspecified, match the comparable
 
 Test material cues under the final lighting. A short stepped highlight can describe a metal edge, a darker pixel cluster can show a fold in cloth, and a bright core with a darker surround can make a luminous part legible. Check that accents survive at play size and that highlights or seams line up across adjoining faces. The fox artist describes clustering pixels, and Athina Lau describes using color to draw attention to small features. [Fox artist interview](https://www.minecraft.net/en-us/article/foxes--suspicious-stew--and-more-bedrock0) · [Interview with Lau](https://www.minecraft.net/en-us/article/everyday-genius) · [Blockbench style guide](https://www.blockbench.net/wiki/guides/minecraft-style-guide/)
 
-When a photo is the reference, distinguish material and form cues from the photographed light and surroundings. Recheck painted highlights from multiple angles under the target lighting. For transparent materials, compare the surface cues and the occlusion of any contents from the views that matter. The lantern comparisons illustrate how the frame, light core, and painted reflections affect whether the panes and source of light are legible. [Lantern model comparisons](../assets/examples/lantern-two-clients/retest/README.md)
+When a photo is the reference, distinguish material and form cues from the photographed light and surroundings. Recheck painted highlights from multiple angles under the target lighting. For transparent materials, compare the surface cues and the occlusion of any contents from the views that matter. The tabletop lantern shows how the frame overlaps both the glass and the light behind it at two viewing distances. [Tabletop lantern](../docs/examples.md#placeable-object-example)
 
 When the source has an emissive part and the target supports it, use the project's existing layer, material, or mask. Compare the relevant states under the same lighting and check the extent of the visible effect. [Oritech Assembler glow mask](https://github.com/Rearth/Oritech/blob/bc305674d0356791a4002db2449314afb2c11c41/src/main/resources/assets/oritech/textures/models/assembler_glowmask.png) · [Tremorzilla renderer](https://github.com/AlexModGuy/AlexsCaves/blob/4718f4287c65b810aecb211789b45f54d405a94d/src/main/java/com/github/alexmodguy/alexscaves/client/render/entity/TremorzillaRenderer.java)
 
@@ -34,7 +32,7 @@ When variants share a silhouette, keep one editable shape and swap the relevant 
 
 ## Check the saved model
 
-Compare the reopened model with the reference at its intended display size. Choose a view that would reveal a missing or misplaced feature, such as a marking covered by a folded wing. If a material or layer is hard to judge, temporarily hide it and compare the same view, then restore the delivery state before capture. A preview may combine captures, labels or a scale reference. Every view of the subject should come from the checked delivery. The [lantern revisions](../assets/examples/lantern-two-clients/left-clasp/revision/README.md) show how reopening exposed both a hidden light and damaged names.
+Compare the reopened model with the reference at its intended display size. Choose a view that would reveal a missing or misplaced feature, such as a marking covered by a folded wing. If a material or layer is hard to judge, temporarily hide it and compare the same view, then restore the delivery state before capture. A preview may combine captures, labels or a scale reference. Every view of the subject should come from the checked delivery.
 
 Use the paths to the installed skill and saved model. Replace the example value for `--target` with the chosen baseline in texels per model unit. The checker uses Python's standard library.
 

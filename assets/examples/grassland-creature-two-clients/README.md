@@ -1,7 +1,5 @@
 # A grassland glider from one concept sheet
 
-[日本語](README.ja.md)
-
 On December 7, 2026, Codex CLI and GitHub Copilot CLI each made a textured, editable Minecraft mob from the same original four-view sheet. Both built articulated wings. Only the first Codex draft reproduced the two pale bars on the underside of each wing and hid them in the folded pose. Neither first draft captured the long folded wing running back along the flank. [Full concept sheet](reference.png)
 
 ![Original, Codex and Copilot. Top row shows folded wings from the side. Bottom row shows spread wings from below.](first-drafts.png)

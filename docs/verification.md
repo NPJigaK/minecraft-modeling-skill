@@ -1,38 +1,33 @@
 # Verification records
 
-[日本語](verification.ja.md) · [README](../README.md)
+[README](../README.md)
 
 ## Verification summary
 
-The results below apply to the Skill revisions recorded in each trial.
+The comparative trial results apply to the Skill revisions recorded with each trial.
 
 | Area | Evidence and open work |
 |---|---|
-| Production from an image | Both clients moved the clasp to the opposite post as requested. With the updated Skill, both first deliveries showed light behind glass, readable names and traceable previews. Copilot needed a fresh session after a local save was denied. [Fresh-session comparison](../assets/examples/lantern-two-clients/left-clasp/fresh-sessions/README.md) · [Earlier first drafts](../assets/examples/lantern-two-clients/left-clasp/README.md) · [Earlier revisions](../assets/examples/lantern-two-clients/left-clasp/revision/README.md) |
-| Saved-model review | With the revised Skill, Codex and GitHub Copilot each accepted the mounted lantern clasp and flagged the 1.36-unit gap on the detached one. Copilot had missed it in the first round. [Matched inputs, first replies and retest](../tests/visual/lantern-mount/README.md) |
-| Editable models and handoff | Both clients delivered textured lanterns and exchanged editable creature models. The lanterns’ lit glass and the creatures’ folded silhouettes still differed from their references. The creature handoff also exposed an incorrect claim about a wing marking. [Lantern retest](../assets/examples/lantern-two-clients/retest/README.md) · [Creature and handoff](../assets/examples/grassland-creature-two-clients/README.md) |
-| In-game display | Java 1.21.1 checks cover resource-pack items and blocks, the Fabric bird mech, and the NeoForge grassland glider. The same bird mech has yet to be checked on NeoForge. [Outputs and target environments](../README.md#outputs-and-target-environments) |
+| Tabletop lantern | The approved model reopened with its PNG and passed the handle sweep in Blockbench 5.2.4. Matched in-game views show the lantern alongside the vanilla model. [Tabletop lantern](#tabletop-lantern) |
+| Production from an image and handoff | Both clients made textured, editable creatures and revised each other's files. Both struggled with the folded silhouette, and the handoff exposed an incorrect claim about a wing marking. [Creature and handoff](../assets/examples/grassland-creature-two-clients/README.md) |
+| In-game display | Java 1.21.1 checks cover the resource-pack spyglass, the Fabric bird mech, and the NeoForge grassland glider. The bird mech has yet to be checked on NeoForge. [Outputs and target environments](../README.md#outputs-and-target-environments) |
 | Source assets | The glTF bird mech and three Unreal Engine assets produced editable models. In-game checks remain for the RX-78-2 rifle, shield and wearable armor. [Input support](../README.md#input-support) · [Rifle](../assets/examples/rx78-beam-rifle-model-comparison/README.md) · [Shield](examples.md#equipment-example) · [Wearable armor examples](examples.md#wearable-armor-examples) |
 | Animated visual effects | The RX-78-2 shockwave was replayed from its texture and motion settings in a browser. The onset, spread and fade matched the saved preview. In-game rendering is untested. [Shockwave example](examples.md#animated-effect-example) |
 | Visual and motion reviews | Both clients passed the shockwave retest and read the visible toolbox hinges. Only Codex asked about the hidden joint and the conflicting angle requirement. On the saved toolbox clips, both flagged penetration, but only Codex accepted contact. [Shockwave](#shockwave-visual-review) · [Hinges](#one-closed-view) · [Opening angle](#floor-clearance-and-opening-angle) · [Saved clips](#contact-at-the-end-of-a-saved-motion) |
 
 The commit history tracks completed trials and changes to the modeling instructions. [Commit history](https://github.com/NPJigaK/minecraft-modeling-skill/commits/main/)
 
+## Tabletop lantern
+
+For adoption, the tabletop lantern and the vanilla lantern were captured on the same oak table in Minecraft Java 1.21.1 with NeoForge 21.1.265 and no shaders. The shots match camera position, angle and scene lighting at each distance. The camera was 2.5 blocks from the target for the gameplay view and 1.25 blocks for the close-up. The views show how the feet sit on the table, how the opening in the handle reads and how the brass frame overlaps the light behind the glass. [2.5-block comparison](../assets/examples/tabletop-lantern/comparison.png) · [1.25-block close-up](../assets/examples/tabletop-lantern/close-up.png)
+
+The approved `.bbmodel` reopened with its adjacent 128 × 64 PNG in Blockbench 5.2.4. The bail swept from 0° upright to −90° folded in 1° steps, with clearance also checked between samples. The bail stayed joined at its seams, remained engaged with both supports and cleared the fixed geometry throughout the sweep. The game captures establish appearance in the test scene. A distributable game export and in-game handle motion remain unverified. [Editable model and texture](examples.md#placeable-object-example)
+
 ## Recorded trials
 
 The comparative trials paired two independently implemented Agent Skills clients. Each pair used the same Skill revision, reference material and request in the same language. The clients worked independently in separate workspaces.
 
 The trial records document the original reference material, exact requests, Skill revisions, previews where applicable and which criteria each result met or missed. The procedure used published cases to reproduce results and check for regressions. Tests on unfamiliar subjects called for fresh cases, with evaluation examples withheld until the run ended.
-
-### Tabletop lantern
-
-The shared reference showed a tabletop lantern with a red clasp on one side. The prompt was “Adapt this lantern for Minecraft. I'd like an editable model and texture, and a preview that shows its size on a table.” The trial used the following criteria.
-
-- The clasp is on the same side as in the image. The opening in the handle and the color of the lamp chamber are recognizable at a normal viewing distance for the placed lantern.
-- The base touches the table. At the same scale, the pixel size and level of detail fit the surrounding blocks.
-- Each environment can read back its saved editable model and PNG and display the textured model again.
-
-**Retested December 7, 2026.** Codex CLI `0.174.0-alpha.17` and GitHub Copilot CLI `1.0.121` produced models that reopened in Blockbench Desktop 5.2.4 with their external PNGs. Both final runs attached the external hardware and used a consistent texel scale within each model. Codex chose two texels per unit and Copilot chose one. Model size, mounting position and the appearance of lit glass still varied, so the retest left the visual quality criterion unresolved. [Before and after, original files, and repeatable checks](../assets/examples/lantern-two-clients/retest/README.md)
 
 ### Original creature and handoff between clients
 

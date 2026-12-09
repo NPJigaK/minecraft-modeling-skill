@@ -1,6 +1,6 @@
 # Modeling examples
 
-[日本語](examples.ja.md) · [README](../README.md)
+[README](../README.md)
 
 ## Field satchel model and inventory icon
 
@@ -12,9 +12,13 @@ For the inventory icon, Astra kept a narrow strip of the right side to show the 
 
 ## Placeable object example
 
-Astra’s tabletop lantern stands about 13.5 units tall with the handle raised. Its feet occupy about 7 × 6 units on a 16 × 16 tabletop. Compare the front and angled views to see how the brass frame passes in front of the soft amber light behind the glass. The editable model was checked in Blockbench with the handle moving from upright to folded. [Editable Blockbench model](../assets/examples/tabletop-lantern/lantern.bbmodel) · [Texture PNG](../assets/examples/tabletop-lantern/lantern.png)
+Astra’s tabletop lantern is the **medium** shape-detail reference for vanilla-like placeable props. Its footprint is about 7 × 6 model units, and it stands about 13.5 units tall with the bail raised. One block measures 16 units. The original design uses a few steps on the roof and broad, shaded faces on the metalwork, with Create Deco’s Cage Lamp as a reference for that treatment. For work in an existing mod, follow that mod’s established style first. [Create Deco Cage Lamp model](https://github.com/talrey/CreateDeco/blob/98dd9713d73abfb030ad0fd6e16e21b3e1c8fc80/src/main/resources/assets/createdeco/models/block/cage_lamp.json)
 
-![Tabletop lantern on a one-block table, with front and angled views of the brass handle and amber light](../assets/examples/tabletop-lantern/preview.png)
+The comparison uses the same camera position 2.5 blocks away for both lanterns, with matching lighting and an oak tabletop. The 1.25-block close-up shows the latch, the glass over the amber light and the feet meeting the tabletop. All three views were captured in Minecraft Java Edition 1.21.1 with shaders off. [In-game close-up](../assets/examples/tabletop-lantern/close-up.png)
+
+![Tabletop lantern and vanilla lantern on the same oak tabletop, seen from the same angle and 2.5 blocks away](../assets/examples/tabletop-lantern/comparison.png)
+
+In the editable model, rotate `Bail | fold X` about the X axis to fold the handle. The model was reopened with its sibling PNG in Blockbench 5.2.4. Through the sweep from 0° to −90°, the bail remained attached to both hinge pins and cleared the surrounding parts. [Editable Blockbench model](../assets/examples/tabletop-lantern/lantern.bbmodel) · [Texture PNG](../assets/examples/tabletop-lantern/tabletop_lantern.png)
 
 ## Posable creature example
 
@@ -77,12 +81,12 @@ You can ask for **low**, **medium**, or **high** shape detail in ordinary langua
 | Preset | What to expect |
 |---|---|
 | **High** (default for new models) | Follow distinctive curves, tapers and recesses more closely where they remain visible. The finished RX-78-2 prop is one example. Its lens reads as round and the front section narrows gradually. |
-| **Medium** | Describe curves with broad planes and visible steps. Paint highlights and shadows in distinct pixel clusters that read at play size. The Astra first draft shows both in the stepped lens surround and the blocks of yellow on the lens. |
+| **Medium** | Describe curves with broad planes and a few visible steps. Paint highlights and shadows in distinct pixel clusters that read at play size. [Tabletop lantern beside a vanilla lantern](#placeable-object-example) |
 | **Low** | Reduce each major part to its simplest recognizable volume. A lantern’s hinged hanging ring can be square if the hole stays open, the ring still pivots and the lantern is recognizable. If the round ring identifies that particular lantern, clip the corners to keep its rounded outline. Surface marks can carry secondary details. |
 
 The two RX-78-2 rifle models were made before the presets existed and illustrate two possible finishes. Use an example suited to the subject and the surrounding world. Every level gets the same checks for textures, attachments, required motion and saved files. A requested texel density takes priority. Otherwise match comparable assets in the target mod. At a finer density, several neighboring texels can form one visible highlight. [Compare medium and high with and without textures](../assets/examples/rx78-beam-rifle-model-comparison/shape-detail.png)
 
-You can also give feedback without naming a preset. Say “make it a bit more Minecraft-like” after seeing a **high** draft and the agent will revise its forms and paint toward **medium**, using the Astra first draft as a visual reference. It keeps the colors, part positions and texel density unless you ask to change them.
+You can also give feedback without naming a preset. Say “make it a bit more Minecraft-like” after seeing a **high** draft and the agent will revise its forms and paint toward **medium**, using a finished example that fits the subject and the project’s style. It keeps the colors, part positions and texel density unless you ask to change them.
 
 ## Wearable silhouette
 

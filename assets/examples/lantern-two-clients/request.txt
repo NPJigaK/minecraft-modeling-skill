@@ -1,1 +1,0 @@
-Adapt this lantern for Minecraft. I'd like an editable model and texture, and a preview that shows its size on a table.

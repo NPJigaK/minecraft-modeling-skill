@@ -6,21 +6,21 @@ description: Create or revise Minecraft models and textures from images, 3D file
 
 # Make Minecraft Models
 
-[日本語](SKILL.ja.md)
-
 ## Choose a Target and a Comparison Model
 
 Identify the intended use, viewing distance, moving parts and delivery target. For new standalone work the default is a Blockbench **Generic Model** (`meta.model_format: free`) with an external PNG. For revisions, keep the existing editable format by default. A specified destination determines the runtime format. Prioritize Java Edition and follow Bedrock conventions for a requested or existing add-on. [Verified inputs and targets](README.md) · [Editable formats](references/modeling-decisions.md#choose-an-editable-format)
 
 Follow explicit requirements first, then the actual project's conventions, then the closest relevant finished example. Choose by role, build, expected viewpoint, and style. Before modeling, view one strong finished example. If project examples are weak or absent, actively look for a closer example in vanilla or other Minecraft work. Compare the draft with that example at the intended scale before detailing. Use other examples for specific questions such as a grip, joint, or material. For internal structure, rely on actual files or the author's documentation. [Choose a comparison model](references/modeling-decisions.md#choose-a-comparison-model)
 
-For a bundled 3D example, use the preview to judge its appearance and inspect the `.bbmodel` with its sibling texture PNG for geometry, hierarchy, pivots and UVs. Choose the example that fits the job. [Small prop](assets/examples/field-satchel/satchel.bbmodel) · [Placeable lantern](assets/examples/tabletop-lantern/lantern.bbmodel) · [Handheld shield](assets/examples/rx78-shield/rx78-shield.bbmodel) · [Handheld rifle](assets/examples/rx78-beam-rifle-model-comparison/finished/beam_rifle.bbmodel). For a 2D inventory icon, inspect the [native 16 × 16 PNG](assets/examples/field-satchel/inventory-icon.png).
+For a bundled 3D example, use the preview to judge its appearance and inspect the `.bbmodel` with its sibling texture PNG for geometry, hierarchy, pivots and UVs. Choose the example that fits the job. [Small prop](assets/examples/field-satchel/satchel.bbmodel) · [Placeable lantern](docs/examples.md#placeable-object-example) · [Handheld shield](assets/examples/rx78-shield/rx78-shield.bbmodel) · [Handheld rifle](assets/examples/rx78-beam-rifle-model-comparison/finished/beam_rifle.bbmodel). For a 2D inventory icon, inspect the [native 16 × 16 PNG](assets/examples/field-satchel/inventory-icon.png).
 
 The [white shockwave example](assets/examples/rx78-hammer-shockwave/README.md) shows how a transparent sprite changes as it spreads and fades. Open the local player to compare the painted texture with its motion settings.
 
 For **wearable equipment**, a request such as “use high for this armor” selects the **worn silhouette**. **Low** uses the exact shape and size of the corresponding equipped vanilla piece. **Medium** (default) allows modest projections like the RX-78-2 shoulder caps. **High** allows armor to make the wearer look substantially larger. Keep the wearer's body scale and joint positions. [Wearable silhouette presets](docs/examples.md#wearable-silhouette) · [Compare the three finished RX-78-2 models](docs/examples.md#wearable-armor-examples)
 
 Choose **shape detail** independently, within the selected silhouette. Shape detail defaults to **high** for new models. At high, retain distinctive curves, tapers and recesses visible at play size. At **medium**, use broad planes, visible steps and clusters of painted pixels that describe the material. At **low**, use the simplest volumes that still read as the subject. Preserve identifying shapes, openings and required motion at every level. Apply the treatment within the project's art direction. [Visual preset examples](docs/examples.md#shape-detail)
+
+For a medium-detail vanilla-style placeable object, compare with the tabletop lantern's stepped frame, clustered pixels, and recesses at play distance. [Placeable object example](docs/examples.md#placeable-object-example)
 
 When revising a high-detail draft toward a blockier Minecraft look, use medium as the starting point. Preserve colors, part positions and texel density unless the user asks to change them.
 
@@ -85,7 +85,7 @@ Reuse the existing rendering method and dependencies when they support the reque
 
 For standalone work, normally deliver the editable model, its PNG textures and one finished preview. Follow explicit delivery or preview requirements. Include intermediate images, support scripts and detailed reports when requested.
 
-For a public release or distribution, include the [one-line tool credit](LICENSE) where recipients can find it, such as the project's credits or the caption of a standalone preview. For a private client handoff, the delivery message is sufficient. Include wording the creator can use to obtain the client's agreement to retain the credit on later publication or redistribution.
+Include a one-line credit in the delivery message or accompanying credits for paid or unpaid client work that the Skill helped create or revise, such as “Made with NPJigaK/minecraft-modeling-skill.” Credit is optional for inspection-only work and for your own project. [License terms](LICENSE)
 
 Before delivering the first draft, reopen the model from the delivery folder with its supplied textures. At the intended display size, check that the defining shapes, markings and materials read as requested in the relevant views and poses. Read the part and group names in the reopened hierarchy and compare them with the intended or inherited names, including punctuation and non-English text. Preserve identifiers used by rigs or animations.
 

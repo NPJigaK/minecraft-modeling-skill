@@ -1,7 +1,5 @@
 # RX-78-2 white shockwave
 
-[日本語](README.ja.md)
-
 Astra recreated the white streaks from a Hyper Hammer impact on a metal floor in *Gundam Evolution* (skin 08). The same burst is shown at 20, 154 and 321 ms. A few narrow strokes meet at the impact point. The broad strokes leave gaps where the floor tiles show through.
 
 ![The white streaks at onset, spread and fade on the same tiled floor](preview.png)

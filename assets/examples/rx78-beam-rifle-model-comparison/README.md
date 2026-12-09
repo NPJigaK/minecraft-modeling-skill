@@ -1,6 +1,6 @@
 # RX-78-2 beam rifle
 
-[日本語](README.ja.md) · [Input support](../../../README.md#input-support)
+[Input support](../../../README.md#input-support)
 
 This handheld Minecraft Java prop is based on the RX-78-2 beam rifle in *Gundam Evolution*. Its long silhouette, raised yellow sight and recessed silver detail make it recognizable. The finished candidate and the two original submissions are available as separate editable models.
 
