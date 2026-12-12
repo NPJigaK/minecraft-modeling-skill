@@ -59,3 +59,15 @@ python path/to/skill/scripts/check_model.py satchel.bbmodel --delivery --include
 Repeat `--include` for each PNG, preserving subfolders. The checker copies just those files and the model into an empty temporary folder and checks every texture slot. A missing external PNG, incorrect filename case or a broken primary link makes the check incomplete (exit 2), even when an alternate link or embedded image still permits measurement. Inspect `density.textures_by_slot` for the source used. Reopen the actual delivery in the editor as well.
 
 For a project that depends on shared textures, pass `--shared-root DIR` for each permitted directory. Absolute links and links to sibling folders must resolve inside an explicit shared root. These shared files stay external and must be available to the recipient. The default input limits are 32 MiB for the model and 16 MiB per PNG, including decoded base64 input. Adjust them in bytes with `--max-model-bytes` and `--max-texture-bytes`. Only regular files are accepted. The separate 256 MiB limit on expanded PNG scanlines still applies.
+
+## Report what you verified
+
+Keep the handoff specific to the request. A saved-file measurement covers the geometry it read. A fresh editor session tests reopening, a preview shows a particular view, and a game session tests the exported asset in its renderer. Check playback through the motion when it matters. Adapt these examples to the evidence you actually have.
+
+**Editable model**
+
+> I reopened `satchel.bbmodel` with `satchel.png` in Blockbench. The saved geometry check found contact at both handle mounts. The front view in `preview.png` shows the handle opening and orange patch. The supplied sketch only shows the front, so the back stitching is my interpretation.
+
+**Game integration**
+
+> I regenerated the glider export from `glider.bbmodel` and built the mod. In the development client, the underside view in `glide.png` shows both wing bands. During playback the wingtips cleared the body through takeoff and landing. I haven't checked the requested folded pose on a seated rider yet.

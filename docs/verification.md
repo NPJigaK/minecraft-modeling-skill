@@ -17,6 +17,18 @@ The comparative trial results apply to the Skill revisions recorded with each tr
 
 The commit history tracks completed trials and changes to the modeling instructions. [Commit history](https://github.com/NPJigaK/minecraft-modeling-skill/commits/main/)
 
+## Review and revision follow-up
+
+On December 12, 2026, a read-only review used the saved toolbox models, shared texture and endpoint diagram. The reviewer evaluated the cuboid corners over the hinge rotation from the saved keys. A reached the floor at full opening. B ended about 0.56 model units below the floor. The sizes and SHA-256 hashes of both models, `toolbox.png` and `end-poses.png` were unchanged. This run used geometry and the supplied views. [Earlier editor playback evidence](#contact-at-the-end-of-a-saved-motion)
+
+The same follow-up compared the two underside bands per wing in the archived glider views. No new edit was made.
+
+| Evidence | Received | Edited | Result |
+|---|---|---|---|
+| [First draft](../assets/examples/grassland-creature-two-clients/views/codex-first.png) and [handoff edit](../assets/examples/grassland-creature-two-clients/views/copilot-edit.png), wings open from below | Two per wing | Two per wing | Preserved |
+| [First draft](../assets/examples/grassland-creature-two-clients/views/copilot-first.png) and [handoff edit](../assets/examples/grassland-creature-two-clients/views/codex-edit.png), wings open from below | None | None | Absent on receipt |
+| Both pairs, considering only views that hide the underside | Undetermined | Undetermined | Unverified |
+
 ## Tabletop lantern
 
 For adoption, the tabletop lantern and the vanilla lantern were captured on the same oak table in Minecraft Java 1.21.1 with NeoForge 21.1.265 and no shaders. The shots match camera position, angle and scene lighting at each distance. The camera was 2.5 blocks from the target for the gameplay view and 1.25 blocks for the close-up. The views show how the feet sit on the table, how the opening in the handle reads and how the brass frame overlaps the light behind the glass. [2.5-block comparison](../assets/examples/tabletop-lantern/comparison.png) · [1.25-block close-up](../assets/examples/tabletop-lantern/close-up.png)
