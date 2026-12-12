@@ -7,6 +7,7 @@ import base64
 import json
 import math
 import os
+import re
 import struct
 import sys
 import tempfile
@@ -862,8 +863,22 @@ def empty_report(path):
     scope = {"pose": "static_saved_pose", "clips_evaluated": False, "saved_clips": None,
              "element_counts": None, "failed_groups": None,
              "hidden_parts": None, "unsupported_elements": None, "measured_faces": None, "unassigned_faces": None}
-    return {"report_version": REPORT_VERSION, "model": str(path), "format_version": None,
+    return {"report_version": REPORT_VERSION, "model": str(path), "format_version": None, "model_format": None,
             "scope": scope, "geometry": None, "density": None, "issues": []}
+
+
+def check_project_format(meta, report):
+    version = report["format_version"] = meta.get("format_version")
+    kind = report["model_format"] = meta.get("model_format")
+    if not isinstance(version, str) or not re.fullmatch(r"(?:0|[1-9][0-9]*)\.[0-9]+(?:\.[0-9]+)?", version):
+        issue(report, "model", "meta.format_version",
+              "Malformed file version. Reopen the original in Blockbench and save a fresh copy with a numeric version such as '5.0'.")
+    elif not version.startswith("5."):
+        issue(report, "model", "meta.format_version",
+              f"Unsupported file version {version!r}. Use a compatible checker or save a copy in file format 5.x.")
+    if kind != "free":
+        issue(report, "model", "meta.model_format",
+              f"Unsupported project format {kind!r}. Check it in its native editor or convert a copy to Generic Model ('free').")
 
 
 def validate_density_options(target, tolerance, exceptions):
@@ -905,10 +920,10 @@ def inspect_model(path, target=None, tolerance=0.2, pairs=(), exceptions=(), *, 
         clips = model.get("animations", [])
         if isinstance(clips, list):
             report["scope"]["saved_clips"] = len(clips)
-        version = model["meta"].get("format_version")
-        report["format_version"] = version
-        require(isinstance(version, str) and version.partition(".")[0] == "5" and model["meta"].get("model_format") == "free",
-                "Expected a Blockbench Generic (free) .bbmodel in file format 5.x")
+        check_project_format(model["meta"], report)
+        if report["issues"]:
+            report["status"] = "incomplete"
+            return report
         index, hidden = visible_cubes(model, report)
     except (OSError, ValueError, OverflowError, RecursionError) as error:
         issue(report, "model", "project", error)

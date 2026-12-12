@@ -23,6 +23,18 @@ Without a target, the short list highlights collapsed UVs and unequal densities.
 
 Geometry checks cover visible Generic Model v5 cuboids with supported transforms. UV density also requires explicit per-face mappings. Use the editor or target runtime to inspect skipped geometry, finished appearance, display transforms, and motion.
 
+### Supported project files
+
+The checker reads Generic Model projects (`meta.model_format` equal to `free`) with a file version of `5.<minor>` or `5.<minor>.<patch>`. Each placeholder is one or more ASCII digits, for example `5.0`, `5.10` or `5.2.4`. This is the checker's input syntax. The file version and the installed Blockbench version are separate.
+
+| Reported issue | Next step |
+| --- | --- |
+| Malformed `meta.format_version`, such as `5`, `5.foo` or a JSON number | Reopen the original project in Blockbench and save a fresh copy. |
+| Unsupported file version, such as `4.10` or `6.0` | Use a checker for that version or save a compatible 5.x copy if the editor supports it. |
+| Unsupported `meta.model_format`, such as `java_block` | Inspect it in the native format. If you need Generic measurements, convert a copy and verify its transforms and UVs. |
+
+Both fields are checked before measurement. Editing a version or format label by hand does not convert the project.
+
 ## Read the JSON report
 
 ```sh
@@ -41,7 +53,7 @@ After a successful outliner traversal, `scope.element_counts.total` equals the s
 
 ### Report version 1
 
-The current checker includes the integer `report_version` in every report, including failed delivery checks. The v0.2.0 release predates this field. Treat a missing version as unversioned. Check the version before reading a report and allow additional fields within version 1. The separate `format_version` comes from the input model.
+The current checker includes the integer `report_version` in every report, including failed delivery checks. The v0.2.0 release predates this field. Treat a missing version as unversioned. Check the version before reading a report and allow additional fields within version 1. The separate `format_version` and `model_format` come from the input model.
 
 From Python, use `from scripts.check_model import inspect_model` in the repository root. For example, `inspect_model(path, target=1, tolerance=0.2, pairs=[("Left handle foot", "Left handle upright")])` returns a dictionary for the satchel. Pass a path string or `Path`, pairs of selectors and an optional `exceptions` sequence of density selectors. The target must be finite and positive and is required for exceptions. Tolerance must be in the range `0 <= tolerance < 1`. Invalid density options raise `ValueError` before opening the file. The CLI exits `2` with usage text on stderr and no report in that case.
 

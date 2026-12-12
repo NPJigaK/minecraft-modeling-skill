@@ -79,6 +79,42 @@ class ModelCheckTest(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     inspect_model(self.model_path, pairs=value)
 
+    def test_file_version_syntax(self):
+        cube = element("unit", [0] * 3, [1] * 3)
+        for version in ("5.0", "5.10", "5.2.4"):
+            with self.subTest(version=version):
+                self.write_model([cube], meta={"format_version": version, "model_format": "free"})
+                report = inspect_model(self.model_path)
+                self.assertEqual(report["status"], "complete", report["issues"])
+                self.assertEqual((report["format_version"], report["model_format"]), (version, "free"))
+        for version in (None, 5, "5", "05.0", "5.", "5.foo", "5.０", "5.-1", "5.1.", "5.1.2.3", "5.0\n"):
+            with self.subTest(version=version):
+                self.write_model([cube], meta={"format_version": version, "model_format": "free"})
+                report = inspect_model(self.model_path)
+                self.assertEqual(report["status"], "incomplete")
+                self.assertIsNone(report["geometry"])
+                self.assertIsNone(report["density"])
+                error, = report["issues"]
+                self.assertEqual(error["location"], "meta.format_version")
+                self.assertIn("Malformed file version", error["message"])
+                self.assertIn("Reopen", error["message"])
+
+    def test_file_version_and_project_format_have_independent_diagnostics(self):
+        for version, kind in (("6.0", "free"), ("5.0", "java_block"), ("4.10", "java_block")):
+            with self.subTest(version=version, kind=kind):
+                self.write_model([], meta={"format_version": version, "model_format": kind}, outliner=None)
+                result = self.run_cli("--json")
+                self.assertEqual(result.returncode, 2)
+                report = json.loads(result.stdout)
+                errors = {entry["location"]: entry["message"] for entry in report["issues"]}
+                self.assertEqual(len(errors), int(kind != "free") + int(version != "5.0"))
+                if version != "5.0":
+                    self.assertIn(f"Unsupported file version '{version}'", errors["meta.format_version"])
+                    self.assertIn("5.x", errors["meta.format_version"])
+                if kind != "free":
+                    self.assertIn("Unsupported project format 'java_block'", errors["meta.model_format"])
+                    self.assertIn("Generic Model", errors["meta.model_format"])
+
     def test_incomplete_report_and_delivery_errors_keep_the_report_version(self):
         self.write_model([], outliner=None)
         cli = self.run_cli("--json")

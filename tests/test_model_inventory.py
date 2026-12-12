@@ -31,7 +31,9 @@ WEARABLES = f"{EXAMPLES}/rx78-wearable"
 
 MESH = ("model", "Unsupported element type 'mesh'")
 REVERSED_BOUNDS = ("model", "Reversed bounds or nonpositive stretch are unsupported")
-UNSUPPORTED_FORMAT = ("model", "Expected a Blockbench Generic (free) .bbmodel in file format 5.x")
+UNSUPPORTED_FORMAT = ("model", "Unsupported project format 'java_block'. Check it in its native editor "
+                      "or convert a copy to Generic Model ('free').")
+UNSUPPORTED_VERSION = ("model", "Unsupported file version '4.10'. Use a compatible checker or save a copy in file format 5.x.")
 NO_CUBOIDS = ("model", "No visible supported cuboids to measure")
 
 # None indicates that the checker did not reach a measurement for that section.
@@ -46,8 +48,8 @@ INVENTORY = {
     f"{GLIDERS}/fold-study/articulated.bbmodel": Coverage("incomplete", 21, 126, {MESH: 6}),
     f"{GLIDERS}/fold-study/shoulders-only.bbmodel": Coverage("complete", 23, 130, skipped_faces={"unmapped": 8}),
     f"{GLIDERS}/fold-study/tucked-wingtip.bbmodel": Coverage("incomplete", 21, 126, {MESH: 8}),
-    f"{RIFLES}/astra/beam_rifle.bbmodel": Coverage("incomplete", None, None, {UNSUPPORTED_FORMAT: 1}),
-    f"{RIFLES}/finished/beam_rifle.bbmodel": Coverage("incomplete", None, None, {UNSUPPORTED_FORMAT: 1}),
+    f"{RIFLES}/astra/beam_rifle.bbmodel": Coverage("incomplete", None, None, {UNSUPPORTED_FORMAT: 1, UNSUPPORTED_VERSION: 1}),
+    f"{RIFLES}/finished/beam_rifle.bbmodel": Coverage("incomplete", None, None, {UNSUPPORTED_FORMAT: 1, UNSUPPORTED_VERSION: 1}),
     f"{RIFLES}/sol/rx78_beam_rifle.bbmodel": Coverage("incomplete", None, None, {UNSUPPORTED_FORMAT: 1}),
     f"{EXAMPLES}/rx78-shield/rx78-shield.bbmodel": Coverage("incomplete", 0, 0, {MESH: 11, NO_CUBOIDS: 1}),
     f"{WEARABLES}/high/rx78-armor-high.bbmodel": Coverage("incomplete", 201, 1206, {MESH: 32}),
