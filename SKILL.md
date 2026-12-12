@@ -8,7 +8,7 @@ description: Create, revise, or review Minecraft models and textures from images
 
 ## Identify the request
 
-- **Review only.** Leave the model, textures, previews and project untouched. Inspect the saved files and the views or motion the user asks about. Use a temporary copy if opening or playing the model could save changes. Give a verdict, the supporting observation with its view or pose, and any limits on that verdict. Stop there. The build, correction and delivery steps below apply only when the user requests changes or a new asset.
+- **Review only.** Leave the model, textures, previews and project untouched. Inspect the saved files and the views or motion the user asks about. Use a temporary copy if opening or playing the model could save changes. For clearance, [check the whole moving assembly](references/finish-quality.md#check-clearance-through-a-motion), including attached fittings. Identify the closest part, its minimum gap or penetration, and the pose where it occurs. If the path is uncertain, say what remains unverified. Give a verdict, the supporting observation with its view or pose, and any limits on that verdict. Stop there. The build, correction and delivery steps below apply only when the user requests changes or a new asset.
 - **Revision.** Start from the supplied asset. Record the initial state of each feature the user names before editing.
 - **Creation.** Establish the intended use, reference and deliverables before building.
 

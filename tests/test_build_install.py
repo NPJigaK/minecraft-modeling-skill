@@ -76,6 +76,9 @@ class InstallationTest(unittest.TestCase):
         for text in (commit, "## Input support", "## Outputs and target environments", "](docs/verification.md)"):
             self.assertIn(text, readme)
         self.assertNotIn("optional full source", readme)
+        practice = (root / "docs/verification.md").read_text(encoding="utf-8")
+        self.assertIn(f"/blob/{commit}/docs/verification.md#checking-the-public-trial-files", practice)
+        self.assertIn("python -B scripts/check_trial_records.py", practice)
         (root / "scripts/unreviewed.py").write_text("pass\n", encoding="utf-8")
         with self.assertRaisesRegex(DistributionError, "1 extra"):
             verify_tree(root, manifest)

@@ -145,7 +145,7 @@ class ScanReviewTest(unittest.TestCase):
     def test_installation_has_its_own_gate(self):
         self.assertEqual((len(INSTALL_PATHS), len(INSTALL_EXCLUSIONS), INSTALL_COUNT), (149, 70, 79))
         self.assertEqual(len(INSTALL_EXECUTABLES), 5)
-        self.assertEqual(sum(INSTALL_REFERENCES.values()), 40)
+        self.assertEqual(sum(INSTALL_REFERENCES.values()), 41)
         summary = self.install_report()
         errors, warnings = check_install(summary, "2.13.9")
         self.assertFalse(errors)

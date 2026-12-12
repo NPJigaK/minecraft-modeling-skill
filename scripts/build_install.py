@@ -16,7 +16,7 @@ from zipfile import ZIP_STORED, ZipFile, ZipInfo
 from check_public_records import CheckError, entries, git_objects
 from check_skill import SKILL_NAME
 from distribution import DistributionError, create_inventory, verify_tree, write_inventory
-from install_scope import DESTINATIONS, EXAMPLES, FILES, GUIDE, LINKED_PROJECTS
+from install_scope import DESTINATIONS, EXAMPLES, FILES, GUIDE, LINKED_PROJECTS, PRACTICE
 
 
 REPOSITORY = "https://github.com/NPJigaK/minecraft-modeling-skill"
@@ -42,6 +42,9 @@ def install_markdown(source, text, commit, tracked):
             if destination == source and path == DESTINATIONS[path]:
                 return match.group()
             target = posixpath.relpath(DESTINATIONS[path], posixpath.dirname(destination) or ".") + fragment
+        elif source == PRACTICE and path == destination:
+            # The historical verification page is replaced by this guide in the ZIP.
+            target = f"{REPOSITORY}/blob/{commit}/{quote(path)}{fragment}"
         elif path in DESTINATIONS.values():
             return match.group()
         elif not image and (source == GUIDE or source == "docs/model-checks.md"):

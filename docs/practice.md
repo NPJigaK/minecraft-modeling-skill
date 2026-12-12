@@ -14,6 +14,8 @@ Compare the lanterns on the same oak table in Java 1.21.1 with NeoForge 21.1.265
 
 ## Checking the public trial files
 
+To reproduce the recorded hashes, run `python -B scripts/check_trial_records.py` in a complete Git checkout of the linked source revision. The checker needs historical commits. The installed files alone cannot reproduce those records. [Original verification steps and trial revisions](verification.md#checking-the-public-trial-files)
+
 The [glider trial](../assets/examples/grassland-creature-two-clients/README.md) includes the saved models, requests and views. Before comparing edits, identify a view that reveals each requested marking. Record an absent marking separately from one hidden by the pose. Compare the [matched drafts](examples.md#choosing-an-ai-model) only under the shared input conditions.
 
 The original records describe source files at the time of each trial. In the installation ZIP, the finished and Astra Java comparison projects use their adjacent PNG instead of a second embedded copy. One display label in the finished project ends in `trim` instead of `strip`. Keep the PNGs beside the models. Use the original source revision for historical byte hashes and contributor-only reproduction tools. The checker guide describes [measurement limits](model-checks.md).

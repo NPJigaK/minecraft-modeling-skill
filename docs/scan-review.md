@@ -24,7 +24,7 @@ The **Installation ZIP** job builds the [candidate](release.md#verify-the-instal
 
 ### What the Skill can use offline
 
-The [first candidate](https://github.com/NPJigaK/minecraft-modeling-skill/pull/145) included one editable example. An agent could read design notes but could not inspect the icon pixels, compare the wearable silhouettes, inspect wing pivots, play the effect or rehearse a contact review offline. The [installation guide](install-guide.md) now points to all 124 example files and a pair of [motion exercises](practice.md). The original instructions, all three reference guides, example guide and model checker are shared between the checkout and the ZIP. Contributor tools, test answers and repository metadata stay in the checkout.
+The [first candidate](https://github.com/NPJigaK/minecraft-modeling-skill/pull/145) included one editable example. An agent could read design notes but could not inspect the icon pixels, compare the wearable silhouettes, inspect wing pivots, play the effect or rehearse a contact review offline. The [installation guide](install-guide.md) now points to all 124 example files and a pair of [motion exercises](practice.md). The instructions, all three reference guides, example guide and model checker are shared between the checkout and the ZIP. Contributor tools, test answers and repository metadata stay in the checkout.
 
 | Check | Single-project candidate | All-example candidate |
 |---|---|---|
@@ -43,7 +43,7 @@ The [parity tests](../tests/test_install_parity.py) check every other model fiel
 
 ### Installation gate
 
-Run `python -B scripts/check_scan.py --install path/to/results.json` on the installation report. Require `SAFE`, a score of at most 7, all 79 in-scope components fully inspected, no limitations, and all 40 direct Skill references resolved and analyzed. Check the exact component paths, including ten entries inside two example resource packs, five executable paths and 70 binary exclusions. Independently decode all 68 PNGs, the GIF and the MP4. SkillSpector's coverage percentage excludes these media.
+Run `python -B scripts/check_scan.py --install path/to/results.json` on the installation report. Require `SAFE`, a score of at most 7, all 79 in-scope components fully inspected, no limitations, and all 41 direct Skill references resolved and analyzed. Check the exact component paths, including ten entries inside two example resource packs, five executable paths and 70 binary exclusions. Independently decode all 68 PNGs, the GIF and the MP4. SkillSpector's coverage percentage excludes these media.
 
 The only expected finding is LP3 on `SKILL.md` for local file reads and writes. The checker follows texture links in normal mode and creates temporary files for delivery checks. Optional generators write example output. Review paths and file access with the host, keep inputs isolated and work on copies. The package does not grant tools automatically. Reassess changes to the scripts, package or scanner before changing this check.
 

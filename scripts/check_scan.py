@@ -48,7 +48,7 @@ def validated_report(summary, version):
 
 INSTALL_REFERENCES = {
     "README.md": 1, "LICENSE": 1, "scripts/check_model.py": 1, "docs/examples.md": 8,
-    "references/finish-quality.md": 4, "references/modeling-decisions.md": 11,
+    "references/finish-quality.md": 5, "references/modeling-decisions.md": 11,
     "references/use-cases.md": 8, "assets/examples/field-satchel/satchel.bbmodel": 1,
     "assets/examples/rx78-shield/rx78-shield.bbmodel": 1,
     "assets/examples/rx78-hammer-shockwave/README.md": 1,
