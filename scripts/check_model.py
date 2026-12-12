@@ -132,6 +132,8 @@ class Cuboid:
     axes: tuple
     half_sizes: tuple
     precision: float
+    parent_axes: tuple
+    local_axes: tuple
 
     def radius(self, axis):
         return sum(size * abs(dot(edge, axis)) for edge, size in zip(self.axes, self.half_sizes))
@@ -155,7 +157,8 @@ def saved_cube(key, name, path, element, parent):
     adjusted = tuple((side + inflate) * factor for side, factor in zip(half_size, stretch))
     require(min(adjusted) >= 0, "Inflate inverts a cube axis")
     center = add(start, half_size)
-    transform = parent.about(pivot, rotation_axes(angles))
+    local_axes = rotation_axes(angles)
+    transform = parent.about(pivot, local_axes)
     if element.get("rescale") is True:
         # Blockbench compensates rotated cubes by scaling each local axis
         # about the pivot using the factors from the other two angles.
@@ -173,7 +176,7 @@ def saved_cube(key, name, path, element, parent):
     require(all(map(math.isfinite, (*world_center, *adjusted))), "Transformed cube exceeds numeric range")
     magnitude = max(transform.magnitude, *map(abs, (*start, *stop, *center, *world_center)), *adjusted)
     precision = 64 * math.ulp(magnitude)
-    return Cuboid(key, name, path, element, world_center, transform.axes, adjusted, precision)
+    return Cuboid(key, name, path, element, world_center, transform.axes, adjusted, precision, parent.axes, local_axes)
 
 
 def issue(report, area, location, message):
@@ -283,27 +286,45 @@ def visible_cubes(model, report):
     return index, hidden
 
 
-def separating_axis(a, b, delta):
-    axes = [*a.axes, *b.axes]
-    for edge_a in a.axes:
-        for edge_b in b.axes:
+def separating_axes(a, b):
+    faces = (*a.axes, *b.axes)
+    # A common rotation can round nearly parallel edges to equal directions.
+    # Form their cross products before that rotation when possible.
+    shared = a.parent_axes == b.parent_axes
+    edges_a, edges_b = (a.local_axes, b.local_axes) if shared else (a.axes, b.axes)
+    axes = list(faces)
+    for edge_a in edges_a:
+        for edge_b in edges_b:
+            # With one exactly shared direction all cross axes duplicate
+            # face axes. Normalizing a near-zero duplicate can distort it.
+            if edge_a == edge_b or edge_a == scaled(edge_b, -1):
+                return faces
             # Twice the cross product, with less cancellation for nearly
             # parallel (or antiparallel) edges.
             axis = cross(subtract(edge_a, edge_b), add(edge_a, edge_b))
             length = math.hypot(*axis)
             if length > 2 * ANGLE_PRECISION:
-                axes.append(scaled(axis, 1 / length))
+                axis = scaled(axis, 1 / length)
+                axes.append(apply(a.parent_axes, axis) if shared else axis)
+    return axes
+
+
+def separating_axis(a, b, delta, epsilon):
+    axes = separating_axes(a, b)
     largest, normal = -math.inf, axes[0]
+    supports = []
     for axis in axes:
         projected = dot(delta, axis)
         gap = abs(projected) - (a.radius(axis) + b.radius(axis))
+        if abs(gap) <= epsilon:
+            supports.append(axis if projected >= 0 else scaled(axis, -1))
         if gap > largest:
             largest = gap
             normal = axis if projected >= 0 else scaled(axis, -1)
-    return largest, normal
+    return largest, normal, supports
 
 
-def section_kind(a, b, delta, normal, plane_offset, epsilon, *, touching=False):
+def section_kind(a, b, delta, normal, plane_offset, epsilon, *, supports=()):
     # Intersect the cuboids' half-spaces in the contact plane. Counting
     # independent directions in the section also detects vertex-on-face and
     # edge-on-face contact when the SAT has only one touching axis.
@@ -312,29 +333,21 @@ def section_kind(a, b, delta, normal, plane_offset, epsilon, *, touching=False):
     vertical = cross(normal, horizontal)
     plane_center = scaled(normal, plane_offset)
     limits = []
-    if touching:
-        # At a corner several faces can support the same contact. Keep their
-        # constraints whichever axis won the separating-axis tie.
-        normals = []
-        for axis in (*a.axes, *b.axes):
-            projected = dot(delta, axis)
-            if abs(abs(projected) - (a.radius(axis) + b.radius(axis))) <= epsilon:
-                normals.append(axis if projected >= 0 else scaled(axis, -1))
-        if not normals:
-            normals.append(normal)
     for box, relative_center, side in ((a, ZERO, 1), (b, delta, -1)):
         offset = subtract(relative_center, plane_center)
-        if touching:
+        if supports:
             # A supporting plane fixes every non-tangent coordinate at an
             # extremum. The plane itself supplies the most normal coordinate.
             # Re-cutting that face would amplify roundoff at shallow angles.
             dominant = max(box.axes, key=lambda axis: abs(dot(axis, normal)))
         for axis, size in zip(box.axes, box.half_sizes):
             center = dot(axis, offset)
-            if touching:
+            if supports:
                 if axis == dominant:
                     continue
-                projection = max((dot(axis, direction) for direction in normals), key=abs)
+                # Include edge-cross-edge supports even when a face has
+                # the same gap. Crossed edges can meet at only one point.
+                projection = max((dot(axis, direction) for direction in supports), key=abs)
                 if abs(projection) > ANGLE_PRECISION:
                     center += side * math.copysign(size, projection)
                     size = 0.0
@@ -372,7 +385,7 @@ def contact(a, b):
     delta = subtract(b.center, a.center)
     require(all(map(math.isfinite, delta)), "Distance between transformed cuboids exceeds numeric range")
     epsilon = max(a.precision, b.precision)
-    gap, normal = separating_axis(a, b, delta)
+    gap, normal, supports = separating_axis(a, b, delta, epsilon)
     require(math.isfinite(gap), "Cuboid projection exceeds numeric range")
     if gap > epsilon:
         return "separated", gap, normal
@@ -384,7 +397,7 @@ def contact(a, b):
                     return section_kind(a, b, delta, axis, dot(axis, center), epsilon), 0.0, axis
         return "volume_overlap", 0.0, normal
     plane = a.radius(normal) + gap / 2
-    return section_kind(a, b, delta, normal, plane, epsilon, touching=True), 0.0, normal
+    return section_kind(a, b, delta, normal, plane, epsilon, supports=supports), 0.0, normal
 
 
 def pair_result(a, b, measurement):
