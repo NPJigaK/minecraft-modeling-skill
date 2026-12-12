@@ -33,6 +33,12 @@ python scripts/check_model.py assets/examples/field-satchel/satchel.bbmodel --ta
 - In `density.faces`, find `element.path` equal to `Handle/Left handle foot` and `side` equal to `north`. Its `texels_per_model_unit_uv` is `[1.0, 1.0]` and `target_comparison_uv` is `["in_range", "in_range"]`. Start with `density.concentrations` to locate parts with the most unexpected outliers.
 - If present, `scope` lists hidden parts, unsupported elements, unassigned and measured faces, and clips left unevaluated. `density.skipped_faces` counts zero-area and unmapped face records when present. A `null` measurement indicates unavailable data. Inspect `density.textures_by_slot` for the PNG used and any `unavailable_links`.
 
+### Check which elements were measured
+
+The current checker resolves each `--pair` selector against saved names, outliner paths and UUIDs, including excluded parts. A typo produces an unknown-element message. A hidden part, an unsupported element, a failed parent transform and an element missing from the outliner each have distinct explanations. Both selectors are checked. Only successfully measured pairs appear in `geometry.requested_pairs`. Use a unique UUID when names overlap.
+
+After a successful outliner traversal, `scope.element_counts.total` equals the sum of `measured`, `hidden`, `unsupported_element`, `group_transform` and `unresolved_placement`. The older `scope.unsupported_elements` combines the last three. Groups themselves do not count as elements. A hidden descendant counts only as hidden. Each visible descendant blocked by a parent transform counts once against the first failed ancestor in `scope.failed_groups`, which gives the group's UUID, path, error and skipped count. An element without an outliner placement has no saved path.
+
 ### Report version 1
 
 The current checker includes the integer `report_version` in every report, including failed delivery checks. The v0.2.0 release predates this field. Treat a missing version as unversioned. Check the version before reading a report and allow additional fields within version 1. The separate `format_version` comes from the input model.

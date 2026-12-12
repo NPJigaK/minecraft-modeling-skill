@@ -180,15 +180,42 @@ def issue(report, area, location, message):
     report["issues"].append({"area": area, "location": location, "message": str(message)})
 
 
+class ElementIndex:
+    """Resolve saved selectors before checking whether a cuboid was measurable."""
+
+    def __init__(self):
+        self.cubes = {}
+        self.excluded = {}
+        self.selectors = defaultdict(set)
+
+    def register(self, key, name, path):
+        for selector in (key, name, path):
+            if selector is not None:
+                self.selectors[selector].add(key)
+
+    def select(self, selector):
+        keys = self.selectors.get(selector)
+        require(keys, f"Unknown element {selector!r}")
+        require(len(keys) == 1, f"Ambiguous element {selector!r}; use an exact path or UUID")
+        return self.measured(next(iter(keys)), selector)
+
+    def measured(self, key, selector):
+        if key in self.excluded:
+            reason, detail = self.excluded[key]
+            raise ValueError(f"Element {selector!r} ({key}) excluded ({reason}): {detail}")
+        return self.cubes[key]
+
+
 def visible_cubes(model, report):
     elements = records(model.get("elements"), "elements")
     groups = records(model.get("groups", []), "groups")
     require(not (elements.keys() & groups.keys()), "Element and group UUIDs must be distinct")
     outliner = model.get("outliner")
     require(isinstance(outliner, list), "Missing or invalid outliner")
-    cubes, hidden, visited = [], [], set()
+    index = ElementIndex()
+    hidden, visited, failed_groups = [], set(), []
 
-    def visit(node, hierarchy, parent, visible):
+    def visit(node, hierarchy, parent, visible, failure=None):
         is_group = isinstance(node, dict)
         key = node.get("uuid") if is_group else node
         require(isinstance(key, str) and key, "Invalid node UUID in outliner")
@@ -204,34 +231,55 @@ def visible_cubes(model, report):
         if is_group:
             children = node.get("children", [])
             require(isinstance(children, list), f"Invalid children of {path}")
-            if visible and parent is not None:
+            if visible and failure is None:
                 try:
                     require(vector(entry.get("scale", ONES), 3, "group scale") == ONES, "Scaled groups are unsupported")
                     pivot = vector(entry.get("origin", ZERO), 3, "group origin")
                     rotation = vector(entry.get("rotation", ZERO), 3, "group rotation")
                     parent = parent.about(pivot, rotation_axes(rotation))
+                    require(all(map(math.isfinite, parent.offset)), "Group transform exceeds numeric range")
                 except (ValueError, OverflowError) as error:
                     issue(report, "model", path, error)
-                    parent = None
+                    failure = {"uuid": key, "path": path, "message": str(error), "skipped_elements": 0}
+                    failed_groups.append(failure)
             for child in children:
-                visit(child, (*hierarchy, name), parent, visible)
-        elif not visible:
+                visit(child, (*hierarchy, name), parent, visible, failure)
+            return
+
+        index.register(key, name, path)
+        if not visible:
             hidden.append({"uuid": key, "name": name, "path": path})
-        elif parent is not None:
+            index.excluded[key] = ("hidden", f"{path} is hidden in the saved outliner")
+        elif failure is not None:
+            failure["skipped_elements"] += 1
+            detail = f"parent group {failure['path']} ({failure['uuid']}): {failure['message']}"
+            index.excluded[key] = ("group_transform", detail)
+        else:
             try:
-                cubes.append(saved_cube(key, name, path, entry, parent))
+                index.cubes[key] = saved_cube(key, name, path, entry, parent)
             except (ValueError, OverflowError) as error:
                 issue(report, "model", path, error)
+                index.excluded[key] = ("unsupported_element", str(error))
 
     for node in outliner:
         visit(node, (), Transform(), True)
     for key in sorted((elements.keys() | groups.keys()) - visited):
-        issue(report, "model", str((elements | groups)[key].get("name") or key), f"Unresolved outliner placement for {key}")
-    if not cubes:
+        entry = elements[key] if key in elements else groups[key]
+        name = str(entry.get("name") or key)
+        message = f"Unresolved outliner placement for {key}"
+        issue(report, "model", name, message)
+        if key in elements:
+            index.register(key, name, None)
+            index.excluded[key] = ("unresolved_placement", message)
+    if not index.cubes:
         issue(report, "model", "elements", "No visible supported cuboids to measure")
-    report["scope"]["hidden_parts"] = len(hidden)
-    report["scope"]["unsupported_elements"] = len(elements) - len(cubes) - len(hidden)
-    return cubes, hidden
+    reasons = Counter(reason for reason, _ in index.excluded.values())
+    counts = {"total": len(elements), "measured": len(index.cubes), "hidden": reasons["hidden"],
+              "group_transform": reasons["group_transform"], "unsupported_element": reasons["unsupported_element"],
+              "unresolved_placement": reasons["unresolved_placement"]}
+    report["scope"].update(hidden_parts=len(hidden), unsupported_elements=len(index.excluded) - len(hidden),
+                           element_counts=counts, failed_groups=failed_groups)
+    return index, hidden
 
 
 def separating_axis(a, b, delta):
@@ -346,14 +394,8 @@ def pair_result(a, b, measurement):
     return result
 
 
-def select_cube(cubes, selector):
-    matches = [cube for cube in cubes if selector in (cube.uuid, cube.name, cube.path)]
-    require(matches, f"Unknown visible cuboid {selector!r}")
-    require(len(matches) == 1, f"Ambiguous cuboid {selector!r}; use an exact path or UUID")
-    return matches[0]
-
-
-def measure_geometry(cubes, hidden, pairs, report):
+def measure_geometry(index, hidden, pairs, report):
+    cubes = list(index.cubes.values())
     parent = list(range(len(cubes)))
     radii = [tuple(cube.radius(axis) for axis in BASIS) for cube in cubes]
 
@@ -380,8 +422,8 @@ def measure_geometry(cubes, hidden, pairs, report):
                 issue(report, "geometry", f"{a.path} / {b.path}", "Could not resolve near-contact geometry at floating-point precision")
 
     members = defaultdict(list)
-    for index in range(len(cubes)):
-        members[root(index)].append(index)
+    for i in range(len(cubes)):
+        members[root(i)].append(i)
     components = list(members.values())
     closest = {}
     for (a_id, a_indices), (b_id, b_indices) in combinations(enumerate(components), 2):
@@ -403,8 +445,16 @@ def measure_geometry(cubes, hidden, pairs, report):
 
     requested = []
     for first, second in pairs:
+        selected = []
+        for selector in (first, second):
+            try:
+                selected.append(index.select(selector))
+            except ValueError as error:
+                issue(report, "geometry", "--pair", error)
+        if len(selected) != 2:
+            continue
         try:
-            a, b = select_cube(cubes, first), select_cube(cubes, second)
+            a, b = selected
             require(a.uuid != b.uuid, "A named pair requires two different cuboids")
             requested.append(pair_result(a, b, contact(a, b)))
         except ValueError as error:
@@ -620,17 +670,17 @@ def texture_density(cube, side, face, texture):
             "anisotropy": ratio, "collapsed_uv": min(u, v) == 0}
 
 
-def density_exceptions(cubes, selectors, report):
+def density_exceptions(index, selectors, report):
     exceptions = set()
     for selector in selectors:
         try:
             # Match an exact cuboid first, even if its name ends in a face name.
-            if any(selector in (cube.uuid, cube.name, cube.path) for cube in cubes):
-                cube, side = select_cube(cubes, selector), None
+            if selector in index.selectors:
+                cube, side = index.select(selector), None
             else:
                 element, _, side = selector.rpartition("/")
                 require(side in FACE_AXES, f"Unknown cuboid or face {selector!r}")
-                cube = select_cube(cubes, element)
+                cube = index.select(element)
             exceptions.add((cube.uuid, side))
         except ValueError as error:
             issue(report, "density", "--allow-density", error)
@@ -667,10 +717,11 @@ def show_anisotropy(face):
     return abs(u - v) > max(uncertainty, 1e-12 * max(u, v))
 
 
-def measure_density(cubes, model, model_path, target, tolerance, selectors, report, delivery):
+def measure_density(index, model, model_path, target, tolerance, selectors, report, delivery):
+    cubes = index.cubes.values()
     textures = model.get("textures", [])
     require(isinstance(textures, list), "Expected an array for textures")
-    exceptions = density_exceptions(cubes, selectors, report)
+    exceptions = density_exceptions(index, selectors, report)
     used_exceptions = set()
     images, faces = {}, []
     skipped = Counter()
@@ -760,6 +811,7 @@ def measure_density(cubes, model, model_path, target, tolerance, selectors, repo
 
 def empty_report(path):
     scope = {"pose": "static_saved_pose", "clips_evaluated": False, "saved_clips": None,
+             "element_counts": None, "failed_groups": None,
              "hidden_parts": None, "unsupported_elements": None, "measured_faces": None, "unassigned_faces": None}
     return {"report_version": REPORT_VERSION, "model": str(path), "format_version": None,
             "scope": scope, "geometry": None, "density": None, "issues": []}
@@ -796,16 +848,16 @@ def inspect_model(path, target=None, tolerance=0.2, pairs=(), exceptions=(), *, 
         report["format_version"] = version
         require(isinstance(version, str) and version.partition(".")[0] == "5" and model["meta"].get("model_format") == "free",
                 "Expected a Blockbench Generic (free) .bbmodel in file format 5.x")
-        cubes, hidden = visible_cubes(model, report)
+        index, hidden = visible_cubes(model, report)
     except (OSError, ValueError, OverflowError, RecursionError) as error:
         issue(report, "model", "project", error)
     else:
         try:
-            report["geometry"] = measure_geometry(cubes, hidden, pairs, report)
+            report["geometry"] = measure_geometry(index, hidden, pairs, report)
         except (ValueError, OverflowError) as error:
             issue(report, "geometry", "project", error)
         try:
-            report["density"] = measure_density(cubes, model, path, target, tolerance, exceptions, report, delivery)
+            report["density"] = measure_density(index, model, path, target, tolerance, exceptions, report, delivery)
         except (ValueError, OverflowError) as error:
             issue(report, "density", "project", error)
     report["status"] = "incomplete" if report["issues"] else "complete"
@@ -864,6 +916,12 @@ def print_summary(report):
     scope = report["scope"]
     clip_count = scope["saved_clips"]
     print(f"Scope: static saved pose only. Saved clips not evaluated ({clip_count if clip_count is not None else 'unknown'}).")
+    counts = scope["element_counts"]
+    if counts and scope["unsupported_elements"]:
+        print(f"  Of {counts['total']} elements, {counts['group_transform']} skipped under failed groups, "
+              f"{counts['unsupported_element']} unsupported individually, {counts['unresolved_placement']} unplaced.")
+        for failure in scope["failed_groups"][:5]:
+            print(f"  {failure['path']} ({failure['uuid']}): {failure['skipped_elements']} visible descendants skipped.")
     geometry = report["geometry"]
     if geometry:
         components = sorted(geometry["components"], key=lambda entry: -len(entry["members"]))
@@ -919,7 +977,9 @@ def print_summary(report):
                     label += f" ({result}, delta {value - target:+.6g})"
                 axes.append(label)
             print(f"     {face['element']['path']}/{face['side']}: {', '.join(axes)} texels/model unit")
-    for entry in report["issues"][:10]:
+    # Keep a requested part's diagnostic visible even in a large unsupported model.
+    issues = sorted(report["issues"], key=lambda item: item["location"] not in ("--pair", "--allow-density"))
+    for entry in issues[:10]:
         print(f"  {entry['area']} / {entry['location']}: {entry['message']}")
     if len(report["issues"]) > 10:
         print(f"  {len(report['issues']) - 10} additional issues (see --json).")

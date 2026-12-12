@@ -324,11 +324,70 @@ class ModelCheckTest(unittest.TestCase):
                 scope = json.loads(result.stdout)["scope"]
                 self.assertEqual(scope, {"pose": "static_saved_pose", "clips_evaluated": False, "saved_clips": 1,
                                          "measured_faces": 0, "unassigned_faces": len(cube["faces"]),
-                                         "hidden_parts": 1, "unsupported_elements": len(unsupported)})
+                                         "hidden_parts": 1, "unsupported_elements": len(unsupported),
+                                         "element_counts": {"total": 2 + len(unsupported), "measured": 1, "hidden": 1,
+                                                            "unsupported_element": len(unsupported), "group_transform": 0,
+                                                            "unresolved_placement": 0}, "failed_groups": []})
                 for text in ("static saved pose", "clips not evaluated (1)", "0 measured mapped faces",
                              f"{len(cube['faces'])} unassigned faces", "1 hidden parts",
                              f"{len(unsupported)} unsupported elements"):
                     self.assertIn(text, summary.stdout)
+
+    def test_pair_errors_distinguish_exclusions_and_count_each_element_once(self):
+        names = ["ok", "direct", "nested", "hidden", "invisible", "lost"]
+        parts = [element(name, [0] * 3, [1] * 3, uuid=f"id-{name}", visibility=name != "hidden")
+                 for name in names]
+        groups = [{"uuid": "broken", "name": "Scaled", "scale": [1, 2, 1]},
+                  {"uuid": "inner", "name": "Arm"}, {"uuid": "off", "visibility": False}]
+        outliner = ["id-ok", "mesh", {"uuid": "broken", "children": [
+            "id-direct", {"uuid": "inner", "children": ["id-nested", "id-hidden"]},
+            {"uuid": "off", "children": ["id-invisible"]},
+        ]}]
+        self.write_model([*parts, {"uuid": "mesh", "type": "mesh"}], groups=groups, outliner=outliner)
+        report = inspect_model(self.model_path, pairs=[
+            ("typo", "hidden"), ("id-hidden", "Scaled/Arm/hidden"), ("invisible", "lost"),
+            ("ok", "Scaled/Arm/nested"), ("mesh", "id-direct"),
+        ])
+        self.assertEqual(report["status"], "incomplete")
+        self.assertEqual(report["geometry"]["requested_pairs"], [])
+        scope = report["scope"]
+        self.assertEqual(scope["element_counts"], {
+            "total": 7, "measured": 1, "hidden": 2, "unsupported_element": 1,
+            "group_transform": 2, "unresolved_placement": 1,
+        })
+        self.assertEqual(scope["unsupported_elements"], 4)
+        self.assertEqual(scope["failed_groups"], [{"uuid": "broken", "path": "Scaled",
+                                                   "message": "Scaled groups are unsupported", "skipped_elements": 2}])
+        errors = [item["message"] for item in report["issues"] if item["location"] == "--pair"]
+        self.assertEqual(len(errors), 9)
+        self.assertIn("Unknown element 'typo'", errors[0])
+        for message in errors[1:5]:
+            self.assertIn("excluded (hidden)", message)
+        self.assertIn("unresolved_placement", errors[5])
+        self.assertIn("parent group Scaled (broken)", errors[6])
+        self.assertIn("Unsupported element type 'mesh'", errors[7])
+        self.assertIn("parent group Scaled (broken)", errors[8])
+
+    def test_failed_groups_count_visible_descendants_separately(self):
+        groups = [{"uuid": "overflow", "origin": [1e308, 0, 0], "rotation": [0, 180, 0]},
+                  {"uuid": "scaled", "scale": [1, 1, 2]}]
+        parts = [element(name, [0] * 3, [1] * 3) for name in ("a", "b", "c", "d")]
+        self.write_model(parts, groups=groups, outliner=[
+            {"uuid": "overflow", "children": ["a"]}, {"uuid": "scaled", "children": ["b", "c"]}, "d"])
+        report = inspect_model(self.model_path)
+        failures = report["scope"]["failed_groups"]
+        self.assertEqual([(row["uuid"], row["skipped_elements"]) for row in failures],
+                         [("overflow", 1), ("scaled", 2)])
+        self.assertEqual(report["geometry"]["cuboids"], 1)
+        self.assertEqual(report["scope"]["element_counts"]["group_transform"], 3)
+
+    def test_pair_diagnostic_survives_truncated_summary(self):
+        parts = [{"uuid": f"mesh{i}", "type": "mesh"} for i in range(12)]
+        self.write_model([*parts, element("visible", [0] * 3, [1] * 3)])
+        result = self.run_cli("--pair", "mesh11", "visible")
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("--pair: Element 'mesh11' (mesh11) excluded (unsupported_element)", result.stdout)
+        self.assertIn("additional issues", result.stdout)
 
     def test_satchel_handle_and_density_in_the_saved_model_guide(self):
         self.model_path = SCRIPT.parents[1] / "assets/examples/field-satchel/satchel.bbmodel"
