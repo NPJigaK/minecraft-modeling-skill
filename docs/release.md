@@ -1,12 +1,12 @@
 # Release checklist
 
-Use the current review tools in a full clone. Keep the candidate ZIP, inventory and draft description outside the directory being checked. The complete source archive includes the examples, references, tests, license and contributor tools. It remains the only distribution for v0.2.0. For the next release, offer one [installation ZIP](#verify-the-installation-zip). Keep the inventory as review evidence. GitHub also displays source archives for tags. Label those as source code in the release notes. Keep each inventory outside the folder it describes.
+Use the current review tools in a full clone. Keep the candidate ZIP, inventory and draft description outside the directory being checked. The complete source archive includes the examples, references, tests, license and contributor tools. It remains the only distribution for v0.2.0. Starting with [v0.3.0](scan-review.md#release-evidence-for-v030), offer one [installation ZIP](#verify-the-installation-zip). Keep the inventory as review evidence. GitHub also displays source archives for tags. Label those as source code in the release notes. Keep each inventory outside the folder it describes.
 
-- [ ] Record the intended full commit ID independently of the local tag. Compare it with `git rev-parse 'refs/tags/v0.2.0^{commit}'`, substituting the candidate version. Check the two README installation links, the manual clone command and links in the notes against that version.
+- [ ] Record the intended full commit ID independently of the local tag. Compare it with `git rev-parse 'refs/tags/v0.2.0^{commit}'`, substituting the candidate version. Check the English and Japanese installation links, the release notes, the attachment name and the source revision in the installed README against that version.
 - [ ] Compare `LICENSE` with the previous release. Review the rights to ship the changed files and summarize any changes to terms or credit in the notes.
 - [ ] Review the [public records](public-records.md) for the release range, both CI workflows and the [scanner report and coverage](scan-review.md). Record the individual findings and overall recommendation. Resolve publication concerns separately from the workflow result.
 - [ ] [Check the release text](#check-the-release-text), including annotations and every proposed attachment name. Repeat after edits.
-- [ ] [Verify the files](#verify-the-files) in a clean extraction against the inventory. Check the exact ZIP and any additional attachments. Retain the inventory with the version and commit in the release evidence.
+- [ ] [Verify the files](#verify-the-files) in a clean extraction against the inventory. Check the exact installation ZIP and the automatic source archive separately. Retain the inventory with the version and commit in the release evidence.
 - [ ] Follow the README installation link in a fresh directory. Verify the resulting commit and local links. After publication, confirm the published tag, description, attachments and source archive match what was reviewed.
 
 ## Check the release text
@@ -79,7 +79,7 @@ Expect 139 verified files and a completed satchel check. Compare both SHA-256 di
 
 - [ ] Run `python -B scripts/run_tests.py` at this commit. Check that the [installation parity tests](../tests/test_install_parity.py) run. Decode every PNG, including both nested packs, and play the GIF and MP4. Reopen both linked projects from a relocated folder, checking the adjacent texture, UVs and display transforms.
 - [ ] Register the extracted folder in fresh project and user scopes. Compare the same practical requests against the source Skill and the installation, keeping model, tools, prompts and scoring rules fixed. Check review accuracy and editing or creation quality separately. Record missing evidence and regressions.
-- [ ] Attach only `minecraft-modeling-skill.zip` to the approved release. Record its SHA-256 and commit in the notes. Keep `install.inventory.json` with the evidence. After publication, download the attachment and compare size and SHA-256. Switch the English and Japanese instructions to this exact artifact and verify the links before retiring the v0.2.0 installation warning. Retain the historical assessment here and in the scan review.
+- [ ] Attach only `minecraft-modeling-skill.zip` to the approved release. Record its SHA-256 and commit in the notes. Keep `install.inventory.json` with the evidence. After publication, download the attachment and compare size and SHA-256. Point the English and Japanese instructions to this exact artifact and verify the links. Retain prior assessments here and in the scan review.
 
 The workflow builds and checks a candidate. Publication is a separate decision.
 

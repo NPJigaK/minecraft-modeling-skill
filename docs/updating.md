@@ -1,10 +1,12 @@
 # Update a local installation
 
-Choose a tag from [GitHub Releases](https://github.com/NPJigaK/minecraft-modeling-skill/releases) and read its notes and license before switching. For example, the [v0.2.0 release notes](https://github.com/NPJigaK/minecraft-modeling-skill/releases/tag/v0.2.0) describe changes to [client work and credit](https://github.com/NPJigaK/minecraft-modeling-skill/blob/v0.2.0/LICENSE#L20-L28).
+Use the [installation ZIP](../README.md#installation) for v0.3.0. Keep the previous version outside your agent's skill search paths until you have checked the new one. Review the [release notes](https://github.com/NPJigaK/minecraft-modeling-skill/releases/tag/v0.3.0) and [license](../LICENSE).
 
 ## Inspect the active copy
 
-Check which folder containing `SKILL.md` the agent loads in your workspace and record its path and registration scope. From that folder, run `git rev-parse --show-toplevel` using Bash (Git Bash on Windows). Confirm the Git root matches the skill folder. If Git finds no repository or reports a parent project, follow [agent-managed installations](#agent-managed-installations).
+Check which folder containing `SKILL.md` the agent loads in your workspace and record its path and registration scope. For a ZIP installation, check **Source revision** at the end of the installed README against the commit in the release notes. Compare a fresh extraction of that release with your installed folder to identify local edits. A ZIP installation has no Git history of its own.
+
+For an older Git installation, from the Skill folder run `git rev-parse --show-toplevel` using Bash (Git Bash on Windows). Confirm the Git root matches the skill folder. If Git finds no repository or reports a parent project, follow [agent-managed installations](#agent-managed-installations).
 
 ```sh
 git rev-parse HEAD
@@ -18,20 +20,15 @@ Record the commit and exact tag when available. In the status output, the first 
 
 ## Prepare the new copy and switch
 
-1. Keep the original folder, including `.git` and private files, as your rollback copy. From a private directory outside your agent's skill search paths, clone the chosen tag into a new folder. Check the revision against the intended release.
-
-   ```sh
-   git clone --branch v0.2.0 https://github.com/NPJigaK/minecraft-modeling-skill.git skill-v0.2.0
-   git -C skill-v0.2.0 rev-parse HEAD
-   ```
-
-2. Reapply the text edits you want to keep. Use the old copy's staged and unstaged diffs and compare the two release tags for the same paths. Edit the new version of each file so it retains the release changes. Review the result with `git diff` in the new clone. Check untracked and ignored files too, since they do not appear in these diffs.
-3. Copy private files individually after checking each destination. If upstream changed, moved or removed a binary you edited, keep your version separately while you decide how to carry the edit forward. Keep any edited models and their textures together. For files copied as-is, verify that the source and destination match in byte size and SHA-256. Reapply any relevant local rules from `.git/info/exclude` in the new clone.
-4. Switch the agent's registration to the new folder at the same scope. For a fixed discovery path, close the agent session, move the original standalone clone to an unused private backup path outside the search paths, then move the new clone into the vacated path. Start a fresh session and check the loaded path and revision. To roll back, restore the old registration or move the new folder aside and put the original folder back. Confirm the path and revision again in a fresh session.
+1. Back up the entire current folder, including hidden files and local changes. Keep the backup in a private location outside the skill search paths.
+2. Download the ZIP linked in [Installation](../README.md#installation). Check its SHA-256 against the release notes and extract it in a fresh staging directory. Compare the installed README's source revision with the release commit.
+3. Reapply private text edits to the new files. Keep locally edited models and their PNGs together. Preserve both versions separately if an example changed upstream. Leave the backup untouched.
+4. Register the new `minecraft-modeling-skill` folder at the same scope. For a fixed path, close the session and move the old folder outside all discovery locations before placing the new folder there. Keep only one active copy.
+5. In a fresh session, [check the loaded path](../README.md#installation) and revision. To roll back, close the session, move the replacement aside and restore the original folder and registration. Check again in a fresh session.
 
 ## Try an update from v0.1.0 to v0.2.0
 
-Use the same Bash session for both blocks in an empty scratch directory outside any skill search path. Here `active-skill` stands in for a fixed installation path. Stop if a clone or move fails.
+This historical rehearsal covers Git installations. For both blocks, use the same Bash session in an empty scratch directory outside any skill search path. Here `active-skill` stands in for a fixed installation path. Stop if a clone or move fails.
 
 ```sh
 repo=https://github.com/NPJigaK/minecraft-modeling-skill.git

@@ -2,7 +2,7 @@
 
 ## Reviewing changes on main
 
-The [SkillSpector badge](https://github.com/NPJigaK/minecraft-modeling-skill/actions/workflows/skillspector.yml?query=branch%3Amain) tracks the workflow on `main`. The checkout and [installation ZIP](#installation-zip) are scanned independently. A passing checkout check can include known High findings. For the published release, see the [v0.2.0 results](#release-evidence-for-v020).
+The [SkillSpector badge](https://github.com/NPJigaK/minecraft-modeling-skill/actions/workflows/skillspector.yml?query=branch%3Amain) tracks the workflow on `main`. The checkout and [installation ZIP](#installation-zip) are scanned independently. A passing checkout check can include known High findings. For the published installation ZIP, see the [v0.3.0 results](#release-evidence-for-v030).
 
 The [checkout scan of 39553d7](https://github.com/NPJigaK/minecraft-modeling-skill/actions/runs/48983457511) reported 7 High, 15 Medium and 0 Critical findings. The overall recommendation was `DO_NOT_INSTALL`. Coverage was partial at 103 of 105 components (98.1%). All 40 Skill references resolved. The scanner excluded the icon from analysis and could only partly inspect the finished model. Two Git metadata files were also excluded. Keep [issue 1](https://github.com/NPJigaK/minecraft-modeling-skill/issues/1) open while the High findings await further review.
 
@@ -20,7 +20,7 @@ When a check changes, inspect the affected code or asset and the report's refere
 
 ## Installation ZIP
 
-The **Installation ZIP** job builds the [candidate](release.md#verify-the-installation-zip) from the proposed commit in a separate checkout, verifies the ZIP and its extracted contents and runs the satchel delivery check. It scans the extracted folder with the same pinned static scanner as the checkout. Download `skillspector-install-results` for this report and `skillspector-results` for the checkout. Neither job suppresses findings. This result applies only to the tested ZIP.
+The **Installation ZIP** job builds the [installation package](release.md#verify-the-installation-zip) from the proposed commit in a separate checkout, verifies the ZIP and its extracted contents and runs the satchel delivery check. It scans the extracted folder with the same pinned static scanner as the checkout. Download `skillspector-install-results` for this report and `skillspector-results` for the checkout. Neither job suppresses findings. This result applies only to the tested ZIP.
 
 ### What the Skill can use offline
 
@@ -46,6 +46,23 @@ The [parity tests](../tests/test_install_parity.py) check every other model fiel
 Run `python -B scripts/check_scan.py --install path/to/results.json` on the installation report. Require `SAFE`, a score of at most 7, all 79 in-scope components fully inspected, no limitations, and all 41 direct Skill references resolved and analyzed. Check the exact component paths, including ten entries inside two example resource packs, five executable paths and 70 binary exclusions. Independently decode all 68 PNGs, the GIF and the MP4. SkillSpector's coverage percentage excludes these media.
 
 The only expected finding is LP3 on `SKILL.md` for local file reads and writes. The checker follows texture links in normal mode and creates temporary files for delivery checks. Optional generators write example output. Review paths and file access with the host, keep inputs isolated and work on copies. The package does not grant tools automatically. Reassess changes to the scripts, package or scanner before changing this check.
+
+## Release evidence for v0.3.0
+
+Install the [ZIP attached to v0.3.0](https://github.com/NPJigaK/minecraft-modeling-skill/releases/download/v0.3.0/minecraft-modeling-skill.zip). The [installation scan](https://github.com/NPJigaK/minecraft-modeling-skill/actions/runs/49018951680/job/150775697627) ran on the extracted files built from [`05463dc`](https://github.com/NPJigaK/minecraft-modeling-skill/commit/05463dc7e5378f2d4f93b6f632c7966bbf555f4f). SkillSpector 2.13.9 returned **SAFE**, score 7, with 0 Critical, 0 High and 1 Medium finding (LP3). All 79 in-scope components and 41 direct references were analyzed. No findings were suppressed. See the [installation gate](#installation-gate) for scope and file access.
+
+The Windows and Linux builds matched the CI digest. Compare the downloaded ZIP with these values before extraction.
+
+| Check | Expected value |
+|---|---|
+| Bytes | 16,035,112 |
+| SHA-256 | `a4c43d1f73d3dbdbd0bdf35d71d36c241760657098f1b550d18e9d0a6b4a3f93` |
+
+Use `Get-FileHash -Algorithm SHA256 .\minecraft-modeling-skill.zip` in PowerShell or `sha256sum minecraft-modeling-skill.zip` on Linux. After extraction, the **Source revision** line in the installed README should match the [release notes](https://github.com/NPJigaK/minecraft-modeling-skill/releases/tag/v0.3.0).
+
+We verified all 139 files against the build inventory, decoded 68 PNGs including two pack textures, 60 GIF frames and 210 MP4 frames, and checked [discovery at both scopes](installation-checks.md#v030-zip-discovery). Both linked projects reopened with their adjacent PNGs in Blockbench 5.2.4.
+
+GitHub's automatic source archives include developer tools and tests. The [checkout scan](https://github.com/NPJigaK/minecraft-modeling-skill/actions/runs/49018951680/job/150775697855) reported 3 High and 27 Medium findings with 98.6% coverage and a recommendation of `DO_NOT_INSTALL`. The three High findings concern the optional pre-push hook and two Git metadata files. These paths are absent from the installation ZIP. Checkout findings remain under review in [issue 1](https://github.com/NPJigaK/minecraft-modeling-skill/issues/1).
 
 ## Release evidence for v0.2.0
 
