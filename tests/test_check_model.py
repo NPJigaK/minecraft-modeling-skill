@@ -95,6 +95,47 @@ class ModelCheckTest(unittest.TestCase):
         self.assertEqual(len(report["geometry"]["components"]), 3)
         self.assertEqual([pair["relation"] for pair in report["geometry"]["requested_pairs"]], ["edge_contact", "point_contact"])
 
+    def assert_contact_in_both_orders(self, first, second, rotation, expected):
+        children = [first["uuid"], second["uuid"]]
+        for order in (children, children[::-1]):
+            with self.subTest(order=order, expected=expected):
+                self.write_model([first, second], groups=[{"uuid": "parent", "rotation": rotation}],
+                                 outliner=[{"uuid": "parent", "children": order}])
+                report = inspect_model(self.model_path, pairs=[children, children[::-1]])
+                self.assertEqual(report["status"], "complete")
+                geometry = report["geometry"]
+                self.assertEqual([pair["relation"] for pair in geometry["requested_pairs"]], [expected] * 2)
+                self.assertEqual(len(geometry["components"]), 1 if expected == "surface_contact" else 2)
+                if expected != "surface_contact":
+                    self.assertEqual(geometry["edge_or_point_contacts"][0]["relation"], expected)
+                    for component in geometry["components"]:
+                        self.assertEqual(component["nearest_witness"]["relation"], expected)
+
+    def test_shallow_contacts_on_rotated_support(self):
+        base = element("base", [-3, 0, -3], [3, 1, 3])
+        for x, z, expected in [(0, 0.1, "edge_contact"), (0, 0.001, "edge_contact"), (0.1, 0.2, "point_contact")]:
+            rx, rz = math.radians(x), math.radians(z)
+            height = 1 + (math.sin(rz) + math.cos(rz) * (math.cos(rx) + math.sin(rx))) / 2
+            child = centered_cube("child", [0, height, 0], [0.5] * 3, rotation=[x, 0, z])
+            self.assert_contact_in_both_orders(base, child, [0, 0, 10], expected)
+        sliver = centered_cube("child", [3.5 - 1e-10, 1.5, 0], [0.5] * 3)
+        self.assert_contact_in_both_orders(base, sliver, [0, 0, 10], "surface_contact")
+        tilt = math.radians(1e-6)
+        x = 3 + 0.5 * (math.cos(tilt) + math.sin(tilt))
+        corner = centered_cube("child", [x, 1.5, 0], [0.5] * 3, rotation=[0, 1e-6, 0])
+        self.assert_contact_in_both_orders(base, corner, [0, 0, 10], "point_contact")
+        tilt = math.radians(0.001)
+        x = 3 - 1e-10 + 0.5 * (math.cos(tilt) + math.sin(tilt))
+        triangle = centered_cube("child", [x, 1.5, 0], [0.5] * 3, rotation=[0, 0.001, 0])
+        self.assert_contact_in_both_orders(base, triangle, [-118.76429451418326, -55.60864110148712, 63.26987967815529],
+                                           "surface_contact")
+
+    def test_nearly_parallel_edges_touch_at_one_point(self):
+        lower = centered_cube("lower", [0, 0, 0], [0.5] * 3, rotation=[45, 0, 0])
+        for tilt, expected in [(0, "edge_contact"), (0.001, "point_contact")]:
+            upper = centered_cube("upper", [0, math.sqrt(2), 0], [0.5] * 3, rotation=[45, tilt, 0])
+            self.assert_contact_in_both_orders(lower, upper, [13, 23, 37], expected)
+
     def test_non_square_png_with_flipped_quarter_turn_and_scaled_cuboid(self):
         # Logical 16*16 UV coordinates map to 64*32 pixels. U runs along Y
         # and V along X once the saved face rotates by 90 degrees.
@@ -113,6 +154,32 @@ class ModelCheckTest(unittest.TestCase):
         self.assertAlmostEqual(measured["texels_per_model_unit_uv"][1], 2 / (3 * math.sqrt(2)))
         self.assertEqual(measured["target_comparison_uv"], ("dense", "sparse"))
         self.assertEqual(report["density"]["exceptions_outside_target"], 1)
+
+    def test_translated_uv_density_at_and_beyond_limits(self):
+        (self.directory / "paint.png").write_bytes(png(16, 16))
+        for uv, expected in [
+            ([0, 0, 1.2, 0.8], ("in_range", "in_range")),
+            ([2, 2, 3.2, 2.8], ("in_range", "in_range")),
+            ([3.2, 2.8, 2, 2], ("in_range", "in_range")),
+            ([2, 2, 3.20000001, 2.79999999], ("dense", "sparse")),
+            ([2, 2, 2.79999999, 3.20000001], ("sparse", "dense")),
+        ]:
+            with self.subTest(uv=uv):
+                cube = element("unit", [0] * 3, [1] * 3, faces={"north": {"texture": 0, "uv": uv}})
+                self.write_model([cube], textures=[{"relative_path": "paint.png"}])
+                density = inspect_model(self.model_path, target=1, tolerance=0.2)["density"]
+                self.assertEqual(density["faces"][0]["target_comparison_uv"], expected)
+                self.assertEqual(density["faces_outside_target"], int("dense" in expected))
+
+    def test_small_uv_span_near_edge_of_large_atlas(self):
+        (self.directory / "paint.png").write_bytes(png(512, 16))
+        for start, end, expected in [(0, 0.008, "in_range"), (510, 510.008, "in_range"),
+                                     (510, 510.00799999, "sparse"), (510, 510.01200001, "dense")]:
+            face = {"texture": 0, "uv": [start, 0, end, 1]}
+            cube = element("narrow", [0] * 3, [0.01, 1, 1], faces={"north": face})
+            self.write_model([cube], textures=[{"relative_path": "paint.png", "uv_width": 512, "uv_height": 16}])
+            density = inspect_model(self.model_path, target=1)["density"]
+            self.assertEqual(density["faces"][0]["target_comparison_uv"], (expected, "in_range"))
 
     def test_flipbook_density_uses_frame_height_and_skips_zero_area_faces(self):
         source = "data:image/png;base64," + base64.b64encode(png(32, 64)).decode("ascii")

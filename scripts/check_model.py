@@ -219,21 +219,23 @@ def separating_axis(a, b, delta):
     axes = [*a.axes, *b.axes]
     for edge_a in a.axes:
         for edge_b in b.axes:
-            axis = cross(edge_a, edge_b)
+            # Twice the cross product, with less cancellation for nearly
+            # parallel (or antiparallel) edges.
+            axis = cross(subtract(edge_a, edge_b), add(edge_a, edge_b))
             length = math.hypot(*axis)
-            if length > ANGLE_PRECISION:
+            if length > 2 * ANGLE_PRECISION:
                 axes.append(scaled(axis, 1 / length))
     largest, normal = -math.inf, axes[0]
     for axis in axes:
         projected = dot(delta, axis)
-        gap = abs(projected) - a.radius(axis) - b.radius(axis)
+        gap = abs(projected) - (a.radius(axis) + b.radius(axis))
         if gap > largest:
             largest = gap
             normal = axis if projected >= 0 else scaled(axis, -1)
     return largest, normal
 
 
-def section_kind(a, b, delta, normal, plane_offset, epsilon):
+def section_kind(a, b, delta, normal, plane_offset, epsilon, *, touching=False):
     # Intersect the cuboids' half-spaces in the contact plane. Counting
     # independent directions in the section also detects vertex-on-face and
     # edge-on-face contact when the SAT has only one touching axis.
@@ -242,18 +244,47 @@ def section_kind(a, b, delta, normal, plane_offset, epsilon):
     vertical = cross(normal, horizontal)
     plane_center = scaled(normal, plane_offset)
     limits = []
-    for box, relative_center in ((a, ZERO), (b, delta)):
+    if touching:
+        # At a corner several faces can support the same contact. Keep their
+        # constraints whichever axis won the separating-axis tie.
+        normals = []
+        for axis in (*a.axes, *b.axes):
+            projected = dot(delta, axis)
+            if abs(abs(projected) - (a.radius(axis) + b.radius(axis))) <= epsilon:
+                normals.append(axis if projected >= 0 else scaled(axis, -1))
+        if not normals:
+            normals.append(normal)
+    for box, relative_center, side in ((a, ZERO, 1), (b, delta, -1)):
+        offset = subtract(relative_center, plane_center)
+        if touching:
+            # A supporting plane fixes every non-tangent coordinate at an
+            # extremum. The plane itself supplies the most normal coordinate.
+            # Re-cutting that face would amplify roundoff at shallow angles.
+            dominant = max(box.axes, key=lambda axis: abs(dot(axis, normal)))
         for axis, size in zip(box.axes, box.half_sizes):
+            center = dot(axis, offset)
+            if touching:
+                if axis == dominant:
+                    continue
+                projection = max((dot(axis, direction) for direction in normals), key=abs)
+                if abs(projection) > ANGLE_PRECISION:
+                    center += side * math.copysign(size, projection)
+                    size = 0.0
             for sign in (-1, 1):
-                limits.append((sign * dot(axis, horizontal), sign * dot(axis, vertical),
-                               size + sign * dot(axis, subtract(relative_center, plane_center))))
+                limits.append((sign * dot(axis, horizontal), sign * dot(axis, vertical), size + sign * center))
     points = []
     for (x, y, limit), (u, v, other_limit) in combinations(limits, 2):
         det = x * v - y * u
         if abs(det) <= ANGLE_PRECISION:
             continue
-        s = (limit * v - y * other_limit) / det
-        t = (x * other_limit - limit * u) / det
+        # Recover one coordinate on the original line to avoid dividing
+        # both coordinates by the small determinant of nearly parallel cuts.
+        if abs(x) >= abs(y):
+            t = (x * other_limit - limit * u) / det
+            s = (limit - y * t) / x
+        else:
+            s = (limit * v - y * other_limit) / det
+            t = (limit - x * s) / y
         if all(p * s + q * t <= bound + epsilon for p, q, bound in limits):
             points.append((s, t))
     if not points:
@@ -285,7 +316,7 @@ def contact(a, b):
                     return section_kind(a, b, delta, axis, dot(axis, center), epsilon), 0.0, axis
         return "volume_overlap", 0.0, normal
     plane = a.radius(normal) + gap / 2
-    return section_kind(a, b, delta, normal, plane, epsilon), 0.0, normal
+    return section_kind(a, b, delta, normal, plane, epsilon, touching=True), 0.0, normal
 
 
 def pair_result(a, b, measurement):
@@ -519,6 +550,20 @@ def density_exceptions(cubes, selectors, report):
     return exceptions
 
 
+def compare_density(value, start, end, minimum, maximum):
+    # For a short span far from zero, the endpoint rounding can dominate
+    # the conversion error. Propagate it separately from the chosen band.
+    span = abs(end - start)
+    rounding = 8 * math.ulp(value)
+    if span:
+        rounding += value * ((math.ulp(start) + math.ulp(end)) / span / 2)
+    if value < minimum and (value == 0 or minimum - value > rounding):
+        return "sparse"
+    if value > maximum and value - maximum > rounding:
+        return "dense"
+    return "in_range"
+
+
 def measure_density(cubes, model, model_path, target, tolerance, selectors, report):
     textures = model.get("textures", [])
     require(isinstance(textures, list), "Expected an array for textures")
@@ -565,8 +610,11 @@ def measure_density(cubes, model, model_path, target, tolerance, selectors, repo
             used_exceptions.update(face_exceptions)
             measured.update(element=cube.identity(), texture_slot=slot, target_exception=bool(face_exceptions))
             if target is not None:
-                measured["target_comparison_uv"] = tuple("sparse" if value < minimum else "dense" if value > maximum else "in_range"
-                                                          for value in measured["texels_per_model_unit_uv"])
+                uv = measured["uv"]
+                measured["target_comparison_uv"] = tuple(
+                    compare_density(value, start, end, minimum, maximum)
+                    for value, start, end in zip(measured["texels_per_model_unit_uv"], uv[:2], uv[2:])
+                )
             faces.append(measured)
     for key, side in sorted(exceptions - used_exceptions, key=lambda item: (item[0], item[1] or "")):
         issue(report, "density", "--allow-density", f"No measured faces for {key}{'/' + side if side else ''}")
