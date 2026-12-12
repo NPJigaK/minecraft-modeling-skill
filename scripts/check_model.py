@@ -23,6 +23,13 @@ if __name__ == "__main__":
 
 if __package__:
     from .png_texture import compare_png, png_size
+elif __name__ == "__main__" and sys.flags.safe_path:
+    # Isolated Python omits the script directory. Load only the bundled
+    # reader by absolute path without adding a search directory.
+    from runpy import run_path
+
+    _reader = run_path(str(Path(__file__).resolve().with_name("png_texture.py")))
+    compare_png, png_size = _reader["compare_png"], _reader["png_size"]
 else:
     from png_texture import compare_png, png_size
 
@@ -580,9 +587,10 @@ class Delivery:
 
 
 def embedded_png(source, delivery):
-    require(isinstance(source, str) and source.startswith("data:image/png;base64,"),
+    prefix = "data:image/png;base64,"
+    require(isinstance(source, str) and source[:len(prefix)].lower() == prefix,
             "Embedded texture is not a PNG data URL")
-    encoded = source.split(",", 1)[1]
+    encoded = source[len(prefix):]
     if delivery:
         padding = 2 if encoded.endswith("==") else int(encoded.endswith("="))
         decoded_size = len(encoded) // 4 * 3 - padding
@@ -618,7 +626,7 @@ def image_source(entry, model_path, backup, delivery):
     raise ValueError(f"No linked or embedded PNG resolves from the saved texture{f' ({details})' if details else ''}")
 
 
-def measure_texture(entry, model, model_path, delivery):
+def measure_texture(entry, model, model_path, delivery, *, pixel_cache=None):
     require(isinstance(entry, dict), "Invalid texture record")
     require(not entry.get("layers_enabled"), "Editable texture layers are unsupported")
     resolution = model.get("resolution", {})
@@ -631,13 +639,13 @@ def measure_texture(entry, model, model_path, delivery):
     data, source = image_source(entry, model_path, model["meta"].get("backup"), delivery)
     width, height = png_size(data)
     saved = entry.get("source")
-    if "linked_png" in source and isinstance(saved, str) and saved.startswith("data:"):
+    if "linked_png" in source and isinstance(saved, str) and saved[:5].lower() == "data:":
         try:
             embedded = embedded_png(saved, delivery)
         except ValueError as error:
             source["source_comparison"] = {"status": "unverified", "error": str(error)}
         else:
-            source["source_comparison"] = compare_png(data, embedded)
+            source["source_comparison"] = compare_png(data, embedded, linked_size=(width, height), pixel_cache=pixel_cache)
     # Generic models use the per-texture UV aspect and infer vertical frames.
     frames = max(1, math.ceil((logical_width / logical_height) / (width / height) - 0.05))
     return {"name": entry.get("name"), "png_size": (width, height), "uv_size": (logical_width, logical_height),
@@ -744,13 +752,13 @@ def measure_density(index, model, model_path, target, tolerance, selectors, repo
     matches = defaultdict(list)
     for entry in exceptions:
         matches[entry["uuid"], entry["side"]].append(entry)
-    images, faces = {}, []
+    images, faces, pixel_cache = {}, [], {}
     skipped = Counter()
 
     def load_texture(slot):
         if slot not in images:
             try:
-                images[slot] = measure_texture(textures[slot], model, model_path, delivery)
+                images[slot] = measure_texture(textures[slot], model, model_path, delivery, pixel_cache=pixel_cache)
             except (ValueError, OSError, OverflowError, zlib.error) as error:
                 images[slot] = {"error": str(error)}
             else:

@@ -125,6 +125,21 @@ class DeliveryTest(unittest.TestCase):
                                     error="Embedded PNG exceeds --max-texture-bytes")
         self.assertEqual(report["density"]["textures_by_slot"]["1"]["source_comparison"]["status"], "unverified")
 
+    def test_reuses_pixel_digests_only_within_one_delivery(self):
+        from png_texture import pixel_digest
+        from test_png_structure import INDEXED_PNG, RGBA_PNG
+
+        self.png.write_bytes(INDEXED_PNG)
+        texture = {"relative_path": "paint.png",
+                   "source": "DATA:IMAGE/PNG;BASE64," + base64.b64encode(RGBA_PNG).decode("ascii")}
+        self.save(texture, texture, texture)
+        with patch("png_texture.pixel_digest", wraps=pixel_digest) as digest:
+            for count in (2, 4):
+                report = self.run_check("--include", "paint.png")
+                for slot in report["density"]["textures_by_slot"].values():
+                    self.assertEqual(slot["source_comparison"]["status"], "same_pixels")
+                self.assertEqual(digest.call_count, count)
+
     def test_input_limits_are_checked_before_open_or_decode(self):
         self.save({"relative_path": "paint.png", "source": self.source})
         original = Path.open

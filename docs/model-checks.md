@@ -139,7 +139,7 @@ When a slot has both a readable link and an embedded data URL, the [PNG reader](
 | `different_pixels` | Dimensions or at least one sample differ. | Choose the intended paint, relink or refresh the saved copy, and rerun. The report is incomplete (exit 2). |
 | `unverified` | The checker could not compare the copies. | Read the error, check both images independently and correct the input or delivery limit. The report is incomplete (exit 2). |
 
-For differing files, the checker reconstructs static pixels, including palette transparency and Adam7 passes, and hashes 16-bit RGBA samples in row order. It preserves colors under zero alpha and ignores color management metadata. This comparison is limited to 16,777,216 pixels per image. It leaves measurements from a valid linked PNG available even if the embedded copy is damaged. The structural check still runs on the measured PNG in every case.
+Different dimensions establish a mismatch after structural validation. For differing files with matching dimensions, the checker reconstructs static pixels, including palette transparency and Adam7 passes, and hashes 16-bit RGBA samples in row order. It preserves colors under zero alpha and ignores color management metadata. Pixel reconstruction is limited to 16,777,216 pixels per image. A valid linked PNG still supplies measurements if the embedded copy is damaged. The structural check runs on the measured PNG in every case.
 
 ## Troubleshoot
 

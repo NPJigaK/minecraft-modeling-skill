@@ -196,15 +196,29 @@ def pixel_digest(data):
     return digest.digest()
 
 
-def compare_png(linked, embedded):
+def compare_png(linked, embedded, *, linked_size=None, pixel_cache=None):
+    """Compare two copies, reusing only pixel digests within a single model check."""
     def fingerprint(data):
         return {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
 
     result = {"linked": fingerprint(linked), "embedded": fingerprint(embedded)}
     if result["linked"] == result["embedded"]:
         return {**result, "status": "identical"}
+    if pixel_cache is None:
+        pixel_cache = {}
+
+    def digest(data, identity):
+        key = identity["bytes"], identity["sha256"]
+        if key not in pixel_cache:
+            pixel_cache[key] = pixel_digest(data)
+        return pixel_cache[key]
+
     try:
-        same = pixel_digest(linked) == pixel_digest(embedded)
+        # The caller already measured the link. Resolve broken streams and
+        # different dimensions before reconstructing potentially large images.
+        same = (linked_size or png_size(linked)) == read_png(embedded, for_comparison=True).size
+        if same:
+            same = digest(embedded, result["embedded"]) == digest(linked, result["linked"])
     except (ValueError, zlib.error) as error:
         return {**result, "status": "unverified", "error": str(error)}
     return {**result, "status": "same_pixels" if same else "different_pixels"}

@@ -86,6 +86,11 @@ class PngComparisonTest(unittest.TestCase):
         for first, second in ((ADAM7_PNG, flat), (INDEXED_PNG, RGBA_PNG)):
             self.assertEqual(compare_png(first, second)["status"], "same_pixels")
 
+    def test_different_dimensions_or_damaged_scanlines_need_no_pixel_decode(self):
+        with patch("png_texture.pixel_digest", side_effect=AssertionError("Unexpected pixel decode")):
+            self.assertEqual(compare_png(RGBA_PNG, ADAM7_PNG)["status"], "different_pixels")
+            self.assertEqual(compare_png(RGBA_PNG, BAD_FILTER)["status"], "unverified")
+
     def test_filters_and_channel_stride(self):
         # Two grayscale + alpha samples. The filter byte changes on each row.
         row = bytes((10, 80, 20, 40))
@@ -109,11 +114,16 @@ class PngComparisonTest(unittest.TestCase):
         self.assertEqual(compare_png(RGBA_PNG, vertical)["status"], "different_pixels")
         bad_index = make_png(1, 1, b"\0\1", color_type=3, chunks=((b"PLTE", b"\0\0\0"),))
         bad_alpha = make_png(1, 1, b"\0\1\2\3", color_type=2, chunks=((b"tRNS", b"\0"),))
+        reference = make_png(1, 1, b"\0" + OPAQUE_PIXEL)
         for data in (bad_index, bad_alpha, BAD_FILTER):
-            self.assertEqual(compare_png(RGBA_PNG, data)["status"], "unverified")
+            self.assertEqual(compare_png(reference, data)["status"], "unverified")
         with patch("png_texture.PIXEL_LIMIT", 2):
             self.assertEqual(compare_png(RGBA_PNG, INDEXED_PNG)["status"], "unverified")
             self.assertEqual(png_size(RGBA_PNG), (3, 1))
+            with patch("png_texture.zlib.decompressobj", side_effect=AssertionError("Unexpected inflation")):
+                result = compare_png(reference, RGBA_PNG, linked_size=(1, 1))
+                self.assertEqual(result["status"], "unverified")
+                self.assertIn("comparison limit", result["error"])
 
 
 class PngStructureTest(unittest.TestCase):

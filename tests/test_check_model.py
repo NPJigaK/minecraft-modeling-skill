@@ -1,6 +1,7 @@
 import base64
 import json
 import math
+import os
 import struct
 import subprocess
 import sys
@@ -78,6 +79,15 @@ class ModelCheckTest(unittest.TestCase):
                     inspect_model(self.model_path, target=1, exceptions=value)
                 with self.assertRaises(ValueError):
                     inspect_model(self.model_path, pairs=value)
+
+    def test_cli_loads_bundled_png_reader_with_safe_path(self):
+        self.write_model([element("unit", [0] * 3, [1] * 3, faces={"up": {"texture": 0, "uv": [0, 0, 1, 1]}})],
+                         textures=[{"relative_path": "paint.png"}])
+        (self.directory / "paint.png").write_bytes(png(16, 16))
+        with patch.dict(os.environ, {"PYTHONSAFEPATH": "1"}):
+            result = self.run_cli("--json")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout)["scope"]["measured_faces"], 1)
 
     def test_file_version_syntax(self):
         cube = element("unit", [0] * 3, [1] * 3)
