@@ -131,3 +131,17 @@ class CheckSkillTest(unittest.TestCase):
                                         ">-\n  Build and review models\n  and textures for Minecraft.")
         self.write("SKILL.md", metadata)
         self.assert_passes()
+
+    def test_malformed_license_fails(self):
+        for line, message in [
+            ("license: [", "expected a nonempty license string"),
+            ("license See LICENSE", "malformed front matter field"),
+        ]:
+            with self.subTest(line=line):
+                self.write("SKILL.md", FRONT_MATTER.replace("description:", f"{line}\ndescription:"))
+                self.assert_fails(f"SKILL.md:3: {message}")
+
+    def test_valid_optional_front_matter_is_accepted(self):
+        fields = '# Optional information\nlicense: See LICENSE\nmetadata:\n  authors: ["Example author"]\n'
+        self.write("SKILL.md", FRONT_MATTER.replace("description:", fields + "description:"))
+        self.assert_passes()

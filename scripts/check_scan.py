@@ -34,13 +34,17 @@ def compare(summary, baseline, today):
             or metadata["skillspector_version"] != baseline["version"] or metadata["llm_requested"] is not False):
         raise ValueError("Expected a successful static scan of this Skill with the reviewed scanner version.")
     issues = report["issues"]
-    if (not isinstance(issues, list) or len(issues) != summary["findings_count"]
-            or len(issues) != coverage["findings_after_filtering"] or summary["suppressed_count"] != 0):
+    if (not isinstance(issues, list) or issues != summary["findings"]
+            or len(issues) != summary["findings_count"]
+            or len(issues) != coverage["findings_before_filtering"]
+            or len(issues) != coverage["findings_after_filtering"]
+            or summary["suppressed_count"] != 0 or summary["suppressed_findings"] != []
+            or report["suppressed_count"] != 0 or report["suppressed"] != []):
         raise ValueError("Incomplete or suppressed findings.")
 
     reviewed = date.fromisoformat(baseline["reviewed"])
     expires = date.fromisoformat(baseline["expires"])
-    if not reviewed <= today or reviewed >= expires or not baseline["findings"]:
+    if reviewed > today or reviewed >= expires or not baseline["findings"]:
         raise ValueError("Invalid review period or empty baseline.")
     remaining = Counter()
     for row in baseline["findings"]:
@@ -69,6 +73,12 @@ def compare(summary, baseline, today):
         if count:
             warnings.append(f"Reviewed {rule} evidence no longer present in {path}. Check scope before removal.")
 
+    warnings.extend(coverage_warnings(coverage, baseline))
+    return errors, warnings
+
+
+def coverage_warnings(coverage, baseline):
+    warnings = []
     percent = coverage["coverage_percent"]
     scanned, total = coverage["scanned_components"], coverage["total_components"]
     if (not math.isfinite(percent) or not 0 < scanned <= total
@@ -79,13 +89,22 @@ def compare(summary, baseline, today):
     exceptions = {(e["path"], e["reason_code"]) for e in coverage["ledger_exceptions"]}
     for path, reason in sorted(exceptions - {tuple(pair) for pair in baseline["exceptions"]}):
         warnings.append(f"New analysis limitation in {path} ({reason}).")
-    references = coverage["references"]
-    if (len(references) < baseline["references"] or any(ref["status"] != "resolved" or
-            (ref["disposition"] != "analyzed" and
-             (ref["disposition"] != "out_of_scope" or ref["target_path"] not in baseline["out_of_scope"]))
-            for ref in references)):
-        warnings.append("Reference coverage changed. Review unresolved, missing or excluded targets.")
-    return errors, warnings
+    completed = {a["analyzer_id"] for a in coverage["analyzer_statuses"] if a["status"] == "completed"}
+    for name in sorted(set(baseline["completed_analyzers"]) - completed):
+        warnings.append(f"Analyzer no longer completed its work ({name}).")
+    for limit in sorted(set(coverage["limitations"]) - set(baseline["limitations"])):
+        warnings.append(f"New scan limitation ({limit}).")
+
+    targets = Counter()
+    for ref in coverage["references"]:
+        path = ref["target_path"]
+        known_exclusion = ref["disposition"] == "out_of_scope" and path in baseline["out_of_scope"]
+        if ref["status"] != "resolved" or (ref["disposition"] != "analyzed" and not known_exclusion):
+            warnings.append(f"Unresolved or excluded reference to {path}.")
+        targets[path] += 1
+    for path in Counter(baseline["references"]) - targets:
+        warnings.append(f"Fewer references to {path}. Review the change in scope.")
+    return warnings
 
 
 def annotate(level, text):

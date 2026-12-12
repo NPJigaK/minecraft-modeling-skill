@@ -15,7 +15,7 @@ from urllib.parse import unquote, urlsplit
 
 
 SKILL_NAME = "minecraft-modeling-skill"
-REQUIRED_FIELD = re.compile(r"^(name|description):(?:[ \t]+(.*)|$)")
+FRONT_MATTER_FIELD = re.compile(r"""^(['"]?)([\w-]+)\1[ \t]*:(?:[ \t]+(.*)|$)""")
 PLACEHOLDER = re.compile(r"\[(?:TODO|TBD|FIXME)\b[^\]\n]*\]|\{\{[^{}\n]+\}\}", re.I)
 FENCE = re.compile(r"^[ \t]*(?:(?:[-+*]|\d+[.)])[ \t]+)?(`{3,}|~{3,})(.*)$")
 CODE_SPAN = re.compile(r"(?<![`\\])(`+)(?!`).*?\1(?!`)")
@@ -80,17 +80,24 @@ def check_front_matter(lines):
     fields = {}
     errors = []
     for index in range(1, end):
-        field = REQUIRED_FIELD.fullmatch(lines[index])
-        if field:
-            key, value = field.groups()
-            if key in fields:
-                errors.append(f"SKILL.md:{index + 1}: duplicate {key}")
-            continuation = []
-            for line in lines[index + 1:end]:
-                if line and not line[0].isspace():
-                    break
-                continuation.append(line)
-            fields[key] = (index + 1, scalar((value or "").strip(), continuation))
+        line = lines[index]
+        if not line or line[0].isspace() or line.startswith("#"):
+            continue
+        field = FRONT_MATTER_FIELD.fullmatch(line)
+        if not field:
+            errors.append(f"SKILL.md:{index + 1}: malformed front matter field")
+            continue
+        _, key, value = field.groups()
+        if key not in {"name", "description", "license"}:
+            continue
+        if key in fields:
+            errors.append(f"SKILL.md:{index + 1}: duplicate {key}")
+        continuation = []
+        for line in lines[index + 1:end]:
+            if line and not line[0].isspace():
+                break
+            continuation.append(line)
+        fields[key] = (index + 1, scalar((value or "").strip(), continuation))
 
     name_line, name = fields.get("name", (1, ""))
     if name != SKILL_NAME:
@@ -101,6 +108,10 @@ def check_front_matter(lines):
         errors.append(f"SKILL.md:{description_line}: expected a nonempty description string up to 1024 characters")
     elif PLACEHOLDER.search(description) or description.lower().rstrip(".") in {"todo", "tbd", "fixme", "placeholder"}:
         errors.append(f"SKILL.md:{description_line}: unfinished description placeholder")
+    if "license" in fields:
+        license_line, license_text = fields["license"]
+        if not license_text or PLACEHOLDER.search(license_text):
+            errors.append(f"SKILL.md:{license_line}: expected a nonempty license string")
     return end + 1, errors
 
 
