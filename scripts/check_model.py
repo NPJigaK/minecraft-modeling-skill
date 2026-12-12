@@ -1,4 +1,4 @@
-"""Inspect contact and UV density in the saved edit pose of a Generic .bbmodel."""
+"""Inspect cuboid and mesh contact and UV density in a saved Generic .bbmodel."""
 
 from __future__ import annotations
 
@@ -200,15 +200,130 @@ def saved_cube(key, name, path, element, parent):
                   transform.rotations, reversed_axes)
 
 
+@dataclass(frozen=True)
+class Triangle:
+    face: str
+    keys: tuple
+    points: tuple
+    precision: float
+    quad: tuple
+
+
+@dataclass(frozen=True)
+class Mesh:
+    uuid: str
+    name: str
+    path: str
+    source: dict
+    center: tuple
+    half_sizes: tuple
+    precision: float
+    triangles: tuple
+    invalid_uvs: dict
+
+    def radius(self, axis):
+        # Used only for the world-axis broad phase.
+        return sum(size * abs(component) for size, component in zip(self.half_sizes, axis))
+
+    def identity(self):
+        return {"uuid": self.uuid, "name": self.name, "path": self.path, "type": "mesh"}
+
+
+def mesh_face_order(ids, vertices):
+    if len(ids) == 3:
+        return ids
+    # The editor first finds a perimeter by testing opposite sides of
+    # candidate edges. Its starting vertex determines the rendered diagonal.
+    def opposite(a, b, c, d):
+        start = vertices[a]
+        edge = subtract(vertices[b], start)
+        return dot(cross(edge, subtract(vertices[c], start)), cross(edge, subtract(vertices[d], start))) < 0
+
+    a, b, c, d = ids
+    if opposite(b, c, a, d):
+        return c, a, b, d
+    if opposite(a, b, c, d):
+        return a, c, b, d
+    return ids
+
+
+def saved_mesh(key, name, path, element, parent):
+    vertices = element.get("vertices")
+    faces = element.get("faces")
+    require(isinstance(vertices, dict) and vertices, "Expected a nonempty mesh vertex map")
+    require(isinstance(faces, dict) and faces, "Expected a nonempty mesh face map")
+    require(vector(element.get("scale", ONES), 3, "mesh scale") == ONES
+            and vector(element.get("stretch", ONES), 3, "mesh stretch") == ONES
+            and not (element.get("inflate") or element.get("rescale")), "Unsupported mesh scaling")
+    origin = vector(element.get("origin", ZERO), 3, "mesh origin")
+    axes = rotation_axes(vector(element.get("rotation", ZERO), 3, "mesh rotation"))
+    world, precisions = {}, {}
+    magnitude = max(parent.magnitude, *map(abs, origin))
+    for vertex, value in vertices.items():
+        require(vertex, "Empty mesh vertex key")
+        # Mesh positions are offsets from the mesh origin. Cuboid endpoints
+        # are already in the parent frame and follow a different convention.
+        local = vector(value, 3, f"mesh vertex {vertex!r}")
+        point = parent.point(add(origin, apply(axes, local)))
+        require(all(map(math.isfinite, point)), f"Mesh vertex {vertex!r} exceeds numeric range")
+        precisions[vertex] = 64 * math.ulp(max(magnitude, *map(abs, local), *map(abs, point)))
+        world[vertex] = point
+
+    triangles, invalid_uvs = [], {}
+    for side, face in faces.items():
+        label = f"mesh face {side!r}"
+        require(side and isinstance(face, dict), f"Invalid {label}")
+        ids = face.get("vertices")
+        require(isinstance(ids, list) and len(ids) in (3, 4), f"Expected a triangle or quad for {label}")
+        require(all(isinstance(v, str) and v in world for v in ids), f"Unknown vertex in {label}")
+        require(len(set(ids)) == len(ids), f"Repeated vertex in {label}")
+        # Validate mappings independently. A broken UV must not hide a
+        # geometrically valid triangle from the contact check.
+        uv = face.get("uv")
+        if (face.get("texture") is not None and face.get("texture") is not False) or uv:
+            try:
+                require(isinstance(uv, dict) and set(uv) == set(ids), f"Expected UVs for each vertex of {label}")
+                for vertex in ids:
+                    vector(uv[vertex], 2, f"UV at vertex {vertex!r}")
+            except (ValueError, OverflowError) as error:
+                invalid_uvs[side] = str(error)
+        # Generic triangles use the first three keys. On an ordered quad
+        # the second triangle shares the diagonal between keys 0 and 2.
+        ids = mesh_face_order(ids, vertices)
+        quad = tuple(world[v] for v in ids) if len(ids) == 4 else ()
+        normals = []
+        for i in range(1, len(ids) - 1):
+            keys = ids[0], ids[i], ids[i + 1]
+            points = tuple(world[v] for v in keys)
+            precision = max(precisions[v] for v in keys)
+            edge = subtract(points[1], points[0])
+            other = subtract(points[2], points[0])
+            normal = cross(edge, other)
+            area = math.hypot(*normal)
+            require(math.isfinite(area) and area > precision * max(math.hypot(*edge), math.hypot(*other)),
+                    f"Degenerate or unmeasurable triangle in {label}")
+            normals.append(tuple(value / area for value in normal))
+            triangles.append(Triangle(side, keys, points, precision, quad))
+        require(len(normals) == 1 or dot(*normals) > 0, f"Unsupported folded or unordered quad in {label}")
+
+    used = {v for triangle in triangles for v in triangle.keys}
+    low = tuple(min(world[v][axis] for v in used) for axis in range(3))
+    high = tuple(max(world[v][axis] for v in used) for axis in range(3))
+    half_sizes = scaled(subtract(high, low), 0.5)
+    require(all(map(math.isfinite, half_sizes)), "Mesh bounds exceed numeric range")
+    precision = max(triangle.precision for triangle in triangles)
+    return Mesh(key, name, path, element, add(low, half_sizes), half_sizes, precision, tuple(triangles), invalid_uvs)
+
+
 def issue(report, area, location, message):
     report["issues"].append({"area": area, "location": location, "message": str(message)})
 
 
 class ElementIndex:
-    """Resolve saved selectors before checking whether a cuboid was measurable."""
+    """Resolve saved selectors before checking whether a part was measurable."""
 
     def __init__(self):
-        self.cubes = {}
+        self.parts = {}
         self.excluded = {}
         self.selectors = defaultdict(set)
 
@@ -228,11 +343,11 @@ class ElementIndex:
         if key in self.excluded:
             reason, detail = self.excluded[key]
             raise ValueError(f"Element {selector!r} ({key}) excluded ({reason}): {detail}")
-        require(key in self.cubes, f"Unknown element UUID {key!r}")
-        return self.cubes[key]
+        require(key in self.parts, f"Unknown element UUID {key!r}")
+        return self.parts[key]
 
 
-def visible_cubes(model, report):
+def visible_parts(model, report):
     elements = records(model.get("elements"), "elements")
     groups = records(model.get("groups", []), "groups")
     require(not (elements.keys() & groups.keys()), "Element and group UUIDs must be distinct")
@@ -282,7 +397,8 @@ def visible_cubes(model, report):
             index.excluded[key] = ("group_transform", detail)
         else:
             try:
-                index.cubes[key] = saved_cube(key, name, path, entry, parent)
+                reader = saved_mesh if entry.get("type") == "mesh" else saved_cube
+                index.parts[key] = reader(key, name, path, entry, parent)
             except (ValueError, OverflowError) as error:
                 issue(report, "model", path, error)
                 index.excluded[key] = ("unsupported_element", str(error))
@@ -297,14 +413,23 @@ def visible_cubes(model, report):
         if key in elements:
             index.register(key, name, None)
             index.excluded[key] = ("unresolved_placement", message)
-    if not index.cubes:
-        issue(report, "model", "elements", "No visible supported cuboids to measure")
+    if not index.parts:
+        issue(report, "model", "elements", "No visible supported cuboids or meshes to measure")
     reasons = Counter(reason for reason, _ in index.excluded.values())
-    counts = {"total": len(elements), "measured": len(index.cubes), "hidden": reasons["hidden"],
+    counts = {"total": len(elements), "measured": len(index.parts), "hidden": reasons["hidden"],
               "group_transform": reasons["group_transform"], "unsupported_element": reasons["unsupported_element"],
               "unresolved_placement": reasons["unresolved_placement"]}
     report["scope"].update(hidden_parts=len(hidden), unsupported_elements=len(index.excluded) - len(hidden),
                            element_counts=counts, failed_groups=failed_groups)
+    mesh_ids = {key for key, element in elements.items() if element.get("type") == "mesh"}
+    if mesh_ids:
+        valid = [part for part in index.parts.values() if isinstance(part, Mesh)]
+        report["scope"]["mesh_coverage"] = {
+            "elements": len(mesh_ids), "hidden": sum(entry["uuid"] in mesh_ids for entry in hidden),
+            "geometry_valid": len(valid), "faces": sum(len(mesh.source["faces"]) for mesh in valid),
+            "triangles": sum(len(mesh.triangles) for mesh in valid),
+            "contact_triangles": None, "density_triangles": None, "density_faces": None, "unassigned_faces": None,
+        }
     return index, hidden
 
 
@@ -423,7 +548,194 @@ def section_kind(a, b, delta, normal, plane_offset, epsilon, *, supports=()):
     return "edge_contact"
 
 
+def triangle_frame(points):
+    def unit(v):
+        length = math.hypot(*v)
+        require(0 < length < math.inf, "Triangle direction exceeds numeric precision")
+        return tuple(x / length for x in v)
+
+    sides = tuple(subtract(q, p) for p, q in zip(points, points[1:] + points[:1]))
+    edges = tuple(map(unit, sides))
+    longest = max(range(3), key=lambda i: math.hypot(*sides[i]))
+    base = edges[longest]
+    normal = unit(cross(base, edges[(longest + 1) % 3]))
+    # Keep the longest edge in the plane, even on a thin sliver.
+    return edges, unit(cross(base, cross(normal, base)))
+
+
+def clip_polygon(points, axis, limit, epsilon):
+    """Clip a convex polygon to dot(point, axis) <= limit, retaining boundary points."""
+    result = []
+    previous = points[-1]
+    start = dot(previous, axis) - limit
+    for current in points:
+        end = dot(current, axis) - limit
+        if (start < -epsilon and end > epsilon) or (end < -epsilon and start > epsilon):
+            result.append(add(previous, scaled(subtract(current, previous), start / (start - end))))
+        if end <= epsilon:
+            result.append(current)
+        previous, start = current, end
+    return result
+
+
+def coplanar_contact(points, other, normal, epsilon):
+    """Use in-plane axes so a very thin coplanar overlap survives rotation."""
+    kind = "surface_contact"
+    best, witness = epsilon, ZERO
+    for triangle, target, sign in ((points, other, 1), (other, points, -1)):
+        for i, p in enumerate(triangle):
+            q, r = triangle[(i + 1) % 3], triangle[(i + 2) % 3]
+            length = math.dist(p, q)
+            require(0 < length < math.inf, "Triangle edge exceeds numeric precision")
+            edge = tuple(x / length for x in subtract(q, p))
+            axis = cross(edge, normal)
+            if dot(axis, subtract(r, p)) > 0:
+                axis = scaled(axis, -1)
+            relative = [subtract(vertex, p) for vertex in target]
+            distances = [dot(axis, v) for v in relative]
+            gap = min(distances)
+            if gap > best:
+                best, witness = gap, scaled(axis, sign)
+            elif abs(gap) <= epsilon:
+                support = [dot(edge, v) for v, h in zip(relative, distances) if h <= epsilon]
+                extent = min(length, max(support)) - max(0, min(support))
+                if extent <= 4 * epsilon:
+                    kind = "point_contact"
+                elif kind == "surface_contact":
+                    kind = "edge_contact"
+    if witness != ZERO:
+        return "separated", best, witness
+    return kind, 0.0, ZERO
+
+
+def triangle_contact(triangle, target, epsilon):
+    """Intersect one triangle with a box or another triangle, in a nearby frame."""
+    box = isinstance(target, Cuboid)
+    points = triangle.points
+    other = target if box else target.points
+    if not box:
+        def altitude(triangle):
+            u, v = subtract(triangle[1], triangle[0]), subtract(triangle[2], triangle[0])
+            return math.hypot(*cross(u, v)) / max(math.hypot(*u), math.hypot(*v), math.dist(*triangle[1:]))
+
+        # Use the better-conditioned triangle to define the clipping planes.
+        if altitude(points) > altitude(other):
+            kind, gap, axis = triangle_contact(target, triangle, epsilon)
+            return kind, gap, scaled(axis, -1)
+    origin = other.center if box else other[0]
+    points = tuple(subtract(p, origin) for p in points)
+    if box:
+        other_edges = other.axes
+        cuts = [(scaled(axis, sign), size) for axis, size in zip(other.axes, other.half_sizes)
+                for sign in (-1, 1)]
+    else:
+        other = tuple(subtract(p, origin) for p in other)
+        other_edges, normal = triangle_frame(other)
+        if all(abs(dot(p, normal)) <= epsilon for p in points):
+            return coplanar_contact(points, other, normal, epsilon)
+        # A zero-thickness triangle lies in its plane and inside all three edges.
+        cuts = [(normal, 0), (scaled(normal, -1), 0)]
+        for edge, p in zip(other_edges, other):
+            outward = cross(edge, normal)
+            cuts.append((outward, dot(outward, p)))
+
+    section = points
+    for axis, limit in cuts:
+        section = clip_polygon(section, axis, limit, epsilon)
+        if not section:
+            break
+    if section:
+        offsets = [subtract(p, section[0]) for p in section]
+        longest = max(offsets, key=lambda v: math.hypot(*v))
+        length = math.hypot(*longest)
+        if length <= 4 * epsilon:
+            return "point_contact", 0.0, ZERO
+        direction = tuple(x / length for x in longest)
+        if any(math.hypot(*cross(v, direction)) > 4 * epsilon for v in offsets):
+            return "surface_contact", 0.0, ZERO
+        if not box:
+            def straddles(vertices, quad, axis, offset):
+                heights = [dot(p, axis) - offset for p in vertices]
+                if min(heights) < -epsilon and max(heights) > epsilon:
+                    return True
+                if not quad:
+                    return False
+                # The shared diagonal lies inside the saved quad. If it
+                # coincides with the cut, check both sides of that diagonal.
+                a, b, c, d = (dot(subtract(p, origin), axis) - offset for p in quad)
+                return max(abs(a), abs(c)) <= epsilon and min(b, d) < -epsilon and max(b, d) > epsilon
+
+            _, first = triangle_frame(points)
+            if straddles(points, triangle.quad, normal, 0) and straddles(other, target.quad, first, dot(first, points[0])):
+                return "crossing", 0.0, ZERO
+        return "edge_contact", 0.0, ZERO
+
+    # For a separation witness test face normals and edge cross products.
+    edges, first = triangle_frame(points)
+    axes = [first, *other_edges] if box else [first, normal]
+    axes.extend(cross(e, f) for e in edges for f in other_edges)
+    best, witness = epsilon, ZERO
+    for axis in axes:
+        length = math.hypot(*axis)
+        if length <= ANGLE_PRECISION:
+            continue
+        axis = scaled(axis, 1 / length)
+        a = [dot(p, axis) for p in points]
+        if box:
+            high = other.radius(axis)
+            low = -high
+        else:
+            b = [dot(p, axis) for p in other]
+            low, high = min(b), max(b)
+        if low - max(a) > best:
+            best, witness = low - max(a), axis
+        if min(a) - high > best:
+            best, witness = min(a) - high, scaled(axis, -1)
+    if witness == ZERO:
+        return "uncertain_contact", 0.0, ZERO
+    require(math.isfinite(best), "Triangle projection exceeds numeric range")
+    return "separated", best, witness
+
+
+def contact_pieces(shape):
+    if isinstance(shape, Cuboid):
+        radius = tuple(shape.radius(axis) for axis in BASIS)
+        yield shape, subtract(shape.center, radius), add(shape.center, radius)
+    else:
+        for triangle in shape.triangles:
+            yield triangle, tuple(map(min, zip(*triangle.points))), tuple(map(max, zip(*triangle.points)))
+
+
+def mesh_contact(a, b):
+    # Fix the clipping order and tie breaks even when --pair is reversed.
+    if isinstance(a, Cuboid) or (not isinstance(b, Cuboid) and a.uuid > b.uuid):
+        kind, gap, axis = mesh_contact(b, a)
+        return kind, gap, scaled(axis, -1)
+    rank = ("separated", "point_contact", "edge_contact", "uncertain_contact", "surface_contact", "crossing")
+    best = ("separated", math.inf, ZERO)
+    for (triangle, lo, hi), (other, low, high) in product(contact_pieces(a), contact_pieces(b)):
+        epsilon = max(triangle.precision, other.precision)
+        # A positive bound on any world axis already rules this pair out.
+        gaps = (low[0] - hi[0], low[1] - hi[1], low[2] - hi[2],
+                lo[0] - high[0], lo[1] - high[1], lo[2] - high[2])
+        gap = max(gaps)
+        if gap > epsilon:
+            if gap < best[1]:
+                index = gaps.index(gap)
+                best = ("separated", gap, scaled(BASIS[index % 3], 1 if index < 3 else -1))
+            continue
+        hit = triangle_contact(triangle, other, epsilon)
+        if hit[0] == "crossing" or (hit[0] == "surface_contact" and isinstance(b, Cuboid)):
+            return hit
+        if rank.index(hit[0]) > rank.index(best[0]) or hit[1] < best[1]:
+            best = hit
+    require(math.isfinite(best[1]), "Mesh distance exceeds numeric range")
+    return best
+
+
 def contact(a, b):
+    if isinstance(a, Mesh) or isinstance(b, Mesh):
+        return mesh_contact(a, b)
     delta = subtract(b.center, a.center)
     require(all(map(math.isfinite, delta)), "Distance between transformed cuboids exceeds numeric range")
     epsilon = max(a.precision, b.precision)
@@ -446,14 +758,18 @@ def pair_result(a, b, measurement):
     kind, gap, axis = measurement
     result = {"elements": [a.identity(), b.identity()], "relation": kind, "axis_gap_model_units": gap}
     if kind == "separated":
-        result["separating_axis"] = axis
+        if isinstance(a, Mesh) or isinstance(b, Mesh):
+            # A nonconvex mesh need not admit a single separating plane.
+            result["primitive_separating_axis"] = axis
+        else:
+            result["separating_axis"] = axis
     return result
 
 
 def measure_geometry(index, hidden, pairs, report):
-    cubes = list(index.cubes.values())
-    parent = list(range(len(cubes)))
-    radii = [tuple(cube.radius(axis) for axis in BASIS) for cube in cubes]
+    parts = list(index.parts.values())
+    parent = list(range(len(parts)))
+    radii = [tuple(part.radius(axis) for axis in BASIS) for part in parts]
 
     def root(index):
         while parent[index] != index:
@@ -462,15 +778,15 @@ def measure_geometry(index, hidden, pairs, report):
         return index
 
     weak_contacts = []
-    for i, j in combinations(range(len(cubes)), 2):
-        a, b = cubes[i], cubes[j]
+    for i, j in combinations(range(len(parts)), 2):
+        a, b = parts[i], parts[j]
         epsilon = max(a.precision, b.precision)
         delta = subtract(b.center, a.center)
         if any(abs(d) > ra + rb + epsilon for d, ra, rb in zip(delta, radii[i], radii[j])):
             continue
         measurement = contact(a, b)
         kind = measurement[0]
-        if kind in ("surface_contact", "volume_overlap"):
+        if kind in ("surface_contact", "volume_overlap", "crossing"):
             parent[root(j)] = root(i)
         elif kind != "separated":
             weak_contacts.append(pair_result(a, b, measurement))
@@ -478,13 +794,13 @@ def measure_geometry(index, hidden, pairs, report):
                 issue(report, "geometry", f"{a.path} / {b.path}", "Could not resolve near-contact geometry at floating-point precision")
 
     members = defaultdict(list)
-    for i in range(len(cubes)):
+    for i in range(len(parts)):
         members[root(i)].append(i)
     components = list(members.values())
     closest = {}
     for (a_id, a_indices), (b_id, b_indices) in combinations(enumerate(components), 2):
         for i, j in product(a_indices, b_indices):
-            a, b = cubes[i], cubes[j]
+            a, b = parts[i], parts[j]
             measurement = contact(a, b)
             gap = measurement[1]
             for source, destination in ((a_id, b_id), (b_id, a_id)):
@@ -493,7 +809,7 @@ def measure_geometry(index, hidden, pairs, report):
 
     entries = []
     for component, indices in enumerate(components):
-        entry = {"id": component + 1, "members": [cubes[index].identity() for index in indices]}
+        entry = {"id": component + 1, "members": [parts[index].identity() for index in indices]}
         if component in closest:
             _, destination, witness = closest[component]
             entry["nearest_witness"] = {"component": destination + 1, **witness}
@@ -511,12 +827,17 @@ def measure_geometry(index, hidden, pairs, report):
             continue
         try:
             a, b = selected
-            require(a.uuid != b.uuid, "A named pair requires two different cuboids")
+            require(a.uuid != b.uuid, "A named pair requires two different elements")
             requested.append(pair_result(a, b, contact(a, b)))
         except ValueError as error:
             issue(report, "geometry", "--pair", error)
-    return {"components": entries, "edge_or_point_contacts": weak_contacts, "requested_pairs": requested,
-            "hidden": hidden, "cuboids": len(cubes)}
+    result = {"components": entries, "edge_or_point_contacts": weak_contacts, "requested_pairs": requested,
+              "hidden": hidden, "cuboids": sum(isinstance(part, Cuboid) for part in parts)}
+    coverage = report["scope"].get("mesh_coverage")
+    if coverage:
+        result["meshes"] = coverage["geometry_valid"]
+        coverage["contact_triangles"] = coverage["triangles"]
+    return result
 
 
 @dataclass(frozen=True)
@@ -862,16 +1183,64 @@ def texture_slot(reference, textures):
     return reference
 
 
-def texture_density(cube, side, face, texture):
-    left, top, right, bottom = vector(face.get("uv"), 4, "UV rectangle")
-    rotation = number(face.get("rotation", 0), "UV rotation")
-    require(rotation in (0, 90, 180, 270), f"Unsupported UV rotation {rotation:g}")
+def box_uv_mappings(cube, textures):
+    """Expand a Generic Box UV net while keeping each saved face's metadata."""
+    source = cube.source
+    start = vector(source["from"], 3, "from")
+    stop = vector(source["to"], 3, "to")
+    offset_u, offset_v = vector(source.get("uv_offset", (0, 0)), 2, "Box UV offset")
+    # Blockbench 5.2.4 floors signed edit spans with an epsilon before
+    # expanding the net. Density still uses the transformed physical lengths.
+    x, y, z = (float(math.floor(span + 1e-7)) for span in subtract(stop, start))
+    sections = {
+        "east": (0, z, z, y),
+        "west": (z + x, z, z, y),
+        "up": (z + x, z, -x, -z),
+        "down": (z + 2 * x, 0, -x, z),
+        "south": (2 * z + x, z, x, y),
+        "north": (z, z, x, y),
+    }
+    mirrored = source.get("mirror_uv") is True
+    if mirrored:
+        sections["east"], sections["west"] = sections["west"], sections["east"]
+
+    saved = source.get("faces")
+    if saved is None:
+        # A cube without face records uses the default texture on reopen.
+        default_slot = 0 if textures else None
+        if len(textures) > 1 and any(isinstance(t, dict) and t.get("render_mode") == "layered" for t in textures):
+            default_slot = next((i for i in range(len(textures) - 1, -1, -1)
+                                 if isinstance(textures[i], dict) and textures[i].get("visible") is not False), None)
+        saved = {side: {"texture": default_slot} for side in sections}
+    else:
+        require(isinstance(saved, dict) and all(isinstance(saved.get(side), dict) for side in sections),
+                "Expected all six face records when a Box UV cube saves face metadata")
+
+    expanded = {}
+    for side, (left, top, width, height) in sections.items():
+        right = left + width
+        if mirrored:
+            left, right = right, left
+        expanded[side] = {**saved[side], "uv": (left + offset_u, top + offset_v,
+                                                right + offset_u, top + height + offset_v)}
+    return expanded
+
+
+def check_uv_range(left, top, right, bottom, texture):
     logical_width, logical_height = texture["uv_size"]
     outside_u = min(left, right) < -8 * math.ulp(logical_width) or max(left, right) > logical_width + 8 * math.ulp(logical_width)
     outside_v = min(top, bottom) < -8 * math.ulp(logical_height) or max(top, bottom) > logical_height + 8 * math.ulp(logical_height)
     if outside_u or outside_v:
         require(texture["wrap_mode"] == "repeat", "UV leaves a clamped texture; density is not uniform across this face")
         require(not outside_v or texture["frame_count"] == 1, "UV crosses a flipbook frame boundary")
+
+
+def texture_density(cube, side, face, texture):
+    left, top, right, bottom = vector(face.get("uv"), 4, "UV rectangle")
+    rotation = number(face.get("rotation", 0), "UV rotation")
+    require(rotation in (0, 90, 180, 270), f"Unsupported UV rotation {rotation:g}")
+    check_uv_range(left, top, right, bottom, texture)
+    logical_width, logical_height = texture["uv_size"]
     u_axis, v_axis = FACE_AXES[side]
     if rotation in (90, 270):
         u_axis, v_axis = v_axis, u_axis
@@ -896,9 +1265,12 @@ def density_exceptions(index, selectors, report):
                 # A saved name can contain slashes, including a literal /north.
                 matches = {(key, None) for key in index.selectors.get(selector, ())}
                 element, slash, side = selector.rpartition("/")
-                if slash and side in FACE_AXES:
-                    matches.update((key, side) for key in index.selectors.get(element, ()))
-                require(matches, f"Unknown cuboid or face {selector!r}")
+                if slash:
+                    for key in index.selectors.get(element, ()):
+                        part = index.parts.get(key)
+                        if side in FACE_AXES or isinstance(part, Mesh) and side in part.source["faces"]:
+                            matches.add((key, side))
+                require(matches, f"Unknown element or face {selector!r}")
                 require(len(matches) == 1, f"Ambiguous density selector {selector!r}. "
                         "Use --allow-density-part UUID or --allow-density-face UUID SIDE")
                 key, side = matches.pop()
@@ -941,8 +1313,98 @@ def show_anisotropy(face):
     return abs(u - v) > max(uncertainty, 1e-12 * max(u, v))
 
 
+def triangle_density(triangle, face, texture):
+    uv = tuple(vector(face["uv"][key], 2, "mesh UV") for key in triangle.keys)
+    u, v = zip(*uv)
+    check_uv_range(min(u), min(v), max(u), max(v), texture)
+    width, height = texture["uv_size"]
+    sx, sy = texture["png_size"][0] / width, texture["frame_height"] / height
+    a, b, c = triangle.points
+    first, second = subtract(b, a), subtract(c, a)
+    area = math.hypot(*cross(first, second))
+    du1, du2 = (u[1] - u[0]) * sx, (u[2] - u[0]) * sx
+    dv1, dv2 = (v[1] - v[0]) * sy, (v[2] - v[0]) * sy
+
+    # The gradient along each texture coordinate is a vector in the triangle
+    # plane. Its magnitude is invariant under rigid rotations and UV flips.
+    def gradient(d1, d2):
+        return math.hypot(*subtract(scaled(second, d1), scaled(first, d2))) / area
+
+    densities = gradient(du1, du2), gradient(dv1, dv2)
+    texel_area = abs(du1 * dv2 - du2 * dv1)
+    area_density = math.sqrt(texel_area / area)
+    require(all(map(math.isfinite, (*densities, texel_area, area_density))), "Mesh UV density exceeds numeric range")
+    return {"face": triangle.face, "vertices": triangle.keys, "uv": uv, "model_area": area / 2,
+            "texel_area": texel_area / 2, "texels_per_model_unit_uv": densities,
+            "area_density": area_density, "collapsed_uv": texel_area == 0}
+
+
+def mesh_density(meshes, textures, load_texture, matches, band, report):
+    triangles = []
+    measured_faces = unassigned = 0
+    for mesh in meshes:
+        groups = defaultdict(list)
+        for triangle in mesh.triangles:
+            groups[triangle.face].append(triangle)
+        for side, group in groups.items():
+            location = f"{mesh.path}/{side}"
+            if side in mesh.invalid_uvs:
+                issue(report, "density", location, mesh.invalid_uvs[side])
+                continue
+            face = mesh.source["faces"][side]
+            reference = face.get("texture")
+            if reference is None or reference is False:
+                unassigned += 1
+                continue
+            try:
+                slot = texture_slot(reference, textures)
+                texture = load_texture(slot)
+                require("error" not in texture, f"Texture {slot}: {texture.get('error')}")
+                records = [triangle_density(triangle, face, texture) for triangle in group]
+            except (ValueError, OverflowError) as error:
+                issue(report, "density", location, error)
+                continue
+            measured_faces += 1
+            matched = match_exceptions(mesh.uuid, side, matches)
+            for item in records:
+                item.update(element=mesh.identity(), texture_slot=slot, target_exception=matched)
+                if band is not None:
+                    item["target_comparison_uv"] = tuple(
+                        compare_density(value, min(coords), max(coords), *band)
+                        for value, coords in zip(item["texels_per_model_unit_uv"], zip(*item["uv"]))
+                    )
+                triangles.append(item)
+    report["scope"]["mesh_coverage"].update(density_triangles=len(triangles), density_faces=measured_faces,
+                                            unassigned_faces=unassigned)
+    outside = [t for t in triangles if any(state != "in_range" for state in t.get("target_comparison_uv", ()))]
+    declared = sum(t["target_exception"] for t in outside)
+    return {"triangles": triangles, "summary_uv": density_statistics(triangles),
+            "collapsed_uv_triangles": sum(t["collapsed_uv"] for t in triangles),
+            "triangles_outside_target": len(outside) - declared, "exceptions_outside_target": declared}
+
+
+def match_exceptions(uuid, side, matches):
+    matched = False
+    for key in ((uuid, None), (uuid, side)):
+        for entry in matches.get(key, ()):
+            entry["matched_faces"].append(side)
+            matched = True
+    return matched
+
+
+def density_statistics(faces):
+    statistics_uv = []
+    for values in zip(*(face["texels_per_model_unit_uv"] for face in faces)):
+        # Adding two finite nonnegative densities can overflow. Average
+        # the central values via their difference instead.
+        ordered = sorted(values)
+        low, high = ordered[(len(ordered) - 1) // 2], ordered[len(ordered) // 2]
+        statistics_uv.append({"min": ordered[0], "median": low + (high - low) / 2, "max": ordered[-1]})
+    return statistics_uv
+
+
 def measure_density(index, model, model_path, target, tolerance, selectors, report, delivery):
-    cubes = index.cubes.values()
+    cubes = [part for part in index.parts.values() if isinstance(part, Cuboid)]
     textures = model.get("textures", [])
     require(isinstance(textures, list), "Expected an array for textures")
     exceptions = density_exceptions(index, selectors, report)
@@ -982,12 +1444,14 @@ def measure_density(index, model, model_path, target, tolerance, selectors, repo
     if target is not None:
         minimum, maximum = target * (1 - tolerance), target * (1 + tolerance)
     for cube in cubes:
-        if cube.source.get("box_uv", model["meta"].get("box_uv", False)):
-            issue(report, "density", cube.path, "Box UV mapping is unsupported; use explicit face UVs")
-            continue
-        mappings = cube.source.get("faces")
-        if not isinstance(mappings, dict):
-            issue(report, "density", cube.path, "Expected explicit cuboid face mappings")
+        try:
+            if cube.source.get("box_uv", model["meta"].get("box_uv", False)):
+                mappings = box_uv_mappings(cube, textures)
+            else:
+                mappings = cube.source.get("faces")
+                require(isinstance(mappings, dict), "Expected explicit cuboid face mappings")
+        except (ValueError, OverflowError) as error:
+            issue(report, "density", cube.path, error)
             continue
         for side, face in mappings.items():
             location = f"{cube.path}/{side}"
@@ -1009,11 +1473,7 @@ def measure_density(index, model, model_path, target, tolerance, selectors, repo
             except (ValueError, OverflowError) as error:
                 issue(report, "density", location, error)
                 continue
-            matched = False
-            for key in ((cube.uuid, None), (cube.uuid, side)):
-                for entry in matches.get(key, ()):
-                    entry["matched_faces"].append(side)
-                    matched = True
+            matched = match_exceptions(cube.uuid, side, matches)
             measured.update(element=cube.identity(), texture_slot=slot, target_exception=matched)
             if target is not None:
                 uv = measured["uv"]
@@ -1022,18 +1482,17 @@ def measure_density(index, model, model_path, target, tolerance, selectors, repo
                     for value, start, end in zip(measured["texels_per_model_unit_uv"], uv[:2], uv[2:])
                 )
             faces.append(measured)
+    mesh_report = {}
+    if "mesh_coverage" in report["scope"]:
+        meshes = [part for part in index.parts.values() if isinstance(part, Mesh)]
+        band = (minimum, maximum) if target is not None else None
+        mesh_report["mesh"] = mesh_density(meshes, textures, load_texture, matches, band, report)
     for entry in exceptions:
         if not entry["matched_faces"]:
             issue(report, "density", "--allow-density",
                   f"No measured faces for {entry['selector']!r} (UUID {entry['uuid']}, {entry['side'] or 'all sides'})")
 
-    statistics_uv = []
-    for values in zip(*(face["texels_per_model_unit_uv"] for face in faces)):
-        # Adding two finite nonnegative densities can overflow. Average
-        # the central values via their difference instead.
-        ordered = sorted(values)
-        low, high = ordered[(len(ordered) - 1) // 2], ordered[len(ordered) // 2]
-        statistics_uv.append({"min": ordered[0], "median": low + (high - low) / 2, "max": ordered[-1]})
+    statistics_uv = density_statistics(faces)
     outside = [face for face in faces if any(axis != "in_range" for axis in face.get("target_comparison_uv", ()))]
     unexpected = [face for face in outside if not face["target_exception"]]
     concentrations = Counter(face["element"]["uuid"] for face in unexpected)
@@ -1045,7 +1504,7 @@ def measure_density(index, model, model_path, target, tolerance, selectors, repo
             "textures_by_slot": images, "faces": faces, "summary_uv": statistics_uv,
             "skipped_faces": dict(skipped), "collapsed_uv_faces": sum(face["collapsed_uv"] for face in faces),
             "faces_outside_target": len(unexpected), "exceptions_outside_target": len(outside) - len(unexpected),
-            "concentrations": by_part, "exceptions": exceptions}
+            "concentrations": by_part, "exceptions": exceptions, **mesh_report}
 
 
 def empty_report(path):
@@ -1113,7 +1572,7 @@ def inspect_model(path, target=None, tolerance=0.2, pairs=(), exceptions=(), *, 
         if report["issues"]:
             report["status"] = "incomplete"
             return report
-        index, hidden = visible_cubes(model, report)
+        index, hidden = visible_parts(model, report)
     except (OSError, ValueError, OverflowError, RecursionError) as error:
         issue(report, "model", "project", error)
     else:
@@ -1190,7 +1649,9 @@ def print_summary(report):
     geometry = report["geometry"]
     if geometry:
         components = sorted(geometry["components"], key=lambda entry: -len(entry["members"]))
-        print(f"Geometry: {geometry['cuboids']} visible cuboids in {len(components)} components; "
+        meshes = f" and {geometry['meshes']} meshes" if "meshes" in geometry else ""
+        noun = "component" if len(components) == 1 else "components"
+        print(f"Geometry: {geometry['cuboids']} visible cuboids{meshes} in {len(components)} {noun}; "
               f"{scope['hidden_parts']} hidden parts, {scope['unsupported_elements']} unsupported elements.")
         for component in components[:8]:
             paths = [member["path"] for member in component["members"]]
@@ -1207,10 +1668,19 @@ def print_summary(report):
                 print(f"     {pair_text(measurement)}")
         for measurement in geometry["requested_pairs"]:
             print(f"  Requested pair: {pair_text(measurement)}")
+    coverage = scope.get("mesh_coverage")
+    if coverage:
+        def count(value):
+            return "unavailable" if value is None else str(value)
+
+        print(f"Mesh coverage: {coverage['geometry_valid']} of {coverage['elements']} meshes validated "
+              f"({coverage['hidden']} hidden). Of {coverage['triangles']} triangles, "
+              f"contact {count(coverage['contact_triangles'])}, UV density {count(coverage['density_triangles'])}.")
     density = report["density"]
     if density:
         faces = density["faces"]
-        print(f"UV density: {scope['measured_faces']} measured mapped faces, {scope['unassigned_faces']} unassigned faces, "
+        label = "Cuboid UV density" if coverage else "UV density"
+        print(f"{label}: {scope['measured_faces']} measured mapped faces, {scope['unassigned_faces']} unassigned faces, "
               f"{density['collapsed_uv_faces']} with collapsed UVs.")
         fallback_count = sum(bool(texture.get("unavailable_links")) for texture in density["textures_by_slot"].values())
         if fallback_count:
@@ -1251,6 +1721,28 @@ def print_summary(report):
                     label += f" ({result}, delta {value - target:+.6g})"
                 axes.append(label)
             print(f"     {face['element']['path']}/{face['side']}: {', '.join(axes)} texels/model unit")
+        if coverage:
+            mesh = density["mesh"]
+            print(f"Mesh UV density: {coverage['density_faces']} of {coverage['faces']} faces measured, "
+                  f"{coverage['unassigned_faces']} unassigned faces, {mesh['collapsed_uv_triangles']} triangles with collapsed UVs.")
+            for axis, summary in zip("UV", mesh["summary_uv"]):
+                print(f"  {axis}: {summary['min']:.6g} to {summary['max']:.6g} texels/model unit "
+                      f"(median {summary['median']:.6g})")
+            if target is not None:
+                print(f"  {mesh['triangles_outside_target']} triangles outside range, "
+                      f"{mesh['exceptions_outside_target']} outside range with declared exceptions.")
+            shown = 0
+            for triangle in mesh["triangles"]:
+                outside = any(result != "in_range" for result in triangle.get("target_comparison_uv", ()))
+                if not triangle["collapsed_uv"] and (not outside or triangle["target_exception"]):
+                    continue
+                u, v = triangle["texels_per_model_unit_uv"]
+                reason = "collapsed UV" if triangle["collapsed_uv"] else "outside target"
+                print(f"     {triangle['element']['path']}/{triangle['face']} {triangle['vertices']} "
+                      f"({reason}): U={u:.6g}, V={v:.6g} texels/model unit")
+                shown += 1
+                if shown == 5:
+                    break
     # Keep a requested part's diagnostic visible even in a large unsupported model.
     issues = sorted(report["issues"], key=lambda item: item["location"] not in ("--pair", "--allow-density"))
     for entry in issues[:10]:
@@ -1261,8 +1753,9 @@ def print_summary(report):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(
-        description="Measure cuboid contact and UV density in a saved Blockbench Generic v5 .bbmodel.",
-        epilog="A component joins overlapping volume or positive-area contact. Axis gap is a model-unit lower bound. "
+        description="Measure cuboid and mesh contact and UV density in a saved Blockbench Generic v5 .bbmodel.",
+        epilog="A component joins overlapping volume, positive-area contact or crossing mesh interiors. "
+               "Axis gap is a model-unit lower bound. "
                "Findings require design interpretation. Exit 0 means measurements completed; exit 2 means incomplete coverage or invalid arguments.",
     )
     parser.add_argument("model", type=Path, help="saved .bbmodel file")
@@ -1272,7 +1765,7 @@ def main(argv=None):
     parser.add_argument("--pair", action="append", default=[], nargs=2, metavar=("ELEMENT", "ELEMENT"),
                         help="measure a named pair; repeat as needed, with exact names, outliner paths, or UUIDs")
     parser.add_argument("--allow-density", action="append", default=[], metavar="ELEMENT_OR_FACE",
-                        help="annotate an intentional target deviation by cuboid selector or cuboid/face; repeat as needed")
+                        help="annotate an intentional target deviation by element selector or element/face; repeat as needed")
     parser.add_argument("--allow-density-part", action="append", default=[], metavar="UUID",
                         help="annotate all measured faces of this exact element UUID")
     parser.add_argument("--allow-density-face", action="append", default=[], nargs=2, metavar=("UUID", "SIDE"),
