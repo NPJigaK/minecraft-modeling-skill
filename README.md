@@ -6,7 +6,7 @@
 
 An Agent Skill for turning reference images, 3D files, and written designs into editable Minecraft models and textures. Create items, blocks, posable mobs, and equipment for Java Edition, or adapt models to the renderer of an existing mod.
 
-[Quick Start](#quick-start) · [Examples](#examples) · [Supported inputs and targets](#input-support)
+[Quick Start](#quick-start) · [日本語クイックスタート](docs/quick-start-ja.md) · [Examples](#examples) · [Supported inputs and targets](#input-support)
 
 ## Quick Start
 
@@ -28,6 +28,8 @@ The [SkillSpector badge](https://github.com/NPJigaK/minecraft-modeling-skill/act
 
    Confirm the folder matches your workspace or user-level installation. Inside the manual clone above, `git describe --tags --exact-match HEAD` should print `v0.2.0`. For a managed copy, check the recorded release in the installer. If the Skill is missing or a different copy loads, register the folder containing `SKILL.md` and repeat the check in a fresh session.
 
+   If you have two copies, [check which one Codex CLI or GitHub Copilot CLI loads](docs/installation-checks.md). Keeping a single copy visible avoids ambiguity.
+
 3. **Choose a brief.** For local practice, attach the [field satchel reference image](assets/examples/field-satchel/comparison.png) and send the request below. Publishing or delivering a copy or adaptation of a bundled example generally requires separate permission. See the [terms for bundled examples](LICENSE#L38).
 
    > Use minecraft-modeling-skill to make the field satchel in the Finished model panel into a handheld item for Minecraft Java Edition. Keep the handle opening, the orange patch, and the brass buckle. Deliver an editable Blockbench model, its PNG texture, and a finished preview.
@@ -39,6 +41,8 @@ The [SkillSpector badge](https://github.com/NPJigaK/minecraft-modeling-skill/act
    You can write your request in your usual language.
 
 4. **Reopen the delivery.** Expect an editable `.bbmodel`, its PNG texture and a finished preview. Keep the PNG beside the model and open the saved `.bbmodel` in Blockbench. Compare the front with the preview. Look for a clear opening under the satchel’s handle, an orange patch on the left and a brass buckle on the right. If the model opens without its paint, [check the texture link](docs/model-checks.md#troubleshoot). You can also [run the checker on the bundled satchel](docs/model-checks.md).
+
+For client work, [check whether to include a delivery credit](#license).
 
 **Updating an installation?** [Check the version, preserve private edits and try a rollback](docs/updating.md) before replacing your current copy.
 
@@ -116,4 +120,12 @@ Pull requests to improve the Skill are welcome. [Contributing](CONTRIBUTING.md)
 
 ## License
 
-Credit is welcome on personal projects. The license covers client work and use of the Skill and its examples. [License terms](LICENSE)
+If you use the Skill to **create or revise work for a client**, include one readable credit line in the delivery message or accompanying credits. This applies to paid and unpaid work. Credit is optional for your own projects, even when published, and for checks or previews alone.
+
+Either example works. You can also use your own wording under the [credit terms](LICENSE#L20-L28).
+
+> I used NPJigaK/minecraft-modeling-skill for this work.
+
+> この作品の制作に NPJigaK/minecraft-modeling-skill を使用しました。
+
+See the [license](LICENSE) for the terms on sharing the Skill and its bundled examples.
