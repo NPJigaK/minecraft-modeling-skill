@@ -1,6 +1,6 @@
 # Which copy of the Skill loads?
 
-Keep **one copy** visible to your client when you can. If two copies share the name `minecraft-modeling-skill`, check the loaded path before you update either one. Read the [release scan and open findings](../README.md#quick-start) before installing.
+Keep **one copy** visible to your client when you can. If two copies share the name `minecraft-modeling-skill`, check the loaded path before you update either one. Read the [release scan and open findings](scan-review.md#release-evidence-for-v020) before installing.
 
 ## Tested locations
 
@@ -16,7 +16,7 @@ With only one copy of [v0.2.0](https://github.com/NPJigaK/minecraft-modeling-ski
 - **Codex** listed both paths. A plain-text `$minecraft-modeling-skill` mention through the [app server](https://learn.chatgpt.com/docs/app-server#skills) left both instruction bodies out of the first model request. Specifying either `SKILL.md` path loaded the corresponding copy.
 - **Copilot** listed only the workspace copy in `copilot skill list --json`. Its `skill` tool loaded the workspace instructions by name. Moving the workspace copy out of discovery made the user copy available again.
 
-If the wrong copy loads, close the session, move the extra standalone clone outside all skill directories and start a new session. Repeat the [active copy check](../README.md#quick-start). Keep any private work in the saved folder.
+If the wrong copy loads, close the session, move the extra standalone clone outside all skill directories and start a new session. Repeat the [active copy check](../README.md#installation). Keep any private work in the saved folder.
 
 ## Repeat the checks
 
