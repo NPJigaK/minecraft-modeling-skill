@@ -1,14 +1,26 @@
 # Contributing
 
-Open an issue to suggest an improvement or report a modeling problem. For a visual issue, tell us what you expected to see and what the saved model actually shows. A screenshot or a small example you have permission to share can help.
-
 Pull requests are welcome. Explain what changes for the person using the Skill and how you checked it.
 
 Submit only material you have the right to contribute. You keep your rights and give the maintainers permission to use, edit and distribute your contribution in official versions of the Skill under the [license](LICENSE).
 
+## Report a problem
+
+[Issues](https://github.com/NPJigaK/minecraft-modeling-skill/issues/new), pull requests and their attachments are public. Try to reproduce the problem with a bundled example or a tiny model you can share. Give the Skill tag or commit, the relevant tool and version, the shortest steps, and the expected and actual results. Include the view or pose for a visual problem.
+
+For example, a report about a private model could use the bundled satchel to show the same symptom.
+
+> I copied only `satchel.bbmodel` from v0.2.0 into an empty folder and opened it in Blockbench 5.2.4. I expected the orange patch on the front, but the bag was gray. Adding `satchel.png` beside the model and reopening it restored the colors.
+
+Leave out client names, unpublished artwork, private models and textures, local paths, credentials, chat links and identifiers. Summarize errors in your own words. Inspect screenshots and attachments, including embedded images and metadata, before sharing anything. Only publish material you have permission to share.
+
+If you cannot describe the problem publicly, ask only how to contact a maintainer privately. Wait for a confirmed channel before sharing any details. Keep the original files with you unless you have permission and the maintainer needs them.
+
+## Check public records
+
 Use a descriptive label such as `codex-first-draft` for a trial. Keep private chat and session identifiers or links out of published records. Skill revisions and input/output checksums are useful for reproducing a trial.
 
-Run `git config --local core.hooksPath .githooks` once in your clone to enable the pre-push check. To check what you have staged before committing, run `python -B scripts/check_public_records.py --staged`. The same check runs on the commits in pushes and pull requests.
+To check what you have staged before committing, run `python -B scripts/check_public_records.py --staged`. Before pushing, [check the commit range or enable the optional pre-push hook](docs/public-records.md#optional-pre-push-hook). Inspect existing hooks first. Changing `core.hooksPath` affects every hook in the clone.
 
 Choose the [public-record check](docs/public-records.md) that covers your changes. Before publishing, follow the [release checklist](docs/release.md) to verify the tag, release description, inventory and packaged files.
 
