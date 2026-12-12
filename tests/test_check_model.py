@@ -47,6 +47,10 @@ class ModelCheckTest(unittest.TestCase):
                  "outliner": [entry["uuid"] for entry in elements], **settings}
         self.model_path.write_text(json.dumps(model), encoding="utf-8")
 
+    def run_cli(self, *options):
+        command = [sys.executable, "-B", str(SCRIPT), str(self.model_path), *options]
+        return subprocess.run(command, cwd=self.directory.parent, capture_output=True, text=True, check=False)
+
     def test_rotated_cuboids_with_overlapping_world_aabbs_can_be_separate(self):
         angle = [0, 0, 45]
         offset = math.sqrt(0.5)
@@ -199,8 +203,7 @@ class ModelCheckTest(unittest.TestCase):
         cube = element("cuboid", [0, 0, 0], [1, 1, 1], faces={"north": face})
         (self.directory / "paint.png").write_bytes(png(16, 16, b"wrong scanlines"))
         self.write_model([cube], textures=[{"relative_path": "paint.png"}])
-        command = [sys.executable, str(SCRIPT), str(self.model_path), "--json"]
-        cli = subprocess.run(command, cwd=self.directory.parent, capture_output=True, text=True, check=False)
+        cli = self.run_cli("--json")
         self.assertEqual(cli.returncode, 2)
         report = json.loads(cli.stdout)
         self.assertEqual(report["status"], "incomplete")
@@ -210,6 +213,57 @@ class ModelCheckTest(unittest.TestCase):
         report = inspect_model(self.model_path)
         self.assertEqual(report["status"], "incomplete")
         self.assertIn("Unresolved outliner group", report["issues"][0]["message"])
+
+    def test_cli_rejects_nonfinite_numbers_as_strict_json(self):
+        def reject_constant(value):
+            self.fail(f"Non-standard JSON number: {value}")
+
+        for field, model in [
+            ("meta.format_version", {"meta": {"format_version": "overflow", "model_format": "free"}}),
+            ("textures[0].name", {"textures": [{"name": "overflow"}]}),
+            ("elements[0].from[0]", {"elements": [element("bad", ["overflow", 0, 0], [1] * 3)]}),
+        ]:
+            with self.subTest(field=field):
+                self.write_model([element("cube", [0] * 3, [1] * 3)])
+                data = json.loads(self.model_path.read_text(encoding="utf-8"))
+                data.update(model)
+                self.model_path.write_text(json.dumps(data).replace('"overflow"', "1e309"), encoding="utf-8")
+                cli = self.run_cli("--json")
+                self.assertEqual(cli.returncode, 2, cli.stderr)
+                self.assertEqual(cli.stderr, "")
+                report = json.loads(cli.stdout, parse_constant=reject_constant)
+                self.assertEqual(report["status"], "incomplete")
+                self.assertIn(field, report["issues"][0]["message"])
+
+    def test_large_finite_densities_keep_a_finite_median(self):
+        (self.directory / "paint.png").write_bytes(png(16, 16))
+        face = {"texture": 0, "uv": [0, 0, 1, 1]}
+        cube = element("tiny", [0] * 3, [1e-308, 1, 1], faces={"north": face, "south": face})
+        self.write_model([cube], textures=[{"relative_path": "paint.png"}])
+        cli = self.run_cli("--json")
+        self.assertEqual(cli.returncode, 0, cli.stderr)
+        self.assertEqual(json.loads(cli.stdout)["density"]["summary_uv"][0]["median"], 1e308)
+
+    def test_cli_reports_scope_even_with_no_measured_faces(self):
+        cube = element("cube", [0] * 3, [1] * 3)
+        hidden = dict(cube, uuid="hidden", visibility=False)
+        for unsupported in ([], [{"type": "mesh", "uuid": "mesh"}]):
+            with self.subTest(unsupported=unsupported):
+                if unsupported:
+                    cube["faces"] = {"north": {"texture": None}, "south": {"texture": False}}
+                self.write_model([cube, hidden, *unsupported], animations=[{"name": "Open"}])
+                result = self.run_cli("--json")
+                summary = self.run_cli()
+                self.assertEqual(result.returncode, 2 if unsupported else 0)
+                self.assertEqual(summary.returncode, result.returncode)
+                scope = json.loads(result.stdout)["scope"]
+                self.assertEqual(scope, {"pose": "static_saved_pose", "clips_evaluated": False, "saved_clips": 1,
+                                         "measured_faces": 0, "unassigned_faces": len(cube["faces"]),
+                                         "hidden_parts": 1, "unsupported_elements": len(unsupported)})
+                for text in ("static saved pose", "clips not evaluated (1)", "0 measured mapped faces",
+                             f"{len(cube['faces'])} unassigned faces", "1 hidden parts",
+                             f"{len(unsupported)} unsupported elements"):
+                    self.assertIn(text, summary.stdout)
 
     def test_blocked_link_falls_back_to_embedded_png(self):
         face = {"texture": 0, "uv": [0, 0, 1, 1]}

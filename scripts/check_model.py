@@ -6,7 +6,6 @@ import argparse
 import base64
 import json
 import math
-import statistics
 import struct
 import sys
 import zlib
@@ -27,6 +26,19 @@ PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 def require(condition, message):
     if not condition:
         raise ValueError(message)
+
+
+def check_finite_numbers(value, location="$"):
+    # json.loads also accepts NaN, Infinity and overflowing exponents. Check
+    # metadata as well as numeric inputs before copying fields to the report.
+    if isinstance(value, float):
+        require(math.isfinite(value), f"Non-finite number at {location}")
+    elif isinstance(value, dict):
+        for key, item in value.items():
+            check_finite_numbers(item, f"{location}.{key}")
+    elif isinstance(value, list):
+        for index, item in enumerate(value):
+            check_finite_numbers(item, f"{location}[{index}]")
 
 
 def number(value, label):
@@ -212,6 +224,8 @@ def visible_cubes(model, report):
         issue(report, "model", str((elements | groups)[key].get("name") or key), f"Unresolved outliner placement for {key}")
     if not cubes:
         issue(report, "model", "elements", "No visible supported cuboids to measure")
+    report["scope"]["hidden_parts"] = len(hidden)
+    report["scope"]["unsupported_elements"] = len(elements) - len(cubes) - len(hidden)
     return cubes, hidden
 
 
@@ -621,12 +635,18 @@ def measure_density(cubes, model, model_path, target, tolerance, selectors, repo
 
     statistics_uv = []
     for values in zip(*(face["texels_per_model_unit_uv"] for face in faces)):
-        statistics_uv.append({"min": min(values), "median": statistics.median(values), "max": max(values)})
+        # Adding two finite nonnegative densities can overflow. Average
+        # the central values via their difference instead.
+        ordered = sorted(values)
+        low, high = ordered[(len(ordered) - 1) // 2], ordered[len(ordered) // 2]
+        statistics_uv.append({"min": ordered[0], "median": low + (high - low) / 2, "max": ordered[-1]})
     outside = [face for face in faces if any(axis != "in_range" for axis in face.get("target_comparison_uv", ()))]
     unexpected = [face for face in outside if not face["target_exception"]]
     concentrations = Counter(face["element"]["uuid"] for face in unexpected)
     by_part = [{**cube.identity(), "faces_outside_target": concentrations[cube.uuid]} for cube in cubes if concentrations[cube.uuid]]
     by_part.sort(key=lambda entry: -entry["faces_outside_target"])
+    report["scope"]["measured_faces"] = len(faces)
+    report["scope"]["unassigned_faces"] = skipped["unmapped"]
     return {"target_texels_per_model_unit": target, "relative_tolerance": tolerance if target is not None else None,
             "textures_by_slot": images, "faces": faces, "summary_uv": statistics_uv,
             "skipped_faces": dict(skipped), "collapsed_uv_faces": sum(face["collapsed_uv"] for face in faces),
@@ -634,11 +654,21 @@ def measure_density(cubes, model, model_path, target, tolerance, selectors, repo
             "concentrations": by_part}
 
 
+def empty_report(path):
+    scope = {"pose": "static_saved_pose", "clips_evaluated": False, "saved_clips": None,
+             "hidden_parts": None, "unsupported_elements": None, "measured_faces": None, "unassigned_faces": None}
+    return {"model": str(path), "format_version": None, "scope": scope, "geometry": None, "density": None, "issues": []}
+
+
 def inspect_model(path, target=None, tolerance=0.2, pairs=(), exceptions=()):
-    report = {"model": str(path), "format_version": None, "geometry": None, "density": None, "issues": []}
+    report = empty_report(path)
     try:
         model = json.loads(path.read_text(encoding="utf-8-sig"))
+        check_finite_numbers(model)
         require(isinstance(model, dict) and isinstance(model.get("meta"), dict), "Expected a .bbmodel project")
+        clips = model.get("animations", [])
+        if isinstance(clips, list):
+            report["scope"]["saved_clips"] = len(clips)
         version = model["meta"].get("format_version")
         report["format_version"] = version
         require(isinstance(version, str) and version.partition(".")[0] == "5" and model["meta"].get("model_format") == "free",
@@ -669,10 +699,14 @@ def pair_text(measurement):
 
 def print_summary(report):
     print(f"{report['model']} [{report['status']}]")
+    scope = report["scope"]
+    clip_count = scope["saved_clips"]
+    print(f"Scope: static saved pose only. Saved clips not evaluated ({clip_count if clip_count is not None else 'unknown'}).")
     geometry = report["geometry"]
     if geometry:
         components = sorted(geometry["components"], key=lambda entry: -len(entry["members"]))
-        print(f"Geometry: {geometry['cuboids']} visible cuboids in {len(components)} components; {len(geometry['hidden'])} hidden.")
+        print(f"Geometry: {geometry['cuboids']} visible cuboids in {len(components)} components; "
+              f"{scope['hidden_parts']} hidden parts, {scope['unsupported_elements']} unsupported elements.")
         for component in components[:8]:
             paths = [member["path"] for member in component["members"]]
             extra = f" (+{len(paths) - 6} more)" if len(paths) > 6 else ""
@@ -691,7 +725,8 @@ def print_summary(report):
     density = report["density"]
     if density:
         faces = density["faces"]
-        print(f"UV density: {len(faces)} measured mapped faces, {density['collapsed_uv_faces']} with collapsed UVs.")
+        print(f"UV density: {scope['measured_faces']} measured mapped faces, {scope['unassigned_faces']} unassigned faces, "
+              f"{density['collapsed_uv_faces']} with collapsed UVs.")
         fallback_count = sum(bool(texture.get("unavailable_links")) for texture in density["textures_by_slot"].values())
         if fallback_count:
             print(f"  Used alternate saved PNG sources for {fallback_count} textures with unavailable links (see --json).")
