@@ -15,7 +15,7 @@ from zipfile import ZIP_STORED, ZipFile, ZipInfo
 
 from check_public_records import CheckError, entries, git_objects
 from check_skill import SKILL_NAME
-from distribution import DistributionError, create_inventory, unique_keys, verify_tree, write_inventory
+from distribution import DistributionError, create_inventory, verify_tree, write_inventory
 from install_scope import DESTINATIONS, EXAMPLES, FILES, GUIDE, LINKED_PROJECTS
 
 
@@ -53,9 +53,16 @@ def install_markdown(source, text, commit, tracked):
     return LINK.sub(link, text)
 
 
+def unique_model_keys(pairs):
+    result = dict(pairs)
+    if len(result) != len(pairs):
+        raise DistributionError("The project has duplicate JSON keys.")
+    return result
+
+
 def linked_project(path, data, tracked):
     """Use the identical sibling PNG as the sole texture for two Java projects."""
-    project = json.loads(data, object_pairs_hook=unique_keys)
+    project = json.loads(data, object_pairs_hook=unique_model_keys)
     texture, = project["textures"]
     sibling = path.removesuffix(".bbmodel") + ".png"
     prefix = "data:image/png;base64,"

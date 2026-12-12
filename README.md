@@ -30,7 +30,7 @@ For client work, [check whether to include a delivery credit](#license).
 
 > SkillSpector [recommends against installing v0.2.0](docs/scan-review.md#release-evidence-for-v020). [High findings remain under review](https://github.com/NPJigaK/minecraft-modeling-skill/issues/1).
 
-The [smaller installation ZIP](docs/install-guide.md) is being tested for a future release. The instructions below use the full v0.2.0 repository.
+A [single installation ZIP with all worked examples](docs/install-guide.md) is under review for a future release. The instructions below use the published v0.2.0 repository.
 
 1. **Install in your workspace.** If you decide to proceed, open your project and send this request to your agent.
 

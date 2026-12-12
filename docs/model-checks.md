@@ -65,7 +65,7 @@ The project sets the default `box_uv` mode. A cuboid can override it. For Box UV
 
 When the cube omits face records, the default texture is the first slot, or the last visible slot for layered rendering. When it supplies face records, all six are required. A face with a missing, false or null texture stays unassigned.
 
-To reproduce the [four reference projects](../tests/test_box_uv.py), run this from the repository root with a new output directory.
+To reproduce the [four reference projects](../tests/test_box_uv.py), run this from a full source checkout with a new output directory.
 
 ```sh
 python -B -c "import sys; sys.path.insert(0, 'tests'); from test_box_uv import write_box_uv_references; write_box_uv_references(sys.argv[1])" box-uv-examples
@@ -76,7 +76,7 @@ We reopened all four in Blockbench Desktop 5.2.4. Across nine cuboids, all 44 as
 
 ### Mesh geometry and UV density
 
-From a full source checkout, try a mixed model with a joint between two mesh parts.
+From the installed folder or the repository root, try a mixed model with a joint between two mesh parts.
 
 ```sh
 python scripts/check_model.py assets/examples/grassland-creature-two-clients/fold-study/tucked-wingtip.bbmodel --pair "Wing membrane.L" "First pleat.L" --json
