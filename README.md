@@ -110,7 +110,7 @@ Captured in Java Edition 1.21.1 with shaders off, at 2.5 blocks for the comparis
 
 ## Feedback
 
-[Open a public issue](https://github.com/NPJigaK/minecraft-modeling-skill/issues/new) for ideas and reproducible problems. If a report involves client files or private logs, [choose what you can share](CONTRIBUTING.md#report-a-problem) before posting.
+[Report a problem](https://github.com/NPJigaK/minecraft-modeling-skill/issues/new?template=problem-report.yml) or [suggest an idea](https://github.com/NPJigaK/minecraft-modeling-skill/issues/new). Issues are public. [Remove private details](CONTRIBUTING.md#report-a-problem) before posting and share the fix in the same issue when you find it.
 
 Pull requests to improve the Skill are welcome. [Contributing](CONTRIBUTING.md)
 

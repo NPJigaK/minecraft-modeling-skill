@@ -1,0 +1,48 @@
+name: Report a problem
+description: Share a reproducible problem with installation, a model or a tool.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue will be public.** Describe the symptom in the title. Remove private details before pasting text or attaching files. Keep client assets, credentials, local paths, chat identifiers and raw logs out of the report.
+
+        Use a bundled example or a small test case you can share. [See a sample report](https://github.com/NPJigaK/minecraft-modeling-skill/blob/main/CONTRIBUTING.md#report-a-problem). If you cannot share the problem safely, leave the details out.
+  - type: input
+    id: version
+    attributes:
+      label: Skill version and environment
+      description: Give the release tag or commit and relevant versions of the agent, editor, game, loader or Python. Say which details are unknown.
+      placeholder: v0.2.0, Blockbench 5.2.4 on Windows
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Smallest steps to reproduce
+      description: |
+        For appearance or motion, include the view, camera distance, pose or clip time, and whether you reopened the saved model.
+        For installation, include the workspace or user scope. For a tool, use example paths and include the relevant flags.
+      placeholder: |
+        1. Copy only satchel.bbmodel into an empty folder.
+        2. Reopen it in Blockbench and view the front at full size.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+      placeholder: The front of the bag should show the orange patch.
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Actual result
+      description: Summarize any error and include the exit code if known. Add a workaround if you tried one.
+      placeholder: The bag was gray. Putting satchel.png beside the model and reopening it restored the colors.
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        When you verify a fix, add the steps and the version that worked to this issue so others can find the solution.

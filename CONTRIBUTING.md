@@ -6,15 +6,19 @@ Submit only material you have the right to contribute. You keep your rights and 
 
 ## Report a problem
 
-[Issues](https://github.com/NPJigaK/minecraft-modeling-skill/issues/new), pull requests and their attachments are public. Try to reproduce the problem with a bundled example or a tiny model you can share. Give the Skill tag or commit, the relevant tool and version, the shortest steps, and the expected and actual results. Include the view or pose for a visual problem.
+Search [existing issues](https://github.com/NPJigaK/minecraft-modeling-skill/issues?q=is%3Aissue) for the symptom, including closed reports. If you need to [open an issue](https://github.com/NPJigaK/minecraft-modeling-skill/issues/new?template=problem-report.yml), use a public example so others can reproduce the problem and find the solution later.
+
+- **Keep** the Skill tag or commit, the relevant tool and version, the shortest steps, and the expected and actual results. Include the view, distance or pose and whether you reopened the saved model when appearance matters.
+- **Replace** private names and paths with consistent stand-ins such as `example/model.bbmodel`. Preserve filename case and the folder layout if the problem depends on them. Reproduce the issue with a bundled example or a small model you can share.
+- **Omit** client names, unpublished assets, credentials, raw logs, chat links and identifiers. Summarize errors in your own words. Check the title, screenshots, attachments, embedded images and metadata before posting. Issues, pull requests and their attachments are public.
 
 For example, a report about a private model could use the bundled satchel to show the same symptom.
 
 > I copied only `satchel.bbmodel` from v0.2.0 into an empty folder and opened it in Blockbench 5.2.4. I expected the orange patch on the front, but the bag was gray. Adding `satchel.png` beside the model and reopening it restored the colors.
 
-Leave out client names, unpublished artwork, private models and textures, local paths, credentials, chat links and identifiers. Summarize errors in your own words. Inspect screenshots and attachments, including embedded images and metadata, before sharing anything. Only publish material you have permission to share.
+When you verify a fix or workaround, add the steps and the version that worked to the same issue. Only publish material you have permission to share.
 
-If you cannot describe the problem publicly, ask only how to contact a maintainer privately. Wait for a confirmed channel before sharing any details. Keep the original files with you unless you have permission and the maintainer needs them.
+If even a minimal example would expose sensitive information, keep the details private. You may request a private reporting option without identifying the project or describing the sensitive issue.
 
 ## Check public records
 
