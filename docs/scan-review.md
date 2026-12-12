@@ -2,7 +2,7 @@
 
 ## Reviewing changes on main
 
-The [SkillSpector badge](https://github.com/NPJigaK/minecraft-modeling-skill/actions/workflows/skillspector.yml?query=branch%3Amain) tracks the workflow on `main`. A passing check can include known High findings. For the published release, see the [v0.2.0 results](#release-evidence-for-v020).
+The [SkillSpector badge](https://github.com/NPJigaK/minecraft-modeling-skill/actions/workflows/skillspector.yml?query=branch%3Amain) tracks the workflow on `main`. The checkout and [installation ZIP](#installation-zip) are scanned independently. A passing checkout check can include known High findings. For the published release, see the [v0.2.0 results](#release-evidence-for-v020).
 
 The [checkout scan of 39553d7](https://github.com/NPJigaK/minecraft-modeling-skill/actions/runs/48983457511) reported 7 High, 15 Medium and 0 Critical findings. The overall recommendation was `DO_NOT_INSTALL`. Coverage was partial at 103 of 105 components (98.1%). All 40 Skill references resolved. The scanner excluded the icon from analysis and could only partly inspect the finished model. Two Git metadata files were also excluded. Keep [issue 1](https://github.com/NPJigaK/minecraft-modeling-skill/issues/1) open while the High findings await further review.
 
@@ -17,6 +17,18 @@ The [baseline](scan-baseline.json) records each rule, file, reason for tracking 
 The action uses `fail-on: none` so the comparison can run. To reproduce it, unpack the workflow's report artifact and run `python -B scripts/check_scan.py path/to/results.json` from the repository root. Use a checkout report for this comparison. An archive has a different scope as shown below.
 
 When a check changes, inspect the affected code or asset and the report's reference and coverage records. A signature only covers the evidence the scanner reports. Review changes to a hook or binary directly even if its signature stays the same. For each decision to retain a finding, document the reason and renewal trigger, copy the reviewed signature from the diagnostic and link the supporting scan in the pull request. Check that removed entries really left the distribution. Renew the shared dates only after reviewing every entry.
+
+## Installation ZIP
+
+The **Installation ZIP** job builds the [12-file candidate](release.md#verify-the-installation-zip) from the proposed commit in a separate checkout, verifies the ZIP and its extracted contents and runs the satchel delivery check. It scans the extracted folder with the same pinned static scanner used for the full checkout. Download `skillspector-install-results` for this report and `skillspector-results` for the full checkout. Neither job suppresses findings.
+
+The installed folder contains modeling instructions, local design notes, the license, the standalone checker and one worked project. Other examples and contributor tools stay in the complete source distribution. Links to optional files identify the source commit. Fetching them is outside the installation scan.
+
+Run `python -B scripts/check_scan.py --install path/to/results.json` on the installation report. The check requires a `SAFE` recommendation, a risk score of at most 7, a complete scan of all 10 in-scope files and all 40 direct Skill references resolved and analyzed. The two satchel PNGs are binary exclusions. Verify them against the inventory and inspect them independently. The scanner's coverage percentage excludes them.
+
+The only expected finding is LP3 on `SKILL.md` for the model checker's local file reads and writes. The checker follows texture links in normal mode and creates temporary files for delivery checks. Review file access with the host, keep inputs isolated and inspect paths before running the checker. Adding an automatic tool grant to silence LP3 would change user permissions. Reassess changes to the checker, its access, the package contents or the scanner before changing this check.
+
+This assessment applies only to the exact ZIP whose digests appear in that job. The published v0.2.0 release and the complete checkout retain their own results.
 
 ## Release evidence for v0.2.0
 

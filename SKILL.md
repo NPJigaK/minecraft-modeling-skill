@@ -20,7 +20,7 @@ Follow explicit requirements first, then the actual project's conventions, then 
 
 For a bundled 3D example, use the preview to judge its appearance and inspect the `.bbmodel` with its sibling texture PNG for geometry, hierarchy, pivots and UVs. Choose the example that fits the job. [Small prop](assets/examples/field-satchel/satchel.bbmodel) · [Placeable lantern](docs/examples.md#placeable-object-example) · [Handheld shield](assets/examples/rx78-shield/rx78-shield.bbmodel) · [Handheld rifle](assets/examples/rx78-beam-rifle-model-comparison/finished/beam_rifle.bbmodel). For a 2D inventory icon, inspect the [native 16 × 16 PNG](assets/examples/field-satchel/inventory-icon.png).
 
-The [white shockwave example](assets/examples/rx78-hammer-shockwave/README.md) shows how a transparent sprite changes as it spreads and fades. Open the local player to compare the painted texture with its motion settings.
+The [white shockwave example](assets/examples/rx78-hammer-shockwave/README.md) shows how a transparent sprite changes as it spreads and fades. Compare the starting shape and the fade in the example notes. The full source also includes a local player for checking the motion settings.
 
 For **wearable equipment**, a request such as “use high for this armor” selects the **worn silhouette**. **Low** uses the exact shape and size of the corresponding equipped vanilla piece. **Medium** (default) allows modest projections like the RX-78-2 shoulder caps. **High** allows armor to make the wearer look substantially larger. Keep the wearer's body scale and joint positions. [Wearable silhouette presets](docs/examples.md#wearable-silhouette) · [Compare the three finished RX-78-2 models](docs/examples.md#wearable-armor-examples)
 

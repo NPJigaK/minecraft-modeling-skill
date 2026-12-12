@@ -27,3 +27,39 @@ jobs:
         env:
           SKILLSPECTOR_REPORT: ${{ steps.skillspector.outputs.json }}
         run: python3 -B scripts/check_scan.py "$SKILLSPECTOR_REPORT"
+
+  install:
+    name: Installation ZIP
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Build and verify the installation ZIP
+        shell: bash
+        run: |
+          work=$(mktemp -d)
+          python3 -B scripts/build_install.py --ref HEAD --output "$work/install"
+          zip="$work/install/minecraft-modeling-skill.zip"
+          inventory="$work/install/install.inventory.json"
+          sha256sum "$zip" "$inventory"
+          python3 -B scripts/check_package.py "$zip"
+          mkdir install-check
+          python3 -B -m zipfile -e "$zip" install-check
+          root=install-check/minecraft-modeling-skill
+          python3 -B scripts/distribution.py verify --root "$root" --manifest "$inventory"
+          python3 -I -B "$root/scripts/check_model.py" "$root/assets/examples/field-satchel/satchel.bbmodel" --delivery --include satchel.png
+      - name: Scan the extracted installation
+        id: install_scan
+        uses: NPJigaK/skillspector-action@69eb745a0286aea42a25892f3cafd44e57a5749c # v1.1.1
+        with:
+          path: install-check/minecraft-modeling-skill
+          artifact-name: skillspector-install-results
+          fail-on: none
+          llm: 'false'
+          upload-sarif: 'false'
+      - name: Require a complete SAFE assessment for installation
+        env:
+          SKILLSPECTOR_REPORT: ${{ steps.install_scan.outputs.json }}
+        run: python3 -B scripts/check_scan.py --install "$SKILLSPECTOR_REPORT"

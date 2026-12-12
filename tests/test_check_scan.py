@@ -6,7 +6,10 @@ from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from check_scan import BASELINE, compare, signature
+from check_scan import (
+    BASELINE, INSTALL_ANALYZERS, INSTALL_IMAGES, INSTALL_MESSAGE, INSTALL_PATHS, INSTALL_REFERENCES,
+    check_install, compare, signature,
+)
 
 
 class ScanReviewTest(unittest.TestCase):
@@ -115,10 +118,61 @@ class ScanReviewTest(unittest.TestCase):
         baseline = json.loads(BASELINE.read_text(encoding="utf-8"))
         self.assertLess(date.fromisoformat(baseline["reviewed"]), date.fromisoformat(baseline["expires"]))
         for row in baseline["findings"]:
+            self.assertNotEqual(row["rule"], "E2", "Full environment inheritance must fail on recurrence")
             for key in ("rule", "file", "severity", "reason", "trigger", "signatures"):
                 self.assertTrue(row[key])
             for digest in row["signatures"]:
                 self.assertRegex(digest, "^[0-9a-f]{64}$")
+
+    def install_report(self):
+        self.issue.update(id="LP3", severity="MEDIUM", location={"file": "SKILL.md"}, message=INSTALL_MESSAGE)
+        self.report["metadata"]["has_executable_scripts"] = True
+        self.report["components"] = [{"path": path, "executable": path == "scripts/check_model.py"}
+                                     for path in sorted(INSTALL_PATHS)]
+        self.coverage.update(
+            coverage_percent=100.0, is_complete=True, fully_inspected_files=10,
+            scanned_components=10, total_components=10, partially_inspected_files=0, entirely_uninspected_files=0,
+            analyzer_statuses=[{"analyzer_id": name, "status": "completed"} for name in INSTALL_ANALYZERS],
+            scope_exclusions=[{"path": path, "reason_code": "binary_content"} for path in INSTALL_IMAGES],
+            references=[{"status": "resolved", "disposition": "analyzed", "target_path": path}
+                        for path, count in INSTALL_REFERENCES.items() for _ in range(count)],
+        )
+        self.report["risk_assessment"] = {"recommendation": "SAFE", "severity": "LOW", "score": 7}
+        return self.summary
+
+    def test_installation_has_its_own_gate(self):
+        summary = self.install_report()
+        errors, warnings = check_install(summary, "2.13.9")
+        self.assertFalse(errors)
+        self.assertIn("LP3", warnings[0])
+        self.report["issues"].clear()
+        self.summary["findings_count"] = 0
+        self.coverage["findings_before_filtering"] = self.coverage["findings_after_filtering"] = 0
+        self.report["risk_assessment"]["score"] = 0
+        self.assertEqual(check_install(summary, "2.13.9"), ([], []))
+
+    def test_installation_fails_on_risk_coverage_or_scope_changes(self):
+        summary = self.install_report()
+        risk = self.report["risk_assessment"]
+        for data, key, value in (
+            (risk, "recommendation", "DO_NOT_INSTALL"), (risk, "score", 8), (risk, "severity", "CRITICAL"),
+            (self.issue, "severity", "HIGH"), (self.issue, "id", "E2"),
+            (self.issue, "message", "Capabilities detected: file_read, file_write, shell."),
+            (self.coverage, "is_complete", False), (self.coverage, "scanned_components", 9),
+            (self.report, "components", []), (self.report["components"][0], "path", "another-file"),
+            (self.report["metadata"], "has_executable_scripts", False),
+            (self.coverage, "analyzer_statuses", []), (self.coverage["analyzer_statuses"][0], "status", "degraded"),
+            (self.coverage, "limitations", ["timeout"]), (self.coverage, "ledger_exceptions", [{}]),
+            (self.coverage, "scope_exclusions", []), (self.coverage, "references", []),
+            (self.coverage["references"][0], "status", "rejected"), (self.report, "suppressed_count", 1),
+            (self.report["metadata"], "llm_requested", True), (summary, "scanned_count", 2),
+        ):
+            with self.subTest(field=key):
+                original = data[key]
+                data[key] = value
+                with self.assertRaises(ValueError):
+                    check_install(summary, "2.13.9")
+                data[key] = original
 
 
 if __name__ == "__main__":

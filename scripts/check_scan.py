@@ -23,7 +23,7 @@ def signature(issue):
     return hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
 
 
-def compare(summary, baseline, today):
+def validated_report(summary, version):
     if summary["scanned_count"] != 1 or len(summary["reports"]) != 1:
         raise ValueError("Expected exactly one scanned Skill.")
     report = summary["reports"][0]
@@ -31,7 +31,7 @@ def compare(summary, baseline, today):
     metadata = report["metadata"]
     if (report["execution_successful"] is not True or coverage["execution_successful"] is not True
             or report["skill"]["name"] != "minecraft-modeling-skill"
-            or metadata["skillspector_version"] != baseline["version"] or metadata["llm_requested"] is not False):
+            or metadata["skillspector_version"] != version or metadata["llm_requested"] is not False):
         raise ValueError("Expected a successful static scan of this Skill with the reviewed scanner version.")
     issues = report["issues"]
     if (not isinstance(issues, list) or issues != summary["findings"]
@@ -41,6 +41,68 @@ def compare(summary, baseline, today):
             or summary["suppressed_count"] != 0 or summary["suppressed_findings"] != []
             or report["suppressed_count"] != 0 or report["suppressed"] != []):
         raise ValueError("Incomplete or suppressed findings.")
+    return report
+
+
+INSTALL_REFERENCES = {
+    "README.md": 4, "LICENSE": 1, "scripts/check_model.py": 1, "docs/examples.md": 10,
+    "references/finish-quality.md": 4, "references/modeling-decisions.md": 11,
+    "references/use-cases.md": 8, "assets/examples/field-satchel/satchel.bbmodel": 1,
+}
+INSTALL_IMAGES = {"assets/examples/field-satchel/comparison.png", "assets/examples/field-satchel/satchel.png"}
+INSTALL_PATHS = set(INSTALL_REFERENCES) | INSTALL_IMAGES | {"SKILL.md", "docs/model-checks.md"}
+INSTALL_ANALYZERS = {
+    "artifact_integrity", "behavioral_ast", "behavioral_taint_tracking", "mcp_least_privilege",
+    "mcp_rug_pull", "mcp_tool_poisoning", "static_yara", "static_patterns_data_exfiltration",
+    "static_patterns_prompt_injection", "static_patterns_tool_misuse", "static_patterns_supply_chain",
+}
+INSTALL_MESSAGE = ("Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities "
+                   "were detected: file_read, file_write.")
+
+
+def check_install(summary, version):
+    """Check the installed files independently of the full checkout's reviewed findings."""
+    report = validated_report(summary, version)
+    assessment = report["risk_assessment"]
+    if (assessment["recommendation"] != "SAFE" or assessment["severity"] not in {"LOW", "NONE"}
+            or not 0 <= assessment["score"] <= 7):
+        raise ValueError("Installation assessment changed. Review the recommendation and risk score.")
+    issues = report["issues"]
+    if len(issues) > 1 or any(
+        issue["id"] != "LP3" or issue["severity"] != "MEDIUM" or issue["location"]["file"] != "SKILL.md"
+        or issue["message"] != INSTALL_MESSAGE for issue in issues
+    ):
+        raise ValueError("Unexpected finding in the installation package.")
+
+    components = report["components"]
+    if (Counter(item["path"] for item in components) != Counter(INSTALL_PATHS)
+            or report["metadata"]["has_executable_scripts"] is not True
+            or [item["path"] for item in components if item["executable"]] != ["scripts/check_model.py"]):
+        raise ValueError("Unexpected installation files or executable content.")
+    coverage = report["analysis_completeness"]
+    completed = {item["analyzer_id"] for item in coverage["analyzer_statuses"] if item["status"] == "completed"}
+    if not INSTALL_ANALYZERS.issubset(completed):
+        raise ValueError("Required installation analyzers did not complete.")
+    if (coverage["is_complete"] is not True or coverage["coverage_percent"] != 100
+            or coverage["scanned_components"] != 10 or coverage["total_components"] != 10
+            or coverage["fully_inspected_files"] != 10 or coverage["partially_inspected_files"] != 0
+            or coverage["entirely_uninspected_files"] != 0 or coverage["ledger_exceptions"] != []
+            or coverage["limitations"] != []):
+        raise ValueError("Incomplete installation scan or unexpected component count.")
+    excluded = Counter((item["path"], item["reason_code"]) for item in coverage["scope_exclusions"])
+    if excluded != Counter((path, "binary_content") for path in INSTALL_IMAGES):
+        raise ValueError("Installation scan exclusions changed.")
+    refs = coverage["references"]
+    if (any(r["status"] != "resolved" or r["disposition"] != "analyzed" for r in refs)
+            or Counter(r["target_path"] for r in refs) != INSTALL_REFERENCES):
+        raise ValueError("Installation reference coverage changed.")
+    return [], ["LP3 remains visible. Review file access before running the checker."] if issues else []
+
+
+def compare(summary, baseline, today):
+    report = validated_report(summary, baseline["version"])
+    coverage = report["analysis_completeness"]
+    issues = report["issues"]
 
     reviewed = date.fromisoformat(baseline["reviewed"])
     expires = date.fromisoformat(baseline["expires"])
@@ -116,11 +178,15 @@ def annotate(level, text):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("report", type=Path, help="SkillSpector results.json")
+    parser.add_argument("--install", action="store_true", help="require a complete SAFE installation scan")
     args = parser.parse_args()
     try:
         summary = json.loads(args.report.read_text(encoding="utf-8"))
         baseline = json.loads(BASELINE.read_text(encoding="utf-8"))
-        errors, warnings = compare(summary, baseline, datetime.now(timezone.utc).date())
+        if args.install:
+            errors, warnings = check_install(summary, baseline["version"])
+        else:
+            errors, warnings = compare(summary, baseline, datetime.now(timezone.utc).date())
         report = summary["reports"][0]
         coverage = report["analysis_completeness"]
         print(f"Compared {len(report['issues'])} findings. Coverage {coverage['coverage_percent']}% "

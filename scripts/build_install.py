@@ -64,6 +64,8 @@ def install_markdown(source, text, commit, tracked):
             if href not in EXAMPLE_NOTES:
                 raise DistributionError("A new Skill reference needs a bundled file or local guide.")
             target = EXAMPLE_NOTES[href]
+            if href == "assets/examples/field-satchel/inventory-icon.png":
+                label = "[16 × 16 icon design notes]"
         elif path in DESTINATIONS:
             target = posixpath.relpath(DESTINATIONS[path], posixpath.dirname(destination) or ".") + fragment
         else:
