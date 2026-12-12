@@ -50,6 +50,15 @@ The bundled checker measures Generic Model v5 cuboids with explicit per-face UVs
 
 In the JSON report, `scope` counts the saved clips left unevaluated, hidden parts, unsupported or unplaced elements, measured faces and unassigned face records. A missing measurement is `null`. A model with empty face mappings can complete with zero measured faces. Check `density.skipped_faces` for zero-area and unmapped records. A completed measurement can still reveal disconnected parts or outlying UV density.
 
+### Check clearance through a motion
+
+1. Identify the fixed surface and the user's actual constraint. A foot or handle may touch the floor. Penetrating it would require the object to move or deform. Require a positive gap only when the intended use calls for one.
+2. Follow the animated group through **all descendants**, including hardware that projects beyond the main panel. Read the saved pivots, keys and interpolation. Apply the parent transforms to the corners of every moving cuboid or the vertices of each mesh.
+3. Track signed clearance in the same coordinate system throughout the clip. Check both ends and interior extrema. For a simple hinge, calculate the limiting position. For a complex rig, scrub the saved clip, refine near close approaches and state what the sampling might miss. The static checker does not play clips.
+4. Report the limiting part, time or angle, and minimum signed gap in model units. Distinguish contact within measurement precision from a clear crossing. If a fitting or interval could not be checked, qualify the verdict.
+
+For example, take a rigid assembly rotating about a fixed X axis with increasing Y upwards. For a corner at offsets `dy, dz` from the hinge at rest, its height above a horizontal floor is `pivotY - floorY + dy × cos(θ) - dz × sin(θ)`. Use the actual rotation direction in the saved file and radians for trigonometric functions. For each angular interval, evaluate both ends and any angle inside it where `dy × sin(θ) + dz × cos(θ) = 0`. Take the minimum across all moving corners. Other joint orientations, animated parents or non-rigid motion require the corresponding world transforms.
+
 ### Check a delivery with external textures
 
 List only the PNGs you plan to send. Paths are relative to the folder containing the model. For example, from the field satchel folder, run

@@ -1,6 +1,6 @@
 # Release checklist
 
-Use the current review tools in a full clone. Keep the candidate ZIP, inventory and draft description outside the directory being checked. The complete source archive includes the examples, references, tests, license and contributor tools. It remains the only distribution for v0.2.0. The [installation ZIP](#verify-the-installation-zip) is a separate candidate for a future release. Keep each inventory outside the folder it describes.
+Use the current review tools in a full clone. Keep the candidate ZIP, inventory and draft description outside the directory being checked. The complete source archive includes the examples, references, tests, license and contributor tools. It remains the only distribution for v0.2.0. For the next release, offer one [installation ZIP](#verify-the-installation-zip). Keep the inventory as review evidence. GitHub also displays source archives for tags. Label those as source code in the release notes. Keep each inventory outside the folder it describes.
 
 - [ ] Record the intended full commit ID independently of the local tag. Compare it with `git rev-parse 'refs/tags/v0.2.0^{commit}'`, substituting the candidate version. Check the two README installation links, the manual clone command and links in the notes against that version.
 - [ ] Compare `LICENSE` with the previous release. Review the rights to ship the changed files and summarize any changes to terms or credit in the notes.
@@ -59,7 +59,7 @@ An unsupported ZIP layout, broken supported metadata, link or exceeded limit mak
 
 ## Verify the installation ZIP
 
-Build from the exact reviewed commit using its own tools. Use a fresh directory and a trusted checkout. The builder reads committed files, checks links and writes two files. Each ZIP member has a fixed timestamp, path, mode and uncompressed encoding. The [installation guide](install-guide.md) becomes the package README. The license, model checker and three satchel files keep their original bytes. The installed guides point to local example notes and link optional material to the same Git commit.
+Build from the exact reviewed commit using its own tools. Use a fresh directory and a trusted checkout. The builder checks the committed files and local links. It writes one installation ZIP and a private working inventory. Each ZIP member has a fixed timestamp, path, mode and uncompressed encoding. The [installation guide](install-guide.md) becomes the package README. The [practice guide](practice.md) becomes the local verification page. Compare the [reviewed example list](../scripts/install-examples.txt) with the source tree. See the [two linked-texture projects and parity checks](scan-review.md#installation-zip) before reviewing historical file hashes.
 
 ```sh
 commit=$(git rev-parse HEAD)
@@ -75,7 +75,13 @@ python -B scripts/distribution.py verify --root "$root" --manifest "$inventory"
 python -I -B "$root/scripts/check_model.py" "$root/assets/examples/field-satchel/satchel.bbmodel" --delivery --include satchel.png
 ```
 
-Expect 12 verified files and a completed satchel check. Compare both SHA-256 digests with the **Installation ZIP** job for this commit. Check the [installation scan](scan-review.md#installation-zip) for that same build. A squash merge changes the commit linked by the guides. Rebuild and verify on the final commit. Before publication, inspect both PNGs independently, test registration in a fresh client and verify the proposed attachment names and contents. Publish the ZIP and its separate inventory only as part of a reviewed release. The workflow does not publish a release or install the Skill.
+Expect 139 verified files and a completed satchel check. Compare both SHA-256 digests with the **Installation ZIP** job for this commit. Check the [installation scan](scan-review.md#installation-zip) for that same build. A squash merge changes the commit linked by the guides. Rebuild and repeat on the final commit.
+
+- [ ] Run `python -B scripts/run_tests.py` at this commit. Check that the [installation parity tests](../tests/test_install_parity.py) run. Decode every PNG, including both nested packs, and play the GIF and MP4. Reopen both linked projects from a relocated folder, checking the adjacent texture, UVs and display transforms.
+- [ ] Register the extracted folder in fresh project and user scopes. Compare the same practical requests against the source Skill and the installation, keeping model, tools, prompts and scoring rules fixed. Check review accuracy and editing or creation quality separately. Record missing evidence and regressions.
+- [ ] Attach only `minecraft-modeling-skill.zip` to the approved release. Record its SHA-256 and commit in the notes. Keep `install.inventory.json` with the evidence. After publication, download the attachment and compare size and SHA-256. Switch the English and Japanese instructions to this exact artifact and verify the links before retiring the v0.2.0 installation warning. Retain the historical assessment here and in the scan review.
+
+The workflow builds and checks a candidate. Publication is a separate decision.
 
 ## Dry run with v0.2.0
 

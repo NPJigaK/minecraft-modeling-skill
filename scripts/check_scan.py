@@ -10,6 +10,8 @@ from collections import Counter
 from datetime import date, datetime, timezone
 from pathlib import Path
 
+from install_scope import COMPARISON, DESTINATIONS
+
 
 BASELINE = Path(__file__).resolve().parents[1] / "docs" / "scan-baseline.json"
 SEVERITIES = {"CRITICAL", "HIGH", "MEDIUM", "LOW", "INFO"}
@@ -45,12 +47,33 @@ def validated_report(summary, version):
 
 
 INSTALL_REFERENCES = {
-    "README.md": 4, "LICENSE": 1, "scripts/check_model.py": 1, "docs/examples.md": 10,
-    "references/finish-quality.md": 4, "references/modeling-decisions.md": 11,
+    "README.md": 1, "LICENSE": 1, "scripts/check_model.py": 1, "docs/examples.md": 8,
+    "references/finish-quality.md": 5, "references/modeling-decisions.md": 11,
     "references/use-cases.md": 8, "assets/examples/field-satchel/satchel.bbmodel": 1,
+    "assets/examples/rx78-shield/rx78-shield.bbmodel": 1,
+    "assets/examples/rx78-hammer-shockwave/README.md": 1,
+    "assets/examples/grassland-creature-two-clients/README.md": 2, COMPARISON + "README.md": 1,
 }
-INSTALL_IMAGES = {"assets/examples/field-satchel/comparison.png", "assets/examples/field-satchel/satchel.png"}
-INSTALL_PATHS = set(INSTALL_REFERENCES) | INSTALL_IMAGES | {"SKILL.md", "docs/model-checks.md"}
+# SkillSpector also reports each member of the two example resource packs.
+PACK_MEMBERS = {
+    COMPARISON + variant + "/RX-78-2_Java_1.21.1.zip!/" + member
+    for variant in ("astra", "finished")
+    for member in (
+        "assets/minecraft/models/item/stick.json", "assets/rx78/models/item/base_stick.json",
+        "assets/rx78/models/item/beam_rifle.json", "assets/rx78/textures/item/beam_rifle.png", "pack.mcmeta",
+    )
+}
+INSTALL_PATHS = set(DESTINATIONS.values()) | PACK_MEMBERS
+INSTALL_EXECUTABLES = {
+    "scripts/check_model.py", "assets/examples/java-1.21.1/wing-mech-fabric/generate.py",
+    "assets/examples/rx78-hammer-shockwave/paint.py", "assets/examples/rx78-hammer-shockwave/player.js",
+    "assets/examples/rx78-hammer-shockwave/shockwave.js",
+}
+INSTALL_EXCLUSIONS = {
+    path: "binary_text_projection" if path.endswith(".gif") else "binary_content"
+    for path in INSTALL_PATHS if path.endswith((".png", ".mp4", ".gif"))
+}
+INSTALL_COUNT = len(INSTALL_PATHS) - len(INSTALL_EXCLUSIONS)
 INSTALL_ANALYZERS = {
     "artifact_integrity", "behavioral_ast", "behavioral_taint_tracking", "mcp_least_privilege",
     "mcp_rug_pull", "mcp_tool_poisoning", "static_yara", "static_patterns_data_exfiltration",
@@ -77,26 +100,26 @@ def check_install(summary, version):
     components = report["components"]
     if (Counter(item["path"] for item in components) != Counter(INSTALL_PATHS)
             or report["metadata"]["has_executable_scripts"] is not True
-            or [item["path"] for item in components if item["executable"]] != ["scripts/check_model.py"]):
+            or {item["path"] for item in components if item["executable"]} != INSTALL_EXECUTABLES):
         raise ValueError("Unexpected installation files or executable content.")
     coverage = report["analysis_completeness"]
     completed = {item["analyzer_id"] for item in coverage["analyzer_statuses"] if item["status"] == "completed"}
     if not INSTALL_ANALYZERS.issubset(completed):
         raise ValueError("Required installation analyzers did not complete.")
     if (coverage["is_complete"] is not True or coverage["coverage_percent"] != 100
-            or coverage["scanned_components"] != 10 or coverage["total_components"] != 10
-            or coverage["fully_inspected_files"] != 10 or coverage["partially_inspected_files"] != 0
+            or coverage["scanned_components"] != INSTALL_COUNT or coverage["total_components"] != INSTALL_COUNT
+            or coverage["fully_inspected_files"] != INSTALL_COUNT or coverage["partially_inspected_files"] != 0
             or coverage["entirely_uninspected_files"] != 0 or coverage["ledger_exceptions"] != []
             or coverage["limitations"] != []):
         raise ValueError("Incomplete installation scan or unexpected component count.")
     excluded = Counter((item["path"], item["reason_code"]) for item in coverage["scope_exclusions"])
-    if excluded != Counter((path, "binary_content") for path in INSTALL_IMAGES):
+    if excluded != Counter(INSTALL_EXCLUSIONS.items()):
         raise ValueError("Installation scan exclusions changed.")
     refs = coverage["references"]
     if (any(r["status"] != "resolved" or r["disposition"] != "analyzed" for r in refs)
             or Counter(r["target_path"] for r in refs) != INSTALL_REFERENCES):
         raise ValueError("Installation reference coverage changed.")
-    return [], ["LP3 remains visible. Review file access before running the checker."] if issues else []
+    return [], ["LP3 remains visible. Review file access before running scripts."] if issues else []
 
 
 def compare(summary, baseline, today):

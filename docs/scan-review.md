@@ -20,15 +20,32 @@ When a check changes, inspect the affected code or asset and the report's refere
 
 ## Installation ZIP
 
-The **Installation ZIP** job builds the [12-file candidate](release.md#verify-the-installation-zip) from the proposed commit in a separate checkout, verifies the ZIP and its extracted contents and runs the satchel delivery check. It scans the extracted folder with the same pinned static scanner used for the full checkout. Download `skillspector-install-results` for this report and `skillspector-results` for the full checkout. Neither job suppresses findings.
+The **Installation ZIP** job builds the [candidate](release.md#verify-the-installation-zip) from the proposed commit in a separate checkout, verifies the ZIP and its extracted contents and runs the satchel delivery check. It scans the extracted folder with the same pinned static scanner as the checkout. Download `skillspector-install-results` for this report and `skillspector-results` for the checkout. Neither job suppresses findings. This result applies only to the tested ZIP.
 
-The installed folder contains modeling instructions, local design notes, the license, the standalone checker and one worked project. Other examples and contributor tools stay in the complete source distribution. Links to optional files identify the source commit. Fetching them is outside the installation scan.
+### What the Skill can use offline
 
-Run `python -B scripts/check_scan.py --install path/to/results.json` on the installation report. The check requires a `SAFE` recommendation, a risk score of at most 7, a complete scan of all 10 in-scope files and all 40 direct Skill references resolved and analyzed. The two satchel PNGs are binary exclusions. Verify them against the inventory and inspect them independently. The scanner's coverage percentage excludes them.
+The [first candidate](https://github.com/NPJigaK/minecraft-modeling-skill/pull/145) included one editable example. An agent could read design notes but could not inspect the icon pixels, compare the wearable silhouettes, inspect wing pivots, play the effect or rehearse a contact review offline. The [installation guide](install-guide.md) now points to all 124 example files and a pair of [motion exercises](practice.md). The instructions, all three reference guides, example guide and model checker are shared between the checkout and the ZIP. Contributor tools, test answers and repository metadata stay in the checkout.
 
-The only expected finding is LP3 on `SKILL.md` for the model checker's local file reads and writes. The checker follows texture links in normal mode and creates temporary files for delivery checks. Review file access with the host, keep inputs isolated and inspect paths before running the checker. Adding an automatic tool grant to silence LP3 would change user permissions. Reassess changes to the checker, its access, the package contents or the scanner before changing this check.
+| Check | Single-project candidate | All-example candidate |
+|---|---|---|
+| Installed files | 12 | 139 |
+| Editable projects | 1 | 20 gallery projects and 2 motion exercises |
+| Images and footage | Two satchel PNGs | 66 PNGs, GIF and MP4, plus two PNGs inside the resource packs |
+| Local code classified as executable | Model checker | Checker, two optional example generators and two scripts for the local player |
 
-This assessment applies only to the exact ZIP whose digests appear in that job. The published v0.2.0 release and the complete checkout retain their own results.
+### Why the two Java project copies differ
+
+Restoring the original projects and direct binary references produced `DO_NOT_INSTALL` in a static 2.13.9 trial. The Skill now links to annotated comparisons for the native icon and the high-detail drafts. Each comparison links to the actual local files. This keeps the assets in the scanned tree and gives the reader a view, scale and question to check.
+
+Repeated data in two embedded PNGs triggered MP2. The builder verifies each decoded image against its adjacent PNG by byte length and SHA-256 before switching that project to a relative texture link. Keep each pair together. Removing the adjacent PNG loses the texture in these two copies. The finished project's display label ending in `strip` also hit the analyzer's `json_quote_ownership_limit`. With linked textures alone, the trial still returned `CAUTION` at 76/77 components. In the installation copy only, the label ends in `trim`. The UUID and hierarchy stay the same. The two originals and trial hashes remain in Git.
+
+The [parity tests](../tests/test_install_parity.py) check every other model field, compare the remaining 122 example files byte for byte, and compare the JSON reports and exit codes for all 22 projects. Reports for unsupported formats must retain the same limits. In a relocated installation, Blockbench 5.2.4 reopened the two changed projects with their external PNGs, matching decoded pixels, 589 elements and all saved display transforms. These tests cover files and measurements. They cannot establish the quality of every new design an agent makes.
+
+### Installation gate
+
+Run `python -B scripts/check_scan.py --install path/to/results.json` on the installation report. Require `SAFE`, a score of at most 7, all 79 in-scope components fully inspected, no limitations, and all 41 direct Skill references resolved and analyzed. Check the exact component paths, including ten entries inside two example resource packs, five executable paths and 70 binary exclusions. Independently decode all 68 PNGs, the GIF and the MP4. SkillSpector's coverage percentage excludes these media.
+
+The only expected finding is LP3 on `SKILL.md` for local file reads and writes. The checker follows texture links in normal mode and creates temporary files for delivery checks. Optional generators write example output. Review paths and file access with the host, keep inputs isolated and work on copies. The package does not grant tools automatically. Reassess changes to the scripts, package or scanner before changing this check.
 
 ## Release evidence for v0.2.0
 

@@ -7,7 +7,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from check_scan import (
-    BASELINE, INSTALL_ANALYZERS, INSTALL_IMAGES, INSTALL_MESSAGE, INSTALL_PATHS, INSTALL_REFERENCES,
+    BASELINE, INSTALL_ANALYZERS, INSTALL_COUNT, INSTALL_EXCLUSIONS, INSTALL_EXECUTABLES,
+    INSTALL_MESSAGE, INSTALL_PATHS, INSTALL_REFERENCES,
     check_install, compare, signature,
 )
 
@@ -127,13 +128,14 @@ class ScanReviewTest(unittest.TestCase):
     def install_report(self):
         self.issue.update(id="LP3", severity="MEDIUM", location={"file": "SKILL.md"}, message=INSTALL_MESSAGE)
         self.report["metadata"]["has_executable_scripts"] = True
-        self.report["components"] = [{"path": path, "executable": path == "scripts/check_model.py"}
+        self.report["components"] = [{"path": path, "executable": path in INSTALL_EXECUTABLES}
                                      for path in sorted(INSTALL_PATHS)]
         self.coverage.update(
-            coverage_percent=100.0, is_complete=True, fully_inspected_files=10,
-            scanned_components=10, total_components=10, partially_inspected_files=0, entirely_uninspected_files=0,
+            coverage_percent=100.0, is_complete=True, fully_inspected_files=INSTALL_COUNT,
+            scanned_components=INSTALL_COUNT, total_components=INSTALL_COUNT,
+            partially_inspected_files=0, entirely_uninspected_files=0,
             analyzer_statuses=[{"analyzer_id": name, "status": "completed"} for name in INSTALL_ANALYZERS],
-            scope_exclusions=[{"path": path, "reason_code": "binary_content"} for path in INSTALL_IMAGES],
+            scope_exclusions=[{"path": path, "reason_code": reason} for path, reason in INSTALL_EXCLUSIONS.items()],
             references=[{"status": "resolved", "disposition": "analyzed", "target_path": path}
                         for path, count in INSTALL_REFERENCES.items() for _ in range(count)],
         )
@@ -141,6 +143,9 @@ class ScanReviewTest(unittest.TestCase):
         return self.summary
 
     def test_installation_has_its_own_gate(self):
+        self.assertEqual((len(INSTALL_PATHS), len(INSTALL_EXCLUSIONS), INSTALL_COUNT), (149, 70, 79))
+        self.assertEqual(len(INSTALL_EXECUTABLES), 5)
+        self.assertEqual(sum(INSTALL_REFERENCES.values()), 41)
         summary = self.install_report()
         errors, warnings = check_install(summary, "2.13.9")
         self.assertFalse(errors)
@@ -161,6 +166,8 @@ class ScanReviewTest(unittest.TestCase):
             (self.coverage, "is_complete", False), (self.coverage, "scanned_components", 9),
             (self.report, "components", []), (self.report["components"][0], "path", "another-file"),
             (self.report["metadata"], "has_executable_scripts", False),
+            (self.report["components"][0], "executable", True),
+            (self.coverage["scope_exclusions"][0], "reason_code", "unreviewed"),
             (self.coverage, "analyzer_statuses", []), (self.coverage["analyzer_statuses"][0], "status", "degraded"),
             (self.coverage, "limitations", ["timeout"]), (self.coverage, "ledger_exceptions", [{}]),
             (self.coverage, "scope_exclusions", []), (self.coverage, "references", []),

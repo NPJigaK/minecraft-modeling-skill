@@ -14,7 +14,7 @@ Minecraft Modeling Skill は、スケッチや文章などをもとに、主に 
 
 > SkillSpector は [v0.2.0 のインストールを推奨していません](scan-review.md#release-evidence-for-v020)。[重要度 High の指摘](https://github.com/NPJigaK/minecraft-modeling-skill/issues/1)は引き続き確認中です。
 
-[導入用の小さな ZIP](install-guide.md) は次回以降のリリースに向けて検証中です。以下の手順では v0.2.0 のリポジトリ全体を使います。
+全作例を[導入用の ZIP ひとつ](install-guide.md)にまとめた次期版を検証中です。以下の手順では v0.2.0 のリポジトリ全体を使います。
 
 1. 結果を確認したうえで導入する場合は、プロジェクトを開いて、使うエージェントに [v0.2.0 の配布元](https://github.com/NPJigaK/minecraft-modeling-skill/tree/v0.2.0) を渡し、このプロジェクトで使えるようにインストールを依頼します。複数のプロジェクトで共用する場合は、ユーザー単位での登録を指定します。手動で登録する場合も `SKILL.md` のあるフォルダー一式を使います。[英語版のインストール手順](../README.md#installation)
 2. 新しいセッションで、読み込んだ `SKILL.md` の場所と「Deliver and Verify」にある確認項目を一つ尋ね、意図したコピーが選ばれたか確かめます。手動でクローンしたフォルダーでは `git describe --tags --exact-match HEAD` が `v0.2.0` を返すことを確認できます。[インストール済みの版の確認](updating.md#inspect-the-active-copy)
