@@ -1,0 +1,3 @@
+# Preserve the bytes compared by scripts/check_bird_mech.py.
+src/trial/birdmech/BirdMechMesh.java text eol=lf
+resources/assets/birdmechtrial/textures/entity/bird_mech.png -text
