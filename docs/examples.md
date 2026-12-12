@@ -26,6 +26,8 @@ The grassland glider tucks its wingtips against its flanks. When it opens them, 
 
 ![The glider opens its wings over one second, seen from the side and rear in Minecraft](../assets/examples/grassland-creature-two-clients/fold-study/glide-in-game.gif)
 
+For a revision, use the [matched underside views](../assets/examples/grassland-creature-two-clients/handoffs.png) to compare the **same** model before and after a width change. In [one handoff](../assets/examples/grassland-creature-two-clients/README.md#what-survived-a-handoff) the width went from 8.00 to 9.33 units and the two bars survived. In the other it went from 8.10 to 8.85 with zero bars in either file. An accurate report for the second edit would say “The supplied wings had no underside bars. I widened the wings. Should I add the two bars from the brief?”
+
 ## Equipment example
 
 Astra modeled the RX-78-2 shield from *Gundam Evolution* using the original Unreal mesh and base-color texture as its only visual references. The new pixel texture keeps the muted red face, pale gray-green rim and low gold cross legible. The long, tapered outline, open viewing slit and rear grip are modeled in 3D. [Editable Blockbench model](../assets/examples/rx78-shield/rx78-shield.bbmodel) · [Texture PNG](../assets/examples/rx78-shield/rx78-shield.png) · [Shield from four angles](../assets/examples/rx78-shield/preview.png)
