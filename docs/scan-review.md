@@ -2,6 +2,8 @@
 
 ## Reviewing changes on main
 
+The [SkillSpector badge](https://github.com/NPJigaK/minecraft-modeling-skill/actions/workflows/skillspector.yml?query=branch%3Amain) tracks the workflow on `main`. A passing check can include known High findings. For the published release, see the [v0.2.0 results](#release-evidence-for-v020).
+
 The [checkout scan of 39553d7](https://github.com/NPJigaK/minecraft-modeling-skill/actions/runs/48983457511) reported 7 High, 15 Medium and 0 Critical findings. The overall recommendation was `DO_NOT_INSTALL`. Coverage was partial at 103 of 105 components (98.1%). All 40 Skill references resolved. The scanner excluded the icon from analysis and could only partly inspect the finished model. Two Git metadata files were also excluded. Keep [issue 1](https://github.com/NPJigaK/minecraft-modeling-skill/issues/1) open while the High findings await further review.
 
 The [baseline](scan-baseline.json) records each rule, file, reason for tracking it and what should trigger another review. All entries share the review date of 2026-12-12 and expire on 2027-06-12 UTC. Each signature is the SHA-256 of the scanner fingerprint, message, evidence, code excerpt and occurrence count, serialized by [the comparison script](../scripts/check_scan.py). Each copy matches once. The three similar findings in the verification tables have the same scanner fingerprint and distinct excerpts.
@@ -17,6 +19,8 @@ The action uses `fail-on: none` so the comparison can run. To reproduce it, unpa
 When a check changes, inspect the affected code or asset and the report's reference and coverage records. A signature only covers the evidence the scanner reports. Review changes to a hook or binary directly even if its signature stays the same. For each decision to retain a finding, document the reason and renewal trigger, copy the reviewed signature from the diagnostic and link the supporting scan in the pull request. Check that removed entries really left the distribution. Renew the shared dates only after reviewing every entry.
 
 ## Release evidence for v0.2.0
+
+SkillSpector recommended `DO_NOT_INSTALL` for v0.2.0. It reported 7 High, 11 Medium and 0 Critical findings with 98.0% coverage. Two High findings concerned Git metadata present in the checkout. The other five also appeared in the release tree. See the [hook and subprocess review](#hook-and-subprocess-review) and [independent asset checks](#independent-asset-checks).
 
 [Release scan](https://github.com/NPJigaK/minecraft-modeling-skill/actions/runs/48195314923) · [Report artifact](https://github.com/NPJigaK/minecraft-modeling-skill/actions/runs/48195314923/artifacts/16234595762) · [Open triage](https://github.com/NPJigaK/minecraft-modeling-skill/issues/1)
 

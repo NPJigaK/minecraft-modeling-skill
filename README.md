@@ -6,13 +6,31 @@
 
 An Agent Skill for turning reference images, 3D files, and written designs into editable Minecraft models and textures. Create items, blocks, posable mobs, and equipment for Java Edition, or adapt models to the renderer of an existing mod.
 
-[Quick Start](#quick-start) · [日本語クイックスタート](docs/quick-start-ja.md) · [Examples](#examples) · [Supported inputs and targets](#input-support)
+[Quick Start](#quick-start) · [Installation](#installation) · [日本語クイックスタート](docs/quick-start-ja.md) · [Examples](#examples) · [Supported inputs and targets](#input-support)
 
 ## Quick Start
 
-The [SkillSpector badge](https://github.com/NPJigaK/minecraft-modeling-skill/actions/workflows/skillspector.yml?query=branch%3Amain) tracks the scan and [reviewed findings on main](docs/scan-review.md#reviewing-changes-on-main). A passing check can include known High findings. The [v0.2.0 scan](https://github.com/NPJigaK/minecraft-modeling-skill/actions/runs/48195314923) reported 7 High, 11 Medium and 0 Critical findings with partial coverage (98.0%). Its overall recommendation was `DO_NOT_INSTALL`. Read the [open triage](https://github.com/NPJigaK/minecraft-modeling-skill/issues/1) before installing.
+You can [preview the field satchel](#field-satchel) without installing the Skill. To try it with your agent, [check the installation guidance](#installation) first.
 
-1. **Install in your workspace.** Paste this into the agent you want to use, with your project open.
+1. **Choose a brief.** For local practice, attach the [field satchel reference image](assets/examples/field-satchel/comparison.png) and send the request below. Publishing or delivering a copy or adaptation of a bundled example generally requires separate permission. See the [terms for bundled examples](LICENSE#L38).
+
+   > Use minecraft-modeling-skill to make the field satchel in the Finished model panel into a handheld item for Minecraft Java Edition. Keep the handle opening, the orange patch, and the brass buckle. Deliver an editable Blockbench model, its PNG texture, and a finished preview.
+
+   For an original design, attach your own sketch or describe your idea.
+
+   > Use minecraft-modeling-skill to turn my sketch into an original handheld item for Minecraft Java Edition. Keep the silhouette and colors in my sketch. Deliver an editable Blockbench model, its PNG texture, and a finished preview.
+
+   You can write your request in your usual language.
+
+2. **Reopen the delivery.** Expect an editable `.bbmodel`, its PNG texture and a finished preview. Keep the PNG beside the model and open the saved `.bbmodel` in Blockbench. Compare the front with the preview. Look for a clear opening under the satchel’s handle, an orange patch on the left and a brass buckle on the right. If the model opens without its paint, [check the texture link](docs/model-checks.md#troubleshoot). You can also [run the checker on the bundled satchel](docs/model-checks.md).
+
+For client work, [check whether to include a delivery credit](#license).
+
+## Installation
+
+> SkillSpector [recommends against installing v0.2.0](docs/scan-review.md#release-evidence-for-v020). [High findings remain under review](https://github.com/NPJigaK/minecraft-modeling-skill/issues/1).
+
+1. **Install in your workspace.** If you decide to proceed, open your project and send this request to your agent.
 
    > Install [minecraft-modeling-skill v0.2.0](https://github.com/NPJigaK/minecraft-modeling-skill/tree/v0.2.0) so I can use it in this workspace.
 
@@ -29,20 +47,6 @@ The [SkillSpector badge](https://github.com/NPJigaK/minecraft-modeling-skill/act
    Confirm the folder matches your workspace or user-level installation. Inside the manual clone above, `git describe --tags --exact-match HEAD` should print `v0.2.0`. For a managed copy, check the recorded release in the installer. If the Skill is missing or a different copy loads, register the folder containing `SKILL.md` and repeat the check in a fresh session.
 
    If you have two copies, [check which one Codex CLI or GitHub Copilot CLI loads](docs/installation-checks.md). Keeping a single copy visible avoids ambiguity.
-
-3. **Choose a brief.** For local practice, attach the [field satchel reference image](assets/examples/field-satchel/comparison.png) and send the request below. Publishing or delivering a copy or adaptation of a bundled example generally requires separate permission. See the [terms for bundled examples](LICENSE#L38).
-
-   > Use minecraft-modeling-skill to make the field satchel in the Finished model panel into a handheld item for Minecraft Java Edition. Keep the handle opening, the orange patch, and the brass buckle. Deliver an editable Blockbench model, its PNG texture, and a finished preview.
-
-   For an original design, attach your own sketch or describe your idea.
-
-   > Use minecraft-modeling-skill to turn my sketch into an original handheld item for Minecraft Java Edition. Keep the silhouette and colors in my sketch. Deliver an editable Blockbench model, its PNG texture, and a finished preview.
-
-   You can write your request in your usual language.
-
-4. **Reopen the delivery.** Expect an editable `.bbmodel`, its PNG texture and a finished preview. Keep the PNG beside the model and open the saved `.bbmodel` in Blockbench. Compare the front with the preview. Look for a clear opening under the satchel’s handle, an orange patch on the left and a brass buckle on the right. If the model opens without its paint, [check the texture link](docs/model-checks.md#troubleshoot). You can also [run the checker on the bundled satchel](docs/model-checks.md).
-
-For client work, [check whether to include a delivery credit](#license).
 
 **Updating an installation?** [Check the version, preserve private edits and try a rollback](docs/updating.md) before replacing your current copy.
 

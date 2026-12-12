@@ -2,20 +2,22 @@
 
 Minecraft Modeling Skill は、スケッチや文章などをもとに、主に Minecraft Java Edition 向けの編集可能なモデルとテクスチャを作るための Agent Skill です。依頼は日本語で書けます。
 
-## インストールと読み込みの確認
-
-**インストール前に**、SkillSpector の v0.2.0 スキャン結果を確認してください。対象の 98.0% を解析した結果、High 7 件、Medium 11 件、Critical 0 件が報告され、総合判定は `DO_NOT_INSTALL` でした。CI のチェックに合格していても、確認中の High 指摘が残ることがあります。[v0.2.0 のスキャン](https://github.com/NPJigaK/minecraft-modeling-skill/actions/runs/48195314923) · [未解決の指摘](https://github.com/NPJigaK/minecraft-modeling-skill/issues/1) · [現行のスキャン確認手順](scan-review.md#reviewing-changes-on-main)
-
-1. 結果を確認したうえで導入する場合は、プロジェクトを開いて、使うエージェントに [v0.2.0 の配布元](https://github.com/NPJigaK/minecraft-modeling-skill/tree/v0.2.0) を渡し、このプロジェクトで使えるようにインストールを依頼します。複数のプロジェクトで共用する場合は、ユーザー単位での登録を指定します。手動で登録する場合も `SKILL.md` のあるフォルダー一式を使います。[英語版のインストール手順](../README.md#quick-start)
-2. 新しいセッションで、読み込んだ `SKILL.md` の場所と「Deliver and Verify」にある確認項目を一つ尋ね、意図したコピーが選ばれたか確かめます。手動でクローンしたフォルダーでは `git describe --tags --exact-match HEAD` が `v0.2.0` を返すことを確認できます。[インストール済みの版の確認](updating.md#inspect-the-active-copy)
-
-同じ名前のコピーが複数あると、CLI によって選び方が異なります。[Codex CLI と GitHub Copilot CLI で確認した配置先と選択結果](installation-checks.md)も参照してください。
+[作例のかばん](../README.md#field-satchel)は、Skill をインストールせずに確認できます。エージェントで試す場合は、先に[インストール時の注意](#インストールと読み込みの確認)をご覧ください。
 
 ## 最初の依頼
 
 > minecraft-modeling-skill を使って、Minecraft Java Edition 向けに、青緑の鉱石がのぞく手持ちの標本ケースを作ってください。持ち手の穴と銅色の留め金が、ゲーム内で手に持つ大きさでも見えるようにしてください。形状の細かさは medium で、編集できる Blockbench モデル、PNG テクスチャ、完成プレビューをください。
 
 自分のスケッチがあれば添えます。同梱例は手元で試せます。その例や改変版を公開・再配布・納品する場合は、ライセンスで許可されている範囲を確認してください。[同梱例の利用条件](../LICENSE#L38)
+
+## インストールと読み込みの確認
+
+> SkillSpector は [v0.2.0 のインストールを推奨していません](scan-review.md#release-evidence-for-v020)。[重要度 High の指摘](https://github.com/NPJigaK/minecraft-modeling-skill/issues/1)は引き続き確認中です。
+
+1. 結果を確認したうえで導入する場合は、プロジェクトを開いて、使うエージェントに [v0.2.0 の配布元](https://github.com/NPJigaK/minecraft-modeling-skill/tree/v0.2.0) を渡し、このプロジェクトで使えるようにインストールを依頼します。複数のプロジェクトで共用する場合は、ユーザー単位での登録を指定します。手動で登録する場合も `SKILL.md` のあるフォルダー一式を使います。[英語版のインストール手順](../README.md#installation)
+2. 新しいセッションで、読み込んだ `SKILL.md` の場所と「Deliver and Verify」にある確認項目を一つ尋ね、意図したコピーが選ばれたか確かめます。手動でクローンしたフォルダーでは `git describe --tags --exact-match HEAD` が `v0.2.0` を返すことを確認できます。[インストール済みの版の確認](updating.md#inspect-the-active-copy)
+
+同じ名前のコピーが複数あると、CLI によって選び方が異なります。[Codex CLI と GitHub Copilot CLI で確認した配置先と選択結果](installation-checks.md)も参照してください。
 
 ## 形状の細かさと装着時の輪郭
 
