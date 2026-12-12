@@ -103,6 +103,21 @@ The current checker rejects ambiguous selectors. For example, `Bracket/north` mi
 
 Use `north`, `south`, `east`, `west`, `up` or `down`. For each resolved selector, `density.exceptions` records the UUID, requested side (`null` for the entire part) and `matched_faces`. An empty match list means no face was measured for that selector and the report is incomplete. Overlapping exceptions count an outlier only once.
 
+## What PNG validation covers
+
+The checker uses the PNG's physical dimensions for UV density. `png_size` checks the signature, chunk boundaries and CRCs, header dimensions and encoding, presence and size of an indexed palette, recognized critical chunks and a final empty `IEND`. It rejects APNG animation. It inflates the image data to at most 256 MiB of scanlines and checks the zlib stream, expected row lengths and filter codes 0–4, including each nonempty Adam7 pass.
+
+These checks establish the row layout needed for measurement. They do not apply the row filters, validate every palette index or interpret every ancillary chunk. To check actual pixels, load the whole image in a decoder. Reopen the delivered model in the target editor or game to judge UV placement, transparency, color and animation at the intended display size.
+
+The [optional decoder tests](../tests/test_png_structure.py) compare the structural result with a full Pillow decode. The following outcomes were verified with Pillow 13.0.0.
+
+| Fixture | Structure check | Pillow |
+| --- | --- | --- |
+| RGBA, packed palette with transparency, seven-pass Adam7 | Expected dimensions | Expected RGBA pixels, including the transparent color |
+| Filter code 5 | Rejects | Rejects |
+| Unknown critical chunk or indexed image missing its palette | Rejects | Loads an image |
+| One-byte `pHYs` metadata with a valid CRC | Returns dimensions | Rejects the short payload |
+
 ## Troubleshoot
 
 Keep detailed evidence in your local notes. For public reports, [remove private details and use a shareable example](../CONTRIBUTING.md#report-a-problem).

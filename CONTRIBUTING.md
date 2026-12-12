@@ -48,6 +48,8 @@ Use Python 3.11 or later and Node.js 24. The [workflow](.github/workflows/public
 
 From the repository root, run `python -B scripts/run_tests.py` for the Python suite and `node --test tests/shockwave-player.test.cjs` for preview controls. The Python command discovers tests in `tests/` and exits with an error if none run.
 
+To reproduce the [optional PNG decoder checks](docs/model-checks.md#what-png-validation-covers) in an isolated environment, run `uv run --no-project --isolated --with pillow==13.0.0 python -B -m unittest discover -s tests -p test_png_structure.py`. The standard suite skips the decoder comparisons when Pillow is absent. The model checker uses only the standard library.
+
 When adding a model or deliberately changing coverage, inspect its `scripts/check_model.py --json` report and update [the per-file baseline](tests/test_model_inventory.py) with the expected counts and reasons. Use `None` for a section the checker could not measure. Review any new gap before accepting it.
 
 With full Git history, run `python -B scripts/check_trial_records.py` to check [the committed trial evidence](docs/verification.md#checking-the-public-trial-files). See the [scan comparison and review notes](docs/scan-review.md) for the pre-push hook, subprocess environments and independent asset checks.
