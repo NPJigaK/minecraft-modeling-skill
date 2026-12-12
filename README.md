@@ -10,6 +10,8 @@ An Agent Skill for turning reference images, 3D files, and written designs into 
 
 ## Quick Start
 
+The [SkillSpector badge](https://github.com/NPJigaK/minecraft-modeling-skill/actions/workflows/skillspector.yml?query=branch%3Amain) shows whether scans on `main` ran successfully. With `fail-on: none`, findings do not fail the workflow. The [v0.2.0 scan](https://github.com/NPJigaK/minecraft-modeling-skill/actions/runs/48195314923) reported 7 High, 11 Medium and 0 Critical findings with partial coverage (98.0%). Its separate overall recommendation was `DO_NOT_INSTALL`. Before installing, read the [open triage](https://github.com/NPJigaK/minecraft-modeling-skill/issues/1) and [follow-up checks](docs/scan-review.md).
+
 1. **Install in your workspace.** Paste this into the agent you want to use, with your project open.
 
    > Install [minecraft-modeling-skill v0.2.0](https://github.com/NPJigaK/minecraft-modeling-skill/tree/v0.2.0) so I can use it in this workspace.
@@ -20,11 +22,15 @@ An Agent Skill for turning reference images, 3D files, and written designs into 
 
    To install manually, clone the tagged version with `git clone --branch v0.2.0 https://github.com/NPJigaK/minecraft-modeling-skill.git` and register the cloned folder using your agent's skill setup.
 
-2. **Attach the [field satchel reference image](assets/examples/field-satchel/comparison.png)** and send this request.
+2. **Choose a brief.** For local practice, attach the [field satchel reference image](assets/examples/field-satchel/comparison.png) and send the request below. Publishing or delivering a copy or adaptation of a bundled example generally requires separate permission. See the [terms for bundled examples](LICENSE#L38).
 
    > Use minecraft-modeling-skill to make the field satchel in the Finished model panel into a handheld item for Minecraft Java Edition. Keep the handle opening, the orange patch, and the brass buckle. Deliver an editable Blockbench model, its PNG texture, and a finished preview.
 
-   You can write your request in your usual language. Keep the PNG beside the delivered `.bbmodel` when opening it in Blockbench.
+   For an original design, attach your own sketch or describe your idea.
+
+   > Use minecraft-modeling-skill to turn my sketch into an original handheld item for Minecraft Java Edition. Keep the silhouette and colors in my sketch. Deliver an editable Blockbench model, its PNG texture, and a finished preview.
+
+   You can write your request in your usual language. Keep the model texture beside the delivered `.bbmodel` when opening it in Blockbench.
 
 **Updating** works the same way. Choose a version from [GitHub Releases](https://github.com/NPJigaK/minecraft-modeling-skill/releases) and ask the agent to update the existing installation to that link.
 
@@ -36,7 +42,7 @@ The 16 × 16 inventory icon keeps the handle opening, orange patch, and brass bu
 
 ![Field satchel with the inventory icon at native and enlarged scales](assets/examples/field-satchel/inventory-icon-preview.png)
 
-[Example](docs/examples.md#field-satchel-model-and-inventory-icon) · [Blockbench model](assets/examples/field-satchel/satchel.bbmodel) · [Inventory icon PNG](assets/examples/field-satchel/inventory-icon.png)
+Open the [editable Blockbench model](assets/examples/field-satchel/satchel.bbmodel) with its [model texture PNG](assets/examples/field-satchel/satchel.png) in the same folder. The [16 × 16 inventory icon](assets/examples/field-satchel/inventory-icon.png) is a separate image. [See the example](docs/examples.md#field-satchel-model-and-inventory-icon).
 
 ### Grassland glider
 

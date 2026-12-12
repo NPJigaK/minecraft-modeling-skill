@@ -27,8 +27,28 @@ def values(sequence):
 def emit_part(group, cube, width, height):
     name = group["name"].upper()
     pivot = group["origin"]
-    if cube["type"] != "cube" or cube["origin"] != pivot or any(group["rotation"]):
-        raise ValueError(f"Unsupported cube or pivot in {name}")
+    if cube.get("type") != "cube":
+        raise ValueError(f"Unsupported cube type in {name}: {cube.get('type')!r}")
+    if cube.get("origin") != pivot:
+        raise ValueError(f"Unsupported cube origin in {name}: {cube.get('origin')!r}")
+
+    # The trial renderer builds axis-aligned quads from the raw cube bounds.
+    for source, kind, defaults in (
+        (group, "group", {"rotation": [0, 0, 0], "scale": [1, 1, 1]}),
+        (cube, "cube", {
+            "rotation": [0, 0, 0],
+            "inflate": 0,
+            "stretch": [1, 1, 1],
+            "scale": [1, 1, 1],
+            "rescale": False,
+            "rotated": False,
+            "size": None,
+        }),
+    ):
+        for field, default in defaults.items():
+            if source.get(field, default) != default:
+                part = source.get("name") or source.get("uuid") or name
+                raise ValueError(f"Unsupported {kind} {field} in {part}: {source[field]!r}")
 
     lines = [f"    static final Part {name} = new Part({values(pivot)}, new Quad[] {{"]
     for side, (normal, corners) in FACES.items():

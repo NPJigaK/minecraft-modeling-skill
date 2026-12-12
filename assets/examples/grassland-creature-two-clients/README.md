@@ -6,6 +6,8 @@ On December 7, 2026, Codex CLI and GitHub Copilot CLI each made a textured, edit
 
 ## What the clients received
 
+Both the initial (`a824700`) and fixed-comparison (`a50face`) Skill snapshots used excerpts of `README.md` and `README.ja.md` to withhold evaluation and release instructions. [Reproduce the recorded hashes](../../../docs/verification.md#checking-the-public-trial-files).
+
 The English request named the use and deliverable. It left the identifying features and joints for the clients to read from the image. Each worked in a fresh workspace with the same skill, image and optional gallery of vanilla examples. Both chose the fox for body proportions and the bat for wings. The ten scoring criteria were written before the trial and withheld from both clients. The sheet depicts one original creature in four poses or views and was made for this test. [Request](request.txt) · [Workspace instructions](harness.txt) · [Frozen criteria](criteria.md) · [Initial skill file hashes](snapshot.json)
 
 Codex CLI `0.174.0-alpha.17` used `gpt-6.2-sol`. GitHub Copilot CLI `1.0.121` used `gpt-6-luna`. The first drafts and handoffs used skill revision `a824700`. The later comparison used `a50face`. The run record includes full revisions and SHA-256 hashes of the inputs and delivered files for all six sessions. The gallery drew on Minecraft's [fox](https://www.minecraft.net/en-us/article/mob-menagerie--fox), [bat](https://www.minecraft.net/en-us/article/bat) and [parrot](https://www.minecraft.net/en-us/article/parrot) articles. [Run record](runs.json)

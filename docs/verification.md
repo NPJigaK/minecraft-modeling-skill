@@ -17,6 +17,18 @@ The comparative trial results apply to the Skill revisions recorded with each tr
 
 The commit history tracks completed trials and changes to the modeling instructions. [Commit history](https://github.com/NPJigaK/minecraft-modeling-skill/commits/main/)
 
+## Review and revision follow-up
+
+On December 12, 2026, a read-only review used the saved toolbox models, shared texture and endpoint diagram. The reviewer evaluated the cuboid corners over the hinge rotation from the saved keys. A reached the floor at full opening. B ended about 0.56 model units below the floor. The sizes and SHA-256 hashes of both models, `toolbox.png` and `end-poses.png` were unchanged. This run used geometry and the supplied views. [Earlier editor playback evidence](#contact-at-the-end-of-a-saved-motion)
+
+The same follow-up compared the two underside bands per wing in the archived glider views. No new edit was made.
+
+| Evidence | Received | Edited | Result |
+|---|---|---|---|
+| [First draft](../assets/examples/grassland-creature-two-clients/views/codex-first.png) and [handoff edit](../assets/examples/grassland-creature-two-clients/views/copilot-edit.png), wings open from below | Two per wing | Two per wing | Preserved |
+| [First draft](../assets/examples/grassland-creature-two-clients/views/copilot-first.png) and [handoff edit](../assets/examples/grassland-creature-two-clients/views/codex-edit.png), wings open from below | None | None | Absent on receipt |
+| Both pairs, considering only views that hide the underside | Undetermined | Undetermined | Unverified |
+
 ## Tabletop lantern
 
 For adoption, the tabletop lantern and the vanilla lantern were captured on the same oak table in Minecraft Java 1.21.1 with NeoForge 21.1.265 and no shaders. The shots match camera position, angle and scene lighting at each distance. The camera was 2.5 blocks from the target for the gameplay view and 1.25 blocks for the close-up. The views show how the feet sit on the table, how the opening in the handle reads and how the brass frame overlaps the light behind the glass. [2.5-block comparison](../assets/examples/tabletop-lantern/comparison.png) · [1.25-block close-up](../assets/examples/tabletop-lantern/close-up.png)
@@ -28,6 +40,36 @@ The approved `.bbmodel` reopened with its adjacent 128 × 64 PNG in Blockbench 5
 The comparative trials paired two independently implemented Agent Skills clients. Each pair used the same Skill revision, reference material and request in the same language. The clients worked independently in separate workspaces.
 
 The trial records document the original reference material, exact requests, Skill revisions, previews where applicable and which criteria each result met or missed. The procedure used published cases to reproduce results and check for regressions. Tests on unfamiliar subjects called for fresh cases, with evaluation examples withheld until the run ended.
+
+### Checking the public trial files
+
+Run `python -B scripts/check_trial_records.py` from a complete Git checkout. The check reads the records and example files from `HEAD`, and the historical Skill files from the commits named below. The three Skill input records must list the same 37 paths used in the trials. The check hashes Git blob bytes so that checkout line-ending settings cannot affect the result.
+
+| Trial and Skill revision | Skill input record | Direct blob matches |
+|---|---|---:|
+| Glider first drafts and handoffs, `a824700` | [Snapshot](../assets/examples/grassland-creature-two-clients/snapshot.json) | 35 of 37 |
+| Glider fixed comparisons, `a50face` | [Snapshot](../assets/examples/grassland-creature-two-clients/fixed-comparisons/snapshot.json) | 35 of 37 |
+| Rifle first drafts, `a2297a9` | [Run record](../assets/examples/rx78-beam-rifle-model-comparison/run-record.json) | 35 of 37 |
+
+The trial workspaces contained **usage excerpts** of the root `README.md` and `README.ja.md`. The original packaging scripts and preserved trial inputs explain all six differences. Each retained workspace copy matched its manifest for all 37 Skill files. To reproduce the excerpts from the historical Git blobs, the [checker](../scripts/check_trial_records.py) follows the original preparation steps.
+
+- For both glider trials, keep the text before `## Initial release criteria` in English and `## 初版の公開条件` in Japanese. The packager withheld evaluation and release instructions. Windows text-mode output preserved the blank line before the heading and wrote CRLF.
+- For the rifle trial, keep the bytes before `## Choosing an AI model` or `## 制作に使うAIモデルの選び方`. The packager excluded recommendations and benchmark solutions. It stripped trailing whitespace and appended one LF.
+
+These operations reproduce each original SHA-256 exactly. The trial manifests remain unchanged. Hash prefixes and file sizes identify both inputs below.
+
+| Skill revision | Path | Excerpt SHA-256 prefix | Git blob SHA-256 prefix | Bytes, excerpt / blob |
+|---|---|---|---|---:|
+| `a824700`, `a50face` | `README.md` | `6a3d8f64f5fc` | `05e82246b74a` | 5,865 / 9,557 |
+| `a824700`, `a50face` | `README.ja.md` | `5a62e8c41195` | `5fa8062e9def` | 6,138 / 10,602 |
+| `a2297a9` | `README.md` | `7a0298a33ab6` | `af80a84be7c1` | 780 / 10,366 |
+| `a2297a9` | `README.ja.md` | `cd66b3180f51` | `a40abcb7a4c2` | 921 / 11,709 |
+
+For the glider, the check verifies the recorded prompt, harness, Skill manifest and concept sheet where supplied, plus all 18 delivered files from the six runs. For each handoff, the three receipt digests match the other client's published model, texture and preview. The pose evidence records the source case, and both it and the Blockbench readback fingerprint the saved models and textures before and after each edit. The comparison gallery has no recorded file digests. [Run record](../assets/examples/grassland-creature-two-clients/runs.json) · [Pose evidence](../assets/examples/grassland-creature-two-clients/pose-evidence.json) · [Blockbench readback](../assets/examples/grassland-creature-two-clients/blockbench-readback.json)
+
+For the rifle, the request, harness and eight first-draft files match. Both the submitted and archived digests are checked against the eight published files. The four finished files match their recorded sizes and digests, and all three published models match their Blockbench readback digests. The four-view `reference.png`, `comparisons/minecraft-machinery.png`, `comparisons/SOURCES.txt` and the trial's Codex CLI executable have recorded digests and no public trial bytes. For these four inputs, the check confirms that the original recorded digests are intact. The UE reader, loose assets and decoded references from the separate adaptation are also local inputs. [Run record](../assets/examples/rx78-beam-rifle-model-comparison/run-record.json) · [Finished-model verification](../assets/examples/rx78-beam-rifle-model-comparison/verification.json)
+
+The check reports 207 matches, including the six reconstructed excerpts, and lists the four unpublished inputs separately. An unexpected digest, a missing public file or unavailable Git history produces a failing exit status.
 
 ### Original creature and handoff between clients
 

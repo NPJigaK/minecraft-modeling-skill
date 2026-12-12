@@ -1,10 +1,16 @@
 ---
 name: minecraft-modeling-skill
 license: See LICENSE
-description: Create or revise Minecraft models and textures from images, 3D files, game assets, or written descriptions. Covers posable mobs, placeable blocks, handheld 3D items, wearable equipment, and machines and vehicles as editable models, resource-pack assets, or mod rendering assets. Primarily for Java Edition, with support for specified Bedrock Edition add-ons.
+description: Create, revise, or review Minecraft models and textures from images, 3D files, game assets, or written descriptions. Covers posable mobs, placeable blocks, handheld 3D items, wearable equipment, and machines and vehicles as editable models, resource-pack assets, or mod rendering assets. Primarily for Java Edition, with support for specified Bedrock Edition add-ons.
 ---
 
 # Make Minecraft Models
+
+## Identify the request
+
+- **Review only.** Leave the model, textures, previews and project untouched. Inspect the saved files and the views or motion the user asks about. Use a temporary copy if opening or playing the model could save changes. Give a verdict, the supporting observation with its view or pose, and any limits on that verdict. Stop there. The build, correction and delivery steps below apply only when the user requests changes or a new asset.
+- **Revision.** Start from the supplied asset. Record the initial state of each feature the user names before editing.
+- **Creation.** Establish the intended use, reference and deliverables before building.
 
 ## Choose a Target and a Comparison Model
 
@@ -41,7 +47,7 @@ Derive overall scale and any part-specific adjustments from the intended use. Us
 - **Original design from text or a sketch.** Produce one coherent first draft when the purpose is clear. Add details that serve that purpose and check that the visible parts imply the intended function. [Adding details to an adaptation or a new design](references/modeling-decisions.md#adding-details-to-an-adaptation-or-a-new-design)
 - **Engine or game assets.** Inspect the available mesh, linked materials, textures, and any rig or clips relevant to the request. Check existing exports. Use the mesh to settle proportions and depth. For a cooked asset, verify the reader resolves the intended geometry and material with its companion files. Reproducing observed motion is possible from visual evidence. Transferring a particular rig or clip needs that source data. [UE 4.27 worked example](assets/examples/rx78-beam-rifle-model-comparison/README.md#working-from-the-unreal-asset)
 
-For a revision, inspect the textured surface in a pose that shows the feature to retain. Compare that view before and after editing. If the received asset lacks the requested feature, say what is present and ask whether to restore it. [Model handoff trials](assets/examples/grassland-creature-two-clients/README.md#what-survived-a-handoff)
+For each requested change or feature to retain, record **feature, revealing view or pose, before, after, result**. Compare the same view of the textured source and reopened edit. Call a feature **preserved** only when visible and consistent in both. If a clear view shows it missing on receipt, record **absent** and ask whether to restore it. If the view cannot establish either state, mark it **unverified** and seek a revealing angle or the source file. Report a lost, restored or deliberately changed feature explicitly. [Model handoff trials](assets/examples/grassland-creature-two-clients/README.md#what-survived-a-handoff)
 
 Fill unseen surfaces from adjacent material when the design is clear. If missing or conflicting evidence changes an identifying feature, silhouette or requested motion, ask the smallest question that resolves the choice. A written description of what moves and how is enough when it defines the requested poses. Ask for a specific view, clip or part export when matching the appearance or construction still depends on it. Continue on the supported portions while the choice is open.
 
@@ -93,12 +99,12 @@ Capture the finished preview from that reopened model in the specified environme
 
 Inspect the intended mounts and texel density along both UV axes. The [bundled checker](scripts/check_model.py) measures supported Generic Model v5 cuboids with per-face UVs. For skipped elements or other formats, use an equivalent check on the saved geometry and UVs and report any remaining gaps. Compare renders at intended scale and distance. Keep camera and scale fixed for pose comparisons. For integration, build the project and verify actual rendering, states and requested motion in a dedicated development environment. [Saved model checks](references/finish-quality.md#check-the-saved-model) · [Validation methods](references/modeling-decisions.md#validate-in-the-development-environment)
 
-With the deliverables, briefly report the comparison example and what you verified. Note consequential assumptions, density adjustments, and any unresolved gaps in the source evidence or verification. If an external source materially informed a decision, link directly to the primary source and include the revision or timestamp when relevant.
+With the deliverables, briefly report the comparison example, the checks performed and the file, view or pose supporting each result. Mention consequential assumptions, density adjustments and relevant unverified items. If an external source materially informed a decision, link directly to the primary source and include the revision or timestamp when relevant. [Handoff examples](references/finish-quality.md#report-what-you-verified)
 
 When marking a candidate for revision, identify the requested feature, intended use or aspect of the project's style or conventions that the difference compromises. Accept variations that preserve those requirements at the intended viewing size. If a further adjustment would be a matter of taste, describe it as optional.
 
 When reviewing a saved model, compare its reopened view with a comparable finished example and any submitted preview. For visible fittings that should be attached, locate the mounting face and its support on the candidate. Check contact in the geometry or from an angle that shows any gap. If a measurement skips a part or a tool fails, try another available view or measurement and identify any contact you still cannot verify. Require an extra preview only when the intended use depends on what it would show.
 
-If a check reveals an unmet requirement, revise the model and check the saved result again. If you still cannot meet the requirement, hand over the editable model and its texture as a **draft requiring revision**. In the delivery message, briefly state what you verified and what still differs from the requirement. Identify the part, view, or pose where the next agent can see the issue.
+For creation or revision, correct unmet requirements and check the saved result again. If you still cannot meet the requirement, hand over the editable model and its texture as a **draft requiring revision**. In the delivery message, briefly state what you verified and what still differs from the requirement. Identify the part, view, or pose where the next agent can see the issue.
 
 When a replacement still requires revision, deliver it as a separate editable candidate. After testing, a normal game launch should still display the existing model with its texture. If the user explicitly asks to see the work in progress in-game, enable the candidate in the project's development environment and tell them how to view it there.
