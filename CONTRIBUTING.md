@@ -12,4 +12,4 @@ Run `git config --local core.hooksPath .githooks` once in your clone to enable t
 
 Run `python -B -m unittest discover -s tests` for the checker, exporter and model inventory. When adding a model or deliberately changing coverage, inspect its `scripts/check_model.py --json` report and update [the per-file baseline](tests/test_model_inventory.py) with the expected counts and reasons. Use `None` for a section the checker could not measure. Review any new gap before accepting it.
 
-With full Git history, run `python -B scripts/check_trial_records.py` to check [the committed trial evidence](docs/verification.md#checking-the-public-trial-files).
+With full Git history, run `python -B scripts/check_trial_records.py` to check [the committed trial evidence](docs/verification.md#checking-the-public-trial-files). See the [scan comparison and review notes](docs/scan-review.md) for the pre-push hook, subprocess environments and independent asset checks.

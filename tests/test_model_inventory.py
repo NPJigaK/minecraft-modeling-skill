@@ -1,3 +1,6 @@
+import base64
+import hashlib
+import json
 import sys
 import unittest
 from collections import Counter
@@ -7,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from check_model import inspect_model
+from check_model import inspect_model, png_size
 
 
 @dataclass(frozen=True)
@@ -59,6 +62,31 @@ INVENTORY = {
 
 
 class ModelInventoryTest(unittest.TestCase):
+    def test_independent_checks_for_limited_scanner_coverage(self):
+        def checked(data, size, digest):
+            self.assertEqual(len(data), size, "Repeat the independent checks in docs/scan-review.md")
+            self.assertEqual(hashlib.sha256(data).hexdigest(), digest,
+                             "Repeat the independent checks in docs/scan-review.md")
+
+        icon = (ROOT / EXAMPLES / "field-satchel/inventory-icon.png").read_bytes()
+        checked(icon, 446, "06bcedb487af427ae4e1edf60171b5278239f54be0dfad524bdb180c30d28fa7")
+        self.assertEqual(png_size(icon), (16, 16))
+
+        folder = ROOT / RIFLES / "finished"
+        data = (folder / "beam_rifle.bbmodel").read_bytes()
+        checked(data, 781124, "fc7aad4e24704e0c76ccd4417b0a60cfe2ef12e0243d7001a859e31418962a82")
+        model = json.loads(data.decode("utf-8"))
+        self.assertEqual(model["meta"]["format_version"], "4.10")
+        self.assertEqual(model["meta"]["model_format"], "java_block")
+        self.assertEqual(len(model["elements"]), 454)
+        texture, = model["textures"]
+        self.assertEqual(texture["relative_path"], "beam_rifle.png")
+        prefix, payload = texture["source"].split(",", 1)
+        self.assertEqual(prefix, "data:image/png;base64")
+        for image in (base64.b64decode(payload, validate=True), (folder / "beam_rifle.png").read_bytes()):
+            checked(image, 31707, "2b3897a556772a6a709f985b4b35ba740d3c3e931494a57d1a62d3d7a093a98b")
+            self.assertEqual(png_size(image), (512, 512))
+
     def test_every_example_and_visual_model_has_an_inventory_entry(self):
         discovered = {
             path.relative_to(ROOT).as_posix()
