@@ -62,7 +62,7 @@ Open the editable model and play `pick_and_lift` to see when the pads meet the c
 
 ## Animated effect example
 
-Astra recreated the white streaks from an RX-78-2 Hyper Hammer impact on a metal floor in *Gundam Evolution*. The three frames show the same burst at 20, 154 and 321 ms. A few thin streaks meet at the impact point. At full spread, the floor joints show through between the wider streaks. Open the local player to try a different direction, stretch or fade duration. [Offline player and editing notes](../assets/examples/rx78-hammer-shockwave/README.md) · [Transparent streak texture](../assets/examples/rx78-hammer-shockwave/air-streaks.png) · [Editable motion settings](../assets/examples/rx78-hammer-shockwave/shockwave.js)
+Astra recreated the white streaks from an RX-78-2 Hyper Hammer impact on a metal floor in *Gundam Evolution*. The three frames show the same burst at 20, 154 and 321 ms. A few thin streaks meet at the impact point. At full spread, the floor joints show through between the wider streaks. In the full source, open the local player to try a different direction, stretch or fade duration. [Offline player and editing notes](../assets/examples/rx78-hammer-shockwave/README.md) · [Transparent streak texture](../assets/examples/rx78-hammer-shockwave/air-streaks.png) · [Editable motion settings](../assets/examples/rx78-hammer-shockwave/shockwave.js)
 
 ![White shockwave streaks appear over a tiled floor, spread with gaps between them, and fade](../assets/examples/rx78-hammer-shockwave/preview.png)
 

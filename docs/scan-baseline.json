@@ -113,26 +113,6 @@
       "trigger": "Repeat independent checks after any asset, reference, limit or scanner change."
     },
     {
-      "rule": "E2",
-      "file": "scripts/check_public_records.py",
-      "severity": "HIGH",
-      "signatures": [
-        "7f5f6ed65a01e0c047718f3015c4045a7b33019d1d9c52d386c743093a2f041a"
-      ],
-      "reason": "Local Git reads and isolated repository tests rely on inherited configuration. The environment exposure remains under review in issue 1.",
-      "trigger": "Reassess changes to child processes, executable resolution, environment handling or runner credentials."
-    },
-    {
-      "rule": "E2",
-      "file": "tests/test_check_public_records.py",
-      "severity": "HIGH",
-      "signatures": [
-        "251b4fef3735f1f9198c7290912899189c01b20b0428562463b1244c1aa479f3"
-      ],
-      "reason": "Local Git reads and isolated repository tests rely on inherited configuration. The environment exposure remains under review in issue 1.",
-      "trigger": "Reassess changes to child processes, executable resolution, environment handling or runner credentials."
-    },
-    {
       "rule": "LP3",
       "file": "SKILL.md",
       "severity": "MEDIUM",

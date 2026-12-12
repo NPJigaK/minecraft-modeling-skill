@@ -76,7 +76,7 @@ We reopened all four in Blockbench Desktop 5.2.4. Across nine cuboids, all 44 as
 
 ### Mesh geometry and UV density
 
-Try a mixed model with a joint between two mesh parts.
+From a full source checkout, try a mixed model with a joint between two mesh parts.
 
 ```sh
 python scripts/check_model.py assets/examples/grassland-creature-two-clients/fold-study/tucked-wingtip.bbmodel --pair "Wing membrane.L" "First pleat.L" --json

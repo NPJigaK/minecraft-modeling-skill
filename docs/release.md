@@ -1,6 +1,6 @@
 # Release checklist
 
-Use the current review tools in a full clone. Keep the candidate ZIP, inventory and draft description outside the directory being checked. For this Skill the official distribution is the complete tagged Git tree, including the examples, references, tests, license and contributor tools. Install the whole folder containing `SKILL.md`. The inventory for that release travels separately so it never has to hash itself.
+Use the current review tools in a full clone. Keep the candidate ZIP, inventory and draft description outside the directory being checked. The complete source archive includes the examples, references, tests, license and contributor tools. It remains the only distribution for v0.2.0. The [installation ZIP](#verify-the-installation-zip) is a separate candidate for a future release. Keep each inventory outside the folder it describes.
 
 - [ ] Record the intended full commit ID independently of the local tag. Compare it with `git rev-parse 'refs/tags/v0.2.0^{commit}'`, substituting the candidate version. Check the two README installation links, the manual clone command and links in the notes against that version.
 - [ ] Compare `LICENSE` with the previous release. Review the rights to ship the changed files and summarize any changes to terms or credit in the notes.
@@ -56,6 +56,26 @@ The package checker accepts a directory or a ZIP. It checks text, paths, ZIP mem
 | Nesting | 4 nested ZIPs and 32 directory levels when walking an unpacked tree. ZIP member names are scanned as strings. |
 
 An unsupported ZIP layout, broken supported metadata, link or exceeded limit makes the check incomplete. Investigate a nonzero exit before continuing. See [result codes and coverage](public-records.md#limits-and-results).
+
+## Verify the installation ZIP
+
+Build from the exact reviewed commit using its own tools. Use a fresh directory and a trusted checkout. The builder reads committed files, checks links and writes two files. Each ZIP member has a fixed timestamp, path, mode and uncompressed encoding. The [installation guide](install-guide.md) becomes the package README. The license, model checker and three satchel files keep their original bytes. The installed guides point to local example notes and link optional material to the same Git commit.
+
+```sh
+commit=$(git rev-parse HEAD)
+work=$(mktemp -d)
+python -B scripts/build_install.py --ref "$commit" --output "$work/install"
+zip="$work/install/minecraft-modeling-skill.zip"
+inventory="$work/install/install.inventory.json"
+sha256sum "$zip" "$inventory"
+python -B scripts/check_package.py "$zip"
+python -B -m zipfile -e "$zip" "$work/unpacked"
+root="$work/unpacked/minecraft-modeling-skill"
+python -B scripts/distribution.py verify --root "$root" --manifest "$inventory"
+python -I -B "$root/scripts/check_model.py" "$root/assets/examples/field-satchel/satchel.bbmodel" --delivery --include satchel.png
+```
+
+Expect 12 verified files and a completed satchel check. Compare both SHA-256 digests with the **Installation ZIP** job for this commit. Check the [installation scan](scan-review.md#installation-zip) for that same build. A squash merge changes the commit linked by the guides. Rebuild and verify on the final commit. Before publication, inspect both PNGs independently, test registration in a fresh client and verify the proposed attachment names and contents. Publish the ZIP and its separate inventory only as part of a reviewed release. The workflow does not publish a release or install the Skill.
 
 ## Dry run with v0.2.0
 

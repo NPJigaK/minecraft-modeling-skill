@@ -2,7 +2,7 @@
 
 ## Reviewing changes on main
 
-The [SkillSpector badge](https://github.com/NPJigaK/minecraft-modeling-skill/actions/workflows/skillspector.yml?query=branch%3Amain) tracks the workflow on `main`. A passing check can include known High findings. For the published release, see the [v0.2.0 results](#release-evidence-for-v020).
+The [SkillSpector badge](https://github.com/NPJigaK/minecraft-modeling-skill/actions/workflows/skillspector.yml?query=branch%3Amain) tracks the workflow on `main`. The checkout and [installation ZIP](#installation-zip) are scanned independently. A passing checkout check can include known High findings. For the published release, see the [v0.2.0 results](#release-evidence-for-v020).
 
 The [checkout scan of 39553d7](https://github.com/NPJigaK/minecraft-modeling-skill/actions/runs/48983457511) reported 7 High, 15 Medium and 0 Critical findings. The overall recommendation was `DO_NOT_INSTALL`. Coverage was partial at 103 of 105 components (98.1%). All 40 Skill references resolved. The scanner excluded the icon from analysis and could only partly inspect the finished model. Two Git metadata files were also excluded. Keep [issue 1](https://github.com/NPJigaK/minecraft-modeling-skill/issues/1) open while the High findings await further review.
 
@@ -17,6 +17,18 @@ The [baseline](scan-baseline.json) records each rule, file, reason for tracking 
 The action uses `fail-on: none` so the comparison can run. To reproduce it, unpack the workflow's report artifact and run `python -B scripts/check_scan.py path/to/results.json` from the repository root. Use a checkout report for this comparison. An archive has a different scope as shown below.
 
 When a check changes, inspect the affected code or asset and the report's reference and coverage records. A signature only covers the evidence the scanner reports. Review changes to a hook or binary directly even if its signature stays the same. For each decision to retain a finding, document the reason and renewal trigger, copy the reviewed signature from the diagnostic and link the supporting scan in the pull request. Check that removed entries really left the distribution. Renew the shared dates only after reviewing every entry.
+
+## Installation ZIP
+
+The **Installation ZIP** job builds the [12-file candidate](release.md#verify-the-installation-zip) from the proposed commit in a separate checkout, verifies the ZIP and its extracted contents and runs the satchel delivery check. It scans the extracted folder with the same pinned static scanner used for the full checkout. Download `skillspector-install-results` for this report and `skillspector-results` for the full checkout. Neither job suppresses findings.
+
+The installed folder contains modeling instructions, local design notes, the license, the standalone checker and one worked project. Other examples and contributor tools stay in the complete source distribution. Links to optional files identify the source commit. Fetching them is outside the installation scan.
+
+Run `python -B scripts/check_scan.py --install path/to/results.json` on the installation report. The check requires a `SAFE` recommendation, a risk score of at most 7, a complete scan of all 10 in-scope files and all 40 direct Skill references resolved and analyzed. The two satchel PNGs are binary exclusions. Verify them against the inventory and inspect them independently. The scanner's coverage percentage excludes them.
+
+The only expected finding is LP3 on `SKILL.md` for the model checker's local file reads and writes. The checker follows texture links in normal mode and creates temporary files for delivery checks. Review file access with the host, keep inputs isolated and inspect paths before running the checker. Adding an automatic tool grant to silence LP3 would change user permissions. Reassess changes to the checker, its access, the package contents or the scanner before changing this check.
+
+This assessment applies only to the exact ZIP whose digests appear in that job. The published v0.2.0 release and the complete checkout retain their own results.
 
 ## Release evidence for v0.2.0
 
@@ -69,10 +81,10 @@ done
 ## Hook and subprocess review
 
 - **SC9, tracked hook.** Retain the [pre-push hook](../.githooks/pre-push) as opt-in executable code. Review it before setting local `core.hooksPath` to `.githooks`. It requires a POSIX shell, `dirname`, Git and Python 3 available as `python` on `PATH`. Git supplies ref updates on standard input. The hook skips deletions, resolves the proposed commit and calls the local checker. An unavailable old tip triggers a full reachable-history check. The hook invokes no installer or upload command.
-- **E2, checker.** Retain the parent environment for [Git reads](../scripts/check_public_records.py). Repository discovery, linked worktrees, alternate indexes and object storage can depend on `GIT_DIR`, `GIT_COMMON_DIR`, `GIT_WORK_TREE`, `GIT_INDEX_FILE`, `GIT_OBJECT_DIRECTORY` and `GIT_ALTERNATE_OBJECT_DIRECTORIES`. Git also reads system, global and local configuration, including ownership checks. The checker sets `GIT_NO_LAZY_FETCH=1`, `GIT_NO_REPLACE_OBJECTS=1` and `GIT_OPTIONAL_LOCKS=0`. It uses argument lists and reads local objects. CI checks out full history with persisted credentials disabled.
-- **E2, test harness.** The [tests](../tests/test_check_public_records.py) invoke Git and the current Python interpreter in temporary repositories, set synthetic author and committer names and email addresses, and disable commit signing per invocation. The inherited environment preserves executable lookup, Python setup, temporary storage, locale and Windows runtime settings such as `SystemRoot`. Run in a trusted development shell with no Git repository or index overrides pointing at another checkout.
+- **E2, checker.** The release passed the parent environment to Git. The current [record checker](../scripts/check_public_records.py) now passes named settings for executable lookup, home and configuration, locale, temporary storage and Windows runtime paths. It preserves Git's repository, linked worktree, index, object store, shallow boundary, discovery and configuration file selection. It fixes `GIT_NO_LAZY_FETCH=1`, `GIT_NO_REPLACE_OBJECTS=1` and `GIT_OPTIONAL_LOCKS=0`. Command-supplied configuration, tracing, credential prompts and unrelated environment entries are omitted. The trial checker shares this environment.
+- **E2, test harness.** The [tests](../tests/test_check_public_records.py) use temporary repositories, synthetic identities and isolated system and global Git configuration. Only the selected runtime entries are inherited. Tests exercise a separate index and object store and a linked checkout.
 
-Both E2 findings remain review concerns. Inherited configuration can change Git behavior, and child processes receive unrelated environment entries. Neither check requires credentials. Keep secrets out of the runner and review Git configuration and executable lookup before running repository code. No environment values were collected for this report.
+The two previous E2 signatures were retired from the checkout baseline. A return of either High finding now fails the comparison. The narrower environment still passes selected settings to Git. The scanner can flag these flows as TT2. Review the executable search path and Git configuration files, including the configured worktree and ownership settings. The checker does not require credentials. Keep secrets out of the runner.
 
 ## Independent asset checks
 
