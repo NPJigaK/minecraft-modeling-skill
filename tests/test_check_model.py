@@ -1,7 +1,6 @@
 import base64
 import json
 import math
-import os
 import struct
 import subprocess
 import sys
@@ -48,8 +47,9 @@ class ModelCheckTest(unittest.TestCase):
                  "outliner": [entry["uuid"] for entry in elements], **settings}
         self.model_path.write_text(json.dumps(model), encoding="utf-8")
 
-    def run_cli(self, *options):
-        command = [sys.executable, "-B", str(SCRIPT), str(self.model_path), *options]
+    def run_cli(self, *options, isolated=False):
+        flags = ["-I", "-B"] if isolated else ["-B"]
+        command = [sys.executable, *flags, str(SCRIPT), str(self.model_path), *options]
         return subprocess.run(command, cwd=self.directory.parent, capture_output=True, text=True, check=False)
 
     def test_density_options_rejected_by_api_and_cli_before_model_access(self):
@@ -84,8 +84,7 @@ class ModelCheckTest(unittest.TestCase):
         self.write_model([element("unit", [0] * 3, [1] * 3, faces={"up": {"texture": 0, "uv": [0, 0, 1, 1]}})],
                          textures=[{"relative_path": "paint.png"}])
         (self.directory / "paint.png").write_bytes(png(16, 16))
-        with patch.dict(os.environ, {"PYTHONSAFEPATH": "1"}):
-            result = self.run_cli("--json")
+        result = self.run_cli("--json", isolated=True)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(json.loads(result.stdout)["scope"]["measured_faces"], 1)
 
