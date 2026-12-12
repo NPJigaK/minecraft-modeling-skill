@@ -34,6 +34,8 @@ The [SkillSpector badge](https://github.com/NPJigaK/minecraft-modeling-skill/act
 
 **Updating** works the same way. Choose a version from [GitHub Releases](https://github.com/NPJigaK/minecraft-modeling-skill/releases) and ask the agent to update the existing installation to that link.
 
+Keep the complete folder containing `SKILL.md`, including the examples, scripts and license. To **verify the download**, compare the extracted source archive with the [v0.2.0 file sizes and SHA-256 checksums](docs/releases/v0.2.0.inventory.json) using the [verification steps](docs/release.md#verify-the-files).
+
 ## Examples
 
 ### Field satchel

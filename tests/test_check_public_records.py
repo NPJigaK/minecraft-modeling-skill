@@ -1,4 +1,5 @@
 import hashlib
+import io
 import json
 import os
 import subprocess
@@ -11,7 +12,9 @@ from unittest.mock import patch
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "check_public_records.py"
 sys.path.insert(0, str(SCRIPT.parent))
-from check_public_records import private_reference
+from check_public_records import (
+    CHUNK_BYTES, MAX_TEXT_BYTES, SAMPLE_BYTES, CheckError, private_reference, read_text,
+)
 
 
 TEST_UUID = "-".join(("00000000", "0000", "4000", "8000", "000000000001"))
@@ -67,6 +70,56 @@ class PrivateReferenceTest(unittest.TestCase):
         self.assertIsNone(private_reference(Path(__file__).read_text(encoding="utf-8")))
 
 
+class GitObjectReaderTest(unittest.TestCase):
+    oid = b"a" * 40
+
+    def record(self, payload, size=None):
+        length = len(payload) if size is None else size
+        return self.oid + b" blob " + str(length).encode("ascii") + b"\n" + payload + b"\n"
+
+    def test_reader_preserves_matches_across_chunk_boundaries(self):
+        boundary = SAMPLE_BYTES + 3 * CHUNK_BYTES
+        for encoding in ("utf-8", "utf-16-le", "utf-16-be"):
+            with self.subTest(encoding=encoding):
+                bom = "" if encoding == "utf-8" else "\ufeff"
+                width = len("x".encode(encoding))
+                prefix = bom + "x" * (boundary // width - 8 - len(bom)) + "\n"
+                raw = (prefix + TEST_URL + " 確認").encode(encoding)
+                self.assertLess(len(prefix.encode(encoding)), boundary)
+                self.assertGreater(len(raw), boundary)
+                response = io.BytesIO(self.record(raw))
+                text = read_text((io.BytesIO(), response), self.oid)
+                self.assertTrue(text.endswith(" 確認"))
+                self.assertEqual(private_reference(text), ("direct chat URL", 2))
+
+    def test_oversized_text_stops_after_the_probe(self):
+        for start in (b"x", b"\xff\xfe"):
+            with self.subTest(start=start):
+                response = io.BytesIO(self.record(start.ljust(SAMPLE_BYTES, b"x"), MAX_TEXT_BYTES + 1))
+                with self.assertRaisesRegex(CheckError, "exceeds"):
+                    read_text((io.BytesIO(), response), self.oid)
+                self.assertEqual(response.read(), b"\n")
+
+    def test_binary_over_limit_is_drained_in_bounded_chunks(self):
+        class BoundedReader(io.BytesIO):
+            def read(self, size=-1):
+                if not 0 <= size <= CHUNK_BYTES:
+                    raise AssertionError("Unbounded read")
+                return super().read(size)
+
+        binary = self.record(b"\0" * (MAX_TEXT_BYTES + 1))
+        streams = io.BytesIO(), BoundedReader(binary + self.record(b"Next"))
+        self.assertIsNone(read_text(streams, self.oid))
+        self.assertEqual(read_text(streams, self.oid), "Next")
+
+    def test_truncated_text_binary_and_missing_separator_are_incomplete(self):
+        for data in (self.record(b"x", 10), self.record(b"x" * SAMPLE_BYTES, SAMPLE_BYTES + 2),
+                     self.record(b"\0" * SAMPLE_BYTES, SAMPLE_BYTES + 2), self.record(b"ok")[:-1],
+                     self.oid + b" blob invalid\n"):
+            with self.subTest(length=len(data)), self.assertRaises(CheckError):
+                read_text((io.BytesIO(), io.BytesIO(data)), self.oid)
+
+
 class GitRecordCheckTest(unittest.TestCase):
     def setUp(self):
         directory = tempfile.TemporaryDirectory()
@@ -100,6 +153,15 @@ class GitRecordCheckTest(unittest.TestCase):
     def commit(self, message="test snapshot"):
         self.git("commit", "--quiet", "-m", message)
         return self.git("rev-parse", "HEAD")
+
+    def test_chat_path_nested_under_a_directory_is_withheld(self):
+        path = self.repo / "records" / TEST_URL.removeprefix("https://")
+        path.parent.mkdir(parents=True)
+        path.write_text("example", encoding="utf-8")
+        self.git("add", "records")
+        result = self.check("--staged")
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertIn("direct chat URL", result.stderr)
 
     def test_staged_snapshot_is_read_from_index_even_from_subdirectory(self):
         self.write_record(private=True)
@@ -203,6 +265,70 @@ class GitRecordCheckTest(unittest.TestCase):
         result = self.check("--base", "missing", "--head", "HEAD")
         self.assertEqual(result.returncode, 2)
         self.assertIn("could not complete", result.stderr)
+
+    def test_shallow_clone_allows_snapshots_but_rejects_history(self):
+        self.write_record()
+        self.commit()
+        self.git("commit", "--allow-empty", "--quiet", "-m", "tip")
+        shallow = Path(self.enterContext(tempfile.TemporaryDirectory())) / "shallow"
+        self.git("clone", "--quiet", "--depth=1", self.repo.as_uri(), str(shallow))
+        for args in (("--staged",), ("--head", "HEAD")):
+            self.assertEqual(self.check(*args, cwd=shallow).returncode, 0)
+        history = self.check("--base", ZERO, "--head", "HEAD", cwd=shallow)
+        self.assertEqual(history.returncode, 2)
+        self.assertIn("complete Git clone", history.stderr)
+
+    def test_local_push_checks_each_new_ref_and_skips_deletions(self):
+        remote = Path(self.enterContext(tempfile.TemporaryDirectory())) / "remote.git"
+        self.git("init", "--quiet", "--bare", str(remote))
+        hooks = (SCRIPT.parents[1] / ".githooks").as_posix()
+
+        def push(*refs):
+            self.git("-c", f"core.hooksPath={hooks}", "push", str(remote), *refs)
+
+        self.write_record()
+        self.commit()
+        self.git("branch", "clean")
+        self.git("tag", "--no-sign", "-a", "good", "-m", "clean tag")
+        push("refs/tags/good")
+        self.assertIn("refs/tags/good", self.git("ls-remote", str(remote)))
+        push(":refs/tags/good")
+        self.assertEqual(self.git("ls-remote", str(remote)), "")
+
+        self.write_record(private=True)
+        contaminated = self.commit()
+        self.write_record()
+        self.commit()
+        self.git("tag", "--no-sign", "-a", "bad", "-m", "clean annotation")
+        with self.assertRaises(subprocess.CalledProcessError) as caught:
+            push("refs/heads/clean", "refs/tags/bad")
+        self.assertIn(contaminated, caught.exception.stderr)
+        self.assertNotIn(TEST_UUID, caught.exception.stderr)
+        self.assertEqual(self.git("ls-remote", str(remote)), "")
+
+    def test_binary_summary_counts_objects_and_withholds_names(self):
+        for name, sample in (
+            ("one.png", b"\x89PNG\r\n\x1a\n\0"),
+            ("two.png", b"\x89PNG\r\n\x1a\n\0"),
+            ("archive.zip", b"PK\x03\x04\0"),
+            ("other", b"\0opaque"),
+        ):
+            (self.repo / name).write_bytes(sample)
+        self.git("add", ".")
+        result = self.check("--staged")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("3 unique blobs (PNG=1, ZIP=1, other=1)", result.stdout)
+        self.assertNotIn("one.png", result.stdout)
+
+    def test_oversized_index_entry_is_incomplete_even_with_an_earlier_match(self):
+        self.write_record(private=True)
+        (self.repo / "z.txt").write_bytes(b"x" * (MAX_TEXT_BYTES + 1))
+        self.git("add", "z.txt")
+        result = self.check("--staged")
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertIn("value withheld", result.stderr)
+        self.assertIn("exceeds", result.stderr)
+        self.assertNotIn("passed", result.stdout)
 
 
 if __name__ == "__main__":

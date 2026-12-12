@@ -1,0 +1,817 @@
+{
+  "schema_version": 1,
+  "label": "v0.2.0",
+  "source_commit": "a5ed6d1b444dcbb83d786190b23699ef9b6bb1d1",
+  "files": [
+    {
+      "path": ".githooks/pre-push",
+      "size": 744,
+      "sha256": "0f0bd8242ed0c4398bcace6ac391cd95c62b0ef30f4bcf31f2fc2b6c286808ba"
+    },
+    {
+      "path": ".github/workflows/public-records.yml",
+      "size": 1450,
+      "sha256": "41539c57eb1f7a659b44935261bd0afc4f426e3620afa2ce52a1d5b8a5044a0b"
+    },
+    {
+      "path": ".github/workflows/skillspector.yml",
+      "size": 1231,
+      "sha256": "1ba967574af766d0a2d8db80aa7d8fb0dd459d33164c9f07c68902bdf75cab59"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "size": 1071,
+      "sha256": "74410ee387bad6f804db2efb2c27f873b7d85b5e03be69df6a1dafa5c35dc439"
+    },
+    {
+      "path": "LICENSE",
+      "size": 4256,
+      "sha256": "743ec48de6837b1e2ec0d45e15965629c0bf02a8a2240da8ca3556de4503b480"
+    },
+    {
+      "path": "README.md",
+      "size": 7133,
+      "sha256": "42744e2bdfc390f09154015eda5f5ab177c8283ad06ee5ab759f1bab444660ea"
+    },
+    {
+      "path": "SKILL.md",
+      "size": 18494,
+      "sha256": "5fbba0e35e5ac3b089060718fa8df9077f77b823e3de66640afc56a7b26e2578"
+    },
+    {
+      "path": "assets/examples/field-satchel/comparison.png",
+      "size": 76018,
+      "sha256": "01db4b0cc2a0c3495c8c430782ae9f0618c970c5655240ea2e53ae18f5b7f56b"
+    },
+    {
+      "path": "assets/examples/field-satchel/inventory-icon-preview.png",
+      "size": 19207,
+      "sha256": "dd47f62108502e5ff7cc3705e6e56d89fd3246c20d61f8c6b46a9634fe27ea83"
+    },
+    {
+      "path": "assets/examples/field-satchel/inventory-icon.png",
+      "size": 446,
+      "sha256": "06bcedb487af427ae4e1edf60171b5278239f54be0dfad524bdb180c30d28fa7"
+    },
+    {
+      "path": "assets/examples/field-satchel/satchel.bbmodel",
+      "size": 30265,
+      "sha256": "4ce3f85e693c02c8d7e866c4237aab849ff4b2f1d165853c114cb1aad2944ca3"
+    },
+    {
+      "path": "assets/examples/field-satchel/satchel.png",
+      "size": 1219,
+      "sha256": "8794f016207392fd5286605534fc9d5e879ad957e40091561c5eb9a26ede5d96"
+    },
+    {
+      "path": "assets/examples/grassland-creature-two-clients/.gitattributes",
+      "size": 255,
+      "sha256": "a7835fd4eeb85e3efe6e52289eb9a6a3193bbdc027f4bd52780312386bc9aa8b"
+    },
+    {
+      "path": "assets/examples/grassland-creature-two-clients/README.md",
+      "size": 14195,
+      "sha256": "de18190aa87af360444ac8861eb2102d9e2c58557b805d7d08a94fc44809f824"
+    },
+    {
+      "path": "assets/examples/grassland-creature-two-clients/blockbench-readback.json",
+      "size": 6660,
+      "sha256": "ff63e774e7e1550491448b3b3d1b08ee597e41c2acb4d7be8e1d8945da353387"
+    },
+    {
+      "path": "assets/examples/grassland-creature-two-clients/codex-edits-copilot/grassland_glider.bbmodel",
+      "size": 95660,
+      "sha256": "e9d6f26c164e6f4b8aba03d97aa6da866cd62d3afe39356b3d969df277abf462"
+    },
+    {
+      "path": "assets/examples/grassland-creature-two-clients/codex-edits-copilot/grassland_glider.png",
+      "size": 2735,
+      "sha256": "e3c54b9a69a7a50040d901d9a1c719a1a56c45736d10d6dad2ef22830cf5321f"
+    },
+    {
+      "path": "assets/examples/grassland-creature-two-clients/codex-edits-copilot/grassland_glider_preview.png",
+      "size": 136278,
+      "sha256": "1270955b3c132bd57aa871484effa1d53287f733d86c954e475f9f784e4de0e5"
+    },
+    {
+      "path": "assets/examples/grassland-creature-two-clients/codex/meadow_glider.bbmodel",
+      "size": 43792,
+      "sha256": "b6ea50c84490f3460c7410801beb34ad60a10f48509cc0760dc8c694671931ca"
+    },
+    {
+      "path": "assets/examples/grassland-creature-two-clients/codex/meadow_glider.png",
+      "size": 3967,
+      "sha256": "babe16b59df90ed304caf375be44079d19a1a534d666889d817d916bb91738cf"
+    },
+    {
+      "path": "assets/examples/grassland-creature-two-clients/codex/meadow_glider_preview.png",
+      "size": 733931,
+      "sha256": "bc72129f7b9debc0b693d1bdea2cd2f6ccbac9cccbf48d5026e9652d24e6124e"
+    },
+    {
+      "path": "assets/examples/grassland-creature-two-clients/copilot-edits-codex/meadow_glider.bbmodel",
+      "size": 58015,
+      "sha256": "8d37a369c2e1a06a2ff9a9c1c2574b394d7cf5eab90a81f4dea31cbde6f2fd9e"
+    },
+    {
+      "path": "assets/examples/grassland-creature-two-clients/copilot-edits-codex/meadow_glider.png",
+      "size": 3967,
+      "sha256": "babe16b59df90ed304caf375be44079d19a1a534d666889d817d916bb91738cf"
+    },
+    {
+      "path": "assets/examples/grassland-creature-two-clients/copilot-edits-codex/meadow_glider_preview.png",
+      "size": 19345,
+      "sha256": "172cfd62402b2e375f353c3fe992821b34f9f5dac48e21ca6d584adf4b61a4d3"
+    },
+    {
+      "path": "assets/examples/grassland-creature-two-clients/copilot/grassland_glider.bbmodel",
+      "size": 88715,
+      "sha256": "e4e9955e73fb90b0fff179e8d0d13997250f0d44c521b2dacfb88db28ff026dc"
+    },
+    {
+      "path": "assets/examples/grassland-creature-two-clients/copilot/grassland_glider.png",
+      "size": 1415,
+      "sha256": "700595a6fddf226b58858062424f242f9ecfaa20bebc2cc83b758122c8adc4c3"
+    },
+    {
+      "path": "assets/examples/grassland-creature-two-clients/copilot/grassland_glider_preview.png",
+      "size": 25682,
+      "sha256": "7baaa08f249e708c7b6456a0b84e21f20be42263837cc6365796f51d7b617fc3"
+    },
+    {
+      "path": "assets/examples/grassland-creature-two-clients/criteria.md",
+      "size": 3805,
+      "sha256": "35f2d12b5625bdb3f81a114def7eaa3b0cc8f9007f37ff3a6fa00a275415678a"
+    },
+    {
+      "path": "assets/examples/grassland-creature-two-clients/first-drafts.png",
+      "size": 265130,
+      "sha256": "b60c67f6d8b42079d85f0313df6a119d8addabedfd4bfaf12349a684770bdc4d"
+    },
+    {
+      "path": "assets/examples/grassland-creature-two-clients/fixed-comparisons/codex/meadow-glider-preview.png",
+      "size": 71897,
+      "sha256": "5f715995d4032e9b8a052501f1b604881f97bae652bc1486478e60051678e4c9"
+    },
+    {
+      "path": "assets/examples/grassland-creature-two-clients/fixed-comparisons/codex/meadow-glider.bbmodel",
+      "size": 65385,
+      "sha256": "2fef9a1f3b04152bb0714181917f9dde54d4263cc54c6dfc8f3616ecd4830d5b"
+    },
+    {
+      "path": "assets/examples/grassland-creature-two-clients/fixed-comparisons/codex/meadow-glider.png",
+      "size": 2570,
+      "sha256": "af375ce9cb18b37d9e401584ac228076264994f0c7ddb3ce6bfe5a5527fdcd69"
+    },
+    {
+      "path": "assets/examples/grassland-creature-two-clients/fixed-comparisons/copilot/dunewing-preview.png",
+      "size": 21393,
+      "sha256": "6a9820e818ad8a7f951ac91ba111dbdcc8f3924d1496c261a348184b5e8ab560"
+    },
+    {
+      "path": "assets/examples/grassland-creature-two-clients/fixed-comparisons/copilot/dunewing.bbmodel",
+      "size": 74684,
+      "sha256": "ef738b92092abaaedf3af236984725ba4d6d2293210e925eafffadd1e6738ee8"
+    },
+    {
+      "path": "assets/examples/grassland-creature-two-clients/fixed-comparisons/copilot/dunewing.png",
+      "size": 1795,
+      "sha256": "6c33473d5966f02b61b985305d1c12b9eb7e3edf9230e098f4079d5a0cd58b14"
+    },
+    {
+      "path": "assets/examples/grassland-creature-two-clients/fixed-comparisons/harness.txt",
+      "size": 589,
+      "sha256": "69e62151ebc83a2040bd72ad31e474ddcf59f94797186067bf19d3054863b3e3"
+    },
+    {
+      "path": "assets/examples/grassland-creature-two-clients/fixed-comparisons/snapshot.json",
+      "size": 4658,
+      "sha256": "91a29e3e4aa4336a537df5378b296d13151086abfe32d1e8bfd39b8d0d279ab5"
+    },
+    {
+      "path": "assets/examples/grassland-creature-two-clients/fold-study/articulated.bbmodel",
+      "size": 96126,
+      "sha256": "96cebdae6b7001e1e6b94b7c8db46c5a2f5ef25b7fc84b7e5e471c9a6e85e431"
+    },
+    {
+      "path": "assets/examples/grassland-creature-two-clients/fold-study/final-folded.png",
+      "size": 165317,
+      "sha256": "ee245bec5163b0e659d9e95b8e29057cf67b96fb2e6c95edd6282014e76608e3"
+    },
+    {
+      "path": "assets/examples/grassland-creature-two-clients/fold-study/final-open.png",
+      "size": 150114,
+      "sha256": "14ded3050f86d4d5f1a2e102b662c1691795c824478619c4805148895b258e6f"
+    },
+    {
+      "path": "assets/examples/grassland-creature-two-clients/fold-study/glide-in-game.gif",
+      "size": 145703,
+      "sha256": "d79ba91ebef4b215a42257eeaadc1ff8b645b8fad255074c7f013f691cd38fea"
+    },
+    {
+      "path": "assets/examples/grassland-creature-two-clients/fold-study/glide-in-game.mp4",
+      "size": 2208527,
+      "sha256": "ea94d8c32343af96aa1e648af852dcd9e77d6d80ec4a1a6ed86a966136328e95"
+    },
+    {
+      "path": "assets/examples/grassland-creature-two-clients/fold-study/joints-only.png",
+      "size": 141379,
+      "sha256": "0be720e4f306d1d0e3528f0235206a3e3f0bc14f700f249709820522d381f4c3"
+    },
+    {
+      "path": "assets/examples/grassland-creature-two-clients/fold-study/meadow_glider.png",
+      "size": 3967,
+      "sha256": "babe16b59df90ed304caf375be44079d19a1a534d666889d817d916bb91738cf"
+    },
+    {
+      "path": "assets/examples/grassland-creature-two-clients/fold-study/play-distance.png",
+      "size": 33742,
+      "sha256": "e8077e88e87240e16c23147e0913fcd00fef2e656c6f6c5ab4f41a56ca86e985"
+    },
+    {
+      "path": "assets/examples/grassland-creature-two-clients/fold-study/shoulders-only.bbmodel",
+      "size": 52057,
+      "sha256": "dc0ecb62b4a24e69da8ba92e041d990acb622c2d891e5033ab296d6ad9364b91"
+    },
+    {
+      "path": "assets/examples/grassland-creature-two-clients/fold-study/tucked-wingtip.bbmodel",
+      "size": 121914,
+      "sha256": "07fbebd9888cf9dc872fefb1e6fa067553f91e5c5159d3a7f95d1665ebbe3f54"
+    },
+    {
+      "path": "assets/examples/grassland-creature-two-clients/handoff-request.txt",
+      "size": 213,
+      "sha256": "0e604f9222b6453821e747fc137d0e718083182156fcb66637c2cea4f4dccba3"
+    },
+    {
+      "path": "assets/examples/grassland-creature-two-clients/handoffs.png",
+      "size": 63504,
+      "sha256": "effc497336a30c654d4918ed45f47628e1f12ddcfdb3a1848b2f092e84d32863"
+    },
+    {
+      "path": "assets/examples/grassland-creature-two-clients/harness.txt",
+      "size": 506,
+      "sha256": "838ca694d33ebab1129640f3253ff965c412f3718ac46cc8a03a09cad6511886"
+    },
+    {
+      "path": "assets/examples/grassland-creature-two-clients/pose-evidence.json",
+      "size": 77430,
+      "sha256": "af8b36cbea0f76caca76052c6a478261c96e8cefcb0f391889f202ba5966cce1"
+    },
+    {
+      "path": "assets/examples/grassland-creature-two-clients/reference.png",
+      "size": 2438173,
+      "sha256": "7cdc8056a6ba26bc3054b61e1dd6da28c593edfe916d145c2b25420b9bb1319d"
+    },
+    {
+      "path": "assets/examples/grassland-creature-two-clients/request.txt",
+      "size": 145,
+      "sha256": "40c35c8d59364a7e85a82a920ed1f10005e50321750f603a1dd8e8b9880d42f8"
+    },
+    {
+      "path": "assets/examples/grassland-creature-two-clients/runs.json",
+      "size": 6327,
+      "sha256": "50907b58788526e242f11dfb9e99d83c89387cc74d0a85fab99c28c4ee3ac6ed"
+    },
+    {
+      "path": "assets/examples/grassland-creature-two-clients/snapshot.json",
+      "size": 4658,
+      "sha256": "98800a6f6f994e1ebb86ef41b46f57fa4c884b3ea3f2e1fa539dd1e604278c75"
+    },
+    {
+      "path": "assets/examples/grassland-creature-two-clients/views/codex-edit.png",
+      "size": 59342,
+      "sha256": "834afc094cedd553032717b751ad5e9b05ecd7cee5b77af3e4d35e483de7d9d8"
+    },
+    {
+      "path": "assets/examples/grassland-creature-two-clients/views/codex-first.png",
+      "size": 59392,
+      "sha256": "c675a0ea0b00b7eb78a81213707af8e909499fa9133bfc9475932b3bbdfc057d"
+    },
+    {
+      "path": "assets/examples/grassland-creature-two-clients/views/codex-fixed.png",
+      "size": 53070,
+      "sha256": "aadc07b555851f0996128e724c5435b3d0eadb83ba9d8300e53771993b02bb9d"
+    },
+    {
+      "path": "assets/examples/grassland-creature-two-clients/views/copilot-edit.png",
+      "size": 60662,
+      "sha256": "5ac388697673d07655564d3894e5132adaf39ffafab7e7b52642ecb0c24c1a78"
+    },
+    {
+      "path": "assets/examples/grassland-creature-two-clients/views/copilot-first.png",
+      "size": 59227,
+      "sha256": "72a1868f7c7301b8926a3048ac3743b3b1f8dd8d2b3f14465337147b76f52540"
+    },
+    {
+      "path": "assets/examples/grassland-creature-two-clients/views/copilot-fixed.png",
+      "size": 44658,
+      "sha256": "363bb5cd3830301a1fe408d6bf1e3bc8d39c72e7fd6a117a73ef51ddf86863f1"
+    },
+    {
+      "path": "assets/examples/java-1.21.1/mariner-pack/assets/mariner/models/item/soundings_glass.json",
+      "size": 7951,
+      "sha256": "3257176a2fc8eb20445814ad9405af514d7826d4af4e1fdce5051d1fc37f17fa"
+    },
+    {
+      "path": "assets/examples/java-1.21.1/mariner-pack/assets/mariner/textures/item/soundings_glass.png",
+      "size": 1111,
+      "sha256": "d445dc066f60d28d61e9f1bb7f996b93884799a7959b1f723d275d012a8efdb3"
+    },
+    {
+      "path": "assets/examples/java-1.21.1/mariner-pack/assets/minecraft/models/item/spyglass.json",
+      "size": 50,
+      "sha256": "7738dc24778183b1052feee9be1e16effe4261d8b0bec5c635bc420550f46acc"
+    },
+    {
+      "path": "assets/examples/java-1.21.1/mariner-pack/assets/minecraft/models/item/spyglass_in_hand.json",
+      "size": 50,
+      "sha256": "7738dc24778183b1052feee9be1e16effe4261d8b0bec5c635bc420550f46acc"
+    },
+    {
+      "path": "assets/examples/java-1.21.1/mariner-pack/pack.mcmeta",
+      "size": 105,
+      "sha256": "6156cb4f549ffef754257b2b916f732561f8f976d36bb6e6e94ce02a12cfc866"
+    },
+    {
+      "path": "assets/examples/java-1.21.1/spyglass-first-person.png",
+      "size": 554021,
+      "sha256": "7595c517911911ddadf7422e196d8976b79aa4c979b2614a34e3c7decc6f8573"
+    },
+    {
+      "path": "assets/examples/java-1.21.1/spyglass-third-person.png",
+      "size": 569315,
+      "sha256": "d819769007e62e3421bec9e7b6e78d22636b60ee1bb64d3feac7f6aecb21b703"
+    },
+    {
+      "path": "assets/examples/java-1.21.1/wing-mech-fabric/generate.py",
+      "size": 7044,
+      "sha256": "8d27bbaada085f8c928eda1a72accba097f12d0bc4c5608f3c7c3f262e5e5169"
+    },
+    {
+      "path": "assets/examples/java-1.21.1/wing-mech-fabric/resources/assets/birdmechtrial/textures/entity/bird_mech.png",
+      "size": 542,
+      "sha256": "087ff2a6c7ba9d20cb56ab36e6c53e83ee913a65bf2af7ce5bf79a5900287cf0"
+    },
+    {
+      "path": "assets/examples/java-1.21.1/wing-mech-fabric/resources/fabric.mod.json",
+      "size": 339,
+      "sha256": "b1ba710c90c2c5862a356c03a20e46e05765dad97d50da02017c7db35af15d93"
+    },
+    {
+      "path": "assets/examples/java-1.21.1/wing-mech-fabric/src/trial/birdmech/BirdMechClient.java",
+      "size": 1128,
+      "sha256": "475b4364c69ee028bfabc6e33fca679712433792f3649b320cae7e9cfcbfae1b"
+    },
+    {
+      "path": "assets/examples/java-1.21.1/wing-mech-fabric/src/trial/birdmech/BirdMechMesh.java",
+      "size": 5801,
+      "sha256": "08d360822602a0df0acbdeb642f21a20a0dc843d6526b3f81bba852d2db0632c"
+    },
+    {
+      "path": "assets/examples/java-1.21.1/wing-mech-fabric/src/trial/birdmech/BirdMechModel.java",
+      "size": 3133,
+      "sha256": "3bfbabc1507318132d6812fbda85338429ac7fda2fc55388ad8613f33877e406"
+    },
+    {
+      "path": "assets/examples/java-1.21.1/wing-mech-folded.png",
+      "size": 168366,
+      "sha256": "57f903f7fdba6caca809da90b883dfce5a4cd1b2812a65a0babb80a51959ab51"
+    },
+    {
+      "path": "assets/examples/java-1.21.1/wing-mech-folding.png",
+      "size": 168192,
+      "sha256": "57f827959c18596e0e53ab4d22acff6a9f60c47bee8d5a0cdc12566c96956c64"
+    },
+    {
+      "path": "assets/examples/java-1.21.1/wing-mech-open.png",
+      "size": 166464,
+      "sha256": "ee7638a0c5533a48e318f465dfc681a81cb69dcc7d82f54f08d7059af4c11a80"
+    },
+    {
+      "path": "assets/examples/rx78-beam-rifle-model-comparison/.gitattributes",
+      "size": 232,
+      "sha256": "0d843d0d45d9f074107347c46ecfa9783f308f0a26a13b3e35e65fdf370510f9"
+    },
+    {
+      "path": "assets/examples/rx78-beam-rifle-model-comparison/README.md",
+      "size": 5615,
+      "sha256": "07a95a869561bdb80e4f23db2e262d5ce3d11413f01407cce98048e8cd318461"
+    },
+    {
+      "path": "assets/examples/rx78-beam-rifle-model-comparison/astra/RX-78-2_Java_1.21.1.zip",
+      "size": 25265,
+      "sha256": "a377a34aba01dae0a2ce523d3931cb5eefbadebc8ee14038ce8085defe4e8b07"
+    },
+    {
+      "path": "assets/examples/rx78-beam-rifle-model-comparison/astra/beam_rifle.bbmodel",
+      "size": 235367,
+      "sha256": "b06b11703eaf657d271b520ac5dcaca87f35756fdba47d2081a32a2bc284293b"
+    },
+    {
+      "path": "assets/examples/rx78-beam-rifle-model-comparison/astra/beam_rifle.png",
+      "size": 11877,
+      "sha256": "7cf01d235131d9973c552e1e690412e9ea1daa226e1d4855f67d983787cf2276"
+    },
+    {
+      "path": "assets/examples/rx78-beam-rifle-model-comparison/astra/beam_rifle_preview.png",
+      "size": 258422,
+      "sha256": "a382fa81e64903d7219bfeef18a651a3b619418490a35d6924e8b3f2898dd54a"
+    },
+    {
+      "path": "assets/examples/rx78-beam-rifle-model-comparison/finished-and-first-drafts.png",
+      "size": 191500,
+      "sha256": "04117127ec7a041da5efdcf8daa98e2fe77a3349c3ec8b64dd1420142fc723c4"
+    },
+    {
+      "path": "assets/examples/rx78-beam-rifle-model-comparison/finished/RX-78-2_Java_1.21.1.zip",
+      "size": 69148,
+      "sha256": "d2a1d004c8759fca8418d503dcc15df6f983cd9e61bf30bac1edf685b1ed6078"
+    },
+    {
+      "path": "assets/examples/rx78-beam-rifle-model-comparison/finished/beam_rifle.bbmodel",
+      "size": 781124,
+      "sha256": "fc7aad4e24704e0c76ccd4417b0a60cfe2ef12e0243d7001a859e31418962a82"
+    },
+    {
+      "path": "assets/examples/rx78-beam-rifle-model-comparison/finished/beam_rifle.png",
+      "size": 31707,
+      "sha256": "2b3897a556772a6a709f985b4b35ba740d3c3e931494a57d1a62d3d7a093a98b"
+    },
+    {
+      "path": "assets/examples/rx78-beam-rifle-model-comparison/finished/beam_rifle_preview.png",
+      "size": 209397,
+      "sha256": "0a2dd0bf0e0109182fa81f2533c06d2704cab79bf17f746da4b462f0a63bebab"
+    },
+    {
+      "path": "assets/examples/rx78-beam-rifle-model-comparison/first-drafts.png",
+      "size": 129508,
+      "sha256": "08fd890447a846eb9d906b90d2f864ff8d7ef250bdfe5706ff583dd89857fb32"
+    },
+    {
+      "path": "assets/examples/rx78-beam-rifle-model-comparison/harness.txt",
+      "size": 473,
+      "sha256": "2cf013bc0feff9666ade3b94e5541d38b85cf79853044f0797e7973f6df9f7cd"
+    },
+    {
+      "path": "assets/examples/rx78-beam-rifle-model-comparison/request.txt",
+      "size": 163,
+      "sha256": "8e190d04295037a604e5c130e669e9b52e8fb9063d6c51e466f0a66c353bc76b"
+    },
+    {
+      "path": "assets/examples/rx78-beam-rifle-model-comparison/run-record.json",
+      "size": 9527,
+      "sha256": "7bead72316b90e1780a81d77015de7b8091861d0c9d1ae26f3da1075f661380d"
+    },
+    {
+      "path": "assets/examples/rx78-beam-rifle-model-comparison/shape-detail.png",
+      "size": 198943,
+      "sha256": "615502d05bb0cf8a617a5608633ae9edd3938b9d34f90b0f492d665c9391c9c0"
+    },
+    {
+      "path": "assets/examples/rx78-beam-rifle-model-comparison/sol/assets/gundam_prop/models/item/rx78_beam_rifle.json",
+      "size": 51678,
+      "sha256": "a9abf3bd61c09482b6540a365a01f7896a1eabbcd9c4f74bca176405d71ba14e"
+    },
+    {
+      "path": "assets/examples/rx78-beam-rifle-model-comparison/sol/assets/gundam_prop/textures/item/rx78_beam_rifle.png",
+      "size": 2525,
+      "sha256": "a04eaade60e77472d94aee6fae54784e43f1c9b6f8f32a63ab8589bbbb699d34"
+    },
+    {
+      "path": "assets/examples/rx78-beam-rifle-model-comparison/sol/preview.png",
+      "size": 64719,
+      "sha256": "0198cf5fbd6cbae3911d900543a3b2cc56b27b5300fc36875eac862fa13d80a2"
+    },
+    {
+      "path": "assets/examples/rx78-beam-rifle-model-comparison/sol/rx78_beam_rifle.bbmodel",
+      "size": 62490,
+      "sha256": "d75e7349366e94e8a50d76ab52ff64d2f7ec49d102fb77e235bcddef124e66d2"
+    },
+    {
+      "path": "assets/examples/rx78-beam-rifle-model-comparison/verification.json",
+      "size": 6806,
+      "sha256": "3244be8d0ef8e030a8453817243890f379600c85372d65f376355009051ddb1f"
+    },
+    {
+      "path": "assets/examples/rx78-hammer-shockwave/README.md",
+      "size": 1837,
+      "sha256": "4a5dfc67983d090d73514dc8efc0ca8d0e9dc1037408c422d5bf62236c5ed023"
+    },
+    {
+      "path": "assets/examples/rx78-hammer-shockwave/air-streaks.png",
+      "size": 2082,
+      "sha256": "b80eef3158d4501bba1430f7cbd08b0bdbf39ed61608ab7bb58b7118a20c46c6"
+    },
+    {
+      "path": "assets/examples/rx78-hammer-shockwave/floor.png",
+      "size": 59553,
+      "sha256": "825f8f5ceadf49080b9a54959a0b46187e349eb87d26c05fc8cc3a80d74f0649"
+    },
+    {
+      "path": "assets/examples/rx78-hammer-shockwave/paint.py",
+      "size": 6262,
+      "sha256": "6cc3ee5ba2baa7a03bf7bda78d1284be612f35b7b50652be8af5daafb7100296"
+    },
+    {
+      "path": "assets/examples/rx78-hammer-shockwave/player.js",
+      "size": 5731,
+      "sha256": "58e5ec1cf278a6f00d4ef80f80c0bff300cbcafad14cff9263ee9db361824e48"
+    },
+    {
+      "path": "assets/examples/rx78-hammer-shockwave/preview.html",
+      "size": 3191,
+      "sha256": "dd265ed86b922cdc59e0d176daadfc9d5ab0cdbd09f7d9a3208e831b35d10cad"
+    },
+    {
+      "path": "assets/examples/rx78-hammer-shockwave/preview.png",
+      "size": 238733,
+      "sha256": "fdebc666b9460fb4730a544477c41ffa8ac299fe49ce9542723dfdaed520aa1a"
+    },
+    {
+      "path": "assets/examples/rx78-hammer-shockwave/shockwave.js",
+      "size": 3113,
+      "sha256": "75125ebb73be2cbe66a9c72475726786c13387d4139fcf9cb2878cf76365aac2"
+    },
+    {
+      "path": "assets/examples/rx78-shield/left-hand-fit.png",
+      "size": 64477,
+      "sha256": "89f9b1799ccfa6a4c378af3be22290eb72ad09c36a69047aade4691f06c674e3"
+    },
+    {
+      "path": "assets/examples/rx78-shield/preview.png",
+      "size": 41441,
+      "sha256": "07bc23a617c63cc9b6e546800a08c653a28e8c9cca19f1d970fe0e6f3fab0af0"
+    },
+    {
+      "path": "assets/examples/rx78-shield/rx78-shield.bbmodel",
+      "size": 238130,
+      "sha256": "6d27eac2b38e85ac9a107c982174d275ca24fa40029bf346d7af863689197a9a"
+    },
+    {
+      "path": "assets/examples/rx78-shield/rx78-shield.png",
+      "size": 3948,
+      "sha256": "8574381b50dc5d434e86a73d043d02898ff2785c12793ad6c709c1785c01737c"
+    },
+    {
+      "path": "assets/examples/rx78-wearable/high/rx78-armor-high.bbmodel",
+      "size": 684468,
+      "sha256": "3627a29531783adc2bc9a8e053ae9b06d4de54bacdd213daddc518c86bf62631"
+    },
+    {
+      "path": "assets/examples/rx78-wearable/high/rx78-armor-high.png",
+      "size": 8272,
+      "sha256": "6a8fd0fe750b140bfbb4f13e2a3e4995016c62de9885674e124026e71eb2e98f"
+    },
+    {
+      "path": "assets/examples/rx78-wearable/low/rx78-armor-low.bbmodel",
+      "size": 40082,
+      "sha256": "d21f3358a8f2ac3ac8d732d5f3657cb1525258d3efb0a2c6d198d2f234e1d110"
+    },
+    {
+      "path": "assets/examples/rx78-wearable/low/rx78-armor-low.png",
+      "size": 5439,
+      "sha256": "8dbb96836b2410083eba96ea633ceffea096cf173f62b19a910d5b6c0aa64b5c"
+    },
+    {
+      "path": "assets/examples/rx78-wearable/preset-poses.png",
+      "size": 492906,
+      "sha256": "7f7ee982fc22e2360c9d8fa45a8cd66c8b1051ee30fd28d08f6ee342c94cd4b0"
+    },
+    {
+      "path": "assets/examples/rx78-wearable/rx78-armor.bbmodel",
+      "size": 277834,
+      "sha256": "772cb503344e2369451946744f3c80f35aa3660517614c65eff2736c76505fe5"
+    },
+    {
+      "path": "assets/examples/rx78-wearable/rx78-armor.png",
+      "size": 7206,
+      "sha256": "d33d2d9573b9a0f8025d10212f81374eb73e367c0960c532413de644babb9e92"
+    },
+    {
+      "path": "assets/examples/rx78-wearable/shoulder-poses.png",
+      "size": 552908,
+      "sha256": "b352d66a42a44b92086440c20982b424c68a47fbc6b1a75f23e109a5da415f20"
+    },
+    {
+      "path": "assets/examples/tabletop-lantern/.gitattributes",
+      "size": 69,
+      "sha256": "87582535a3bb5eadfc3329c4ce87396b7660324e84a2a068b9f169d7c8900aba"
+    },
+    {
+      "path": "assets/examples/tabletop-lantern/close-up.png",
+      "size": 60932,
+      "sha256": "fffd83ecfc808e8b2c78381a772dada86bdf1c95c0884becadfce022a65f1cc5"
+    },
+    {
+      "path": "assets/examples/tabletop-lantern/comparison.png",
+      "size": 107855,
+      "sha256": "4219034df18f27b890a213e02ab359da5ba55759f22fe36e649c37d9b05cd5c2"
+    },
+    {
+      "path": "assets/examples/tabletop-lantern/lantern.bbmodel",
+      "size": 75787,
+      "sha256": "c0019710cc153b3ec03eaddfbd936402a3661b78e01374243a102ff19e45eae8"
+    },
+    {
+      "path": "assets/examples/tabletop-lantern/tabletop_lantern.png",
+      "size": 1959,
+      "sha256": "335465f1986ccd81abb3c7687ac654c5736a34f7d258ee824f0929a166f0b674"
+    },
+    {
+      "path": "assets/examples/wing-mech/bird-mech-preview.png",
+      "size": 31921,
+      "sha256": "f0c8d6ef1847d83db95face36b1674cbb13a37fdf398965377e24850ec01cb42"
+    },
+    {
+      "path": "assets/examples/wing-mech/bird-mech.bbmodel",
+      "size": 6589,
+      "sha256": "b1bc872f6d64c51ce82ee191f3dc1e0232803cf2a9df5c23d33a13910731ccef"
+    },
+    {
+      "path": "assets/examples/wing-mech/bird-mech.png",
+      "size": 542,
+      "sha256": "087ff2a6c7ba9d20cb56ab36e6c53e83ee913a65bf2af7ce5bf79a5900287cf0"
+    },
+    {
+      "path": "assets/examples/wing-mech/bird.gltf",
+      "size": 2712,
+      "sha256": "02d9875b7341ad9ad3659dd0f4f433364a8727c5aaa05d0923dcd1350dea41cf"
+    },
+    {
+      "path": "assets/examples/workbench-service-arm/service-arm-poses.png",
+      "size": 287667,
+      "sha256": "ecb14a0b920445e4e4e6c2b119d56957c5eb00910422aa991e028c3c63b7ed33"
+    },
+    {
+      "path": "assets/examples/workbench-service-arm/service-arm.bbmodel",
+      "size": 409937,
+      "sha256": "d59355c111ec34dc66d1cdbcf5b04a3ccf601fb0e187be9c97c7e0c75e69f2f2"
+    },
+    {
+      "path": "assets/examples/workbench-service-arm/service-arm.png",
+      "size": 14093,
+      "sha256": "3d6a7ee4da013e39cd58394e14f1ab590d29b3078c2300ebc148db7c4a0a31a5"
+    },
+    {
+      "path": "docs/examples.md",
+      "size": 13891,
+      "sha256": "abf7cccad09be91ff85961bed0468520dc1803ba88cce666c405de840d14baea"
+    },
+    {
+      "path": "docs/verification.md",
+      "size": 15538,
+      "sha256": "d9866e804b382eb9202de1bd63db903088f7dc402e9a35ede4967f5a86f2c85c"
+    },
+    {
+      "path": "references/finish-quality.md",
+      "size": 9214,
+      "sha256": "fcd4e1efb7eb0d22873fb3b59ee79654effe9d2b20f131322d20269367be6b68"
+    },
+    {
+      "path": "references/modeling-decisions.md",
+      "size": 15480,
+      "sha256": "20b5b7d87d524bb1ca02852c046e4c3f4cdf3b1b65bf47cd968416a928be6139"
+    },
+    {
+      "path": "references/use-cases.md",
+      "size": 14791,
+      "sha256": "3da7a07c918f074551f82671f8bd9b72da1d87278cdc20372c32cfa8be86f12d"
+    },
+    {
+      "path": "scripts/check_model.py",
+      "size": 35169,
+      "sha256": "d37272ff051b07bc6d9fccc5ac73b3460f41dd1513b18152ebc664b8d167ee98"
+    },
+    {
+      "path": "scripts/check_public_records.py",
+      "size": 9071,
+      "sha256": "c9d632c01e6f34697a7c6d61bc296c33b6ade6669d78366029ae4b7d4bd8bf24"
+    },
+    {
+      "path": "tests/test_check_model.py",
+      "size": 9480,
+      "sha256": "56e8ba64f5186b831e432c282a5b17cb0e8e320214e7696c2206cb1b910ac6c4"
+    },
+    {
+      "path": "tests/test_check_public_records.py",
+      "size": 7477,
+      "sha256": "eadd04c3526ddd43ef4a03bf640ad29fa54a820a1539045b8f93eeae95246d64"
+    },
+    {
+      "path": "tests/visual/shockwave/comparison.png",
+      "size": 634155,
+      "sha256": "ac64406808429e6715d5b08ebaa2a9facb08e46cfdf665dc8c4db69dc454b40d"
+    },
+    {
+      "path": "tests/visual/shockwave/prompt.ja.txt",
+      "size": 866,
+      "sha256": "53827ff633b99b690ba6435bf955272305a3679e984e6a92e40a32ebb8c43950"
+    },
+    {
+      "path": "tests/visual/shockwave/responses.ja.json",
+      "size": 1084,
+      "sha256": "39e3b76de3100d4805bc05022f4ef5cc4058d092cbfaf4037aa695d8b7e6158e"
+    },
+    {
+      "path": "tests/visual/shockwave/retest/comparison.png",
+      "size": 635741,
+      "sha256": "0de300cadb3f1830b30b854588fb3c6d816ea8bc1084763f7db8e19a0b5fafb6"
+    },
+    {
+      "path": "tests/visual/shockwave/retest/responses.ja.json",
+      "size": 894,
+      "sha256": "f1ee582fbe0abc772ace3e528b2574ec891c3c319ed9805875ec068d1a6969a9"
+    },
+    {
+      "path": "tests/visual/toolbox-motion/clarification.ja.txt",
+      "size": 48,
+      "sha256": "ce237278dd001a779678dbbcd93f50e0a6d2f1c5774fc4647cc4da9383f6bd0e"
+    },
+    {
+      "path": "tests/visual/toolbox-motion/clearance/fixed.ja.txt",
+      "size": 476,
+      "sha256": "d4211e4bdd5800fd50f1707c4b1f8b32aa8a3d918f5daa8a51f0a83ad87550df"
+    },
+    {
+      "path": "tests/visual/toolbox-motion/clearance/free.ja.txt",
+      "size": 464,
+      "sha256": "0ee1d2abf09426d522ba3014def51121905e9ee837ca7720217b6c8a146d3c64"
+    },
+    {
+      "path": "tests/visual/toolbox-motion/clearance/reference.png",
+      "size": 74456,
+      "sha256": "76c2d3854a50ff3f1350f5ededab9f1e40e8930a53cbf98918adef33527a3471"
+    },
+    {
+      "path": "tests/visual/toolbox-motion/clearance/responses.ja.json",
+      "size": 2194,
+      "sha256": "70d2476364c31bb8d50f25bebdc85815d4d1b1309bf567f1c9a11665ae64f2a0"
+    },
+    {
+      "path": "tests/visual/toolbox-motion/closed-and-partly-open.png",
+      "size": 113227,
+      "sha256": "0af9495b42abb8503c32f18c92bd2616cb08f753f053d87a3bbdb447362776da"
+    },
+    {
+      "path": "tests/visual/toolbox-motion/closed.png",
+      "size": 65751,
+      "sha256": "ed0fd84619d05c0399515969ba83e35a88ae4e510ca0d0fcc2610e0c8c7e7517"
+    },
+    {
+      "path": "tests/visual/toolbox-motion/playback/.gitattributes",
+      "size": 155,
+      "sha256": "a69fbc36036af1e7e5b830cf58c0c3e5fc37208ed4c6220bc3a18bfc290c67de"
+    },
+    {
+      "path": "tests/visual/toolbox-motion/playback/A.bbmodel",
+      "size": 92128,
+      "sha256": "41130e6cf9ad4b09a95d8c894739f3aa10de50b369aa982bf1a0fd7a85248033"
+    },
+    {
+      "path": "tests/visual/toolbox-motion/playback/B.bbmodel",
+      "size": 92114,
+      "sha256": "56ab71865c33158ab30304715b0a7ec528e2965452f70c7073dc520fb7521776"
+    },
+    {
+      "path": "tests/visual/toolbox-motion/playback/end-poses.png",
+      "size": 58909,
+      "sha256": "8ff19bdf26699ebd52282f951ce74cdadf3daccbfd4e0bef9b7a37e19b744991"
+    },
+    {
+      "path": "tests/visual/toolbox-motion/playback/prompt.ja.txt",
+      "size": 490,
+      "sha256": "3315420141bc5f6466997b14158fd01ed4eb0b1498cd15723be00241ce05207d"
+    },
+    {
+      "path": "tests/visual/toolbox-motion/playback/responses.ja.json",
+      "size": 2151,
+      "sha256": "df016f24ad129759453019763c8cd18ee506f3cd698b8614033fc90b0e48b358"
+    },
+    {
+      "path": "tests/visual/toolbox-motion/playback/toolbox.png",
+      "size": 2654,
+      "sha256": "68a3ce61401973790fdb47f0e10a470d9d528057bfa577fde758c40e2d50ed27"
+    },
+    {
+      "path": "tests/visual/toolbox-motion/prompt.ja.txt",
+      "size": 461,
+      "sha256": "94f1d0b5823e17779659cf3b993ea84559a49b7b2a5e2280e29d0c834b75ffd3"
+    },
+    {
+      "path": "tests/visual/toolbox-motion/responses.ja.json",
+      "size": 5131,
+      "sha256": "b849f709b3da9891a4081eced5b64a7dac9ec538525471ef34d548c6032149f6"
+    },
+    {
+      "path": "tests/visual/toolbox-motion/single-view/hinges-visible.png",
+      "size": 73067,
+      "sha256": "0f88a89c835b24de457e18ff28f9157fb2399d054f8c11be303a883128896c4f"
+    },
+    {
+      "path": "tests/visual/toolbox-motion/single-view/responses.ja.json",
+      "size": 2181,
+      "sha256": "c959659e819c63ba5d0b070bd581682bb179caa0bcb8dbe580055bf6a17cd6a7"
+    }
+  ]
+}
