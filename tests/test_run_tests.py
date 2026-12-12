@@ -1,29 +1,28 @@
-import shutil
-import subprocess
+import io
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stderr
 from pathlib import Path
+from unittest.mock import patch
 
-
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "run_tests.py"
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from run_tests import run_suite
 
 
 class RunTestsTest(unittest.TestCase):
     def setUp(self):
-        self.root = Path(self.enterContext(tempfile.TemporaryDirectory()))
-        (self.root / "scripts").mkdir()
-        (self.root / "tests").mkdir()
-        shutil.copyfile(SCRIPT, self.root / "scripts" / SCRIPT.name)
+        self.tests = Path(self.enterContext(tempfile.TemporaryDirectory()))
 
     def write_test(self, filename, content):
-        (self.root / "tests" / filename).write_text(content, encoding="utf-8")
+        (self.tests / filename).write_text(content, encoding="utf-8")
 
     def run_tests(self):
-        return subprocess.run(
-            [sys.executable, "-B", "scripts/run_tests.py"],
-            cwd=self.root, capture_output=True, text=True, check=False,
-        )
+        # Discovery adds its directory to sys.path and imports the fixtures.
+        output = io.StringIO()
+        with patch.object(sys, "path", sys.path.copy()), patch.dict(sys.modules), redirect_stderr(output):
+            code = run_suite(self.tests)
+        return code, output.getvalue()
 
     def test_discovers_multiple_modules(self):
         passing_test = (
@@ -34,14 +33,14 @@ class RunTestsTest(unittest.TestCase):
         )
         self.write_test("test_first.py", passing_test)
         self.write_test("test_second.py", passing_test)
-        result = self.run_tests()
-        self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn("Ran 2 tests", result.stderr)
+        code, output = self.run_tests()
+        self.assertEqual(code, 0, output)
+        self.assertIn("Ran 2 tests", output)
 
     def test_empty_suite_fails(self):
-        result = self.run_tests()
-        self.assertEqual(result.returncode, 1, result.stderr)
-        self.assertIn("No Python tests found", result.stderr)
+        code, output = self.run_tests()
+        self.assertEqual(code, 1, output)
+        self.assertIn("No Python tests found", output)
 
     def test_failed_test_fails_the_run(self):
         self.write_test(
@@ -51,12 +50,12 @@ class RunTestsTest(unittest.TestCase):
             "    def test_fails(self):\n"
             "        self.fail('fixture failure')\n",
         )
-        result = self.run_tests()
-        self.assertEqual(result.returncode, 1, result.stderr)
-        self.assertIn("fixture failure", result.stderr)
+        code, output = self.run_tests()
+        self.assertEqual(code, 1, output)
+        self.assertIn("fixture failure", output)
 
     def test_import_error_fails_the_run(self):
         self.write_test("test_import_error.py", "raise ImportError('fixture import failure')\n")
-        result = self.run_tests()
-        self.assertEqual(result.returncode, 1, result.stderr)
-        self.assertIn("fixture import failure", result.stderr)
+        code, output = self.run_tests()
+        self.assertEqual(code, 1, output)
+        self.assertIn("fixture import failure", output)

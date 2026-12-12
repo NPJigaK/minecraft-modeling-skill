@@ -6,8 +6,7 @@ import unittest
 from pathlib import Path
 
 
-def main():
-    tests = Path(__file__).resolve().parents[1] / "tests"
+def run_suite(tests):
     suite = unittest.TestLoader().discover(str(tests))
     if suite.countTestCases() == 0:
         print("No Python tests found in tests/.", file=sys.stderr)
@@ -18,4 +17,4 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(run_suite(Path(__file__).resolve().parents[1] / "tests"))
