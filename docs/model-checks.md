@@ -21,7 +21,7 @@ Without a target, the short list highlights collapsed UVs and unequal densities.
 - **Exit `0` and `complete`** mean the checker finished without reporting an issue. Disconnected parts, density outliers, or even zero measured UV faces can still appear in a completed report.
 - **Exit `2` and `incomplete`** mean the report contains issues. Read `issues` even if some measurements are available. Invalid command arguments also exit `2` and print a usage error.
 
-Geometry checks cover visible Generic Model v5 cuboids with supported transforms. UV density also requires explicit per-face mappings. Use the editor or target runtime to inspect skipped geometry, finished appearance, display transforms, and motion.
+Geometry checks cover visible Generic Model v5 cuboids with supported transforms. The checker reads explicit per-face UVs and expands Box UV layouts. Use the editor or target runtime to inspect skipped geometry, finished appearance, display transforms, and motion.
 
 ### Supported project files
 
@@ -58,6 +58,21 @@ A saved axis can run from a larger coordinate to a smaller one. The checker keep
 The midpoint uses the signed span. Each local length is `abs((to - from + 2 * inflate) * stretch)` before any rotation rescale. Increasing `inflate` can shrink a reversed span. Nonpositive stretch and inflation that crosses through zero to reverse an axis remain unsupported. A zero span stays zero for measurement, even if the editor adds a small preview thickness.
 
 Both [grassland glider projects](../assets/examples/grassland-creature-two-clients/README.md) named `grassland_glider.bbmodel` measure 59 cuboids and 354 faces each. We opened the published files in Blockbench Desktop 5.2.4, compared mesh dimensions and world centers, and matched the two right whiskers' UVs to their mesh faces. The whiskers each measure 1.9 × 0.12 × 0.14 units. Their saved `up` faces lie at Y = 8 and 8.55, and their `down` faces at Y = 8.12 and 8.67. The [inventory tests](../tests/test_model_inventory.py) check their face mapping, gap and density.
+
+### Box UV and multiple textures
+
+The project sets the default `box_uv` mode. A cuboid can override it. For Box UV the checker expands the six rectangles from `uv_offset` and the signed edit dimensions, using Blockbench's rounding before applying any physical inflate or stretch. Mirroring reverses U and exchanges the east and west rectangles. The face keeps its own texture and quarter-turn rotation. Each texture has its own logical UV canvas and physical PNG size.
+
+When the cube omits face records, the default texture is the first slot, or the last visible slot for layered rendering. When it supplies face records, all six are required. A face with a missing, false or null texture stays unassigned.
+
+To reproduce the [four reference projects](../tests/test_box_uv.py), run this from the repository root with a new output directory.
+
+```sh
+python -B -c "import sys; sys.path.insert(0, 'tests'); from test_box_uv import write_box_uv_references; write_box_uv_references(sys.argv[1])" box-uv-examples
+python -B scripts/check_model.py box-uv-examples/boxes.bbmodel --json
+```
+
+We reopened all four in Blockbench Desktop 5.2.4. Across nine cuboids, all 44 assigned rectangles, rotations and texture slots matched, and 10 faces were unassigned. The north face of `Net` measures about 1.333 and 3 texels per model unit on U and V. For comparison with renderer UVs, undo the preview's 1/64-unit edge inset before measuring the authored span.
 
 ### Report version 1
 

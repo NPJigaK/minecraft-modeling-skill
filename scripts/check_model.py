@@ -862,6 +862,49 @@ def texture_slot(reference, textures):
     return reference
 
 
+def box_uv_mappings(cube, textures):
+    """Expand a Generic Box UV net while keeping each saved face's metadata."""
+    source = cube.source
+    start = vector(source["from"], 3, "from")
+    stop = vector(source["to"], 3, "to")
+    offset_u, offset_v = vector(source.get("uv_offset", (0, 0)), 2, "Box UV offset")
+    # Blockbench 5.2.4 floors signed edit spans with an epsilon before
+    # expanding the net. Density still uses the transformed physical lengths.
+    x, y, z = (float(math.floor(span + 1e-7)) for span in subtract(stop, start))
+    sections = {
+        "east": (0, z, z, y),
+        "west": (z + x, z, z, y),
+        "up": (z + x, z, -x, -z),
+        "down": (z + 2 * x, 0, -x, z),
+        "south": (2 * z + x, z, x, y),
+        "north": (z, z, x, y),
+    }
+    mirrored = source.get("mirror_uv") is True
+    if mirrored:
+        sections["east"], sections["west"] = sections["west"], sections["east"]
+
+    saved = source.get("faces")
+    if saved is None:
+        # A cube without face records uses the default texture on reopen.
+        default_slot = 0 if textures else None
+        if len(textures) > 1 and any(isinstance(t, dict) and t.get("render_mode") == "layered" for t in textures):
+            default_slot = next((i for i in range(len(textures) - 1, -1, -1)
+                                 if isinstance(textures[i], dict) and textures[i].get("visible") is not False), None)
+        saved = {side: {"texture": default_slot} for side in sections}
+    else:
+        require(isinstance(saved, dict) and all(isinstance(saved.get(side), dict) for side in sections),
+                "Expected all six face records when a Box UV cube saves face metadata")
+
+    expanded = {}
+    for side, (left, top, width, height) in sections.items():
+        right = left + width
+        if mirrored:
+            left, right = right, left
+        expanded[side] = {**saved[side], "uv": (left + offset_u, top + offset_v,
+                                                right + offset_u, top + height + offset_v)}
+    return expanded
+
+
 def texture_density(cube, side, face, texture):
     left, top, right, bottom = vector(face.get("uv"), 4, "UV rectangle")
     rotation = number(face.get("rotation", 0), "UV rotation")
@@ -982,12 +1025,14 @@ def measure_density(index, model, model_path, target, tolerance, selectors, repo
     if target is not None:
         minimum, maximum = target * (1 - tolerance), target * (1 + tolerance)
     for cube in cubes:
-        if cube.source.get("box_uv", model["meta"].get("box_uv", False)):
-            issue(report, "density", cube.path, "Box UV mapping is unsupported; use explicit face UVs")
-            continue
-        mappings = cube.source.get("faces")
-        if not isinstance(mappings, dict):
-            issue(report, "density", cube.path, "Expected explicit cuboid face mappings")
+        try:
+            if cube.source.get("box_uv", model["meta"].get("box_uv", False)):
+                mappings = box_uv_mappings(cube, textures)
+            else:
+                mappings = cube.source.get("faces")
+                require(isinstance(mappings, dict), "Expected explicit cuboid face mappings")
+        except (ValueError, OverflowError) as error:
+            issue(report, "density", cube.path, error)
             continue
         for side, face in mappings.items():
             location = f"{cube.path}/{side}"
