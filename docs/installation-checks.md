@@ -1,6 +1,6 @@
 # Which copy of the Skill loads?
 
-Keep **one copy** visible to your client when you can. If two copies share the name `minecraft-modeling-skill`, check the loaded path before you update either one. Read the [release scan and open findings](scan-review.md#release-evidence-for-v020) before installing.
+Keep **one copy** visible to your client when you can. If two copies share the name `minecraft-modeling-skill`, check the loaded path before you update either one. Use the [v0.3.0 installation ZIP](../README.md#installation) and check the [scan for that download](scan-review.md#release-evidence-for-v030).
 
 ## Tested locations
 
@@ -11,6 +11,14 @@ Each path below is a directory containing the complete release, with `SKILL.md` 
 | Codex CLI 0.131.0 | `.agents/skills/minecraft-modeling-skill` | `~/.agents/skills/minecraft-modeling-skill` |
 | GitHub Copilot CLI 1.0.125 | `.github/skills/minecraft-modeling-skill` | `~/.copilot/skills/minecraft-modeling-skill` |
 
+## v0.3.0 ZIP discovery
+
+On December 13, 2026, we extracted the [verified ZIP](scan-review.md#release-evidence-for-v030) into each of the four locations above, one at a time. Each run used a fresh home, a fresh trusted project and a new client process on Ubuntu 24.04 under WSL 2. The package README identified `05463dc7e5378f2d4f93b6f632c7966bbf555f4f`.
+
+Codex CLI's `skills/list` with `forceReload` and GitHub Copilot CLI's `skill list --json` each reported one enabled copy at the expected path. We checked the extracted `SKILL.md` against the ZIP by size and SHA-256. This measured discovery. It did not test hosted model responses, installers or multiple simultaneous ZIP copies.
+
+## Earlier Git installations
+
 With only one copy of [v0.2.0](https://github.com/NPJigaK/minecraft-modeling-skill/tree/v0.2.0) present, both clients loaded the expected instructions at either scope. With **both copies present**, reversing the installation order gave the same results.
 
 - **Codex** listed both paths. A plain-text `$minecraft-modeling-skill` mention through the [app server](https://learn.chatgpt.com/docs/app-server#skills) left both instruction bodies out of the first model request. Specifying either `SKILL.md` path loaded the corresponding copy.
@@ -19,6 +27,8 @@ With only one copy of [v0.2.0](https://github.com/NPJigaK/minecraft-modeling-ski
 If the wrong copy loads, close the session, move the extra standalone clone outside all skill directories and start a new session. Repeat the [active copy check](../README.md#installation). Keep any private work in the saved folder.
 
 ## Repeat the checks
+
+The following steps reproduce the earlier Git tests for v0.1.0 and v0.2.0.
 
 On December 13, 2026, each client ran with a temporary home and an empty, trusted Git project on Ubuntu 24.04.4 LTS (WSL 2, x86-64). Each observation used a fresh process. The test used clean clones of the [official repository](https://github.com/NPJigaK/minecraft-modeling-skill) from a local copy of the release tags.
 

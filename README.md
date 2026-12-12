@@ -10,7 +10,7 @@ An Agent Skill for turning reference images, 3D files, and written designs into 
 
 ## Quick Start
 
-You can [preview the field satchel](#field-satchel) without installing the Skill. To try it with your agent, [check the installation guidance](#installation) first.
+You can [preview the field satchel](#field-satchel) without installing the Skill. To try it with your agent, [install the Skill](#installation) first.
 
 1. **Choose a brief.** For local practice, attach the [field satchel reference image](assets/examples/field-satchel/comparison.png) and send the request below. Publishing or delivering a copy or adaptation of a bundled example generally requires separate permission. See the [terms for bundled examples](LICENSE#L38).
 
@@ -28,31 +28,17 @@ For client work, [check whether to include a delivery credit](#license).
 
 ## Installation
 
-> SkillSpector [recommends against installing v0.2.0](docs/scan-review.md#release-evidence-for-v020). [High findings remain under review](https://github.com/NPJigaK/minecraft-modeling-skill/issues/1).
+[**Download minecraft-modeling-skill.zip · v0.3.0**](https://github.com/NPJigaK/minecraft-modeling-skill/releases/download/v0.3.0/minecraft-modeling-skill.zip) (15.3 MiB) · [Release notes and SHA-256](https://github.com/NPJigaK/minecraft-modeling-skill/releases/tag/v0.3.0) · [Installation scan](docs/scan-review.md#release-evidence-for-v030)
 
-A [single installation ZIP with all worked examples](docs/install-guide.md) is under review for a future release. The instructions below use the published v0.2.0 repository.
-
-1. **Install in your workspace.** If you decide to proceed, open your project and send this request to your agent.
-
-   > Install [minecraft-modeling-skill v0.2.0](https://github.com/NPJigaK/minecraft-modeling-skill/tree/v0.2.0) so I can use it in this workspace.
-
-   **Install globally** if you want to use it across workspaces.
-
-   > Install [minecraft-modeling-skill v0.2.0](https://github.com/NPJigaK/minecraft-modeling-skill/tree/v0.2.0) as a user-level skill for this agent.
-
-   To install manually, clone the tagged version with `git clone --branch v0.2.0 https://github.com/NPJigaK/minecraft-modeling-skill.git` and register the cloned folder using your agent's skill setup.
-
-2. **Check which copy is active.** Start a fresh session in your project and send this prompt.
+1. **Extract the ZIP once.** It contains one `minecraft-modeling-skill` folder with the instructions, checker and all worked examples. Keep the folder intact. GitHub's automatic *Source code* archives are for development.
+2. **Install one copy.** Register the folder in your project or at user level. For example, place it in `.agents/skills/` for Codex CLI or `.github/skills/` for GitHub Copilot CLI in your project. Check the [tested paths for both scopes](docs/installation-checks.md#tested-locations). The file `SKILL.md` should sit directly inside `minecraft-modeling-skill`.
+3. **Check which copy is active.** Start a fresh session in your project and ask your agent.
 
    > Which installed minecraft-modeling-skill did you select? Show the location of its SKILL.md and tell me one check from “Deliver and Verify”. If you can't find it, stop before creating files.
 
-   Confirm the folder matches your workspace or user-level installation. Inside the manual clone above, `git describe --tags --exact-match HEAD` should print `v0.2.0`. For a managed copy, check the recorded release in the installer. If the Skill is missing or a different copy loads, register the folder containing `SKILL.md` and repeat the check in a fresh session.
+   Check the path against the folder you installed. If another copy loads, [check how your client selects a copy](docs/installation-checks.md).
 
-   If you have two copies, [check which one Codex CLI or GitHub Copilot CLI loads](docs/installation-checks.md). Keeping a single copy visible avoids ambiguity.
-
-**Updating an installation?** [Check the version, preserve private edits and try a rollback](docs/updating.md) before replacing your current copy.
-
-Keep the complete folder containing `SKILL.md`, including the examples, scripts and license. To **verify the download**, compare the extracted source archive with the [v0.2.0 file sizes and SHA-256 checksums](docs/releases/v0.2.0.inventory.json) using the [verification steps](docs/release.md#verify-the-files).
+**Updating an installation?** [Preserve private edits and keep a rollback copy](docs/updating.md#prepare-the-new-copy-and-switch) before switching versions.
 
 ## Examples
 
