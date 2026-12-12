@@ -14,6 +14,10 @@ Expect `[complete]`, 21 visible cuboids in one connected component, `surface con
 
 Set `--target` to your model's intended texels per model unit. The default band is ±20% on each UV axis. Change it with `--relative-tolerance`, expressed as a fraction, when the project uses a different band.
 
+In the current checker, each listed outlier shows the U and V values, their classifications and their signed differences from the target in texels per model unit. A positive delta is denser than the target. Each axis has its own rounding allowance based on its UV endpoints, even at zero tolerance.
+
+Without a target, the short list highlights collapsed UVs and unequal densities. It ignores U/V differences within the estimated UV rounding error or one part in a trillion of the larger value. All measured faces remain in JSON.
+
 - **Exit `0` and `complete`** mean the checker finished without reporting an issue. Disconnected parts, density outliers, or even zero measured UV faces can still appear in a completed report.
 - **Exit `2` and `incomplete`** mean the report contains issues. Read `issues` even if some measurements are available. Invalid command arguments also exit `2` and print a usage error.
 
@@ -29,6 +33,45 @@ python scripts/check_model.py assets/examples/field-satchel/satchel.bbmodel --ta
 - In `density.faces`, find `element.path` equal to `Handle/Left handle foot` and `side` equal to `north`. Its `texels_per_model_unit_uv` is `[1.0, 1.0]` and `target_comparison_uv` is `["in_range", "in_range"]`. Start with `density.concentrations` to locate parts with the most unexpected outliers.
 - If present, `scope` lists hidden parts, unsupported elements, unassigned and measured faces, and clips left unevaluated. `density.skipped_faces` counts zero-area and unmapped face records when present. A `null` measurement indicates unavailable data. Inspect `density.textures_by_slot` for the PNG used and any `unavailable_links`.
 
+### Check which elements were measured
+
+The current checker resolves each `--pair` selector against saved names, outliner paths and UUIDs, including excluded parts. A typo produces an unknown-element message. A hidden part, an unsupported element, a failed parent transform and an element missing from the outliner each have distinct explanations. Both selectors are checked. Only successfully measured pairs appear in `geometry.requested_pairs`. Use a unique UUID when names overlap. If a saved name also collides with a UUID, use a unique path or rename the conflicting part in a working copy.
+
+After a successful outliner traversal, `scope.element_counts.total` equals the sum of `measured`, `hidden`, `unsupported_element`, `group_transform` and `unresolved_placement`. The older `scope.unsupported_elements` combines the last three. Groups themselves do not count as elements. A hidden descendant counts only as hidden. Each visible descendant blocked by a parent transform counts once against the first failed ancestor in `scope.failed_groups`, which gives the group's UUID, path, error and skipped count. An element without an outliner placement has no saved path.
+
+### Report version 1
+
+The current checker includes the integer `report_version` in every report, including failed delivery checks. The v0.2.0 release predates this field. Treat a missing version as unversioned. Check the version before reading a report and allow additional fields within version 1. The separate `format_version` comes from the input model.
+
+From Python, use `from scripts.check_model import inspect_model` in the repository root. For example, `inspect_model(path, target=1, tolerance=0.2, pairs=[("Left handle foot", "Left handle upright")])` returns a dictionary for the satchel. Pass a path string or `Path`, pairs of selectors and an optional `exceptions` sequence of density selectors. The target must be finite and positive and is required for exceptions. Tolerance must be in the range `0 <= tolerance < 1`. Invalid density options raise `ValueError` before opening the file. The CLI exits `2` with usage text on stderr and no report in that case.
+
+The following excerpts show the JSON encoding. Python tuples become arrays and texture slot keys become strings. The satchel command above returns `complete` (exit `0`). The gap is in model units and density is in texels per model unit, in U then V order.
+
+```json
+{
+  "report_version": 1,
+  "format_version": "5.0",
+  "status": "complete",
+  "geometry": {"requested_pairs": [{"relation": "surface_contact", "axis_gap_model_units": 0.0}]},
+  "density": {"faces": [{"texels_per_model_unit_uv": [1.0, 1.0]}]},
+  "issues": []
+}
+```
+
+A project missing its outliner returns `incomplete` (exit `2`). Here `null` means no measurement was possible. Other incomplete reports may still contain usable measurements.
+
+```json
+{
+  "report_version": 1,
+  "status": "incomplete",
+  "geometry": null,
+  "density": null,
+  "issues": [{"area": "model", "location": "project", "message": "Missing or invalid outliner"}]
+}
+```
+
+### Annotate a density exception
+
 After reviewing an intentional density difference in the textured preview, use `--allow-density` with a cuboid selector or a selector followed by `/north` or another face name. The face stays in the report with `target_exception: true`. Any outlier it would contribute moves from `faces_outside_target` to `exceptions_outside_target`.
 
 To see the counters change, use a demonstration target of 2 with a single annotated face.
@@ -38,6 +81,15 @@ python scripts/check_model.py assets/examples/field-satchel/satchel.bbmodel --ta
 ```
 
 Expect 125 unexpected outliers and one declared outlier, with exit `0`. The released v0.2.0 checker supports the three commands above. The `scope` object and delivery mode were added after v0.2.0. Near-contact and UV-boundary results can also vary by version.
+
+The current checker rejects ambiguous selectors. For example, `Bracket/north` might mean a part literally named `Bracket/north` or the north face of `Bracket`. If both match, neither gets an exception. Look up the intended element's UUID in `geometry.components[].members`. Use one of the following forms with `--target` to bypass name and path matching.
+
+| Intent | CLI | Python entry in `exceptions` |
+|---|---|---|
+| All measured faces of one part | `--allow-density-part UUID` | `(uuid, None)` |
+| One face of that part | `--allow-density-face UUID north` | `(uuid, "north")` |
+
+Use `north`, `south`, `east`, `west`, `up` or `down`. For each resolved selector, `density.exceptions` records the UUID, requested side (`null` for the entire part) and `matched_faces`. An empty match list means no face was measured for that selector and the report is incomplete. Overlapping exceptions count an outlier only once.
 
 ## Troubleshoot
 

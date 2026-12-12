@@ -46,7 +46,9 @@ Choose the [public-record check](docs/public-records.md) that covers your change
 
 Use Python 3.11 or later and Node.js 24. The [workflow](.github/workflows/public-records.yml) runs history checks and tests as independent jobs on Ubuntu and Windows with Python 3.11 and 3.14. Both use full history. Pull requests cover the test merge and commits introduced since the base. Pushes cover the new tip and its history outside the old tip. When the old tip is unavailable, the check covers all reachable commits.
 
-Run `python -B -m unittest discover -s tests` for the Python suite and `node --test tests/shockwave-player.test.cjs` for preview controls. When adding a model or deliberately changing coverage, inspect its `scripts/check_model.py --json` report and update [the per-file baseline](tests/test_model_inventory.py) with the expected counts and reasons. Use `None` for a section the checker could not measure. Review any new gap before accepting it.
+From the repository root, run `python -B scripts/run_tests.py` for the Python suite and `node --test tests/shockwave-player.test.cjs` for preview controls. The Python command discovers tests in `tests/` and exits with an error if none run.
+
+When adding a model or deliberately changing coverage, inspect its `scripts/check_model.py --json` report and update [the per-file baseline](tests/test_model_inventory.py) with the expected counts and reasons. Use `None` for a section the checker could not measure. Review any new gap before accepting it.
 
 With full Git history, run `python -B scripts/check_trial_records.py` to check [the committed trial evidence](docs/verification.md#checking-the-public-trial-files). See the [scan comparison and review notes](docs/scan-review.md) for the pre-push hook, subprocess environments and independent asset checks.
 

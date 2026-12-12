@@ -51,6 +51,51 @@ class ModelCheckTest(unittest.TestCase):
         command = [sys.executable, "-B", str(SCRIPT), str(self.model_path), *options]
         return subprocess.run(command, cwd=self.directory.parent, capture_output=True, text=True, check=False)
 
+    def test_density_options_rejected_by_api_and_cli_before_model_access(self):
+        for field, flag, values in [
+            ("target", "--target", [0, -1, math.nan, math.inf, -math.inf]),
+            ("tolerance", "--relative-tolerance", [-0.01, 1, 2, math.nan, math.inf, -math.inf]),
+            ("exceptions", "--allow-density", [["unit"]]),
+        ]:
+            for value in values:
+                with self.subTest(field=field, value=value):
+                    with self.assertRaises(ValueError) as raised:
+                        inspect_model(self.model_path, **{field: value})
+                    cli_value = value[0] if field == "exceptions" else value
+                    result = self.run_cli("--json", f"{flag}={cli_value}")
+                    self.assertEqual(result.returncode, 2)
+                    self.assertEqual(result.stdout, "")
+                    self.assertIn(str(raised.exception), result.stderr)
+        for value in (True, "1", 10**400):
+            with self.assertRaisesRegex(ValueError, "--target"):
+                inspect_model(self.model_path, target=value)
+        self.assertEqual(self.run_cli("--delivery", "--target=0", "--json").stdout, "")
+
+    def test_python_selector_options_are_checked_before_model_access(self):
+        for value in (None, False, "part", [("part",)], [([], "north")]):
+            with self.subTest(value=value):
+                with self.assertRaises(ValueError):
+                    inspect_model(self.model_path, target=1, exceptions=value)
+                with self.assertRaises(ValueError):
+                    inspect_model(self.model_path, pairs=value)
+
+    def test_incomplete_report_and_delivery_errors_keep_the_report_version(self):
+        self.write_model([], outliner=None)
+        cli = self.run_cli("--json")
+        self.assertEqual(cli.returncode, 2)
+        report = json.loads(cli.stdout)
+        self.assertEqual(report, inspect_model(str(self.model_path)))
+        self.assertEqual(report["report_version"], 1)
+        self.assertEqual(report["status"], "incomplete")
+        self.assertIsNone(report["geometry"])
+        self.assertIsNone(report["density"])
+        self.assertEqual(report["issues"], [{"area": "model", "location": "project",
+                                            "message": "Missing or invalid outliner"}])
+        self.model_path = self.directory / "missing.bbmodel"
+        result = self.run_cli("--delivery", "--json")
+        self.assertEqual(result.returncode, 2)
+        self.assertEqual(json.loads(result.stdout)["report_version"], 1)
+
     def test_rotated_cuboids_with_overlapping_world_aabbs_can_be_separate(self):
         angle = [0, 0, 45]
         offset = math.sqrt(0.5)
@@ -185,6 +230,34 @@ class ModelCheckTest(unittest.TestCase):
             density = inspect_model(self.model_path, target=1)["density"]
             self.assertEqual(density["faces"][0]["target_comparison_uv"], (expected, "in_range"))
 
+    def test_summary_shows_axis_and_signed_delta_for_small_target_misses(self):
+        (self.directory / "paint.png").write_bytes(png(16, 16))
+        face = {"texture": 0, "uv": [0, 0, 1 + 2**-42, 1 - 2**-42]}
+        cube = element("unit", [0] * 3, [1] * 3, faces={"north": face})
+        self.write_model([cube], textures=[{"relative_path": "paint.png"}])
+        result = self.run_cli("--target", "1", "--relative-tolerance", "0")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn(f"U={1 + 2**-42} (dense, delta +2.27374e-13)", result.stdout)
+        self.assertIn(f"V={1 - 2**-42} (sparse, delta -2.27374e-13)", result.stdout)
+
+    def test_default_ranking_filters_roundoff_but_keeps_unequal_and_collapsed_faces(self):
+        (self.directory / "paint.png").write_bytes(png(16, 16))
+        faces = {side: {"texture": 0, "uv": uv} for side, uv in [
+            ("north", [0, 0, 1, 1 + 2**-42]),
+            ("south", [10, 0, 10.00001, 0.00001]),
+            ("east", [0, 0, 1, 1.001]),
+            ("west", [0, 0, 0, 1]),
+        ]}
+        self.write_model([element("unit", [0] * 3, [1] * 3, faces=faces)],
+                         textures=[{"relative_path": "paint.png"}])
+        result = self.run_cli()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertNotIn("unit/north", result.stdout)
+        self.assertNotIn("unit/south", result.stdout)
+        self.assertIn("unit/east", result.stdout)
+        self.assertIn("unit/west", result.stdout)
+        self.assertEqual(len(inspect_model(self.model_path)["density"]["faces"]), 4)
+
     def test_flipbook_density_uses_frame_height_and_skips_zero_area_faces(self):
         source = "data:image/png;base64," + base64.b64encode(png(32, 64)).decode("ascii")
         face = {"texture": "paint slot", "uv": [0, 0, 2, 2]}
@@ -259,11 +332,81 @@ class ModelCheckTest(unittest.TestCase):
                 scope = json.loads(result.stdout)["scope"]
                 self.assertEqual(scope, {"pose": "static_saved_pose", "clips_evaluated": False, "saved_clips": 1,
                                          "measured_faces": 0, "unassigned_faces": len(cube["faces"]),
-                                         "hidden_parts": 1, "unsupported_elements": len(unsupported)})
+                                         "hidden_parts": 1, "unsupported_elements": len(unsupported),
+                                         "element_counts": {"total": 2 + len(unsupported), "measured": 1, "hidden": 1,
+                                                            "unsupported_element": len(unsupported), "group_transform": 0,
+                                                            "unresolved_placement": 0}, "failed_groups": []})
                 for text in ("static saved pose", "clips not evaluated (1)", "0 measured mapped faces",
                              f"{len(cube['faces'])} unassigned faces", "1 hidden parts",
                              f"{len(unsupported)} unsupported elements"):
                     self.assertIn(text, summary.stdout)
+
+    def test_pair_errors_distinguish_exclusions_and_count_each_element_once(self):
+        names = ["ok", "direct", "nested", "hidden", "invisible", "lost"]
+        parts = [element(name, [0] * 3, [1] * 3, uuid=f"id-{name}", visibility=name != "hidden")
+                 for name in names]
+        groups = [{"uuid": "broken", "name": "Scaled", "scale": [1, 2, 1]},
+                  {"uuid": "inner", "name": "Arm"}, {"uuid": "off", "visibility": False}]
+        outliner = ["id-ok", "mesh", {"uuid": "broken", "children": [
+            "id-direct", {"uuid": "inner", "children": ["id-nested", "id-hidden"]},
+            {"uuid": "off", "children": ["id-invisible"]},
+        ]}]
+        self.write_model([*parts, {"uuid": "mesh", "type": "mesh"}], groups=groups, outliner=outliner)
+        report = inspect_model(self.model_path, pairs=[
+            ("typo", "hidden"), ("id-hidden", "Scaled/Arm/hidden"), ("invisible", "lost"),
+            ("ok", "Scaled/Arm/nested"), ("mesh", "id-direct"),
+        ])
+        self.assertEqual(report["status"], "incomplete")
+        self.assertEqual(report["geometry"]["requested_pairs"], [])
+        scope = report["scope"]
+        self.assertEqual(scope["element_counts"], {
+            "total": 7, "measured": 1, "hidden": 2, "unsupported_element": 1,
+            "group_transform": 2, "unresolved_placement": 1,
+        })
+        self.assertEqual(scope["unsupported_elements"], 4)
+        self.assertEqual(scope["failed_groups"], [{"uuid": "broken", "path": "Scaled",
+                                                   "message": "Scaled groups are unsupported", "skipped_elements": 2}])
+        errors = [item["message"] for item in report["issues"] if item["location"] == "--pair"]
+        self.assertEqual(len(errors), 9)
+        self.assertIn("Unknown element 'typo'", errors[0])
+        for message in errors[1:5]:
+            self.assertIn("excluded (hidden)", message)
+        self.assertIn("unresolved_placement", errors[5])
+        self.assertIn("parent group Scaled (broken)", errors[6])
+        self.assertIn("Unsupported element type 'mesh'", errors[7])
+        self.assertIn("parent group Scaled (broken)", errors[8])
+
+    def test_failed_groups_count_visible_descendants_separately(self):
+        groups = [{"uuid": "overflow", "origin": [1e308, 0, 0], "rotation": [0, 180, 0]},
+                  {"uuid": "scaled", "scale": [1, 1, 2]}]
+        parts = [element(name, [0] * 3, [1] * 3) for name in ("a", "b", "c", "d")]
+        self.write_model(parts, groups=groups, outliner=[
+            {"uuid": "overflow", "children": ["a"]}, {"uuid": "scaled", "children": ["b", "c"]}, "d"])
+        report = inspect_model(self.model_path)
+        failures = report["scope"]["failed_groups"]
+        self.assertEqual([(row["uuid"], row["skipped_elements"]) for row in failures],
+                         [("overflow", 1), ("scaled", 2)])
+        self.assertEqual(report["geometry"]["cuboids"], 1)
+        self.assertEqual(report["scope"]["element_counts"]["group_transform"], 3)
+
+    def test_pair_diagnostic_survives_truncated_summary(self):
+        parts = [{"uuid": f"mesh{i}", "type": "mesh"} for i in range(12)]
+        self.write_model([*parts, element("visible", [0] * 3, [1] * 3)])
+        result = self.run_cli("--pair", "mesh11", "visible")
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("--pair: Element 'mesh11' (mesh11) excluded (unsupported_element)", result.stdout)
+        self.assertIn("additional issues", result.stdout)
+
+    def test_pair_collision_with_a_hidden_name_does_not_silently_select_a_uuid(self):
+        box = element("first", [0] * 3, [1] * 3, uuid="id")
+        other = dict(box, name="first", uuid="second", visibility=False)
+        conflict = dict(other, name="id", uuid="third")
+        self.write_model([box, other, conflict])
+        report = inspect_model(self.model_path, pairs=[("first", "id")])
+        self.assertEqual(report["status"], "incomplete")
+        self.assertEqual(len(report["issues"]), 2)
+        for issue in report["issues"]:
+            self.assertIn("rename the conflicting parts", issue["message"])
 
     def test_satchel_handle_and_density_in_the_saved_model_guide(self):
         self.model_path = SCRIPT.parents[1] / "assets/examples/field-satchel/satchel.bbmodel"
@@ -275,6 +418,9 @@ class ModelCheckTest(unittest.TestCase):
         cli = self.run_cli(*options, "--json")
         self.assertEqual(cli.returncode, 0, cli.stderr)
         report = json.loads(cli.stdout)
+        self.assertEqual(report["report_version"], 1)
+        self.assertEqual(report["format_version"], "5.0")
+        self.assertEqual(report["status"], "complete")
         pair, = report["geometry"]["requested_pairs"]
         self.assertEqual(pair["relation"], "surface_contact")
         self.assertEqual(pair["axis_gap_model_units"], 0)
@@ -293,6 +439,50 @@ class ModelCheckTest(unittest.TestCase):
         annotated = [(face["element"]["path"], face["side"])
                      for face in density["faces"] if face["target_exception"]]
         self.assertEqual(annotated, [("Handle/Left handle foot", "north")])
+        self.assertEqual(density["exceptions"], [{"selector": "Left handle foot/north",
+                                                  "uuid": "a90dd617-b392-5472-99a2-afe3888c44c0",
+                                                  "side": "north", "matched_faces": ["north"]}])
+
+    def test_ambiguous_density_selectors_cannot_exempt_extra_faces(self):
+        (self.directory / "paint.png").write_bytes(png(16, 16))
+        face = {"texture": 0, "uv": [0, 0, 1, 1]}
+        names = ["Bracket", "Bracket/north", "A/B", "A/B", "id0"]
+        cubes = [element(name, [0] * 3, [1] * 3, uuid=f"id{i}", faces={"north": face, "east": face})
+                 for i, name in enumerate(names)]
+        self.write_model(cubes, textures=[{"relative_path": "paint.png"}])
+        for selector in ["Bracket/north", "A/B", "A/B/north", "id0/north"]:
+            with self.subTest(selector=selector):
+                report = inspect_model(self.model_path, target=2, exceptions=[selector])
+                self.assertEqual(report["status"], "incomplete")
+                self.assertIn("Ambiguous density selector", report["issues"][0]["message"])
+                self.assertEqual(report["density"]["faces_outside_target"], 10)
+                self.assertEqual(report["density"]["exceptions"], [])
+
+        result = self.run_cli("--json", "--target", "2", "--allow-density-face", "id0", "north",
+                              "--allow-density-part", "id1", "--allow-density-face", "id2", "east")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        density = json.loads(result.stdout)["density"]
+        self.assertEqual(density["faces_outside_target"], 6)
+        annotated = [(f["element"]["uuid"], f["side"]) for f in density["faces"] if f["target_exception"]]
+        self.assertEqual(annotated, [("id0", "north"), ("id1", "north"), ("id1", "east"), ("id2", "east")])
+        self.assertEqual(self.run_cli("--allow-density-face", "id0", "north").returncode, 2)
+
+    def test_density_exception_records_overlaps_and_unmeasured_faces(self):
+        (self.directory / "paint.png").write_bytes(png(16, 16))
+        faces = {"north": {"texture": 0, "uv": [0, 0, 1, 1]}, "west": {"texture": None}}
+        part = element("a/b", [0] * 3, [1] * 3, uuid="first", faces=faces)
+        self.write_model([part], textures=[{"relative_path": "paint.png"}])
+        selectors = ["a/b/north", ("first", None), ("first", "west"), ("absent", None)]
+        report = inspect_model(self.model_path, target=2, exceptions=selectors)
+        self.assertEqual(report["status"], "incomplete")
+        self.assertEqual(report["density"]["exceptions_outside_target"], 1)
+        entries = report["density"]["exceptions"]
+        self.assertEqual([e["matched_faces"] for e in entries], [["north"], ["north"], []])
+        self.assertIn("Unknown element UUID 'absent'", report["issues"][0]["message"])
+        self.assertIn("No measured faces", report["issues"][1]["message"])
+        self.assertIn("first, west", report["issues"][1]["message"])
+        with self.assertRaisesRegex(ValueError, "face or None"):
+            inspect_model(self.model_path, target=2, exceptions=[("first", "diagonal")])
 
     def test_blocked_link_falls_back_to_embedded_png(self):
         face = {"texture": 0, "uv": [0, 0, 1, 1]}
