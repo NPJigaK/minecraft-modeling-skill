@@ -9,3 +9,5 @@ Submit only material you have the right to contribute. You keep your rights and 
 Use a descriptive label such as `codex-first-draft` for a trial. Keep private chat and session identifiers or links out of published records. Skill revisions and input/output checksums are useful for reproducing a trial.
 
 Run `git config --local core.hooksPath .githooks` once in your clone to enable the pre-push check. To check what you have staged before committing, run `python -B scripts/check_public_records.py --staged`. The same check runs on the commits in pushes and pull requests.
+
+Run `python -B -m unittest discover -s tests` for the checker, exporter and model inventory. When adding a model or deliberately changing coverage, inspect its `scripts/check_model.py --json` report and update [the per-file baseline](tests/test_model_inventory.py) with the expected counts and reasons. Use `None` for a section the checker could not measure. Review any new gap before accepting it.

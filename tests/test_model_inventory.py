@@ -1,0 +1,87 @@
+import sys
+import unittest
+from collections import Counter
+from dataclasses import dataclass, field
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from check_model import inspect_model
+
+
+@dataclass(frozen=True)
+class Coverage:
+    status: str
+    cuboids: int | None
+    faces: int | None
+    issues: dict[tuple[str, str], int] = field(default_factory=dict)
+    skipped_faces: dict[str, int] = field(default_factory=dict)
+    hidden_cuboids: int = 0
+
+
+EXAMPLES = "assets/examples"
+VISUAL = "tests/visual"
+GLIDERS = f"{EXAMPLES}/grassland-creature-two-clients"
+RIFLES = f"{EXAMPLES}/rx78-beam-rifle-model-comparison"
+WEARABLES = f"{EXAMPLES}/rx78-wearable"
+
+MESH = ("model", "Unsupported element type 'mesh'")
+REVERSED_BOUNDS = ("model", "Reversed bounds or nonpositive stretch are unsupported")
+UNSUPPORTED_FORMAT = ("model", "Expected a Blockbench Generic (free) .bbmodel in file format 5.x")
+NO_CUBOIDS = ("model", "No visible supported cuboids to measure")
+
+# None indicates that the checker did not reach a measurement for that section.
+INVENTORY = {
+    f"{EXAMPLES}/field-satchel/satchel.bbmodel": Coverage("complete", 21, 126),
+    f"{GLIDERS}/codex/meadow_glider.bbmodel": Coverage("complete", 23, 130, skipped_faces={"unmapped": 8}),
+    f"{GLIDERS}/codex-edits-copilot/grassland_glider.bbmodel": Coverage("incomplete", 57, 342, {REVERSED_BOUNDS: 2}),
+    f"{GLIDERS}/copilot/grassland_glider.bbmodel": Coverage("incomplete", 57, 342, {REVERSED_BOUNDS: 2}),
+    f"{GLIDERS}/copilot-edits-codex/meadow_glider.bbmodel": Coverage("complete", 35, 154, skipped_faces={"unmapped": 56}),
+    f"{GLIDERS}/fixed-comparisons/codex/meadow-glider.bbmodel": Coverage("complete", 37, 222),
+    f"{GLIDERS}/fixed-comparisons/copilot/dunewing.bbmodel": Coverage("complete", 50, 300),
+    f"{GLIDERS}/fold-study/articulated.bbmodel": Coverage("incomplete", 21, 126, {MESH: 6}),
+    f"{GLIDERS}/fold-study/shoulders-only.bbmodel": Coverage("complete", 23, 130, skipped_faces={"unmapped": 8}),
+    f"{GLIDERS}/fold-study/tucked-wingtip.bbmodel": Coverage("incomplete", 21, 126, {MESH: 8}),
+    f"{RIFLES}/astra/beam_rifle.bbmodel": Coverage("incomplete", None, None, {UNSUPPORTED_FORMAT: 1}),
+    f"{RIFLES}/finished/beam_rifle.bbmodel": Coverage("incomplete", None, None, {UNSUPPORTED_FORMAT: 1}),
+    f"{RIFLES}/sol/rx78_beam_rifle.bbmodel": Coverage("incomplete", None, None, {UNSUPPORTED_FORMAT: 1}),
+    f"{EXAMPLES}/rx78-shield/rx78-shield.bbmodel": Coverage("incomplete", 0, 0, {MESH: 11, NO_CUBOIDS: 1}),
+    f"{WEARABLES}/high/rx78-armor-high.bbmodel": Coverage("incomplete", 201, 1206, {MESH: 32}),
+    f"{WEARABLES}/low/rx78-armor-low.bbmodel": Coverage("complete", 15, 79, skipped_faces={"unmapped": 11}),
+    f"{WEARABLES}/rx78-armor.bbmodel": Coverage("complete", 251, 1506),
+    f"{EXAMPLES}/tabletop-lantern/lantern.bbmodel": Coverage("complete", 45, 254, skipped_faces={"unmapped": 16}),
+    f"{EXAMPLES}/wing-mech/bird-mech.bbmodel": Coverage("complete", 3, 18),
+    f"{EXAMPLES}/workbench-service-arm/service-arm.bbmodel": Coverage("complete", 186, 1116),
+    f"{VISUAL}/toolbox-motion/playback/A.bbmodel": Coverage("complete", 58, 348),
+    f"{VISUAL}/toolbox-motion/playback/B.bbmodel": Coverage("complete", 58, 348),
+}
+
+
+class ModelInventoryTest(unittest.TestCase):
+    def test_every_example_and_visual_model_has_an_inventory_entry(self):
+        discovered = {
+            path.relative_to(ROOT).as_posix()
+            for directory in (EXAMPLES, VISUAL)
+            for path in (ROOT / directory).rglob("*.bbmodel")
+            if path.is_file()
+        }
+        self.assertSetEqual(discovered, set(INVENTORY))
+
+    def test_model_coverage_matches_the_inventory(self):
+        for path, expected in INVENTORY.items():
+            with self.subTest(model=path):
+                report = inspect_model(ROOT / path)
+                geometry, density = report["geometry"], report["density"]
+
+                self.assertEqual(report["status"], expected.status)
+                self.assertEqual(None if geometry is None else geometry["cuboids"], expected.cuboids, "cuboids")
+                self.assertEqual(None if density is None else len(density["faces"]), expected.faces, "faces")
+                self.assertDictEqual(
+                    dict(Counter((issue["area"], issue["message"]) for issue in report["issues"])),
+                    expected.issues,
+                )
+                if geometry is not None:
+                    self.assertEqual(len(geometry["hidden"]), expected.hidden_cuboids, "hidden cuboids")
+                if density is not None:
+                    self.assertDictEqual(density["skipped_faces"], expected.skipped_faces)
