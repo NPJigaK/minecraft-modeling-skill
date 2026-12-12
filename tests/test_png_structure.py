@@ -8,8 +8,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from check_model import png_size
-from png_texture import compare_png, pixel_digest
+from check_model import compare_png, pixel_digest, png_size
 
 try:
     from PIL import Image
@@ -76,7 +75,7 @@ VALID_IMAGES = (
 
 class PngComparisonTest(unittest.TestCase):
     def test_identical_is_decided_by_size_and_sha256_alone(self):
-        with patch("png_texture.pixel_digest", side_effect=AssertionError("Unexpected pixel decode")):
+        with patch("check_model.pixel_digest", side_effect=AssertionError("Unexpected pixel decode")):
             result = compare_png(INDEXED_PNG, INDEXED_PNG)
         fingerprint = {"bytes": len(INDEXED_PNG), "sha256": hashlib.sha256(INDEXED_PNG).hexdigest()}
         self.assertEqual(result, {"status": "identical", "linked": fingerprint, "embedded": fingerprint})
@@ -87,7 +86,7 @@ class PngComparisonTest(unittest.TestCase):
             self.assertEqual(compare_png(first, second)["status"], "same_pixels")
 
     def test_different_dimensions_or_damaged_scanlines_need_no_pixel_decode(self):
-        with patch("png_texture.pixel_digest", side_effect=AssertionError("Unexpected pixel decode")):
+        with patch("check_model.pixel_digest", side_effect=AssertionError("Unexpected pixel decode")):
             self.assertEqual(compare_png(RGBA_PNG, ADAM7_PNG)["status"], "different_pixels")
             self.assertEqual(compare_png(RGBA_PNG, BAD_FILTER)["status"], "unverified")
 
@@ -117,10 +116,10 @@ class PngComparisonTest(unittest.TestCase):
         reference = make_png(1, 1, b"\0" + OPAQUE_PIXEL)
         for data in (bad_index, bad_alpha, BAD_FILTER):
             self.assertEqual(compare_png(reference, data)["status"], "unverified")
-        with patch("png_texture.PIXEL_LIMIT", 2):
+        with patch("check_model.PNG_PIXEL_LIMIT", 2):
             self.assertEqual(compare_png(RGBA_PNG, INDEXED_PNG)["status"], "unverified")
             self.assertEqual(png_size(RGBA_PNG), (3, 1))
-            with patch("png_texture.zlib.decompressobj", side_effect=AssertionError("Unexpected inflation")):
+            with patch("check_model.zlib.decompressobj", side_effect=AssertionError("Unexpected inflation")):
                 result = compare_png(reference, RGBA_PNG, linked_size=(1, 1))
                 self.assertEqual(result["status"], "unverified")
                 self.assertIn("comparison limit", result["error"])

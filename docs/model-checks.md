@@ -130,7 +130,7 @@ The [optional decoder tests](../tests/test_png_structure.py) compare the structu
 
 In `density.textures_by_slot`, `measurement_source` gives the PNG used for UV density. The first readable saved link wins (`linked`). If no link resolves, the checker can measure the saved data URL (`embedded`). It records failed links in `unavailable_links`. A normal run checks textures used by measured faces. Use `--delivery` to check every slot, including unused textures.
 
-When a slot has both a readable link and an embedded data URL, the [PNG reader](../scripts/png_texture.py) compares byte lengths and SHA-256 first. Look for `source_comparison.status`.
+When a slot has both a readable link and an embedded data URL, the [PNG reader](../scripts/check_model.py) compares byte lengths and SHA-256 first. Look for `source_comparison.status`.
 
 | Status | Meaning | Action |
 | --- | --- | --- |
