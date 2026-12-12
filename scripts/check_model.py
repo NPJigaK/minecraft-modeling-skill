@@ -111,12 +111,14 @@ class Transform:
     axes: tuple = BASIS
     offset: tuple = ZERO
     magnitude: float = 0.0
+    rotations: tuple = ()
 
     def about(self, pivot, axes):
         offset = self.point(subtract(pivot, apply(axes, pivot)))
         world_axes = tuple(apply(self.axes, axis) for axis in axes)
         magnitude = max(self.magnitude, *map(abs, pivot), *map(abs, offset))
-        return Transform(world_axes, offset, magnitude)
+        rotations = self.rotations if axes == BASIS else self.rotations + ((axes, world_axes),)
+        return Transform(world_axes, offset, magnitude, rotations)
 
     def point(self, value):
         return add(self.offset, apply(self.axes, value))
@@ -132,8 +134,7 @@ class Cuboid:
     axes: tuple
     half_sizes: tuple
     precision: float
-    parent_axes: tuple
-    local_axes: tuple
+    rotations: tuple = ()
 
     def radius(self, axis):
         return sum(size * abs(dot(edge, axis)) for edge, size in zip(self.axes, self.half_sizes))
@@ -157,8 +158,7 @@ def saved_cube(key, name, path, element, parent):
     adjusted = tuple((side + inflate) * factor for side, factor in zip(half_size, stretch))
     require(min(adjusted) >= 0, "Inflate inverts a cube axis")
     center = add(start, half_size)
-    local_axes = rotation_axes(angles)
-    transform = parent.about(pivot, local_axes)
+    transform = parent.about(pivot, rotation_axes(angles))
     if element.get("rescale") is True:
         # Blockbench compensates rotated cubes by scaling each local axis
         # about the pivot using the factors from the other two angles.
@@ -176,7 +176,7 @@ def saved_cube(key, name, path, element, parent):
     require(all(map(math.isfinite, (*world_center, *adjusted))), "Transformed cube exceeds numeric range")
     magnitude = max(transform.magnitude, *map(abs, (*start, *stop, *center, *world_center)), *adjusted)
     precision = 64 * math.ulp(magnitude)
-    return Cuboid(key, name, path, element, world_center, transform.axes, adjusted, precision, parent.axes, local_axes)
+    return Cuboid(key, name, path, element, world_center, transform.axes, adjusted, precision, transform.rotations)
 
 
 def issue(report, area, location, message):
@@ -286,12 +286,29 @@ def visible_cubes(model, report):
     return index, hidden
 
 
+def relative_edge_axes(a, b):
+    # Remove the common rotation prefix before crossing nearly parallel
+    # edges. Rounding in world space can make those edges indistinguishable.
+    shared = 0
+    for (local_a, _), (local_b, _) in zip(a.rotations, b.rotations):
+        if local_a != local_b:
+            break
+        shared += 1
+    if not shared:
+        return None, a.axes, b.axes
+
+    def relative(cube):
+        axes = BASIS
+        for local, _ in cube.rotations[shared:]:
+            axes = tuple(apply(axes, axis) for axis in local)
+        return axes
+
+    return a.rotations[shared - 1][1], relative(a), relative(b)
+
+
 def separating_axes(a, b):
     faces = (*a.axes, *b.axes)
-    # A common rotation can round nearly parallel edges to equal directions.
-    # Form their cross products before that rotation when possible.
-    shared = a.parent_axes == b.parent_axes
-    edges_a, edges_b = (a.local_axes, b.local_axes) if shared else (a.axes, b.axes)
+    common, edges_a, edges_b = relative_edge_axes(a, b)
     axes = list(faces)
     for edge_a in edges_a:
         for edge_b in edges_b:
@@ -305,7 +322,7 @@ def separating_axes(a, b):
             length = math.hypot(*axis)
             if length > 2 * ANGLE_PRECISION:
                 axis = scaled(axis, 1 / length)
-                axes.append(apply(a.parent_axes, axis) if shared else axis)
+                axes.append(apply(common, axis) if common else axis)
     return axes
 
 

@@ -123,6 +123,11 @@ class ContactInvariantsTest(unittest.TestCase):
         second = cube("second", (-1, 0, -1), (1, 1, 0), (1e-7, 60.0000001, 0))
         parent = group("parent", (0, 0, 0), (13, 23, 37))
         self.assert_contact([first, second], "point_contact", groups=[parent])
+        # Put the second rotation on its own group at the same pivot.
+        # Neither the orientation nor the contact should change.
+        child = group("child", (0, 0, 0), second["rotation"])
+        unrotated = dict(second, rotation=(0, 0, 0))
+        self.assert_contact([first, unrotated], "point_contact", groups=[parent], second_parent=child)
 
     def test_crossed_edge_endpoints_under_common_rotation(self):
         # The two supporting edges are on Y=0 and both end at the origin.
