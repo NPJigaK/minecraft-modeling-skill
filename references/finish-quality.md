@@ -47,3 +47,15 @@ python path/to/skill/scripts/check_model.py model.bbmodel --target 1
 The bundled geometry check covers static Generic Model v5 cuboids with explicit per-face UVs in their saved pose. For meshes, check the actual transformed triangles at a mount and sample lengths along the surface. For animated or in-game models, repeat the visual check in the required poses and display transforms. Use a matching local preview when a feature falls outside the checker's coverage.
 
 In the JSON report, `scope` counts the saved clips left unevaluated, hidden parts, unsupported or unplaced elements, measured faces and unassigned face records. A missing measurement is `null`. A model with empty face mappings can complete with zero measured faces. Check `density.skipped_faces` for zero-area and unmapped records. A completed measurement can still reveal disconnected parts or outlying UV density.
+
+### Check a delivery with external textures
+
+List only the PNGs you plan to send. Paths are relative to the folder containing the model. For example, from the field satchel folder, run
+
+```sh
+python path/to/skill/scripts/check_model.py satchel.bbmodel --delivery --include satchel.png --json
+```
+
+Repeat `--include` for each PNG, preserving subfolders. The checker copies just those files and the model into an empty temporary folder and checks every texture slot. A missing external PNG, incorrect filename case or a broken primary link makes the check incomplete (exit 2), even when an alternate link or embedded image still permits measurement. Inspect `density.textures_by_slot` for the source used. Reopen the actual delivery in the editor as well.
+
+For a project that depends on shared textures, pass `--shared-root DIR` for each permitted directory. Absolute links and links to sibling folders must resolve inside an explicit shared root. These shared files stay external and must be available to the recipient. The default input limits are 32 MiB for the model and 16 MiB per PNG, including decoded base64 input. Adjust them in bytes with `--max-model-bytes` and `--max-texture-bytes`. Only regular files are accepted. The separate 256 MiB limit on expanded PNG scanlines still applies.

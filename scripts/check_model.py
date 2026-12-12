@@ -6,13 +6,15 @@ import argparse
 import base64
 import json
 import math
+import os
 import struct
 import sys
+import tempfile
 import zlib
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from itertools import combinations, product
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 
 ZERO = (0.0, 0.0, 0.0)
@@ -21,6 +23,8 @@ ONES = (1.0, 1.0, 1.0)
 FACE_AXES = {"north": (0, 1), "south": (0, 1), "east": (2, 1), "west": (2, 1), "up": (0, 2), "down": (0, 2)}
 ANGLE_PRECISION = 32 * math.ulp(1.0)
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
+MODEL_LIMIT = 32 * 1024**2
+TEXTURE_LIMIT = 16 * 1024**2
 
 
 def require(condition, message):
@@ -469,28 +473,96 @@ def png_size(data):
     return width, height
 
 
-def image_source(entry, model_path, backup):
+def package_path(value):
+    """A portable path relative to the directory containing the model."""
+    path = Path(value.replace("\\", "/"))
+    require(path.parts and not path.anchor and not PureWindowsPath(value).anchor and ".." not in path.parts
+            and ":" not in value, f"{value!r} must be relative to the package root")
+    require(path.suffix.lower() == ".png", f"Expected a PNG file: {value!r}")
+    return path
+
+
+def read_bounded(root, relative, limit, option):
+    # Check directory spelling on case-insensitive hosts too. Reject links
+    # outside the root before descending into a directory or opening a file.
+    path = root
+    for part in relative.parts:
+        names = {child.name for child in path.iterdir()}
+        if part not in names:
+            match = next((name for name in names if name.casefold() == part.casefold()), None)
+            require(match is None, f"Case mismatch in {relative}: expected {match!r}, found {part!r}")
+            raise ValueError(f"Missing file in allowed root {root}: {relative}")
+        path = (path / part).resolve(strict=True)
+        require(path.is_relative_to(root), f"{relative} resolves outside allowed root {root}")
+    require(path.is_file(), f"Expected a regular file in {root}: {relative}")
+    size = path.stat().st_size
+    require(size <= limit, f"{relative} exceeds {option} ({limit} bytes)")
+    with path.open("rb") as stream:
+        data = stream.read(size + 1)
+    require(len(data) == size, f"{relative} changed during validation")
+    return data
+
+
+@dataclass(frozen=True)
+class Delivery:
+    source_root: Path
+    shared_roots: tuple[Path, ...]
+    model_limit: int
+    texture_limit: int
+
+    def read_png(self, package, value):
+        link = Path(value.replace("\\", "/"))
+        if not link.anchor and not PureWindowsPath(value).anchor and ".." not in link.parts:
+            relative = package_path(value)
+            return read_bounded(package, relative, self.texture_limit, "--max-texture-bytes"), "package"
+        # Only explicit shared roots may supply absolute or sibling links.
+        # Normalize lexically first so an arbitrary saved path is never probed.
+        require(not value.replace("\\", "/").startswith("//") and ":" not in value[len(link.drive):]
+                and (not link.drive or link.is_absolute()), f"Outside allowed roots: {value!r}")
+        candidate = Path(os.path.abspath(self.source_root / link))
+        for root in self.shared_roots:
+            if candidate.is_relative_to(root):
+                require(candidate.parts[:len(root.parts)] == root.parts,
+                        f"Case mismatch for shared root {root} in {value!r}")
+                relative = package_path(candidate.relative_to(root).as_posix())
+                return read_bounded(root, relative, self.texture_limit, "--max-texture-bytes"), "shared"
+        raise ValueError(f"{value!r} is outside the package root and configured --shared-root directories")
+
+
+def image_source(entry, model_path, backup, delivery):
     failed_links = []
     for field in ("relative_path", "path"):
         value = entry.get(field)
         if value and not (field == "path" and backup):
             require(isinstance(value, str), f"Invalid texture {field}")
-            path = model_path.parent / value.replace("\\", "/")
             try:
-                data = path.read_bytes()
-            except (OSError, ValueError) as error:
+                if delivery:
+                    data, origin = delivery.read_png(model_path.parent, value)
+                else:
+                    data = (model_path.parent / value.replace("\\", "/")).read_bytes()
+            except (OSError, ValueError, RuntimeError) as error:
                 failed_links.append({"path": value, "error": getattr(error, "strerror", None) or str(error)})
             else:
-                return data, {"linked_png": value, "unavailable_links": failed_links}
+                result = {"linked_png": value, "unavailable_links": failed_links}
+                if delivery:
+                    result["origin"] = origin
+                return data, result
     source = entry.get("source")
     if isinstance(source, str) and source.startswith("data:image/png;base64,"):
-        return base64.b64decode(source.split(",", 1)[1], validate=True), {"embedded_png": True, "unavailable_links": failed_links}
+        encoded = source.split(",", 1)[1]
+        if delivery:
+            padding = 2 if encoded.endswith("==") else int(encoded.endswith("="))
+            decoded_size = len(encoded) // 4 * 3 - padding
+            require(len(encoded) % 4 == 0, "Invalid base64 length for embedded PNG")
+            require(decoded_size <= delivery.texture_limit,
+                    f"Embedded PNG exceeds --max-texture-bytes ({delivery.texture_limit} bytes)")
+        return base64.b64decode(encoded, validate=True), {"embedded_png": True, "unavailable_links": failed_links}
     require(not source, "Embedded texture is not a PNG data URL")
     details = ", ".join(f"{link['path']}: {link['error']}" for link in failed_links)
     raise ValueError(f"No linked or embedded PNG resolves from the saved texture{f' ({details})' if details else ''}")
 
 
-def measure_texture(entry, model, model_path):
+def measure_texture(entry, model, model_path, delivery):
     require(isinstance(entry, dict), "Invalid texture record")
     require(not entry.get("layers_enabled"), "Editable texture layers are unsupported")
     resolution = model.get("resolution", {})
@@ -500,7 +572,7 @@ def measure_texture(entry, model, model_path):
     require(logical_width > 0 and logical_height > 0, "Texture UV dimensions must be positive")
     wrap = entry.get("wrap_mode", "limited")
     require(wrap in ("limited", "repeat", "clamp"), f"Unsupported wrap mode {wrap!r}")
-    data, source = image_source(entry, model_path, model["meta"].get("backup"))
+    data, source = image_source(entry, model_path, model["meta"].get("backup"), delivery)
     width, height = png_size(data)
     # Generic models use the per-texture UV aspect and infer vertical frames.
     frames = max(1, math.ceil((logical_width / logical_height) / (width / height) - 0.05))
@@ -578,13 +650,33 @@ def compare_density(value, start, end, minimum, maximum):
     return "in_range"
 
 
-def measure_density(cubes, model, model_path, target, tolerance, selectors, report):
+def measure_density(cubes, model, model_path, target, tolerance, selectors, report, delivery):
     textures = model.get("textures", [])
     require(isinstance(textures, list), "Expected an array for textures")
     exceptions = density_exceptions(cubes, selectors, report)
     used_exceptions = set()
     images, faces = {}, []
     skipped = Counter()
+
+    def load_texture(slot):
+        if slot not in images:
+            try:
+                images[slot] = measure_texture(textures[slot], model, model_path, delivery)
+            except (ValueError, OSError, OverflowError, zlib.error) as error:
+                images[slot] = {"error": str(error)}
+        return images[slot]
+
+    if delivery:
+        for slot in range(len(textures)):
+            texture = load_texture(slot)
+            location = f"textures[{slot}]"
+            if "error" in texture:
+                issue(report, "delivery", location, texture["error"])
+            elif texture.get("embedded_png") or texture["unavailable_links"]:
+                failures = ", ".join(f"{link['path']}: {link['error']}" for link in texture["unavailable_links"])
+                fallback = "embedded PNG" if texture.get("embedded_png") else texture["linked_png"]
+                issue(report, "delivery", location,
+                      f"Required external PNG unavailable ({failures or 'no link'}). Used {fallback}.")
     if target is not None:
         minimum, maximum = target * (1 - tolerance), target * (1 + tolerance)
     for cube in cubes:
@@ -609,12 +701,7 @@ def measure_density(cubes, model, model_path, target, tolerance, selectors, repo
                 continue
             try:
                 slot = texture_slot(reference, textures)
-                if slot not in images:
-                    try:
-                        images[slot] = measure_texture(textures[slot], model, model_path)
-                    except (ValueError, OSError, OverflowError, zlib.error) as error:
-                        images[slot] = {"error": str(error)}
-                texture = images[slot]
+                texture = load_texture(slot)
                 require("error" not in texture, f"Texture {slot}: {texture.get('error')}")
                 measured = texture_density(cube, side, face, texture)
             except (ValueError, OverflowError) as error:
@@ -660,10 +747,14 @@ def empty_report(path):
     return {"model": str(path), "format_version": None, "scope": scope, "geometry": None, "density": None, "issues": []}
 
 
-def inspect_model(path, target=None, tolerance=0.2, pairs=(), exceptions=()):
+def inspect_model(path, target=None, tolerance=0.2, pairs=(), exceptions=(), *, delivery=None):
     report = empty_report(path)
     try:
-        model = json.loads(path.read_text(encoding="utf-8-sig"))
+        if delivery:
+            data = read_bounded(path.parent, Path(path.name), delivery.model_limit, "--max-model-bytes")
+            model = json.loads(data.decode("utf-8-sig"))
+        else:
+            model = json.loads(path.read_text(encoding="utf-8-sig"))
         check_finite_numbers(model)
         require(isinstance(model, dict) and isinstance(model.get("meta"), dict), "Expected a .bbmodel project")
         clips = model.get("animations", [])
@@ -682,9 +773,43 @@ def inspect_model(path, target=None, tolerance=0.2, pairs=(), exceptions=()):
         except (ValueError, OverflowError) as error:
             issue(report, "geometry", "project", error)
         try:
-            report["density"] = measure_density(cubes, model, path, target, tolerance, exceptions, report)
+            report["density"] = measure_density(cubes, model, path, target, tolerance, exceptions, report, delivery)
         except (ValueError, OverflowError) as error:
             issue(report, "density", "project", error)
+    report["status"] = "incomplete" if report["issues"] else "complete"
+    return report
+
+
+def inspect_delivery(args):
+    report = empty_report(args.model)
+    errors = []
+    try:
+        root = args.model.parent.resolve(strict=True)
+        shared = tuple(path.resolve(strict=True) for path in args.shared_root)
+        require(all(path.is_dir() for path in shared), "Each --shared-root must be a directory")
+        delivery = Delivery(root, shared, args.max_model_bytes, args.max_texture_bytes)
+        with tempfile.TemporaryDirectory() as folder:
+            package = Path(folder).resolve()
+            model = package / args.model.name
+            model.write_bytes(read_bounded(root, Path(model.name), delivery.model_limit, "--max-model-bytes"))
+            for value in args.include:
+                try:
+                    relative = package_path(value)
+                    data = read_bounded(root, relative, delivery.texture_limit, "--max-texture-bytes")
+                    destination = package / relative
+                    destination.parent.mkdir(parents=True, exist_ok=True)
+                    with destination.open("xb") as output:
+                        output.write(data)
+                except (OSError, ValueError, RuntimeError) as error:
+                    errors.append({"area": "delivery", "location": value, "message": str(error)})
+            report = inspect_model(model, args.target, args.relative_tolerance, args.pair, args.allow_density,
+                                   delivery=delivery)
+            report["model"] = str(args.model)
+    except (OSError, ValueError, RuntimeError) as error:
+        issue(report, "delivery", str(args.model), error)
+    report["issues"][:0] = errors
+    report["delivery"] = {"declared_pngs": args.include, "shared_roots": list(map(str, args.shared_root)),
+                          "max_model_bytes": args.max_model_bytes, "max_texture_bytes": args.max_texture_bytes}
     report["status"] = "incomplete" if report["issues"] else "complete"
     return report
 
@@ -699,6 +824,11 @@ def pair_text(measurement):
 
 def print_summary(report):
     print(f"{report['model']} [{report['status']}]")
+    if "delivery" in report:
+        print("Delivery: relocated model and declared PNGs. External PNGs required for all texture slots.")
+        for slot, texture in (report["density"] or {}).get("textures_by_slot", {}).items():
+            if texture.get("origin") == "shared":
+                print(f"  Texture {slot} uses a shared PNG: {texture['linked_png']}")
     scope = report["scope"]
     clip_count = scope["saved_clips"]
     print(f"Scope: static saved pose only. Saved clips not evaluated ({clip_count if clip_count is not None else 'unknown'}).")
@@ -769,6 +899,13 @@ def main(argv=None):
                         help="measure a named pair; repeat as needed, with exact names, outliner paths, or UUIDs")
     parser.add_argument("--allow-density", action="append", default=[], metavar="ELEMENT_OR_FACE",
                         help="annotate an intentional target deviation by cuboid selector or cuboid/face; repeat as needed")
+    group = parser.add_argument_group("delivery validation")
+    group.add_argument("--delivery", action="store_true", help="relocate the model with only the PNGs declared by --include")
+    group.add_argument("--include", action="append", default=[], metavar="PNG", help="PNG relative to the model folder; repeat as needed")
+    group.add_argument("--shared-root", action="append", type=Path, default=[], metavar="DIR",
+                       help="also allow links to an existing shared asset directory; repeat as needed")
+    group.add_argument("--max-model-bytes", type=int, help="delivery model input limit (default: 32 MiB)")
+    group.add_argument("--max-texture-bytes", type=int, help="per-PNG delivery input limit (default: 16 MiB)")
     args = parser.parse_args(argv)
     if args.target is not None and (not math.isfinite(args.target) or args.target <= 0):
         parser.error("--target must be finite and positive")
@@ -776,7 +913,18 @@ def main(argv=None):
         parser.error("--relative-tolerance must be at least 0 and below 1")
     if args.allow_density and args.target is None:
         parser.error("--allow-density requires --target")
-    report = inspect_model(args.model, args.target, args.relative_tolerance, args.pair, args.allow_density)
+    if args.delivery:
+        if args.max_model_bytes is None:
+            args.max_model_bytes = MODEL_LIMIT
+        if args.max_texture_bytes is None:
+            args.max_texture_bytes = TEXTURE_LIMIT
+        if min(args.max_model_bytes, args.max_texture_bytes) <= 0:
+            parser.error("delivery byte limits must be positive")
+        report = inspect_delivery(args)
+    else:
+        if args.include or args.shared_root or args.max_model_bytes is not None or args.max_texture_bytes is not None:
+            parser.error("delivery file, shared root and size options require --delivery")
+        report = inspect_model(args.model, args.target, args.relative_tolerance, args.pair, args.allow_density)
     if args.json:
         print(json.dumps(report, ensure_ascii=True, allow_nan=False, indent=2))
     else:
