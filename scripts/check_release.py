@@ -7,7 +7,7 @@ import re
 import sys
 from pathlib import Path
 
-from check_public_records import CheckError, MAX_TEXT_BYTES, git_objects, git_output, private_reference
+from check_public_records import CheckError, MAX_TEXT_BYTES, git_objects, git_output, path_for_scan, private_reference
 
 
 OID = re.compile(rb"(?:[0-9a-f]{40}|[0-9a-f]{64})")
@@ -55,7 +55,7 @@ def release_fields(path, tag):
     tag_name = release_text(record, "tag_name", "release tag name")
     if tag_name != tag:
         raise CheckError("The release tag name differs from the requested tag.")
-    yield "release tag name", tag_name
+    yield "release tag name", path_for_scan(tag_name)
     yield "release title", release_text(record, "name", "release title")
     yield "release notes", release_text(record, "body", "release notes", allow_empty=True)
     assets = record.get("assets")
@@ -63,7 +63,7 @@ def release_fields(path, tag):
         raise CheckError("Missing or invalid release attachment list.")
     for index, asset in enumerate(assets, 1):
         location = f"release attachment {index} name"
-        yield location, release_text(asset, "name", location)
+        yield location, path_for_scan(release_text(asset, "name", location))
 
 
 def read_tag_or_commit(objects, oid):
@@ -129,7 +129,7 @@ def tag_fields(tag, expected):
     oid = matches[0]
     if len(oid) != len(expected):
         raise CheckError("The expected commit uses a different object format from the repository.")
-    yield "local tag name", tag
+    yield "local tag name", path_for_scan(tag)
 
     with git_objects() as objects:
         visited = set()
@@ -145,7 +145,7 @@ def tag_fields(tag, expected):
                 return
             oid, expected_kind, name, message, tagger = parse_annotation(data, len(oid))
             location = f"annotated tag {len(visited)}"
-            yield f"{location} name", name
+            yield f"{location} name", path_for_scan(name)
             yield f"{location} message", message
             if tagger:
                 yield f"{location} tagger", tagger

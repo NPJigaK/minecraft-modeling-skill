@@ -5,7 +5,6 @@ import argparse
 import hashlib
 import io
 import os
-import re
 import stat
 import struct
 import sys
@@ -14,7 +13,7 @@ import zlib
 from collections import Counter
 from pathlib import Path
 
-from check_public_records import MAX_TEXT_BYTES, decode_text, private_reference
+from check_public_records import MAX_TEXT_BYTES, decode_text, path_for_scan, private_reference
 
 
 MIB = 1024 * 1024
@@ -74,16 +73,16 @@ class Scan:
             print(f"{location}, line {line}: {description} (value withheld)", file=sys.stderr)
 
     def name(self, name, location):
-        # Preserve URL suffixes when a hostname appears inside a package path.
-        name = name.replace("\\", "/")
-        name = re.sub(r"(?<=/)(?=(?:[a-z0-9.-]+\.[a-z0-9.-]+[/?]|codex:))", " ", name, flags=re.I)
-        self.inspect(name, f"{location} name")
+        self.inspect(path_for_scan(name), f"{location} name")
 
-    def metadata(self, data, location, encoding="utf-8"):
+    def metadata(self, data, location, encoding=None):
         self.checked["metadata fields"] += 1
-        if encoding == "utf-8" and data.startswith((b"\xff\xfe", b"\xfe\xff")):
-            encoding = "utf-16"
-        self.inspect(data.decode(encoding, "replace"), location)
+        if encoding is None:
+            # ZIP and GIF comments need not declare their character encoding.
+            fallback = "utf-16" if data.startswith((b"\xff\xfe", b"\xfe\xff")) else "utf-8"
+            self.inspect(data.decode(fallback, "replace"), location)
+        else:
+            self.inspect(data.decode(encoding), location)
 
     def inflate(self, data, limit, *, raw=False):
         bound = min(limit, self.bytes_left)
@@ -333,11 +332,11 @@ class Scan:
             if len(fields) != 3:
                 raise Problem("invalid PNG international text fields")
             language, translated_keyword, data = fields
-            self.metadata(language, f"{location} language")
-            self.metadata(translated_keyword, f"{location} translated keyword")
+            self.metadata(language, f"{location} language", "ascii")
+            self.metadata(translated_keyword, f"{location} translated keyword", "utf-8")
             if flags[0]:
                 data = self.inflate(data, MAX_TEXT_BYTES)
-            self.metadata(data, location)
+            self.metadata(data, location, "utf-8")
             return
         if kind == b"zTXt":
             if not data.startswith(b"\0"):

@@ -83,6 +83,15 @@ class ReleaseCheckTest(unittest.TestCase):
         self.assertIn("release tag name", result.stderr)
         self.assertEqual(result.stderr.count("value withheld"), 2)
 
+    def test_subdirectory_does_not_hide_a_reference_in_tag_or_asset_names(self):
+        tag = "/".join(("release", "chatgpt.com", "c", "synthetic-record"))
+        self.git("tag", "-a", "-m", "Release", tag)
+        self.write_release(tag_name=tag, assets=[{"name": tag + ".zip"}])
+        result = self.check(tag=tag)
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertEqual(result.stderr.count("value withheld"), 4)
+        self.assertNotIn("synthetic-record", result.stdout + result.stderr)
+
     def test_checks_all_annotations_including_a_nested_tag_without_a_ref(self):
         self.git("-c", f"user.name={PRIVATE_ID}", "tag", "-a", "-m", PRIVATE_URL, PRIVATE_REF)
         self.git("tag", "-a", "-m", f"Outer annotation\n{PRIVATE_ID}", TAG, f"refs/tags/{PRIVATE_REF}")

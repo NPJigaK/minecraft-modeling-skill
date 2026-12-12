@@ -154,6 +154,15 @@ class GitRecordCheckTest(unittest.TestCase):
         self.git("commit", "--quiet", "-m", message)
         return self.git("rev-parse", "HEAD")
 
+    def test_chat_path_nested_under_a_directory_is_withheld(self):
+        path = self.repo / "records" / TEST_URL.removeprefix("https://")
+        path.parent.mkdir(parents=True)
+        path.write_text("example", encoding="utf-8")
+        self.git("add", "records")
+        result = self.check("--staged")
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertIn("direct chat URL", result.stderr)
+
     def test_staged_snapshot_is_read_from_index_even_from_subdirectory(self):
         self.write_record(private=True)
         self.record.write_text("{}", encoding="utf-8")

@@ -9,6 +9,7 @@ import unittest
 import zipfile
 import zlib
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 
@@ -146,6 +147,17 @@ class PackageCheckTest(unittest.TestCase):
         for field in ("PNG tEXt", "PNG zTXt", "PNG iTXt", "GIF comment"):
             self.assertIn(field, output)
 
+    def test_invalid_international_png_text_cannot_pass_as_clean(self):
+        for compressed in (False, True):
+            with self.subTest(compressed=compressed):
+                body = b"Caf\xe9"
+                field = b"Title\0" + bytes([compressed, 0]) + b"en\0Translated\0"
+                field += zlib.compress(body) if compressed else body
+                self.write("invalid.png", png(png_chunk(b"iTXt", field)))
+                code, output = self.check()
+                self.assertEqual(code, 2, output)
+                self.assertIn("1 incomplete check(s)", output)
+
     def test_corrupt_supported_payloads_fail_without_echoing_names(self):
         self.write(IDENTIFIER + ".zip", b"PK\x03\x04" + PRIVATE_TEXT)
         self.write("corrupt.png", png(png_chunk(b"zTXt", b"Description\0\0" + PRIVATE_TEXT)))
@@ -224,6 +236,23 @@ class PackageCheckTest(unittest.TestCase):
         self.assertIn("ZIP link or reparse point skipped", output)
         self.assertIn("unsupported ZIP compression", output)
         self.assertIn("0 finding(s), 2 incomplete check(s)", output)
+
+    def test_windows_directory_reparse_point_is_not_traversed(self):
+        directory = self.root / "junction"
+        directory.mkdir()
+        (directory / "record.txt").write_bytes(PRIVATE_TEXT)
+        lstat = Path.lstat
+
+        def windows_lstat(path):
+            if path == directory:
+                return SimpleNamespace(st_mode=stat.S_IFDIR, st_file_attributes=stat.FILE_ATTRIBUTE_REPARSE_POINT)
+            return lstat(path)
+
+        with patch.object(Path, "lstat", windows_lstat):
+            code, output = self.check_with_limits(MAX_ENTRIES=2)
+        self.assertEqual(code, 2, output)
+        self.assertIn("0 finding(s), 1 incomplete check(s)", output)
+        self.assertIn("link or reparse point skipped", output)
 
     def test_file_and_directory_symlinks_are_skipped(self):
         with tempfile.TemporaryDirectory() as external:

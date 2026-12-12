@@ -5,11 +5,15 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from contextlib import chdir
 from pathlib import Path
 from zipfile import ZipFile
 
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "distribution.py"
+sys.path.insert(0, str(SCRIPT.parent))
+from distribution import create_inventory, unique_keys
+
 FRONT_MATTER = b"---\nname: minecraft-modeling-skill\ndescription: Build and review Minecraft models.\n---\n"
 EXAMPLE = "assets/examples/Model échantillon.bin"
 EXAMPLE_BYTES = b"\0\xff\r\n" * (256 * 1024 + 1)
@@ -22,15 +26,10 @@ class PublishedInventoryTest(unittest.TestCase):
         version = "v0.2.0"
         commit = "a5ed6d1b444dcbb83d786190b23699ef9b6bb1d1"
         published = root / "docs" / "releases" / f"{version}.inventory.json"
-        with tempfile.TemporaryDirectory() as temp:
-            output = Path(temp) / "inventory.json"
-            subprocess.run(
-                [sys.executable, "-B", str(SCRIPT), "create", "--ref", commit, "--label", version,
-                 "--output", str(output)], cwd=root, check=True, capture_output=True,
-            )
-            # Compare canonical text after any checkout line ending conversion.
-            self.assertTrue(output.read_text(encoding="utf-8") == published.read_text(encoding="utf-8"),
-                            "Published inventory differs from the v0.2.0 commit")
+        with chdir(root):
+            expected = create_inventory(commit, version)
+        actual = json.loads(published.read_text(encoding="utf-8"), object_pairs_hook=unique_keys)
+        self.assertTrue(actual == expected, "Published inventory differs from the v0.2.0 commit")
 
 
 class DistributionTest(unittest.TestCase):

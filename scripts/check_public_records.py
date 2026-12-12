@@ -85,6 +85,12 @@ class CheckError(Exception):
     """The scan could not read a complete Git snapshot."""
 
 
+def path_for_scan(path):
+    # A host may start partway through a directory, tag or archive path.
+    path = path.replace("\\", "/")
+    return re.sub(r"(?<=/)(?=(?:[a-z0-9-]+(?:\.[a-z0-9-]+)+[/?]|codex:))", " ", path, flags=re.I)
+
+
 def private_reference(text):
     text = text.replace(r"\/", "/")
     for description, pattern in (
@@ -250,7 +256,7 @@ def scan(commits, include_messages):
                 location = f"{snapshot}, blob {oid.decode('ascii')}"
                 if path not in seen_paths:
                     seen_paths.add(path)
-                    report(private_reference(os.fsdecode(path)), f"{location} path")
+                    report(private_reference(path_for_scan(os.fsdecode(path))), f"{location} path")
                 if oid not in seen_blobs:
                     seen_blobs.add(oid)
                     text = read_text(objects, oid, skipped=skipped)

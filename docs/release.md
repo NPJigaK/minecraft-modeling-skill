@@ -53,7 +53,7 @@ The package checker accepts a directory or a ZIP. It checks text, paths, ZIP mem
 | ZIP central directory | 8 MiB |
 | Combined file reads and expansion | 128 MiB |
 | Entries and image records | 4,096 across the package and 4,096 records per image |
-| Nesting | 4 ZIP levels and 32 directory levels |
+| Nesting | 4 nested ZIPs and 32 directory levels when walking an unpacked tree. ZIP member names are scanned as strings. |
 
 An unsupported ZIP layout, broken supported metadata, link or exceeded limit makes the check incomplete. Investigate a nonzero exit before continuing. See [result codes and coverage](public-records.md#limits-and-results).
 
