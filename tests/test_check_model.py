@@ -265,6 +265,35 @@ class ModelCheckTest(unittest.TestCase):
                              f"{len(unsupported)} unsupported elements"):
                     self.assertIn(text, summary.stdout)
 
+    def test_satchel_handle_and_density_in_the_saved_model_guide(self):
+        self.model_path = SCRIPT.parents[1] / "assets/examples/field-satchel/satchel.bbmodel"
+        options = ("--target", "1", "--pair", "Left handle foot", "Left handle upright")
+        summary = self.run_cli(*options)
+        self.assertEqual(summary.returncode, 0, summary.stderr)
+        self.assertIn("surface contact", summary.stdout)
+
+        cli = self.run_cli(*options, "--json")
+        self.assertEqual(cli.returncode, 0, cli.stderr)
+        report = json.loads(cli.stdout)
+        pair, = report["geometry"]["requested_pairs"]
+        self.assertEqual(pair["relation"], "surface_contact")
+        self.assertEqual(pair["axis_gap_model_units"], 0)
+        self.assertEqual(len(report["geometry"]["components"]), 1)
+        faces = report["density"]["faces"]
+        self.assertEqual(len(faces), 126)
+        self.assertTrue(all(face["texels_per_model_unit_uv"] == [1, 1] for face in faces))
+
+    def test_satchel_density_exception_applies_to_just_one_face(self):
+        self.model_path = SCRIPT.parents[1] / "assets/examples/field-satchel/satchel.bbmodel"
+        cli = self.run_cli("--target", "2", "--allow-density", "Left handle foot/north", "--json")
+        self.assertEqual(cli.returncode, 0, cli.stderr)
+        density = json.loads(cli.stdout)["density"]
+        self.assertEqual(density["faces_outside_target"], 125)
+        self.assertEqual(density["exceptions_outside_target"], 1)
+        annotated = [(face["element"]["path"], face["side"])
+                     for face in density["faces"] if face["target_exception"]]
+        self.assertEqual(annotated, [("Handle/Left handle foot", "north")])
+
     def test_blocked_link_falls_back_to_embedded_png(self):
         face = {"texture": 0, "uv": [0, 0, 1, 1]}
         cube = element("cuboid", [0, 0, 0], [1, 1, 1], faces={"north": face})

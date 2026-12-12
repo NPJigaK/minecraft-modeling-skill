@@ -1,0 +1,61 @@
+# Check a saved Blockbench model
+
+Use the bundled checker to measure how cuboids meet and how many texture pixels each face uses per model unit in the saved pose. The checker uses Python 3.11 or later and its standard library. Keep the [field satchel model and its texture](examples.md#field-satchel-model-and-inventory-icon) together for this walkthrough.
+
+## Run the checker
+
+Run this command from the Skill folder containing `SKILL.md`.
+
+```sh
+python scripts/check_model.py assets/examples/field-satchel/satchel.bbmodel --target 1 --pair "Left handle foot" "Left handle upright"
+```
+
+Expect `[complete]`, 21 visible cuboids in one connected component, `surface contact` for the requested pair, and 126 measured faces at 1 texel per model unit on both U and V. Parts can share a component through a third part. Use `--pair` for each joint you need to verify, with exact names, outliner paths, or UUIDs. Inspect gaps and edge or point contacts in the textured model to decide whether they match the design.
+
+Set `--target` to your model's intended texels per model unit. The default band is ±20% on each UV axis. Change it with `--relative-tolerance`, expressed as a fraction, when the project uses a different band.
+
+- **Exit `0` and `complete`** mean the checker finished without reporting an issue. Disconnected parts, density outliers, or even zero measured UV faces can still appear in a completed report.
+- **Exit `2` and `incomplete`** mean the report contains issues. Read `issues` even if some measurements are available. Invalid command arguments also exit `2` and print a usage error.
+
+Geometry checks cover visible Generic Model v5 cuboids with supported transforms. UV density also requires explicit per-face mappings. Use the editor or target runtime to inspect skipped geometry, finished appearance, display transforms, and motion.
+
+## Read the JSON report
+
+```sh
+python scripts/check_model.py assets/examples/field-satchel/satchel.bbmodel --target 1 --pair "Left handle foot" "Left handle upright" --json
+```
+
+- `geometry.requested_pairs[0].relation` is `surface_contact` and `axis_gap_model_units` is `0.0`. For a separated pair the axis gap gives a lower bound on separation. Check `geometry.components` and `geometry.edge_or_point_contacts` for other contacts to inspect.
+- In `density.faces`, find `element.path` equal to `Handle/Left handle foot` and `side` equal to `north`. Its `texels_per_model_unit_uv` is `[1.0, 1.0]` and `target_comparison_uv` is `["in_range", "in_range"]`. Start with `density.concentrations` to locate parts with the most unexpected outliers.
+- If present, `scope` lists hidden parts, unsupported elements, unassigned and measured faces, and clips left unevaluated. `density.skipped_faces` counts zero-area and unmapped face records when present. A `null` measurement indicates unavailable data. Inspect `density.textures_by_slot` for the PNG used and any `unavailable_links`.
+
+After reviewing an intentional density difference in the textured preview, use `--allow-density` with a cuboid selector or a selector followed by `/north` or another face name. The face stays in the report with `target_exception: true`. Any outlier it would contribute moves from `faces_outside_target` to `exceptions_outside_target`.
+
+To see the counters change, use a demonstration target of 2 with a single annotated face.
+
+```sh
+python scripts/check_model.py assets/examples/field-satchel/satchel.bbmodel --target 2 --allow-density "Left handle foot/north" --json
+```
+
+Expect 125 unexpected outliers and one declared outlier, with exit `0`. The released v0.2.0 checker supports the three commands above. The `scope` object and delivery mode were added after v0.2.0. Near-contact and UV-boundary results can also vary by version.
+
+## Troubleshoot
+
+Keep detailed evidence in your local notes. For public reports, [remove private details and use a shareable example](../CONTRIBUTING.md#report-a-problem).
+
+| Symptom | First check | Recovery | Evidence to report |
+|---|---|---|---|
+| Missing PNG | Check the texture slot's saved path, exact file name and case, and any fallback in `density.textures_by_slot`. | Restore or relink the correct PNG, reopen the saved model, and check the outgoing files together. [Check a delivery with external textures](../references/finish-quality.md#check-a-delivery-with-external-textures) | Slot, expected path, PNG used, and whether the delivery reopened. |
+| Unsupported or unmeasured geometry or UVs | Read `issues`, `scope`, and `density.skipped_faces`. Check the format, affected parts and face mappings. | Use the matching editor to inspect transformed mounts and face UVs. Measure the affected surfaces directly if needed. [Check the saved model](../references/finish-quality.md#check-the-saved-model) | Part or face, reason it was skipped, alternate measurement, and any gap left. |
+| Display differs from the preview | Reopen the supplied model and PNG. Match the view, pose, scale and lighting. If the mismatch only appears in-game, check the export and display transform used by the renderer. | Regenerate or reload the intended export with its textures. Compare it in the requested view in the target editor or game. [Check the in-game output](../references/modeling-decisions.md#check-the-in-game-output) | Expected and actual views, saved file or export, editor or game version, and screenshots. |
+| Motion playback is unavailable | Check for the named clip in the saved model or a playable state in the target project. | Use the intended playback path when available. Check reachable poses and clearance, and mark playback unverified until you can watch the sequence. [Check joints and poses](../references/modeling-decisions.md#check-joints-and-poses) | Clip or state, checked poses or time range, and the playback dependency still missing. |
+
+### Check the outgoing files
+
+The current repository checker supports `--delivery`. Run this example from that checkout. If you have v0.2.0, reopen a copy of the model with just the supplied PNG in an empty folder instead.
+
+```sh
+python scripts/check_model.py assets/examples/field-satchel/satchel.bbmodel --delivery --include satchel.png --json
+```
+
+The satchel delivery returns exit `0`. Omit `--include satchel.png` to see an incomplete report and exit `2`. Include the Skill version when reporting a checker result. [Report what you verified](../references/finish-quality.md#report-what-you-verified).
