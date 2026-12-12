@@ -85,12 +85,15 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
-      - name: Check Skill metadata and local references offline
+      - name: Check the inventory, packaged text and local references offline
         shell: bash
         run: |
-          tree=$(mktemp -d)
-          git archive --format=tar HEAD | tar -x -C "$tree"
-          python3 -B scripts/check_skill.py "$tree"
+          work=$(mktemp -d)
+          python3 -B scripts/distribution.py create --ref "$GITHUB_SHA" --output "$work/inventory.json"
+          git -c core.autocrlf=false -c core.eol=lf archive --format=zip -o "$work/skill.zip" "$GITHUB_SHA"
+          python3 -B scripts/check_package.py "$work/skill.zip"
+          python3 -B -m zipfile -e "$work/skill.zip" "$work/tree"
+          python3 -B scripts/distribution.py verify --manifest "$work/inventory.json" --root "$work/tree"
 
   bird-mech:
     name: Bird mech regeneration
