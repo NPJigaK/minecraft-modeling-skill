@@ -24,6 +24,8 @@ At 128 pixels wide, both lower grips and the light insert still read as separate
 
 ## Two first drafts from the same image
 
+The trial workspace used excerpts of `README.md` and `README.ja.md` from `a2297a9` to withhold recommendations and benchmark solutions. [Reproduce the recorded hashes](../../../docs/verification.md#checking-the-public-trial-files).
+
 Both agents received four views of the original game model, the same Minecraft machinery references, and the same English request. They worked separately in Codex CLI `0.174.0-alpha.17`, at high reasoning effort, with the same tools and Skill revision `a2297a9`. Each model had one run. The agents saw neither the earlier Minecraft adaptation nor the other agent’s output. Both selected Immersive Aircraft as a style reference. [Exact request](request.txt) · [Session instructions](harness.txt) · [Versions and file hashes](run-record.json)
 
 The shared machinery sheet included Immersive Aircraft’s rotary cannon and warship, and the Ad Astra rover. The reference files came from these revisions. [Immersive Aircraft](https://github.com/Luke100000/ImmersiveAircraft/tree/7690eb782e8ca3d652a628c8ef74018722f64b0e) · [Ad Astra](https://github.com/terrarium-earth/Ad-Astra/tree/45abf0ec05ea837c3df457f42ae440b6675e9cf0)
