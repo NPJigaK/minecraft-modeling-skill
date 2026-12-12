@@ -7,6 +7,7 @@ import os
 import re
 import subprocess
 import sys
+from collections import Counter
 from contextlib import contextmanager
 
 
@@ -73,6 +74,11 @@ PREFIXED_ID = re.compile(
     r"(?=[\w-]{0,64}[0-9])[a-z0-9][a-z0-9_-]{11,}(?![\w-])"
 )
 REDACTIONS = {"redacted", "removed", "omitted", "unknown", "private", "anonymous"}
+
+
+MAX_TEXT_BYTES = 8 * 1024 * 1024
+SAMPLE_BYTES = 8192
+CHUNK_BYTES = 65536
 
 
 class CheckError(Exception):
@@ -155,36 +161,72 @@ def git_objects():
         raise CheckError("Git object reader failed.")
 
 
-def read_text(objects, oid):
+def text_encoding(sample):
+    if sample.startswith((b"\xff\xfe", b"\xfe\xff")):
+        return "utf-16"
+    return None if b"\0" in sample else "utf-8"
+
+
+def decode_text(data):
+    """Use the same binary probe in Git snapshots and unpacked releases."""
+    encoding = text_encoding(data[:SAMPLE_BYTES])
+    if encoding is None:
+        return None
+    if len(data) > MAX_TEXT_BYTES:
+        raise CheckError(f"Text exceeds the {MAX_TEXT_BYTES}-byte limit.")
+    return data.decode(encoding, "replace")
+
+
+def binary_kind(sample):
+    # Never include an untrusted filename or extension in the summary.
+    if sample.startswith(b"\x89PNG\r\n\x1a\n"):
+        return "PNG"
+    if sample.startswith((b"GIF87a", b"GIF89a")):
+        return "GIF"
+    if sample.startswith((b"PK\x03\x04", b"PK\x05\x06")):
+        return "ZIP"
+    if sample[4:8] == b"ftyp":
+        return "ISO media"
+    return "other"
+
+
+def read_text(objects, oid, *, skipped=None):
     request, response = objects
     request.write(oid + b"\n")
     request.flush()
-    header = response.readline().split()
-    if len(header) != 3 or header[0] != oid:
+    line = response.readline(256)
+    header = line.split()
+    if (not line.endswith(b"\n") or len(header) != 3 or header[0] != oid
+            or not header[2].isdigit()):
         raise CheckError("A required Git object was unavailable.")
 
     size = int(header[2])
-    sample = response.read(min(8192, size))
+    sample = response.read(min(SAMPLE_BYTES, size))
+    if len(sample) != min(SAMPLE_BYTES, size):
+        raise CheckError("Git returned incomplete object data.")
+    binary = text_encoding(sample) is None
+    if not binary and size > MAX_TEXT_BYTES:
+        raise CheckError(f"Git text object {oid.decode('ascii')} exceeds the {MAX_TEXT_BYTES}-byte limit.")
+    data = bytearray(sample)
     remaining = size - len(sample)
-    utf16 = sample.startswith((b"\xff\xfe", b"\xfe\xff"))
-    if b"\0" in sample and not utf16:
-        while remaining:
-            chunk = response.read(min(remaining, 65536))
-            if not chunk:
-                raise CheckError("Git returned incomplete object data.")
-            remaining -= len(chunk)
-        text = None
-    else:
-        text = (sample + response.read(remaining)).decode("utf-16" if utf16 else "utf-8", "replace")
-
+    while remaining:
+        chunk = response.read(min(remaining, CHUNK_BYTES))
+        if not chunk:
+            raise CheckError("Git returned incomplete object data.")
+        remaining -= len(chunk)
+        if not binary:
+            data.extend(chunk)
     if response.read(1) != b"\n":
         raise CheckError("Git returned incomplete object data.")
-    return text
+    if binary and skipped is not None:
+        skipped[binary_kind(sample)] += 1
+    return decode_text(data)
 
 
 def scan(commits, include_messages):
     seen_blobs = set()
     seen_paths = set()
+    skipped = Counter()
     failures = 0
 
     def report(finding, location):
@@ -198,8 +240,12 @@ def scan(commits, include_messages):
         for commit in commits:
             snapshot = "staged index" if commit is None else f"commit {commit.decode('ascii')}"
             if include_messages:
-                message = read_text(objects, commit).partition("\n\n")[2]
+                content = read_text(objects, commit)
+                if content is None:
+                    raise CheckError("Git commit message is binary.")
+                message = content.partition("\n\n")[2]
                 report(private_reference(message), f"{snapshot} message")
+                del content, message
             for oid, path in entries(commit):
                 location = f"{snapshot}, blob {oid.decode('ascii')}"
                 if path not in seen_paths:
@@ -207,9 +253,13 @@ def scan(commits, include_messages):
                     report(private_reference(os.fsdecode(path)), f"{location} path")
                 if oid not in seen_blobs:
                     seen_blobs.add(oid)
-                    text = read_text(objects, oid)
+                    text = read_text(objects, oid, skipped=skipped)
                     if text is not None:
                         report(private_reference(text), location)
+                    del text
+    if skipped:
+        counts = ", ".join(f"{kind}={count}" for kind, count in sorted(skipped.items()))
+        print(f"Skipped binary content in {sum(skipped.values())} unique blobs ({counts}).")
     return failures
 
 
