@@ -203,6 +203,7 @@ class ElementIndex:
         if key in self.excluded:
             reason, detail = self.excluded[key]
             raise ValueError(f"Element {selector!r} ({key}) excluded ({reason}): {detail}")
+        require(key in self.cubes, f"Unknown element UUID {key!r}")
         return self.cubes[key]
 
 
@@ -671,17 +672,23 @@ def texture_density(cube, side, face, texture):
 
 
 def density_exceptions(index, selectors, report):
-    exceptions = set()
+    exceptions = []
     for selector in selectors:
         try:
-            # Match an exact cuboid first, even if its name ends in a face name.
-            if selector in index.selectors:
-                cube, side = index.select(selector), None
+            if isinstance(selector, str):
+                # A saved name can contain slashes, including a literal /north.
+                matches = {(key, None) for key in index.selectors.get(selector, ())}
+                element, slash, side = selector.rpartition("/")
+                if slash and side in FACE_AXES:
+                    matches.update((key, side) for key in index.selectors.get(element, ()))
+                require(matches, f"Unknown cuboid or face {selector!r}")
+                require(len(matches) == 1, f"Ambiguous density selector {selector!r}. "
+                        "Use --allow-density-part UUID or --allow-density-face UUID SIDE")
+                key, side = matches.pop()
             else:
-                element, _, side = selector.rpartition("/")
-                require(side in FACE_AXES, f"Unknown cuboid or face {selector!r}")
-                cube = index.select(element)
-            exceptions.add((cube.uuid, side))
+                key, side = selector
+            index.measured(key, selector)
+            exceptions.append({"selector": selector, "uuid": key, "side": side, "matched_faces": []})
         except ValueError as error:
             issue(report, "density", "--allow-density", error)
     return exceptions
@@ -722,7 +729,9 @@ def measure_density(index, model, model_path, target, tolerance, selectors, repo
     textures = model.get("textures", [])
     require(isinstance(textures, list), "Expected an array for textures")
     exceptions = density_exceptions(index, selectors, report)
-    used_exceptions = set()
+    matches = defaultdict(list)
+    for entry in exceptions:
+        matches[entry["uuid"], entry["side"]].append(entry)
     images, faces = {}, []
     skipped = Counter()
 
@@ -775,9 +784,12 @@ def measure_density(index, model, model_path, target, tolerance, selectors, repo
             except (ValueError, OverflowError) as error:
                 issue(report, "density", location, error)
                 continue
-            face_exceptions = {(cube.uuid, None), (cube.uuid, side)} & exceptions
-            used_exceptions.update(face_exceptions)
-            measured.update(element=cube.identity(), texture_slot=slot, target_exception=bool(face_exceptions))
+            matched = False
+            for key in ((cube.uuid, None), (cube.uuid, side)):
+                for entry in matches.get(key, ()):
+                    entry["matched_faces"].append(side)
+                    matched = True
+            measured.update(element=cube.identity(), texture_slot=slot, target_exception=matched)
             if target is not None:
                 uv = measured["uv"]
                 measured["target_comparison_uv"] = tuple(
@@ -785,8 +797,10 @@ def measure_density(index, model, model_path, target, tolerance, selectors, repo
                     for value, start, end in zip(measured["texels_per_model_unit_uv"], uv[:2], uv[2:])
                 )
             faces.append(measured)
-    for key, side in sorted(exceptions - used_exceptions, key=lambda item: (item[0], item[1] or "")):
-        issue(report, "density", "--allow-density", f"No measured faces for {key}{'/' + side if side else ''}")
+    for entry in exceptions:
+        if not entry["matched_faces"]:
+            issue(report, "density", "--allow-density",
+                  f"No measured faces for {entry['selector']!r} (UUID {entry['uuid']}, {entry['side'] or 'all sides'})")
 
     statistics_uv = []
     for values in zip(*(face["texels_per_model_unit_uv"] for face in faces)):
@@ -806,7 +820,7 @@ def measure_density(index, model, model_path, target, tolerance, selectors, repo
             "textures_by_slot": images, "faces": faces, "summary_uv": statistics_uv,
             "skipped_faces": dict(skipped), "collapsed_uv_faces": sum(face["collapsed_uv"] for face in faces),
             "faces_outside_target": len(unexpected), "exceptions_outside_target": len(outside) - len(unexpected),
-            "concentrations": by_part}
+            "concentrations": by_part, "exceptions": exceptions}
 
 
 def empty_report(path):
@@ -824,6 +838,12 @@ def validate_density_options(target, tolerance, exceptions):
     require(type(tolerance) in (int, float) and 0 <= tolerance < 1,
             "--relative-tolerance must be at least 0 and below 1")
     require(not exceptions or target is not None, "--allow-density requires --target")
+    for selector in exceptions:
+        if isinstance(selector, str):
+            continue
+        require(isinstance(selector, (tuple, list)) and len(selector) == 2 and isinstance(selector[0], str)
+                and (selector[1] is None or isinstance(selector[1], str) and selector[1] in FACE_AXES),
+                "Expected a density selector string or (UUID, face or None)")
 
 
 def inspect_model(path, target=None, tolerance=0.2, pairs=(), exceptions=(), *, delivery=None):
@@ -957,6 +977,11 @@ def print_summary(report):
             fraction = density["relative_tolerance"]
             print(f"  Target {target} +/-{fraction * 100:.12g}%: {density['faces_outside_target']} faces outside range, "
                   f"{density['exceptions_outside_target']} outside range with declared exceptions.")
+            for entry in density["exceptions"][:5]:
+                sides = ", ".join(entry["matched_faces"]) or "no measured faces"
+                print(f"     Exception for {entry['uuid']}: {sides}")
+            if len(density["exceptions"]) > 5:
+                print("     Additional density exceptions in --json.")
             for entry in density["concentrations"][:5]:
                 print(f"     {entry['path']}: {entry['faces_outside_target']} faces outside range")
         ranked = [face for face in faces if not face["target_exception"]]
@@ -999,6 +1024,10 @@ def main(argv=None):
                         help="measure a named pair; repeat as needed, with exact names, outliner paths, or UUIDs")
     parser.add_argument("--allow-density", action="append", default=[], metavar="ELEMENT_OR_FACE",
                         help="annotate an intentional target deviation by cuboid selector or cuboid/face; repeat as needed")
+    parser.add_argument("--allow-density-part", action="append", default=[], metavar="UUID",
+                        help="annotate all measured faces of this exact element UUID")
+    parser.add_argument("--allow-density-face", action="append", default=[], nargs=2, metavar=("UUID", "SIDE"),
+                        help="annotate one side of this exact element UUID")
     group = parser.add_argument_group("delivery validation")
     group.add_argument("--delivery", action="store_true", help="relocate the model with only the PNGs declared by --include")
     group.add_argument("--include", action="append", default=[], metavar="PNG", help="PNG relative to the model folder; repeat as needed")
@@ -1007,6 +1036,8 @@ def main(argv=None):
     group.add_argument("--max-model-bytes", type=int, help="delivery model input limit (default: 32 MiB)")
     group.add_argument("--max-texture-bytes", type=int, help="per-PNG delivery input limit (default: 16 MiB)")
     args = parser.parse_args(argv)
+    args.allow_density.extend((key, None) for key in args.allow_density_part)
+    args.allow_density.extend(args.allow_density_face)
     try:
         validate_density_options(args.target, args.relative_tolerance, args.allow_density)
     except ValueError as error:

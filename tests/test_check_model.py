@@ -420,6 +420,50 @@ class ModelCheckTest(unittest.TestCase):
         annotated = [(face["element"]["path"], face["side"])
                      for face in density["faces"] if face["target_exception"]]
         self.assertEqual(annotated, [("Handle/Left handle foot", "north")])
+        self.assertEqual(density["exceptions"], [{"selector": "Left handle foot/north",
+                                                  "uuid": "a90dd617-b392-5472-99a2-afe3888c44c0",
+                                                  "side": "north", "matched_faces": ["north"]}])
+
+    def test_ambiguous_density_selectors_cannot_exempt_extra_faces(self):
+        (self.directory / "paint.png").write_bytes(png(16, 16))
+        face = {"texture": 0, "uv": [0, 0, 1, 1]}
+        names = ["Bracket", "Bracket/north", "A/B", "A/B", "id0"]
+        cubes = [element(name, [0] * 3, [1] * 3, uuid=f"id{i}", faces={"north": face, "east": face})
+                 for i, name in enumerate(names)]
+        self.write_model(cubes, textures=[{"relative_path": "paint.png"}])
+        for selector in ["Bracket/north", "A/B", "A/B/north", "id0/north"]:
+            with self.subTest(selector=selector):
+                report = inspect_model(self.model_path, target=2, exceptions=[selector])
+                self.assertEqual(report["status"], "incomplete")
+                self.assertIn("Ambiguous density selector", report["issues"][0]["message"])
+                self.assertEqual(report["density"]["faces_outside_target"], 10)
+                self.assertEqual(report["density"]["exceptions"], [])
+
+        result = self.run_cli("--json", "--target", "2", "--allow-density-face", "id0", "north",
+                              "--allow-density-part", "id1", "--allow-density-face", "id2", "east")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        density = json.loads(result.stdout)["density"]
+        self.assertEqual(density["faces_outside_target"], 6)
+        annotated = [(f["element"]["uuid"], f["side"]) for f in density["faces"] if f["target_exception"]]
+        self.assertEqual(annotated, [("id0", "north"), ("id1", "north"), ("id1", "east"), ("id2", "east")])
+        self.assertEqual(self.run_cli("--allow-density-face", "id0", "north").returncode, 2)
+
+    def test_density_exception_records_overlaps_and_unmeasured_faces(self):
+        (self.directory / "paint.png").write_bytes(png(16, 16))
+        faces = {"north": {"texture": 0, "uv": [0, 0, 1, 1]}, "west": {"texture": None}}
+        part = element("a/b", [0] * 3, [1] * 3, uuid="first", faces=faces)
+        self.write_model([part], textures=[{"relative_path": "paint.png"}])
+        selectors = ["a/b/north", ("first", None), ("first", "west"), ("absent", None)]
+        report = inspect_model(self.model_path, target=2, exceptions=selectors)
+        self.assertEqual(report["status"], "incomplete")
+        self.assertEqual(report["density"]["exceptions_outside_target"], 1)
+        entries = report["density"]["exceptions"]
+        self.assertEqual([e["matched_faces"] for e in entries], [["north"], ["north"], []])
+        self.assertIn("Unknown element UUID 'absent'", report["issues"][0]["message"])
+        self.assertIn("No measured faces", report["issues"][1]["message"])
+        self.assertIn("first, west", report["issues"][1]["message"])
+        with self.assertRaisesRegex(ValueError, "face or None"):
+            inspect_model(self.model_path, target=2, exceptions=[("first", "diagonal")])
 
     def test_blocked_link_falls_back_to_embedded_png(self):
         face = {"texture": 0, "uv": [0, 0, 1, 1]}

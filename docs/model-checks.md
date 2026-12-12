@@ -82,6 +82,15 @@ python scripts/check_model.py assets/examples/field-satchel/satchel.bbmodel --ta
 
 Expect 125 unexpected outliers and one declared outlier, with exit `0`. The released v0.2.0 checker supports the three commands above. The `scope` object and delivery mode were added after v0.2.0. Near-contact and UV-boundary results can also vary by version.
 
+The current checker rejects ambiguous selectors. For example, `Bracket/north` might mean a part literally named `Bracket/north` or the north face of `Bracket`. If both match, neither gets an exception. Look up the intended element's UUID in `geometry.components[].members`. Use one of the following forms with `--target` to bypass name and path matching.
+
+| Intent | CLI | Python entry in `exceptions` |
+|---|---|---|
+| All measured faces of one part | `--allow-density-part UUID` | `(uuid, None)` |
+| One face of that part | `--allow-density-face UUID north` | `(uuid, "north")` |
+
+Use `north`, `south`, `east`, `west`, `up` or `down`. For each resolved selector, `density.exceptions` records the UUID, requested side (`null` for the entire part) and `matched_faces`. An empty match list means no face was measured for that selector and the report is incomplete. Overlapping exceptions count an outlier only once.
+
 ## Troubleshoot
 
 Keep detailed evidence in your local notes. For public reports, [remove private details and use a shareable example](../CONTRIBUTING.md#report-a-problem).
