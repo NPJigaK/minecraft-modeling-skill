@@ -35,6 +35,7 @@ play.textContent = words.play;
 let floorOnly = query.get("floor") === "1";
 let playing = false;
 let startTime = 0;
+let pendingFrame = null;
 let atlas, floor;
 
 if (query.get("frame") === "1") document.body.classList.add("frame");
@@ -103,17 +104,22 @@ function render(time) {
 }
 
 function stop() {
+  if (pendingFrame !== null) {
+    cancelAnimationFrame(pendingFrame);
+    pendingFrame = null;
+  }
   playing = false;
   play.textContent = words.play;
 }
 
 function tick(now) {
+  pendingFrame = null;
   if (!playing) return;
   const t = Math.min(+timeline.max, now - startTime);
   timeline.value = Math.round(t);
   render(t);
   if (t >= +timeline.max) stop();
-  else requestAnimationFrame(tick);
+  else pendingFrame = requestAnimationFrame(tick);
 }
 
 async function start() {
