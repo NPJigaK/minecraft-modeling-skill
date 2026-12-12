@@ -520,6 +520,41 @@ class ModelCheckTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "face or None"):
             inspect_model(self.model_path, target=2, exceptions=[("first", "diagonal")])
 
+    def test_linked_and_embedded_pixels_are_compared_once_per_measured_slot(self):
+        from test_png_structure import INDEXED_PNG, RGBA_PNG
+
+        face = {"texture": 0, "uv": [0, 0, 16, 16]}
+        cube = element("body", [0] * 3, [1] * 3, faces={"north": face, "south": face})
+        path = self.directory / "paint.png"
+        base = png(1, 1)
+        changed = png(1, 1, b"\0\xff\0\0\xff")
+        self.assertEqual(len(base), len(changed))
+        for linked, embedded, comparison, code in (
+            (INDEXED_PNG, INDEXED_PNG, "identical", 0),
+            (INDEXED_PNG, RGBA_PNG, "same_pixels", 0),
+            (base, changed, "different_pixels", 2),
+            (base, RGBA_PNG, "different_pixels", 2),
+            (base, b"broken", "unverified", 2),
+        ):
+            with self.subTest(comparison=comparison):
+                path.write_bytes(linked)
+                source = "data:image/png;base64," + base64.b64encode(embedded).decode("ascii")
+                self.write_model([cube], textures=[{"relative_path": "paint.png", "source": source}])
+                result = self.run_cli("--json")
+                self.assertEqual(result.returncode, code)
+                report = json.loads(result.stdout)
+                texture = report["density"]["textures_by_slot"]["0"]
+                self.assertEqual(texture["measurement_source"], "linked")
+                self.assertEqual(texture["source_comparison"]["status"], comparison)
+                self.assertEqual(report["scope"]["measured_faces"], 2)
+                self.assertEqual(report["density"]["faces"][0]["texel_span_uv"], [3 if linked is INDEXED_PNG else 1, 1])
+                if code:
+                    error, = report["issues"]
+                    self.assertEqual(error["location"], "textures[0]")
+                    self.assertIn("Measured linked PNG 'paint.png'", error["message"])
+                elif comparison == "same_pixels":
+                    self.assertIn("different PNG encodings with the same pixels", self.run_cli().stdout)
+
     def test_blocked_link_falls_back_to_embedded_png(self):
         face = {"texture": 0, "uv": [0, 0, 1, 1]}
         cube = element("cuboid", [0, 0, 0], [1, 1, 1], faces={"north": face})
@@ -531,6 +566,8 @@ class ModelCheckTest(unittest.TestCase):
         self.assertEqual(report["status"], "complete")
         texture = report["density"]["textures_by_slot"][0]
         self.assertTrue(texture["embedded_png"])
+        self.assertEqual(texture["measurement_source"], "embedded")
+        self.assertNotIn("source_comparison", texture)
         self.assertEqual(texture["unavailable_links"], [{"path": "blocked.png", "error": "Access denied"}])
 
         del textures[0]["source"]

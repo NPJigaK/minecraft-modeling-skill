@@ -118,6 +118,21 @@ The [optional decoder tests](../tests/test_png_structure.py) compare the structu
 | Unknown critical chunk or indexed image missing its palette | Rejects | Loads an image |
 | One-byte `pHYs` metadata with a valid CRC | Returns dimensions | Rejects the short payload |
 
+### Compare linked and embedded textures
+
+In `density.textures_by_slot`, `measurement_source` gives the PNG used for UV density. The first readable saved link wins (`linked`). If no link resolves, the checker can measure the saved data URL (`embedded`). It records failed links in `unavailable_links`. A normal run checks textures used by measured faces. Use `--delivery` to check every slot, including unused textures.
+
+When a slot has both a readable link and an embedded data URL, the [PNG reader](../scripts/png_texture.py) compares byte lengths and SHA-256 first. Look for `source_comparison.status`.
+
+| Status | Meaning | Action |
+| --- | --- | --- |
+| `identical` | Both byte counts and hashes match. Comparison stops here. | Continue with the usual visual checks. |
+| `same_pixels` | File bytes differ. Dimensions and decoded RGBA samples match. | Check metadata or color profiles if the images look different. This result alone permits exit 0. |
+| `different_pixels` | Dimensions or at least one sample differ. | Choose the intended paint, relink or refresh the saved copy, and rerun. The report is incomplete (exit 2). |
+| `unverified` | The checker could not compare the copies. | Read the error, check both images independently and correct the input or delivery limit. The report is incomplete (exit 2). |
+
+For differing files, the checker reconstructs static pixels, including palette transparency and Adam7 passes, and hashes 16-bit RGBA samples in row order. It preserves colors under zero alpha and ignores color management metadata. This comparison is limited to 16,777,216 pixels per image. It leaves measurements from a valid linked PNG available even if the embedded copy is damaged. The structural check still runs on the measured PNG in every case.
+
 ## Troubleshoot
 
 Keep detailed evidence in your local notes. For public reports, [remove private details and use a shareable example](../CONTRIBUTING.md#report-a-problem).

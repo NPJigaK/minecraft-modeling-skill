@@ -1,12 +1,15 @@
+import hashlib
 import io
 import struct
 import sys
 import unittest
 import zlib
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from check_model import png_size
+from png_texture import compare_png, pixel_digest
 
 try:
     from PIL import Image
@@ -71,6 +74,48 @@ VALID_IMAGES = (
 )
 
 
+class PngComparisonTest(unittest.TestCase):
+    def test_identical_is_decided_by_size_and_sha256_alone(self):
+        with patch("png_texture.pixel_digest", side_effect=AssertionError("Unexpected pixel decode")):
+            result = compare_png(INDEXED_PNG, INDEXED_PNG)
+        fingerprint = {"bytes": len(INDEXED_PNG), "sha256": hashlib.sha256(INDEXED_PNG).hexdigest()}
+        self.assertEqual(result, {"status": "identical", "linked": fingerprint, "embedded": fingerprint})
+
+    def test_interlace_and_palette_do_not_change_pixels(self):
+        flat = make_png(5, 5, b"".join(b"\0" + b"".join(ADAM7_PIXELS[i:i + 5]) for i in range(0, 25, 5)))
+        for first, second in ((ADAM7_PNG, flat), (INDEXED_PNG, RGBA_PNG)):
+            self.assertEqual(compare_png(first, second)["status"], "same_pixels")
+
+    def test_filters_and_channel_stride(self):
+        # Two grayscale + alpha samples. The filter byte changes on each row.
+        row = bytes((10, 80, 20, 40))
+        filtered = (b"\0" + row + b"\1\x0a\x50\x0a\xd8" + b"\2\0\0\0\0"
+                    + b"\3\x05\x28\x05\xec" + b"\4\0\0\0\0")
+        first = make_png(2, 5, filtered, color_type=4)
+        second = make_png(2, 5, (b"\0" + bytes((10, 10, 10, 80, 20, 20, 20, 40))) * 5)
+        self.assertEqual(compare_png(first, second)["status"], "same_pixels")
+
+    def test_native_transparency_and_low_bits_of_16_bit_color(self):
+        gray = make_png(2, 1, b"\0\x10", depth=2, color_type=0, chunks=((b"tRNS", b"\0\1"),))
+        rgba = make_png(2, 1, b"\0\0\0\0\xff\x55\x55\x55\0")
+        self.assertEqual(compare_png(gray, rgba)["status"], "same_pixels")
+        rgb = make_png(1, 1, b"\0\1\2\3", color_type=2, chunks=((b"tRNS", b"\0\1\0\2\0\3"),))
+        for low, expected in ((3, "same_pixels"), (4, "different_pixels")):
+            other = make_png(1, 1, bytes((0, 1, 1, 2, 2, 3, low, 0, 0)), depth=16)
+            self.assertEqual(compare_png(rgb, other)["status"], expected)
+
+    def test_layout_and_out_of_range_samples(self):
+        vertical = make_png(1, 3, b"".join(b"\0" + THREE_PIXELS[i:i + 4] for i in range(0, 12, 4)))
+        self.assertEqual(compare_png(RGBA_PNG, vertical)["status"], "different_pixels")
+        bad_index = make_png(1, 1, b"\0\1", color_type=3, chunks=((b"PLTE", b"\0\0\0"),))
+        bad_alpha = make_png(1, 1, b"\0\1\2\3", color_type=2, chunks=((b"tRNS", b"\0"),))
+        for data in (bad_index, bad_alpha, BAD_FILTER):
+            self.assertEqual(compare_png(RGBA_PNG, data)["status"], "unverified")
+        with patch("png_texture.PIXEL_LIMIT", 2):
+            self.assertEqual(compare_png(RGBA_PNG, INDEXED_PNG)["status"], "unverified")
+            self.assertEqual(png_size(RGBA_PNG), (3, 1))
+
+
 class PngStructureTest(unittest.TestCase):
     def test_dimensions_for_supported_encodings(self):
         for encoding, data, size, _ in VALID_IMAGES:
@@ -111,7 +156,10 @@ class PngDecoderTest(unittest.TestCase):
     def test_decodes_pixels_for_supported_encodings(self):
         for encoding, data, size, pixels in VALID_IMAGES:
             with self.subTest(encoding=encoding):
-                self.assertEqual(self.rgba(data), (size, pixels))
+                decoded_size, decoded = self.rgba(data)
+                self.assertEqual((decoded_size, decoded), (size, pixels))
+                rgba16 = b"".join(bytes((value, value)) for value in decoded)
+                self.assertEqual(pixel_digest(data), hashlib.sha256(struct.pack(">II", *size) + rgba16).digest())
 
     def test_decoder_and_structure_check_reject_invalid_filter(self):
         with self.assertRaisesRegex(ValueError, "scanline filter"):

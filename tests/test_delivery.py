@@ -112,6 +112,19 @@ class DeliveryTest(unittest.TestCase):
         self.save({"relative_path": "link.png"})
         self.run_check("--include", "link.png", error="outside allowed root")
 
+    def test_linked_measurements_survive_unverifiable_or_mismatched_embedded_copies(self):
+        self.save({"relative_path": "paint.png", "source": "data:image/png;base64,invalid!"})
+        report = self.run_check("--include", "paint.png", error="Could not compare PNGs")
+        self.assertEqual(report["scope"]["measured_faces"], 1)
+        self.save({"relative_path": "paint.png"}, {"relative_path": "paint.png", "source": self.source})
+        self.png.write_bytes(png(1, 1))
+        report = self.run_check("--include", "paint.png", error="pixels differ")
+        self.assertEqual(report["issues"][0]["location"], "textures[1]")
+        with patch("check_model.base64.b64decode", side_effect=AssertionError("Unexpected decode")):
+            report = self.run_check("--include", "paint.png", "--max-texture-bytes", self.png.stat().st_size,
+                                    error="Embedded PNG exceeds --max-texture-bytes")
+        self.assertEqual(report["density"]["textures_by_slot"]["1"]["source_comparison"]["status"], "unverified")
+
     def test_input_limits_are_checked_before_open_or_decode(self):
         self.save({"relative_path": "paint.png", "source": self.source})
         original = Path.open
