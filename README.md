@@ -10,7 +10,7 @@ An Agent Skill for turning reference images, 3D files, and written designs into 
 
 ## Quick Start
 
-The [SkillSpector badge](https://github.com/NPJigaK/minecraft-modeling-skill/actions/workflows/skillspector.yml?query=branch%3Amain) shows whether scans on `main` ran successfully. With `fail-on: none`, findings do not fail the workflow. The [v0.2.0 scan](https://github.com/NPJigaK/minecraft-modeling-skill/actions/runs/48195314923) reported 7 High, 11 Medium and 0 Critical findings with partial coverage (98.0%). Its separate overall recommendation was `DO_NOT_INSTALL`. Before installing, read the [open triage](https://github.com/NPJigaK/minecraft-modeling-skill/issues/1) and [follow-up checks](docs/scan-review.md).
+The [SkillSpector badge](https://github.com/NPJigaK/minecraft-modeling-skill/actions/workflows/skillspector.yml?query=branch%3Amain) tracks the scan and [reviewed findings on main](docs/scan-review.md#reviewing-changes-on-main). A passing check can include known High findings. The [v0.2.0 scan](https://github.com/NPJigaK/minecraft-modeling-skill/actions/runs/48195314923) reported 7 High, 11 Medium and 0 Critical findings with partial coverage (98.0%). Its overall recommendation was `DO_NOT_INSTALL`. Read the [open triage](https://github.com/NPJigaK/minecraft-modeling-skill/issues/1) before installing.
 
 1. **Install in your workspace.** Paste this into the agent you want to use, with your project open.
 
