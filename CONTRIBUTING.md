@@ -21,3 +21,5 @@ With full Git history, run `python -B scripts/check_trial_records.py` to check [
 To check the distribution, run `git archive --format=zip -o skill.zip HEAD`, extract the ZIP into an empty directory and run `python -B scripts/check_skill.py path/to/extracted-folder`. The offline check reads the Skill's block front matter and looks for unfinished instructions. It checks single-line Markdown links and reference definitions in Markdown files and `LICENSE`, including filename case, heading anchors and line references.
 
 Run `python -B scripts/check_bird_mech.py --compile` with JDK 21 on `PATH` to regenerate the example in a temporary directory, compare the Java mesh and PNG by size and SHA-256, and compile the mesh on its own. Omit `--compile` to check the two files with Python alone. If they differ, the check prints a regeneration command. Inspect the input change before replacing the tracked files.
+
+The [preview rendering tests](tests/preview/README.md) run separately on Ubuntu with pinned browsers. Run them when changing the shockwave example or its saved preview.
