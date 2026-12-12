@@ -20,6 +20,20 @@ When you verify a fix or workaround, add the steps and the version that worked t
 
 If even a minimal example would expose sensitive information, keep the details private. You may request a private reporting option without identifying the project or describing the sensitive issue.
 
+## Contribute a visual example or trial
+
+Use the items that apply to your change.
+
+- [ ] **New example.** Describe the intended use and feature to inspect. Include the editable source (such as a `.bbmodel`), all external PNGs at their saved relative paths with matching filename case, and a finished preview.
+- [ ] **Edit.** Link the baseline. Name what should change and what should survive. Compare the original and reopened edit in matching views or poses. Refresh affected previews and verification notes. [Model handoff](SKILL.md#build-from-reference-material)
+- [ ] **Documentation only.** Check changed links, anchors and captions. Limit claims to what the cited evidence shows.
+- [ ] **New or revised assets.** [Reopen the delivery](references/finish-quality.md#check-the-saved-model) in a clean folder with the supplied PNGs. Capture relevant views at the intended display size. Record tool versions, camera angle, distance or pixel scale, lighting, shaders and pose or clip time. For game captures, include Minecraft and loader versions. State limitations and unverified behavior.
+- [ ] **Trial.** Record the shareable request, inputs, criteria, Skill revision, client and tool versions, and results. Link editable outputs and evidence for each finding. Include SHA-256 hashes of published inputs and outputs. [Recorded trials](docs/verification.md#recorded-trials)
+- [ ] **Checks.** [Run the relevant tests](#running-the-checks). Inspect model coverage for asset changes, test affected previews and verify committed trial records and hashes.
+- [ ] **Before posting.** Confirm sharing rights and required credit. [Remove private details](#check-public-records) from text, files, screenshots and metadata.
+
+The [grassland glider trial](assets/examples/grassland-creature-two-clients/README.md) shows editable deliveries, matched handoff views, documented readback limitations and hashes you can reproduce.
+
 ## Check public records
 
 Use a descriptive label such as `codex-first-draft` for a trial. Keep private chat and session identifiers or links out of published records. Skill revisions and input/output checksums are useful for reproducing a trial.

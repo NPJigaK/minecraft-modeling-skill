@@ -8,6 +8,7 @@ The comparative trial results apply to the Skill revisions recorded with each tr
 
 | Area | Evidence and open work |
 |---|---|
+| Installation | Codex CLI and GitHub Copilot CLI loaded v0.2.0 from either scope and picked up updates and rollbacks. They handled duplicate names differently. [Tested locations and results](installation-checks.md) |
 | Tabletop lantern | The approved model reopened with its PNG and passed the handle sweep in Blockbench 5.2.4. Matched in-game views show the lantern alongside the vanilla model. [Tabletop lantern](#tabletop-lantern) |
 | Production from an image and handoff | Both clients made textured, editable creatures and revised each other's files. Both struggled with the folded silhouette, and the handoff exposed an incorrect claim about a wing marking. [Creature and handoff](../assets/examples/grassland-creature-two-clients/README.md) |
 | In-game display | Java 1.21.1 checks cover the resource-pack spyglass, the Fabric bird mech, and the NeoForge grassland glider. The bird mech has yet to be checked on NeoForge. [Outputs and target environments](../README.md#outputs-and-target-environments) |
