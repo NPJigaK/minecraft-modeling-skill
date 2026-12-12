@@ -1,0 +1,12 @@
+{
+  "name": "shockwave-preview-checks",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test preview.test.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.59.1",
+    "pngjs": "7.0.0"
+  }
+}

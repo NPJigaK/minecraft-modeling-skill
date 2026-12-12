@@ -1,10 +1,28 @@
-# SkillSpector follow-up for v0.2.0
+# Reviewing SkillSpector findings
+
+## Reviewing changes on main
+
+The [checkout scan of 39553d7](https://github.com/NPJigaK/minecraft-modeling-skill/actions/runs/48983457511) reported 7 High, 15 Medium and 0 Critical findings. The overall recommendation was `DO_NOT_INSTALL`. Coverage was partial at 103 of 105 components (98.1%). All 40 Skill references resolved. The scanner excluded the icon from analysis and could only partly inspect the finished model. Two Git metadata files were also excluded. Keep [issue 1](https://github.com/NPJigaK/minecraft-modeling-skill/issues/1) open while the High findings await further review.
+
+The [baseline](scan-baseline.json) records each rule, file, reason for tracking it and what should trigger another review. All entries share the review date of 2026-12-12 and expire on 2027-06-12 UTC. Each signature is the SHA-256 of the scanner fingerprint, message, evidence, code excerpt and occurrence count, serialized by [the comparison script](../scripts/check_scan.py). Each copy matches once. The three similar findings in the verification tables have the same scanner fingerprint and distinct excerpts.
+
+| Result | Condition |
+|---|---|
+| Fail | Missing, failed or inconsistent scan, different scanner version or mode, suppressed findings, expired review, any Critical finding, or a High finding with new or changed evidence |
+| Warn | New or changed findings below High, missing reviewed evidence, fewer scanned components or references, lower coverage, new analysis limitations or lost reference coverage |
+| Pass without a warning | The report remains within the reviewed scope. Known findings and the scanner recommendation remain visible. |
+
+The action uses `fail-on: none` so the comparison can run. To reproduce it, unpack the workflow's report artifact and run `python -B scripts/check_scan.py path/to/results.json` from the repository root. Use a checkout report for this comparison. An archive has a different scope as shown below.
+
+When a check changes, inspect the affected code or asset and the report's reference and coverage records. A signature only covers the evidence the scanner reports. Review changes to a hook or binary directly even if its signature stays the same. For each decision to retain a finding, document the reason and renewal trigger, copy the reviewed signature from the diagnostic and link the supporting scan in the pull request. Check that removed entries really left the distribution. Renew the shared dates only after reviewing every entry.
+
+## Release evidence for v0.2.0
 
 [Release scan](https://github.com/NPJigaK/minecraft-modeling-skill/actions/runs/48195314923) · [Report artifact](https://github.com/NPJigaK/minecraft-modeling-skill/actions/runs/48195314923/artifacts/16234595762) · [Open triage](https://github.com/NPJigaK/minecraft-modeling-skill/issues/1)
 
 ## Checkout and release tree
 
-On 2026-12-12 we scanned revision `a5ed6d1b444dcbb83d786190b23699ef9b6bb1d1` using Python 3.12 on Ubuntu 24.04 and SkillSpector 2.13.9 at `9af01233e8f77a83c230829787e243e56d5c24e7`, the [version pinned by the action](https://github.com/NPJigaK/skillspector-action/blob/69eb745a0286aea42a25892f3cafd44e57a5749c/Dockerfile). We used the static JSON scan with no LLM. The [workflow](../.github/workflows/skillspector.yml) checks execution and uses `fail-on: none`.
+On 2026-12-12 we scanned revision `a5ed6d1b444dcbb83d786190b23699ef9b6bb1d1` using Python 3.12 on Ubuntu 24.04 and SkillSpector 2.13.9 at `9af01233e8f77a83c230829787e243e56d5c24e7`, the [version pinned by the action](https://github.com/NPJigaK/skillspector-action/blob/69eb745a0286aea42a25892f3cafd44e57a5749c/Dockerfile). We used the static JSON scan with no LLM. At release time the [workflow](../.github/workflows/skillspector.yml) checked execution only.
 
 | Input | High | Medium | Critical findings | Components scanned / in scope | Coverage |
 |---|---:|---:|---:|---:|---:|

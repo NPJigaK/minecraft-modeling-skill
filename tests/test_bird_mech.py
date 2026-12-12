@@ -1,18 +1,13 @@
-import hashlib
 import json
 import shutil
-import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
 
 
-EXAMPLES = Path(__file__).resolve().parents[1] / "assets" / "examples"
-ORIGINALS = EXAMPLES / "wing-mech"
-TRIAL = EXAMPLES / "java-1.21.1" / "wing-mech-fabric"
-JAVA = Path("src/trial/birdmech/BirdMechMesh.java")
-PNG = Path("resources/assets/birdmechtrial/textures/entity/bird_mech.png")
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from check_bird_mech import JAVA, ORIGINALS, PNG, REGENERATE, VerificationError, regenerate, verify
 
 
 class BirdMechGenerationTest(unittest.TestCase):
@@ -24,31 +19,23 @@ class BirdMechGenerationTest(unittest.TestCase):
         self.originals.mkdir()
         for name in ("bird-mech.bbmodel", "bird.gltf", "bird-mech.png"):
             shutil.copyfile(ORIGINALS / name, self.originals / name)
-        shutil.copyfile(TRIAL / "generate.py", self.directory / "generate.py")
-        for output in (JAVA, PNG):
-            (self.directory / output).parent.mkdir(parents=True)
         self.model_path = self.originals / "bird-mech.bbmodel"
 
-    def generate(self):
-        return subprocess.run(
-            [sys.executable, "-X", "utf8", "generate.py", str(self.originals)],
-            cwd=self.directory, capture_output=True, encoding="utf-8",
-        )
-
-    def assert_matches_trial(self):
-        result = self.generate()
-        self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(
-            (self.directory / JAVA).read_text(encoding="utf-8"),
-            (TRIAL / JAVA).read_text(encoding="utf-8"),
-        )
-        self.assertEqual((self.directory / PNG).stat().st_size, (TRIAL / PNG).stat().st_size)
-        with (self.directory / PNG).open("rb") as generated, (TRIAL / PNG).open("rb") as checked_in:
-            self.assertEqual(hashlib.file_digest(generated, "sha256").hexdigest(),
-                             hashlib.file_digest(checked_in, "sha256").hexdigest())
-
     def test_originals_regenerate_checked_in_outputs(self):
-        self.assert_matches_trial()
+        verify(ORIGINALS)
+
+    def test_geometry_edit_reports_stale_mesh(self):
+        model = json.loads(self.model_path.read_text(encoding="utf-8"))
+        body = next(cube for cube in model["elements"] if cube["name"] == "body_shell")
+        body["to"][0] += 1
+        self.model_path.write_text(json.dumps(model), encoding="utf-8")
+
+        with self.assertRaises(VerificationError) as caught:
+            verify(self.originals)
+        message = str(caught.exception)
+        self.assertIn(f"/wing-mech-fabric/{JAVA.as_posix()}", message)
+        self.assertNotIn(PNG.name, message)
+        self.assertIn(REGENERATE, message)
 
     def test_explicit_identity_transforms_regenerate_checked_in_outputs(self):
         model = json.loads(self.model_path.read_text(encoding="utf-8"))
@@ -57,7 +44,7 @@ class BirdMechGenerationTest(unittest.TestCase):
         for group in model["groups"]:
             group.update(rotation=[0, 0, 0], scale=[1, 1, 1])
         self.model_path.write_text(json.dumps(model), encoding="utf-8")
-        self.assert_matches_trial()
+        verify(self.originals)
 
     def test_unsupported_transform_is_rejected_before_writing_outputs(self):
         original = self.model_path.read_text(encoding="utf-8")
@@ -78,7 +65,7 @@ class BirdMechGenerationTest(unittest.TestCase):
                 record[field] = value
                 self.model_path.write_text(json.dumps(model), encoding="utf-8")
 
-                result = self.generate()
+                result = regenerate(self.originals, self.directory)
 
                 self.assertNotEqual(result.returncode, 0)
                 self.assertIn(f"Unsupported {kind} {field} in {part}:", result.stderr)

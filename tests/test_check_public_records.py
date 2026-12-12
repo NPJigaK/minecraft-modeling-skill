@@ -112,6 +112,39 @@ class GitRecordCheckTest(unittest.TestCase):
         self.git("add", "runs.json")
         self.assertEqual(self.check("--staged").returncode, 0)
 
+    def test_long_unicode_path_is_checked_from_a_different_directory(self):
+        # Enable long paths only in this temporary Git repository.
+        self.git("config", "core.longpaths", "true")
+        cwd = self.repo / "作業 フォルダー"
+        cwd.mkdir()
+        relative = Path("記録 一覧", *("long path " + "x" * 60 for _ in range(4)), "公開.json")
+        self.assertGreater(len(str(relative)), 260)
+        record = self.repo / relative
+        record.parent.mkdir(parents=True)
+        record.write_text(TEST_URL, encoding="utf-8")
+        self.git("add", "--", relative.as_posix())
+        record.write_text("{}", encoding="utf-8")
+        staged = self.check("--staged", cwd=cwd)
+        self.assertEqual(staged.returncode, 1, staged.stderr)
+        self.assertIn("staged index", staged.stderr)
+        contaminated = self.commit()
+        self.git("add", "--", relative.as_posix())
+        clean = self.commit()
+        self.assertEqual(self.check("--staged", cwd=cwd).returncode, 0)
+        self.assertEqual(self.check("--head", clean, cwd=cwd).returncode, 0)
+        result = self.check("--base", ZERO, "--head", clean, cwd=cwd)
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertIn(contaminated, result.stderr)
+
+    def test_rewind_to_ancestor_still_checks_the_resulting_tree(self):
+        self.write_record(private=True)
+        old = self.commit()
+        self.write_record()
+        newer = self.commit()
+        result = self.check("--base", newer, "--head", old)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn(old, result.stderr)
+
     def test_deleted_record_in_earlier_commit_fails_range_and_all_history(self):
         self.write_record()
         base = self.commit()

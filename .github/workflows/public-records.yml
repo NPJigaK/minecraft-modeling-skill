@@ -7,15 +7,27 @@ on:
 permissions:
   contents: read
 
+env:
+  PYTHONUTF8: '1'
+
 jobs:
   public-records:
+    name: History (${{ matrix.os }}, Python ${{ matrix.python }})
     if: github.event_name == 'pull_request' || !github.event.deleted
-    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+        python: ['3.11', '3.14']
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           fetch-depth: 0
           persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
       - name: Check public records and commit history
         env:
           EVENT_NAME: ${{ github.event_name }}
@@ -28,15 +40,91 @@ jobs:
           if [[ "$EVENT_NAME" == pull_request ]]; then
             # The checkout includes GitHub's test merge and both parents.
             git merge-base --is-ancestor "$PR_HEAD" HEAD
-            python3 -B scripts/check_public_records.py --base "$PR_BASE" --head HEAD
+            python -B scripts/check_public_records.py --base "$PR_BASE" --head HEAD
           else
             # A new ref or a force push can leave the old commit unavailable.
             if ! git cat-file -e "${PUSH_BEFORE}^{commit}" 2>/dev/null; then
               PUSH_BEFORE=0000000000000000000000000000000000000000
             fi
-            python3 -B scripts/check_public_records.py --base "$PUSH_BEFORE" --head "$PUSH_AFTER"
+            python -B scripts/check_public_records.py --base "$PUSH_BEFORE" --head "$PUSH_AFTER"
           fi
       - name: Verify recorded trial snapshots and outputs
-        run: python3 -B scripts/check_trial_records.py
-      - name: Run tests
-        run: python3 -B -m unittest discover -s tests
+        run: python -B scripts/check_trial_records.py
+
+  tests:
+    name: Tests (${{ matrix.os }}, Python ${{ matrix.python }})
+    if: github.event_name == 'pull_request' || !github.event.deleted
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+        python: ['3.11', '3.14']
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Run Python tests
+        run: python -B -m unittest discover -s tests
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Test preview controls
+        run: node --test tests/shockwave-player.test.cjs
+
+  distribution:
+    name: Unpacked Skill
+    if: github.event_name == 'pull_request' || !github.event.deleted
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Check Skill metadata and local references offline
+        shell: bash
+        run: |
+          tree=$(mktemp -d)
+          git archive --format=tar HEAD | tar -x -C "$tree"
+          python3 -B scripts/check_skill.py "$tree"
+
+  bird-mech:
+    name: Bird mech regeneration
+    if: github.event_name == 'pull_request' || !github.event.deleted
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Regenerate assets and compile the standalone mesh
+        run: python3 -B scripts/check_bird_mech.py --compile
+
+  preview:
+    name: Preview rendering
+    if: github.event_name == 'pull_request' || !github.event.deleted
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: tests/preview
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Install pinned renderers
+        run: |
+          npm ci --ignore-scripts
+          ./node_modules/.bin/playwright install --with-deps chromium firefox
+      - name: Compare saved frames and check playback
+        run: npm test

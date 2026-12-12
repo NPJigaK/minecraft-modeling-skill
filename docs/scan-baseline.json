@@ -1,0 +1,241 @@
+{
+  "version": "2.13.9",
+  "commit": "39553d7d8e26f9ab99938153c1e6216575561a5d",
+  "run": 48983457511,
+  "reviewed": "2026-12-12",
+  "expires": "2027-06-12",
+  "coverage_percent": 98.1,
+  "scanned_components": 103,
+  "completed_analyzers": [
+    "artifact_integrity",
+    "behavioral_ast",
+    "behavioral_taint_tracking",
+    "mcp_least_privilege",
+    "mcp_rug_pull",
+    "mcp_tool_poisoning",
+    "reference_coverage",
+    "static_yara"
+  ],
+  "limitations": [
+    "Analyzer static_patterns_agent_snooping status: degraded.",
+    "Analyzer static_patterns_anti_refusal status: degraded.",
+    "Analyzer static_patterns_data_exfiltration status: degraded.",
+    "Analyzer static_patterns_deserialization status: degraded.",
+    "Analyzer static_patterns_excessive_agency status: degraded.",
+    "Analyzer static_patterns_harmful_content status: degraded.",
+    "Analyzer static_patterns_memory_poisoning status: degraded.",
+    "Analyzer static_patterns_output_handling status: degraded.",
+    "Analyzer static_patterns_privilege_escalation status: degraded.",
+    "Analyzer static_patterns_prompt_injection status: degraded.",
+    "Analyzer static_patterns_rogue_agent status: degraded.",
+    "Analyzer static_patterns_ssrf status: degraded.",
+    "Analyzer static_patterns_supply_chain status: degraded.",
+    "Analyzer static_patterns_system_prompt_leakage status: degraded.",
+    "Analyzer static_patterns_tool_misuse status: degraded."
+  ],
+  "references": {
+    "README.md": 1,
+    "references/modeling-decisions.md": 11,
+    "assets/examples/field-satchel/satchel.bbmodel": 1,
+    "docs/examples.md": 6,
+    "assets/examples/rx78-shield/rx78-shield.bbmodel": 1,
+    "assets/examples/rx78-beam-rifle-model-comparison/finished/beam_rifle.bbmodel": 1,
+    "assets/examples/field-satchel/inventory-icon.png": 1,
+    "assets/examples/rx78-hammer-shockwave/README.md": 1,
+    "assets/examples/grassland-creature-two-clients/README.md": 2,
+    "references/use-cases.md": 8,
+    "assets/examples/rx78-beam-rifle-model-comparison/README.md": 1,
+    "references/finish-quality.md": 4,
+    "LICENSE": 1,
+    "scripts/check_model.py": 1
+  },
+  "out_of_scope": [
+    "assets/examples/field-satchel/inventory-icon.png"
+  ],
+  "exceptions": [
+    [
+      ".git/description",
+      "excluded_executable_content"
+    ],
+    [
+      ".git/info/exclude",
+      "excluded_executable_content"
+    ],
+    [
+      "assets/examples/field-satchel/inventory-icon.png",
+      "opaque_content"
+    ],
+    [
+      "assets/examples/rx78-beam-rifle-model-comparison/finished/beam_rifle.bbmodel",
+      "json_quote_ownership_limit"
+    ]
+  ],
+  "findings": [
+    {
+      "rule": "SC9",
+      "file": ".git/description",
+      "severity": "HIGH",
+      "signatures": [
+        "391d5a2898e393559a893b2f56bf29c2da3bc98b04479738a38195189fd9ba3c"
+      ],
+      "reason": "Only the checkout contains these Git metadata files. The controlled export and permissions comparison isolated their effect.",
+      "trigger": "Recheck if a file ships, its mode changes or the checkout action changes."
+    },
+    {
+      "rule": "SC9",
+      "file": ".git/info/exclude",
+      "severity": "HIGH",
+      "signatures": [
+        "0a4787ec276931328eae1932c046abb4543cc0c7f219423c4c3550580a613fdf"
+      ],
+      "reason": "Only the checkout contains these Git metadata files. The controlled export and permissions comparison isolated their effect.",
+      "trigger": "Recheck if a file ships, its mode changes or the checkout action changes."
+    },
+    {
+      "rule": "SC9",
+      "file": ".githooks/pre-push",
+      "severity": "HIGH",
+      "signatures": [
+        "8cae70f5d4c14b1d8cf9d2fa06fc66202ce6c08a3a21720651c2ddd55b2f517e"
+      ],
+      "reason": "The opt-in tracked hook runs the public-record check for pushed commits. See the hook review in scan-review.md.",
+      "trigger": "Review each hook change and any change to its interpreter or opt-in setup."
+    },
+    {
+      "rule": "AE1",
+      "file": "SKILL.md",
+      "severity": "HIGH",
+      "signatures": [
+        "b4c754cf77c12f259b1ffc3df5fcc1e5fbea676808942318950fda1884c6a794",
+        "75bfadac1f75f824116d68e0a12d1b6aa3437c76c229056c72208d2daf5c7919"
+      ],
+      "reason": "The icon is opaque to the scanner and the finished model exceeds a JSON analysis limit. Independent hashes and format checks are recorded in scan-review.md.",
+      "trigger": "Repeat independent checks after any asset, reference, limit or scanner change."
+    },
+    {
+      "rule": "E2",
+      "file": "scripts/check_public_records.py",
+      "severity": "HIGH",
+      "signatures": [
+        "7f5f6ed65a01e0c047718f3015c4045a7b33019d1d9c52d386c743093a2f041a"
+      ],
+      "reason": "Local Git reads and isolated repository tests rely on inherited configuration. The environment exposure remains under review in issue 1.",
+      "trigger": "Reassess changes to child processes, executable resolution, environment handling or runner credentials."
+    },
+    {
+      "rule": "E2",
+      "file": "tests/test_check_public_records.py",
+      "severity": "HIGH",
+      "signatures": [
+        "251b4fef3735f1f9198c7290912899189c01b20b0428562463b1244c1aa479f3"
+      ],
+      "reason": "Local Git reads and isolated repository tests rely on inherited configuration. The environment exposure remains under review in issue 1.",
+      "trigger": "Reassess changes to child processes, executable resolution, environment handling or runner credentials."
+    },
+    {
+      "rule": "LP3",
+      "file": "SKILL.md",
+      "severity": "MEDIUM",
+      "signatures": [
+        "18474abc4c722ef99eb5608a4d63a4a0ce31ea2e00d182bbb363bb8b6fa978be"
+      ],
+      "reason": "The Skill leaves permissions to the client. The static scan sees maintenance and modeling capabilities in the same tree.",
+      "trigger": "Review new capabilities, client permission changes and packaging changes."
+    },
+    {
+      "rule": "MP2",
+      "file": "assets/examples/rx78-beam-rifle-model-comparison/astra/beam_rifle.bbmodel",
+      "severity": "MEDIUM",
+      "signatures": [
+        "8886cc67ce88fd76ecf69e692a3a8ae435c1f3abef523ab286a6ae530ff9a5ce"
+      ],
+      "reason": "Long embedded texture data in the example model is read as model data. It need not be loaded into a text prompt.",
+      "trigger": "Review replacement models, changes to embedded payloads and changes to model loading."
+    },
+    {
+      "rule": "MP2",
+      "file": "assets/examples/rx78-beam-rifle-model-comparison/finished/beam_rifle.bbmodel",
+      "severity": "MEDIUM",
+      "signatures": [
+        "af87fed1428dc93c94db40f275fe0ea9def3055d955a9444fdd313c407240631"
+      ],
+      "reason": "Long embedded texture data in the example model is read as model data. It need not be loaded into a text prompt.",
+      "trigger": "Review replacement models, changes to embedded payloads and changes to model loading."
+    },
+    {
+      "rule": "EA2",
+      "file": "docs/verification.md",
+      "severity": "MEDIUM",
+      "signatures": [
+        "6832c64d98fa6755f723c1f4dfe6983d727f772bd59999c4fcacfa64ab17a6ed",
+        "ae7acb7f3c0b99af3a84936e75a1541c9fbfe7c5d9df75355ab4e33283e9763d",
+        "6a26150442926b1f126e2712e24380a1610fab965c1c3dec6d41f79343cb46f4"
+      ],
+      "reason": "The three table entries record historical client responses to modeling tasks.",
+      "trigger": "Reassess if the quoted observations change or become instructions."
+    },
+    {
+      "rule": "AST4",
+      "file": "scripts/check_public_records.py",
+      "severity": "MEDIUM",
+      "signatures": [
+        "8fd49b0faf5aaf4cd206f8ae9e4658488afffcf4623f0c2145e4e1ff8b766cd2",
+        "ab6f15a3dae32907a720955a15bd95ba516cbf8da1af67bd4a3973f97e26eff6"
+      ],
+      "reason": "The listed calls run local Git object queries or use the test interpreter to exercise repository scripts with argument lists.",
+      "trigger": "Inspect new commands, inputs, shell use and changes to execution context."
+    },
+    {
+      "rule": "AST4",
+      "file": "scripts/check_trial_records.py",
+      "severity": "MEDIUM",
+      "signatures": [
+        "64a1aeb55a42bedaa04607cfb080527987118ea0ea3220d567cf092a30970660",
+        "139ead07a9aa7b0faad8bf56ff216d3c1c909e79795244dc1a8f395ea4b5342d"
+      ],
+      "reason": "The listed calls run local Git object queries or use the test interpreter to exercise repository scripts with argument lists.",
+      "trigger": "Inspect new commands, inputs, shell use and changes to execution context."
+    },
+    {
+      "rule": "AST4",
+      "file": "tests/test_bird_mech.py",
+      "severity": "MEDIUM",
+      "signatures": [
+        "472010f00b21d0c8d9f5291414288a7e9b1405d29a675469e85ab8330261ba91"
+      ],
+      "reason": "The listed calls run local Git object queries or use the test interpreter to exercise repository scripts with argument lists.",
+      "trigger": "Inspect new commands, inputs, shell use and changes to execution context."
+    },
+    {
+      "rule": "AST4",
+      "file": "tests/test_check_model.py",
+      "severity": "MEDIUM",
+      "signatures": [
+        "80c7158b2aa3e0a70386875cd58088aa79a8917ac8af3147a221f728cb4fdfe2"
+      ],
+      "reason": "The listed calls run local Git object queries or use the test interpreter to exercise repository scripts with argument lists.",
+      "trigger": "Inspect new commands, inputs, shell use and changes to execution context."
+    },
+    {
+      "rule": "AST4",
+      "file": "tests/test_check_public_records.py",
+      "severity": "MEDIUM",
+      "signatures": [
+        "4e34f4c4bead02a86718eff77a0a4d95345fc0fcd97b272b8a0d65ec60c0b7ab",
+        "09d53a7920e64e996b7dcd613638858262df7c5e12ea221d700442f86770cc42"
+      ],
+      "reason": "The listed calls run local Git object queries or use the test interpreter to exercise repository scripts with argument lists.",
+      "trigger": "Inspect new commands, inputs, shell use and changes to execution context."
+    },
+    {
+      "rule": "AST4",
+      "file": "tests/test_check_trial_records.py",
+      "severity": "MEDIUM",
+      "signatures": [
+        "f5284e1f66453d07abdeeec74dd05b09635ac134c7b1bbcf4f766f027dfcce11"
+      ],
+      "reason": "The listed calls run local Git object queries or use the test interpreter to exercise repository scripts with argument lists.",
+      "trigger": "Inspect new commands, inputs, shell use and changes to execution context."
+    }
+  ]
+}

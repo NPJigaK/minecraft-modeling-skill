@@ -23,19 +23,7 @@ jobs:
           fail-on: none
           llm: 'false'
           upload-sarif: 'false'
-      - name: Verify scan execution
+      - name: Verify scan and compare reviewed findings
         env:
           SKILLSPECTOR_REPORT: ${{ steps.skillspector.outputs.json }}
-        run: |
-          python3 - "$SKILLSPECTOR_REPORT" <<'PY'
-          import json
-          import sys
-          from pathlib import Path
-
-          summary = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
-          reports = summary["reports"]
-          if not reports or summary["scanned_count"] != len(reports):
-              sys.exit("SkillSpector did not report a valid scan count.")
-          if any(report.get("execution_successful") is not True for report in reports):
-              sys.exit("SkillSpector did not complete every scan.")
-          PY
+        run: python3 -B scripts/check_scan.py "$SKILLSPECTOR_REPORT"
