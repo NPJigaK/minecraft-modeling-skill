@@ -62,7 +62,7 @@ Open the editable model and play `pick_and_lift` to see when the pads meet the c
 
 ## Animated effect example
 
-Astra recreated the white streaks from an RX-78-2 Hyper Hammer impact on a metal floor in *Gundam Evolution*. The three frames show the same burst at 20, 154 and 321 ms. A few thin streaks meet at the impact point. At full spread, the floor joints show through between the wider streaks. In the full source, open the local player to try a different direction, stretch or fade duration. [Offline player and editing notes](../assets/examples/rx78-hammer-shockwave/README.md) · [Transparent streak texture](../assets/examples/rx78-hammer-shockwave/air-streaks.png) · [Editable motion settings](../assets/examples/rx78-hammer-shockwave/shockwave.js)
+Astra recreated the white streaks from an RX-78-2 Hyper Hammer impact on a metal floor in *Gundam Evolution*. The three frames show the same burst at 20, 154 and 321 ms. A few thin streaks meet at the impact point. At full spread, the floor joints show through between the wider streaks. Open the [local player](../assets/examples/rx78-hammer-shockwave/preview.html) to try a different direction, stretch or fade duration. [Offline player and editing notes](../assets/examples/rx78-hammer-shockwave/README.md) · [Transparent streak texture](../assets/examples/rx78-hammer-shockwave/air-streaks.png) · [Editable motion settings](../assets/examples/rx78-hammer-shockwave/shockwave.js)
 
 ![White shockwave streaks appear over a tiled floor, spread with gaps between them, and fade](../assets/examples/rx78-hammer-shockwave/preview.png)
 
@@ -73,6 +73,8 @@ For work where visual fidelity matters, choose a capable AI model with strong im
 In one matched trial, GPT-6.2 Astra and Sol both placed the raised sight and two lower grips of an RX-78-2 beam rifle correctly. Astra gave the recessed silver part more depth. Sol kept the main shapes legible with fewer cubes. The left column shows the candidate finished in a subsequent pass with the source 3D data. Only the middle and right columns used identical inputs. [Models, textures and comparison conditions](../assets/examples/rx78-beam-rifle-model-comparison/README.md)
 
 ![Finished candidate, Astra first draft and Sol first draft from the same side and front three-quarter cameras](../assets/examples/rx78-beam-rifle-model-comparison/finished-and-first-drafts.png)
+
+Open the [finished project](../assets/examples/rx78-beam-rifle-model-comparison/finished/beam_rifle.bbmodel) together with its [texture](../assets/examples/rx78-beam-rifle-model-comparison/finished/beam_rifle.png). Compare the same views of each draft at play size before judging details at high magnification.
 
 ## Shape detail
 
