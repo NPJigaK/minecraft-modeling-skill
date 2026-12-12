@@ -29,6 +29,39 @@ python scripts/check_model.py assets/examples/field-satchel/satchel.bbmodel --ta
 - In `density.faces`, find `element.path` equal to `Handle/Left handle foot` and `side` equal to `north`. Its `texels_per_model_unit_uv` is `[1.0, 1.0]` and `target_comparison_uv` is `["in_range", "in_range"]`. Start with `density.concentrations` to locate parts with the most unexpected outliers.
 - If present, `scope` lists hidden parts, unsupported elements, unassigned and measured faces, and clips left unevaluated. `density.skipped_faces` counts zero-area and unmapped face records when present. A `null` measurement indicates unavailable data. Inspect `density.textures_by_slot` for the PNG used and any `unavailable_links`.
 
+### Report version 1
+
+The current checker includes the integer `report_version` in every report, including failed delivery checks. The v0.2.0 release predates this field. Treat a missing version as unversioned. Check the version before reading a report and allow additional fields within version 1. The separate `format_version` comes from the input model.
+
+From Python, use `from scripts.check_model import inspect_model` in the repository root. For example, `inspect_model(path, target=1, tolerance=0.2, pairs=[("Left handle foot", "Left handle upright")])` returns a dictionary for the satchel. Pass a path string or `Path`, pairs of selectors and an optional `exceptions` sequence of density selectors. The target must be finite and positive and is required for exceptions. Tolerance must be in the range `0 <= tolerance < 1`. Invalid density options raise `ValueError` before opening the file. The CLI exits `2` with usage text on stderr and no report in that case.
+
+The following excerpts show the JSON encoding. Python tuples become arrays and texture slot keys become strings. The satchel command above returns `complete` (exit `0`). The gap is in model units and density is in texels per model unit, in U then V order.
+
+```json
+{
+  "report_version": 1,
+  "format_version": "5.0",
+  "status": "complete",
+  "geometry": {"requested_pairs": [{"relation": "surface_contact", "axis_gap_model_units": 0.0}]},
+  "density": {"faces": [{"texels_per_model_unit_uv": [1.0, 1.0]}]},
+  "issues": []
+}
+```
+
+A project missing its outliner returns `incomplete` (exit `2`). Here `null` means no measurement was possible. Other incomplete reports may still contain usable measurements.
+
+```json
+{
+  "report_version": 1,
+  "status": "incomplete",
+  "geometry": null,
+  "density": null,
+  "issues": [{"area": "model", "location": "project", "message": "Missing or invalid outliner"}]
+}
+```
+
+### Annotate a density exception
+
 After reviewing an intentional density difference in the textured preview, use `--allow-density` with a cuboid selector or a selector followed by `/north` or another face name. The face stays in the report with `target_exception: true`. Any outlier it would contribute moves from `faces_outside_target` to `exceptions_outside_target`.
 
 To see the counters change, use a demonstration target of 2 with a single annotated face.

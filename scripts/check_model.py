@@ -25,6 +25,7 @@ ANGLE_PRECISION = 32 * math.ulp(1.0)
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 MODEL_LIMIT = 32 * 1024**2
 TEXTURE_LIMIT = 16 * 1024**2
+REPORT_VERSION = 1
 
 
 def require(condition, message):
@@ -744,10 +745,25 @@ def measure_density(cubes, model, model_path, target, tolerance, selectors, repo
 def empty_report(path):
     scope = {"pose": "static_saved_pose", "clips_evaluated": False, "saved_clips": None,
              "hidden_parts": None, "unsupported_elements": None, "measured_faces": None, "unassigned_faces": None}
-    return {"model": str(path), "format_version": None, "scope": scope, "geometry": None, "density": None, "issues": []}
+    return {"report_version": REPORT_VERSION, "model": str(path), "format_version": None,
+            "scope": scope, "geometry": None, "density": None, "issues": []}
+
+
+def validate_density_options(target, tolerance, exceptions):
+    if target is not None:
+        require(type(target) in (int, float) and 0 < target <= sys.float_info.max,
+                "--target must be finite and positive")
+    require(type(tolerance) in (int, float) and 0 <= tolerance < 1,
+            "--relative-tolerance must be at least 0 and below 1")
+    require(not exceptions or target is not None, "--allow-density requires --target")
 
 
 def inspect_model(path, target=None, tolerance=0.2, pairs=(), exceptions=(), *, delivery=None):
+    """Return a versioned report. Invalid density options raise ValueError before file access."""
+    require(not isinstance(exceptions, str), "Pass density exceptions as a sequence of selectors")
+    exceptions = tuple(exceptions)
+    validate_density_options(target, tolerance, exceptions)
+    path = Path(path)
     report = empty_report(path)
     try:
         if delivery:
@@ -907,12 +923,10 @@ def main(argv=None):
     group.add_argument("--max-model-bytes", type=int, help="delivery model input limit (default: 32 MiB)")
     group.add_argument("--max-texture-bytes", type=int, help="per-PNG delivery input limit (default: 16 MiB)")
     args = parser.parse_args(argv)
-    if args.target is not None and (not math.isfinite(args.target) or args.target <= 0):
-        parser.error("--target must be finite and positive")
-    if not 0 <= args.relative_tolerance < 1:
-        parser.error("--relative-tolerance must be at least 0 and below 1")
-    if args.allow_density and args.target is None:
-        parser.error("--allow-density requires --target")
+    try:
+        validate_density_options(args.target, args.relative_tolerance, args.allow_density)
+    except ValueError as error:
+        parser.error(str(error))
     if args.delivery:
         if args.max_model_bytes is None:
             args.max_model_bytes = MODEL_LIMIT

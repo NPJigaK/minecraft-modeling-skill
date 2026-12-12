@@ -51,6 +51,43 @@ class ModelCheckTest(unittest.TestCase):
         command = [sys.executable, "-B", str(SCRIPT), str(self.model_path), *options]
         return subprocess.run(command, cwd=self.directory.parent, capture_output=True, text=True, check=False)
 
+    def test_density_options_rejected_by_api_and_cli_before_model_access(self):
+        for field, flag, values in [
+            ("target", "--target", [0, -1, math.nan, math.inf, -math.inf]),
+            ("tolerance", "--relative-tolerance", [-0.01, 1, 2, math.nan, math.inf, -math.inf]),
+            ("exceptions", "--allow-density", [["unit"]]),
+        ]:
+            for value in values:
+                with self.subTest(field=field, value=value):
+                    with self.assertRaises(ValueError) as raised:
+                        inspect_model(self.model_path, **{field: value})
+                    cli_value = value[0] if field == "exceptions" else value
+                    result = self.run_cli("--json", f"{flag}={cli_value}")
+                    self.assertEqual(result.returncode, 2)
+                    self.assertEqual(result.stdout, "")
+                    self.assertIn(str(raised.exception), result.stderr)
+        for value in (True, "1", 10**400):
+            with self.assertRaisesRegex(ValueError, "--target"):
+                inspect_model(self.model_path, target=value)
+        self.assertEqual(self.run_cli("--delivery", "--target=0", "--json").stdout, "")
+
+    def test_incomplete_report_and_delivery_errors_keep_the_report_version(self):
+        self.write_model([], outliner=None)
+        cli = self.run_cli("--json")
+        self.assertEqual(cli.returncode, 2)
+        report = json.loads(cli.stdout)
+        self.assertEqual(report, inspect_model(str(self.model_path)))
+        self.assertEqual(report["report_version"], 1)
+        self.assertEqual(report["status"], "incomplete")
+        self.assertIsNone(report["geometry"])
+        self.assertIsNone(report["density"])
+        self.assertEqual(report["issues"], [{"area": "model", "location": "project",
+                                            "message": "Missing or invalid outliner"}])
+        self.model_path = self.directory / "missing.bbmodel"
+        result = self.run_cli("--delivery", "--json")
+        self.assertEqual(result.returncode, 2)
+        self.assertEqual(json.loads(result.stdout)["report_version"], 1)
+
     def test_rotated_cuboids_with_overlapping_world_aabbs_can_be_separate(self):
         angle = [0, 0, 45]
         offset = math.sqrt(0.5)
@@ -275,6 +312,9 @@ class ModelCheckTest(unittest.TestCase):
         cli = self.run_cli(*options, "--json")
         self.assertEqual(cli.returncode, 0, cli.stderr)
         report = json.loads(cli.stdout)
+        self.assertEqual(report["report_version"], 1)
+        self.assertEqual(report["format_version"], "5.0")
+        self.assertEqual(report["status"], "complete")
         pair, = report["geometry"]["requested_pairs"]
         self.assertEqual(pair["relation"], "surface_contact")
         self.assertEqual(pair["axis_gap_model_units"], 0)
