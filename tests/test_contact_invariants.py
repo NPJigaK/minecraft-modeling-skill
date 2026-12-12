@@ -27,15 +27,17 @@ class ContactInvariantsTest(unittest.TestCase):
         self.addCleanup(directory.cleanup)
         self.model_path = Path(directory.name) / "pair.bbmodel"
 
-    def assert_contact(self, elements, relation, *, gap=0, groups=(), separating_axis=None, second_parent=None):
+    def assert_contact(self, elements, relation, *, gap=0, groups=(), separating_axis=None, branches=None):
         for order in (PAIR, PAIR[::-1]):
             with self.subTest(outliner_order=order):
-                outliner = order
+                outliner = []
                 nodes = list(groups)
-                if second_parent:
-                    nodes.append(second_parent)
-                    outliner = [key if key == "first" else {"uuid": second_parent["uuid"], "children": [key]}
-                                for key in order]
+                for key in order:
+                    node = key
+                    for parent in reversed((branches or {}).get(key, ())):
+                        nodes.append(parent)
+                        node = {"uuid": parent["uuid"], "children": [node]}
+                    outliner.append(node)
                 for parent in reversed(groups):
                     outliner = [{"uuid": parent["uuid"], "children": outliner}]
                 model = {"meta": {"format_version": "5.0", "model_format": "free"},
@@ -127,7 +129,10 @@ class ContactInvariantsTest(unittest.TestCase):
         # Neither the orientation nor the contact should change.
         child = group("child", (0, 0, 0), second["rotation"])
         unrotated = dict(second, rotation=(0, 0, 0))
-        self.assert_contact([first, unrotated], "point_contact", groups=[parent], second_parent=child)
+        self.assert_contact([first, unrotated], "point_contact", groups=[parent], branches={"second": [child]})
+        split = [group("z", (0, 0, 0), (0, 0, 37)), group("y", (0, 0, 0), (0, 23, 0)),
+                 group("x", (0, 0, 0), (13, 0, 0))]
+        self.assert_contact([first, second], "point_contact", branches={"first": [parent], "second": split})
 
     def test_crossed_edge_endpoints_under_common_rotation(self):
         # The two supporting edges are on Y=0 and both end at the origin.
@@ -145,7 +150,7 @@ class ContactInvariantsTest(unittest.TestCase):
         second = cube("second", (x - 0.5, 1, -0.5), (x + 0.5, 2, 0.5))
         parent = group("parent", (0, 0, 0), (12, 24, 36))
         child = group("child", (x, 1.5, 0), (0, 0.001, 0))
-        self.assert_contact([first, second], "surface_contact", groups=[parent], second_parent=child)
+        self.assert_contact([first, second], "surface_contact", groups=[parent], branches={"second": [child]})
 
 
 if __name__ == "__main__":

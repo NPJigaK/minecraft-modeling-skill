@@ -12,6 +12,7 @@ import sys
 import tempfile
 import zlib
 from collections import Counter, defaultdict
+from collections.abc import Iterable
 from dataclasses import dataclass
 from itertools import combinations, product
 from pathlib import Path, PureWindowsPath
@@ -199,7 +200,8 @@ class ElementIndex:
     def select(self, selector):
         keys = self.selectors.get(selector)
         require(keys, f"Unknown element {selector!r}")
-        require(len(keys) == 1, f"Ambiguous element {selector!r}; use an exact path or UUID")
+        require(len(keys) == 1, f"Ambiguous element {selector!r}. Use a unique path or UUID, "
+                "or rename the conflicting parts")
         return self.measured(next(iter(keys)), selector)
 
     def measured(self, key, selector):
@@ -287,23 +289,26 @@ def visible_cubes(model, report):
 
 
 def relative_edge_axes(a, b):
-    # Remove the common rotation prefix before crossing nearly parallel
-    # edges. Rounding in world space can make those edges indistinguishable.
-    shared = 0
-    for (local_a, _), (local_b, _) in zip(a.rotations, b.rotations):
-        if local_a != local_b:
-            break
-        shared += 1
+    # Form cross products before a common rotation can round nearly
+    # parallel edges to the same direction. A single Euler rotation and
+    # three nested rotations may reach the same frame at different depths.
+    if not a.rotations or not b.rotations:
+        return None, a.axes, b.axes
+    depth = {frame: i for i, (_, frame) in enumerate(a.rotations, 1)}
+    shared = [(depth[frame] + j, frame, depth[frame], j)
+              for j, (_, frame) in enumerate(b.rotations, 1) if frame in depth]
     if not shared:
         return None, a.axes, b.axes
 
-    def relative(cube):
+    def relative(cube, start):
         axes = BASIS
-        for local, _ in cube.rotations[shared:]:
+        for local, _ in cube.rotations[start:]:
             axes = tuple(apply(axes, axis) for axis in local)
         return axes
 
-    return a.rotations[shared - 1][1], relative(a), relative(b)
+    # Prefer the shortest remaining chains, breaking ties symmetrically.
+    _, frame, i, j = max(shared)
+    return frame, relative(a, i), relative(b, j)
 
 
 def separating_axes(a, b):
@@ -878,9 +883,15 @@ def validate_density_options(target, tolerance, exceptions):
 
 def inspect_model(path, target=None, tolerance=0.2, pairs=(), exceptions=(), *, delivery=None):
     """Return a versioned report. Invalid density options raise ValueError before file access."""
-    require(not isinstance(exceptions, str), "Pass density exceptions as a sequence of selectors")
+    for items, label in ((exceptions, "density exceptions"), (pairs, "pairs")):
+        require(isinstance(items, Iterable) and not isinstance(items, (str, bytes)),
+                f"Pass {label} as a sequence of selectors")
     exceptions = tuple(exceptions)
     validate_density_options(target, tolerance, exceptions)
+    pairs = tuple(pairs)
+    for pair in pairs:
+        require(isinstance(pair, (tuple, list)) and len(pair) == 2 and all(isinstance(s, str) for s in pair),
+                "Each pair must contain two element selectors")
     path = Path(path)
     report = empty_report(path)
     try:

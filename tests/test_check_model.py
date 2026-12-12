@@ -71,6 +71,14 @@ class ModelCheckTest(unittest.TestCase):
                 inspect_model(self.model_path, target=value)
         self.assertEqual(self.run_cli("--delivery", "--target=0", "--json").stdout, "")
 
+    def test_python_selector_options_are_checked_before_model_access(self):
+        for value in (None, False, "part", [("part",)], [([], "north")]):
+            with self.subTest(value=value):
+                with self.assertRaises(ValueError):
+                    inspect_model(self.model_path, target=1, exceptions=value)
+                with self.assertRaises(ValueError):
+                    inspect_model(self.model_path, pairs=value)
+
     def test_incomplete_report_and_delivery_errors_keep_the_report_version(self):
         self.write_model([], outliner=None)
         cli = self.run_cli("--json")
@@ -388,6 +396,17 @@ class ModelCheckTest(unittest.TestCase):
         self.assertEqual(result.returncode, 2)
         self.assertIn("--pair: Element 'mesh11' (mesh11) excluded (unsupported_element)", result.stdout)
         self.assertIn("additional issues", result.stdout)
+
+    def test_pair_collision_with_a_hidden_name_does_not_silently_select_a_uuid(self):
+        box = element("first", [0] * 3, [1] * 3, uuid="id")
+        other = dict(box, name="first", uuid="second", visibility=False)
+        conflict = dict(other, name="id", uuid="third")
+        self.write_model([box, other, conflict])
+        report = inspect_model(self.model_path, pairs=[("first", "id")])
+        self.assertEqual(report["status"], "incomplete")
+        self.assertEqual(len(report["issues"]), 2)
+        for issue in report["issues"]:
+            self.assertIn("rename the conflicting parts", issue["message"])
 
     def test_satchel_handle_and_density_in_the_saved_model_guide(self):
         self.model_path = SCRIPT.parents[1] / "assets/examples/field-satchel/satchel.bbmodel"

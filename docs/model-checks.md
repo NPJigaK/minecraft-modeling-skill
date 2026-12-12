@@ -35,7 +35,7 @@ python scripts/check_model.py assets/examples/field-satchel/satchel.bbmodel --ta
 
 ### Check which elements were measured
 
-The current checker resolves each `--pair` selector against saved names, outliner paths and UUIDs, including excluded parts. A typo produces an unknown-element message. A hidden part, an unsupported element, a failed parent transform and an element missing from the outliner each have distinct explanations. Both selectors are checked. Only successfully measured pairs appear in `geometry.requested_pairs`. Use a unique UUID when names overlap.
+The current checker resolves each `--pair` selector against saved names, outliner paths and UUIDs, including excluded parts. A typo produces an unknown-element message. A hidden part, an unsupported element, a failed parent transform and an element missing from the outliner each have distinct explanations. Both selectors are checked. Only successfully measured pairs appear in `geometry.requested_pairs`. Use a unique UUID when names overlap. If a saved name also collides with a UUID, use a unique path or rename the conflicting part in a working copy.
 
 After a successful outliner traversal, `scope.element_counts.total` equals the sum of `measured`, `hidden`, `unsupported_element`, `group_transform` and `unresolved_placement`. The older `scope.unsupported_elements` combines the last three. Groups themselves do not count as elements. A hidden descendant counts only as hidden. Each visible descendant blocked by a parent transform counts once against the first failed ancestor in `scope.failed_groups`, which gives the group's UUID, path, error and skipped count. An element without an outliner placement has no saved path.
 
