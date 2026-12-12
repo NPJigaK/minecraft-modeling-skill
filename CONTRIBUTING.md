@@ -10,6 +10,8 @@ Use a descriptive label such as `codex-first-draft` for a trial. Keep private ch
 
 Run `git config --local core.hooksPath .githooks` once in your clone to enable the pre-push check. To check what you have staged before committing, run `python -B scripts/check_public_records.py --staged`. The same check runs on the commits in pushes and pull requests.
 
+Choose the [public-record check](docs/public-records.md) that covers your changes. Before publishing, follow the [release checklist](docs/release.md) to verify the tag, release description, inventory and packaged files.
+
 ## Running the checks
 
 Use Python 3.11 or later and Node.js 24. The [workflow](.github/workflows/public-records.yml) runs history checks and tests as independent jobs on Ubuntu and Windows with Python 3.11 and 3.14. Both use full history. Pull requests cover the test merge and commits introduced since the base. Pushes cover the new tip and its history outside the old tip. When the old tip is unavailable, the check covers all reachable commits.
@@ -18,7 +20,7 @@ Run `python -B -m unittest discover -s tests` for the Python suite and `node --t
 
 With full Git history, run `python -B scripts/check_trial_records.py` to check [the committed trial evidence](docs/verification.md#checking-the-public-trial-files). See the [scan comparison and review notes](docs/scan-review.md) for the pre-push hook, subprocess environments and independent asset checks.
 
-To check the distribution, run `git archive --format=zip -o skill.zip HEAD`, extract the ZIP into an empty directory and run `python -B scripts/check_skill.py path/to/extracted-folder`. The offline check reads the Skill's block front matter and looks for unfinished instructions. It checks single-line Markdown links and reference definitions in Markdown files and `LICENSE`, including filename case, heading anchors and line references.
+To check the distribution, run `git -c core.autocrlf=false -c core.eol=lf archive --format=zip -o skill.zip HEAD`, extract the ZIP into an empty directory and run `python -B scripts/check_skill.py path/to/extracted-folder`. The offline check reads the Skill's block front matter and looks for unfinished instructions. It checks single-line Markdown links and reference definitions in Markdown files and `LICENSE`, including filename case, heading anchors and line references.
 
 Run `python -B scripts/check_bird_mech.py --compile` with JDK 21 on `PATH` to regenerate the example in a temporary directory, compare the Java mesh and PNG by size and SHA-256, and compile the mesh on its own. Omit `--compile` to check the two files with Python alone. If they differ, the check prints a regeneration command. Inspect the input change before replacing the tracked files.
 
