@@ -32,6 +32,8 @@ When variants share a silhouette, keep one editable shape and swap the relevant 
 
 ## Check the saved model
 
+For a walkthrough with the bundled satchel, see [Check a saved Blockbench model](../docs/model-checks.md).
+
 Compare the reopened model with the reference at its intended display size. Choose a view that would reveal a missing or misplaced feature, such as a marking covered by a folded wing. If a material or layer is hard to judge, temporarily hide it and compare the same view, then restore the delivery state before capture. A preview may combine captures, labels or a scale reference. Every view of the subject should come from the checked delivery.
 
 Use the paths to the installed skill and saved model. Replace the example value for `--target` with the chosen baseline in texels per model unit. The checker uses Python's standard library.

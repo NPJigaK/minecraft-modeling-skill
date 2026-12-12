@@ -22,6 +22,36 @@ The checker processes each distinct path and each distinct blob once per run. It
 - A lightweight tag or an annotated tag resolves to its commit for the history scan. A tag targeting a non-commit cannot pass this check. Run the [release metadata check](release.md#check-the-release-text) separately for tag names and annotations, release titles, notes and attachment names.
 - The [workflow](../.github/workflows/public-records.yml) uses a full checkout. Push jobs check the event's ref update. Pull request jobs check the proposed merge against the base after confirming that the head is included. The workflow runs tests independently of the history result.
 
+## Optional pre-push hook
+
+From the repository root, check where Git gets its hook settings and which directory it will use.
+
+```sh
+git config --show-origin --show-scope --get-all core.hooksPath
+git rev-parse --path-format=absolute --git-path hooks
+git rev-parse --path-format=absolute --git-common-dir
+git worktree list
+```
+
+An unset `core.hooksPath` gives no output from the first command. Inspect the effective hook directory from the second command and the default `hooks` directory under the Git common directory. Files ending in `.sample` are templates. Setting `core.hooksPath` replaces the entire hook directory Git uses, including hooks other than `pre-push`. A repository-local setting is shared by linked worktrees, and a relative hooks path for a push is resolved from the worktree doing the push.
+
+Review the [tracked hook](../.githooks/pre-push) before using it.
+
+- If the effective directory already points to this repository's `.githooks`, the hook is configured.
+- Otherwise, if a different path is configured, the default directory has active hooks, or the clone has linked worktrees, keep the existing setup and run the [manual check](#run-the-equivalent-check-manually).
+- If `core.hooksPath` is unset, the default directory has no active hooks and this is the only worktree, opt in with `git config --local core.hooksPath .githooks`. Rerun the inspection commands to confirm. To undo this opt-in, check that the local value is still the one you added with `git config --local --get-all core.hooksPath`, then run `git config --local --unset core.hooksPath` and confirm Git again uses the default directory.
+
+The hook needs Python 3.11 or later as a `python` executable on Git's `PATH`. If it reports `python: not found`, run `python --version` in the environment that launches Git. Restore access to the interpreter there. Leave any pre-existing hook configuration in place.
+
+If you enabled the hook yourself using the steps above, you can also undo that opt-in and run the manual check with `python3`, the Windows launcher `py -3`, or the full path to Python. Check its version first. A manual check alone will leave the failing hook active on the next push.
+
+### Run the equivalent check manually
+
+Use a full-history clone and run the checker for each ref you will create or update at each push destination. Use the actual local tip in place of `HEAD` if you are pushing another branch or a tag. Skip ref deletions.
+
+- For an existing ref, get the current remote object ID with `git ls-remote --refs "PUSH_URL" refs/heads/my-branch`, substituting the push URL and destination ref. For a named remote such as `origin`, `git remote get-url --push --all origin` lists its push URLs. A successful query with no result means the ref is new. Substitute the remote ID for `REMOTE_OID` in `python -B scripts/check_public_records.py --base REMOTE_OID --head HEAD` if `git cat-file -e "REMOTE_OID^{commit}"` succeeds.
+- For a new ref or an old remote tip unavailable locally, run `python -B scripts/check_public_records.py --base 0000000000000000000000000000000000000000 --head HEAD` to check the full reachable history.
+
 ## Limits and results
 
 An initial 8 KiB sample containing a NUL marks the blob as binary unless it begins with a UTF-16 byte order mark. The checker drains binary blobs in chunks and reports counts of unique objects by signature. Multiple identical copies count once. It reads UTF-8 and BOM-marked UTF-16 text in chunks of at most 64 KiB and decodes each bounded object as a whole so matches can cross chunks. Invalid sequences use replacement characters. The 8 MiB limit applies separately to each text blob and raw commit object. The number of paths, objects and commits still affects total memory use.

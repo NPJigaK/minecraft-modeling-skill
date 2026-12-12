@@ -22,7 +22,13 @@ The [SkillSpector badge](https://github.com/NPJigaK/minecraft-modeling-skill/act
 
    To install manually, clone the tagged version with `git clone --branch v0.2.0 https://github.com/NPJigaK/minecraft-modeling-skill.git` and register the cloned folder using your agent's skill setup.
 
-2. **Choose a brief.** For local practice, attach the [field satchel reference image](assets/examples/field-satchel/comparison.png) and send the request below. Publishing or delivering a copy or adaptation of a bundled example generally requires separate permission. See the [terms for bundled examples](LICENSE#L38).
+2. **Check which copy is active.** Start a fresh session in your project and send this prompt.
+
+   > Which installed minecraft-modeling-skill did you select? Show the location of its SKILL.md and tell me one check from “Deliver and Verify”. If you can't find it, stop before creating files.
+
+   Confirm the folder matches your workspace or user-level installation. Inside the manual clone above, `git describe --tags --exact-match HEAD` should print `v0.2.0`. For a managed copy, check the recorded release in the installer. If the Skill is missing or a different copy loads, register the folder containing `SKILL.md` and repeat the check in a fresh session.
+
+3. **Choose a brief.** For local practice, attach the [field satchel reference image](assets/examples/field-satchel/comparison.png) and send the request below. Publishing or delivering a copy or adaptation of a bundled example generally requires separate permission. See the [terms for bundled examples](LICENSE#L38).
 
    > Use minecraft-modeling-skill to make the field satchel in the Finished model panel into a handheld item for Minecraft Java Edition. Keep the handle opening, the orange patch, and the brass buckle. Deliver an editable Blockbench model, its PNG texture, and a finished preview.
 
@@ -30,9 +36,11 @@ The [SkillSpector badge](https://github.com/NPJigaK/minecraft-modeling-skill/act
 
    > Use minecraft-modeling-skill to turn my sketch into an original handheld item for Minecraft Java Edition. Keep the silhouette and colors in my sketch. Deliver an editable Blockbench model, its PNG texture, and a finished preview.
 
-   You can write your request in your usual language. Keep the model texture beside the delivered `.bbmodel` when opening it in Blockbench.
+   You can write your request in your usual language.
 
-**Updating** works the same way. Choose a version from [GitHub Releases](https://github.com/NPJigaK/minecraft-modeling-skill/releases) and ask the agent to update the existing installation to that link.
+4. **Reopen the delivery.** Expect an editable `.bbmodel`, its PNG texture and a finished preview. Keep the PNG beside the model and open the saved `.bbmodel` in Blockbench. Compare the front with the preview. Look for a clear opening under the satchel’s handle, an orange patch on the left and a brass buckle on the right. If the model opens without its paint, [check the texture link](docs/model-checks.md#troubleshoot). You can also [run the checker on the bundled satchel](docs/model-checks.md).
+
+**Updating an installation?** [Check the version, preserve private edits and try a rollback](docs/updating.md) before replacing your current copy.
 
 Keep the complete folder containing `SKILL.md`, including the examples, scripts and license. To **verify the download**, compare the extracted source archive with the [v0.2.0 file sizes and SHA-256 checksums](docs/releases/v0.2.0.inventory.json) using the [verification steps](docs/release.md#verify-the-files).
 
@@ -102,7 +110,7 @@ Captured in Java Edition 1.21.1 with shaders off, at 2.5 blocks for the comparis
 
 ## Feedback
 
-Ideas for new examples and observations from in-game use are welcome. [Open an issue](https://github.com/NPJigaK/minecraft-modeling-skill/issues/new)
+[Report a problem](https://github.com/NPJigaK/minecraft-modeling-skill/issues/new?template=problem-report.yml) or [suggest an idea](https://github.com/NPJigaK/minecraft-modeling-skill/issues/new). Issues are public. [Remove private details](CONTRIBUTING.md#report-a-problem) before posting and share the fix in the same issue when you find it.
 
 Pull requests to improve the Skill are welcome. [Contributing](CONTRIBUTING.md)
 
