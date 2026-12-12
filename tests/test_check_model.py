@@ -222,6 +222,34 @@ class ModelCheckTest(unittest.TestCase):
             density = inspect_model(self.model_path, target=1)["density"]
             self.assertEqual(density["faces"][0]["target_comparison_uv"], (expected, "in_range"))
 
+    def test_summary_shows_axis_and_signed_delta_for_small_target_misses(self):
+        (self.directory / "paint.png").write_bytes(png(16, 16))
+        face = {"texture": 0, "uv": [0, 0, 1 + 2**-42, 1 - 2**-42]}
+        cube = element("unit", [0] * 3, [1] * 3, faces={"north": face})
+        self.write_model([cube], textures=[{"relative_path": "paint.png"}])
+        result = self.run_cli("--target", "1", "--relative-tolerance", "0")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn(f"U={1 + 2**-42} (dense, delta +2.27374e-13)", result.stdout)
+        self.assertIn(f"V={1 - 2**-42} (sparse, delta -2.27374e-13)", result.stdout)
+
+    def test_default_ranking_filters_roundoff_but_keeps_unequal_and_collapsed_faces(self):
+        (self.directory / "paint.png").write_bytes(png(16, 16))
+        faces = {side: {"texture": 0, "uv": uv} for side, uv in [
+            ("north", [0, 0, 1, 1 + 2**-42]),
+            ("south", [10, 0, 10.00001, 0.00001]),
+            ("east", [0, 0, 1, 1.001]),
+            ("west", [0, 0, 0, 1]),
+        ]}
+        self.write_model([element("unit", [0] * 3, [1] * 3, faces=faces)],
+                         textures=[{"relative_path": "paint.png"}])
+        result = self.run_cli()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertNotIn("unit/north", result.stdout)
+        self.assertNotIn("unit/south", result.stdout)
+        self.assertIn("unit/east", result.stdout)
+        self.assertIn("unit/west", result.stdout)
+        self.assertEqual(len(inspect_model(self.model_path)["density"]["faces"]), 4)
+
     def test_flipbook_density_uses_frame_height_and_skips_zero_area_faces(self):
         source = "data:image/png;base64," + base64.b64encode(png(32, 64)).decode("ascii")
         face = {"texture": "paint slot", "uv": [0, 0, 2, 2]}

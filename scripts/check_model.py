@@ -637,18 +637,34 @@ def density_exceptions(cubes, selectors, report):
     return exceptions
 
 
-def compare_density(value, start, end, minimum, maximum):
+def density_roundoff(value, start, end):
     # For a short span far from zero, the endpoint rounding can dominate
     # the conversion error. Propagate it separately from the chosen band.
     span = abs(end - start)
     rounding = 8 * math.ulp(value)
     if span:
         rounding += value * ((math.ulp(start) + math.ulp(end)) / span / 2)
+    return rounding
+
+
+def compare_density(value, start, end, minimum, maximum):
+    rounding = density_roundoff(value, start, end)
     if value < minimum and (value == 0 or minimum - value > rounding):
         return "sparse"
     if value > maximum and value - maximum > rounding:
         return "dense"
     return "in_range"
+
+
+def show_anisotropy(face):
+    if face["collapsed_uv"]:
+        return True
+    u, v = face["texels_per_model_unit_uv"]
+    left, top, right, bottom = face["uv"]
+    # Allow for rounded UV endpoints and tiny differences in saved model
+    # spans. This only filters the untargeted summary, never measurements.
+    uncertainty = density_roundoff(u, left, right) + density_roundoff(v, top, bottom)
+    return abs(u - v) > max(uncertainty, 1e-12 * max(u, v))
 
 
 def measure_density(cubes, model, model_path, target, tolerance, selectors, report, delivery):
@@ -877,24 +893,32 @@ def print_summary(report):
         if fallback_count:
             print(f"  Used alternate saved PNG sources for {fallback_count} textures with unavailable links (see --json).")
         for axis, summary in zip("UV", density["summary_uv"]):
-            print(f"  {axis}: {summary['min']:.5g} to {summary['max']:.5g} texels/model unit (median {summary['median']:.5g})")
+            print(f"  {axis}: {summary['min']} to {summary['max']} texels/model unit (median {summary['median']})")
         target = density["target_texels_per_model_unit"]
         if target is not None:
             fraction = density["relative_tolerance"]
-            print(f"  Target {target:g} +/-{fraction:.0%}: {density['faces_outside_target']} faces outside range, "
+            print(f"  Target {target} +/-{fraction * 100:.12g}%: {density['faces_outside_target']} faces outside range, "
                   f"{density['exceptions_outside_target']} outside range with declared exceptions.")
             for entry in density["concentrations"][:5]:
                 print(f"     {entry['path']}: {entry['faces_outside_target']} faces outside range")
         ranked = [face for face in faces if not face["target_exception"]]
         if target is None:
             ranked.sort(key=lambda face: (face["collapsed_uv"], face["anisotropy"] or 0), reverse=True)
-            ranked = [face for face in ranked if face["collapsed_uv"] or face["anisotropy"] > 1 + ANGLE_PRECISION]
+            ranked = [face for face in ranked if show_anisotropy(face)]
         else:
             ranked = [face for face in ranked if any(axis != "in_range" for axis in face["target_comparison_uv"])]
-            ranked.sort(key=lambda face: max(abs(value / target - 1) for value in face["texels_per_model_unit_uv"]), reverse=True)
+            ranked.sort(key=lambda face: max(abs(value - target) for value, result in
+                                             zip(face["texels_per_model_unit_uv"], face["target_comparison_uv"])
+                                             if result != "in_range"), reverse=True)
         for face in ranked[:5]:
-            u, v = face["texels_per_model_unit_uv"]
-            print(f"     {face['element']['path']}/{face['side']}: U={u:.5g}, V={v:.5g} texels/model unit")
+            axes = []
+            for index, (axis, value) in enumerate(zip("UV", face["texels_per_model_unit_uv"])):
+                label = f"{axis}={value}"
+                if target is not None:
+                    result = face["target_comparison_uv"][index]
+                    label += f" ({result}, delta {value - target:+.6g})"
+                axes.append(label)
+            print(f"     {face['element']['path']}/{face['side']}: {', '.join(axes)} texels/model unit")
     for entry in report["issues"][:10]:
         print(f"  {entry['area']} / {entry['location']}: {entry['message']}")
     if len(report["issues"]) > 10:

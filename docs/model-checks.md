@@ -14,6 +14,10 @@ Expect `[complete]`, 21 visible cuboids in one connected component, `surface con
 
 Set `--target` to your model's intended texels per model unit. The default band is ±20% on each UV axis. Change it with `--relative-tolerance`, expressed as a fraction, when the project uses a different band.
 
+In the current checker, each listed outlier shows the U and V values, their classifications and their signed differences from the target in texels per model unit. A positive delta is denser than the target. Each axis has its own rounding allowance based on its UV endpoints, even at zero tolerance.
+
+Without a target, the short list highlights collapsed UVs and unequal densities. It ignores U/V differences within the estimated UV rounding error or one part in a trillion of the larger value. All measured faces remain in JSON.
+
 - **Exit `0` and `complete`** mean the checker finished without reporting an issue. Disconnected parts, density outliers, or even zero measured UV faces can still appear in a completed report.
 - **Exit `2` and `incomplete`** mean the report contains issues. Read `issues` even if some measurements are available. Invalid command arguments also exit `2` and print a usage error.
 
