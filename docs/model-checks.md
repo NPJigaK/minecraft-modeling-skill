@@ -23,6 +23,18 @@ Without a target, the short list highlights collapsed UVs and unequal densities.
 
 Geometry checks cover visible Generic Model v5 cuboids with supported transforms. UV density also requires explicit per-face mappings. Use the editor or target runtime to inspect skipped geometry, finished appearance, display transforms, and motion.
 
+### Supported project files
+
+The checker reads Generic Model projects (`meta.model_format` equal to `free`) with a file version of `5.<minor>` or `5.<minor>.<patch>`. Each placeholder is one or more ASCII digits, for example `5.0`, `5.10` or `5.2.4`. This is the checker's input syntax. The file version and the installed Blockbench version are separate.
+
+| Reported issue | Next step |
+| --- | --- |
+| Malformed `meta.format_version`, such as `5`, `5.foo` or a JSON number | Reopen the original project in Blockbench and save a fresh copy. |
+| Unsupported file version, such as `4.10` or `6.0` | Use a checker for that version or save a compatible 5.x copy if the editor supports it. |
+| Unsupported `meta.model_format`, such as `java_block` | Inspect it in the native format. If you need Generic measurements, convert a copy and verify its transforms and UVs. |
+
+Both fields are checked before measurement. Editing a version or format label by hand does not convert the project.
+
 ## Read the JSON report
 
 ```sh
@@ -39,9 +51,17 @@ The current checker resolves each `--pair` selector against saved names, outline
 
 After a successful outliner traversal, `scope.element_counts.total` equals the sum of `measured`, `hidden`, `unsupported_element`, `group_transform` and `unresolved_placement`. The older `scope.unsupported_elements` combines the last three. Groups themselves do not count as elements. A hidden descendant counts only as hidden. Each visible descendant blocked by a parent transform counts once against the first failed ancestor in `scope.failed_groups`, which gives the group's UUID, path, error and skipped count. An element without an outliner placement has no saved path.
 
+### Cuboids with reversed coordinates
+
+A saved axis can run from a larger coordinate to a smaller one. The checker keeps each saved face name, UV rectangle and rotation. Use the saved `side` for density exceptions. The additional `local_side` locates the face before cube and parent rotations. For example, on a cuboid with reversed Y bounds the saved `up` face is physically on the lower side (`down`).
+
+The midpoint uses the signed span. Each local length is `abs((to - from + 2 * inflate) * stretch)` before any rotation rescale. Increasing `inflate` can shrink a reversed span. Nonpositive stretch and inflation that crosses through zero to reverse an axis remain unsupported. A zero span stays zero for measurement, even if the editor adds a small preview thickness.
+
+Both [grassland glider projects](../assets/examples/grassland-creature-two-clients/README.md) named `grassland_glider.bbmodel` measure 59 cuboids and 354 faces each. We opened the published files in Blockbench Desktop 5.2.4, compared mesh dimensions and world centers, and matched the two right whiskers' UVs to their mesh faces. The whiskers each measure 1.9 × 0.12 × 0.14 units. Their saved `up` faces lie at Y = 8 and 8.55, and their `down` faces at Y = 8.12 and 8.67. The [inventory tests](../tests/test_model_inventory.py) check their face mapping, gap and density.
+
 ### Report version 1
 
-The current checker includes the integer `report_version` in every report, including failed delivery checks. The v0.2.0 release predates this field. Treat a missing version as unversioned. Check the version before reading a report and allow additional fields within version 1. The separate `format_version` comes from the input model.
+The current checker includes the integer `report_version` in every report, including failed delivery checks. The v0.2.0 release predates this field. Treat a missing version as unversioned. Check the version before reading a report and allow additional fields within version 1. The separate `format_version` and `model_format` come from the input model.
 
 From Python, use `from scripts.check_model import inspect_model` in the repository root. For example, `inspect_model(path, target=1, tolerance=0.2, pairs=[("Left handle foot", "Left handle upright")])` returns a dictionary for the satchel. Pass a path string or `Path`, pairs of selectors and an optional `exceptions` sequence of density selectors. The target must be finite and positive and is required for exceptions. Tolerance must be in the range `0 <= tolerance < 1`. Invalid density options raise `ValueError` before opening the file. The CLI exits `2` with usage text on stderr and no report in that case.
 
@@ -90,6 +110,36 @@ The current checker rejects ambiguous selectors. For example, `Bracket/north` mi
 | One face of that part | `--allow-density-face UUID north` | `(uuid, "north")` |
 
 Use `north`, `south`, `east`, `west`, `up` or `down`. For each resolved selector, `density.exceptions` records the UUID, requested side (`null` for the entire part) and `matched_faces`. An empty match list means no face was measured for that selector and the report is incomplete. Overlapping exceptions count an outlier only once.
+
+## What PNG validation covers
+
+The checker uses the PNG's physical dimensions for UV density. `png_size` checks the signature, chunk boundaries and CRCs, header dimensions and encoding, presence and size of an indexed palette, recognized critical chunks and a final empty `IEND`. It rejects APNG animation. It inflates the image data to at most 256 MiB of scanlines and checks the zlib stream, expected row lengths and filter codes 0–4, including each nonempty Adam7 pass.
+
+These checks establish the row layout needed for measurement. They do not apply the row filters, validate every palette index or interpret every ancillary chunk. To check actual pixels, load the whole image in a decoder. Reopen the delivered model in the target editor or game to judge UV placement, transparency, color and animation at the intended display size.
+
+The [optional decoder tests](../tests/test_png_structure.py) compare the structural result with a full Pillow decode. The following outcomes were verified with Pillow 13.0.0.
+
+| Fixture | Structure check | Pillow |
+| --- | --- | --- |
+| RGBA, packed palette with transparency, seven-pass Adam7 | Expected dimensions | Expected RGBA pixels, including the transparent color |
+| Filter code 5 | Rejects | Rejects |
+| Unknown critical chunk or indexed image missing its palette | Rejects | Loads an image |
+| One-byte `pHYs` metadata with a valid CRC | Returns dimensions | Rejects the short payload |
+
+### Compare linked and embedded textures
+
+In `density.textures_by_slot`, `measurement_source` gives the PNG used for UV density. The first readable saved link wins (`linked`). If no link resolves, the checker can measure the saved data URL (`embedded`). It records failed links in `unavailable_links`. A normal run checks textures used by measured faces. Use `--delivery` to check every slot, including unused textures.
+
+When a slot has both a readable link and an embedded data URL, the [PNG reader](../scripts/check_model.py) compares byte lengths and SHA-256 first. Look for `source_comparison.status`.
+
+| Status | Meaning | Action |
+| --- | --- | --- |
+| `identical` | Both byte counts and hashes match. Comparison stops here. | Continue with the usual visual checks. |
+| `same_pixels` | File bytes differ. Dimensions and decoded RGBA samples match. | Check metadata or color profiles if the images look different. This result alone permits exit 0. |
+| `different_pixels` | Dimensions or at least one sample differ. | Choose the intended paint, relink or refresh the saved copy, and rerun. The report is incomplete (exit 2). |
+| `unverified` | The checker could not compare the copies. | Read the error, check both images independently and correct the input or delivery limit. The report is incomplete (exit 2). |
+
+Different dimensions establish a mismatch after structural validation. For differing files with matching dimensions, the checker reconstructs static pixels, including palette transparency and Adam7 passes, and hashes 16-bit RGBA samples in row order. It preserves colors under zero alpha and ignores color management metadata. Pixel reconstruction is limited to 16,777,216 pixels per image. A valid linked PNG still supplies measurements if the embedded copy is damaged. The structural check runs on the measured PNG in every case.
 
 ## Troubleshoot
 

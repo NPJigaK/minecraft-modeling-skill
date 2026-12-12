@@ -4,9 +4,11 @@ from __future__ import annotations
 
 import argparse
 import base64
+import hashlib
 import json
 import math
 import os
+import re
 import struct
 import sys
 import tempfile
@@ -22,8 +24,11 @@ ZERO = (0.0, 0.0, 0.0)
 BASIS = ((1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0))
 ONES = (1.0, 1.0, 1.0)
 FACE_AXES = {"north": (0, 1), "south": (0, 1), "east": (2, 1), "west": (2, 1), "up": (0, 2), "down": (0, 2)}
+AXIS_SIDES = (("west", "east"), ("down", "up"), ("north", "south"))
 ANGLE_PRECISION = 32 * math.ulp(1.0)
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
+PNG_CHANNELS = {0: 1, 2: 3, 3: 1, 4: 2, 6: 4}
+PNG_PIXEL_LIMIT = 4096 * 4096
 MODEL_LIMIT = 32 * 1024**2
 TEXTURE_LIMIT = 16 * 1024**2
 REPORT_VERSION = 1
@@ -136,6 +141,15 @@ class Cuboid:
     half_sizes: tuple
     precision: float
     rotations: tuple = ()
+    reversed_axes: tuple = ()
+
+    def local_side(self, side):
+        """Locate a saved face on the physical cuboid before rotation."""
+        for axis in self.reversed_axes:
+            low, high = AXIS_SIDES[axis]
+            if side in (low, high):
+                return high if side == low else low
+        return side
 
     def radius(self, axis):
         return sum(size * abs(dot(edge, axis)) for edge, size in zip(self.axes, self.half_sizes))
@@ -154,11 +168,16 @@ def saved_cube(key, name, path, element, parent):
     angles = vector(element.get("rotation", ZERO), 3, "rotation")
     inflate = number(element.get("inflate", 0), "inflate")
     stretch = vector(element.get("stretch", ONES), 3, "stretch")
-    half_size = scaled(subtract(stop, start), 0.5)
-    require(min(half_size) >= 0 and min(stretch) > 0, "Reversed bounds or nonpositive stretch are unsupported")
-    adjusted = tuple((side + inflate) * factor for side, factor in zip(half_size, stretch))
-    require(min(adjusted) >= 0, "Inflate inverts a cube axis")
-    center = add(start, half_size)
+    require(min(stretch) > 0, "Nonpositive cube stretch is unsupported")
+    # Blockbench attaches the named faces to the original endpoints. Inflate
+    # changes the signed span before stretch, including on reversed axes.
+    signed_half = scaled(subtract(stop, start), 0.5)
+    center = add(start, signed_half)
+    reversed_axes = tuple(axis for axis, side in enumerate(signed_half) if side < 0)
+    inflated = tuple(side + inflate for side in signed_half)
+    require(all(after <= 0 if before < 0 else after >= 0 for before, after in zip(signed_half, inflated)),
+            "Inflate inverts a cube axis")
+    adjusted = tuple(abs(side) * factor for side, factor in zip(inflated, stretch))
     transform = parent.about(pivot, rotation_axes(angles))
     if element.get("rescale") is True:
         # Blockbench compensates rotated cubes by scaling each local axis
@@ -177,7 +196,8 @@ def saved_cube(key, name, path, element, parent):
     require(all(map(math.isfinite, (*world_center, *adjusted))), "Transformed cube exceeds numeric range")
     magnitude = max(transform.magnitude, *map(abs, (*start, *stop, *center, *world_center)), *adjusted)
     precision = 64 * math.ulp(magnitude)
-    return Cuboid(key, name, path, element, world_center, transform.axes, adjusted, precision, transform.rotations)
+    return Cuboid(key, name, path, element, world_center, transform.axes, adjusted, precision,
+                  transform.rotations, reversed_axes)
 
 
 def issue(report, area, location, message):
@@ -499,12 +519,38 @@ def measure_geometry(index, hidden, pairs, report):
             "hidden": hidden, "cuboids": len(cubes)}
 
 
+@dataclass(frozen=True)
+class ScanPass:
+    x: int
+    y: int
+    dx: int
+    dy: int
+    columns: int
+    rows: int
+    stride: int
+
+
+@dataclass(frozen=True)
+class Raster:
+    size: tuple
+    depth: int
+    color: int
+    palette: bytes | None
+    transparency: bytes | None
+    passes: list[ScanPass]
+    raw: bytes
+
+
 def png_size(data):
-    """Read physical PNG dimensions and validate the compressed scanlines."""
+    """Check the PNG structure and scanline layout without reconstructing pixels."""
+    return read_png(data).size
+
+
+def read_png(data, *, for_comparison=False):
     require(data.startswith(PNG_SIGNATURE), "Expected a PNG image")
     view = memoryview(data)
     offset = len(PNG_SIGNATURE)
-    header = palette = None
+    header = palette = transparency = None
     blocks = []
     ended = False
     while offset + 12 <= len(data):
@@ -521,7 +567,11 @@ def png_size(data):
             blocks.append(view[start:end])
         elif kind == b"PLTE":
             require(palette is None and not blocks and 0 < size <= 768 and size % 3 == 0, "Invalid PNG palette")
-            palette = size // 3
+            palette = data[start:end]
+        elif kind == b"tRNS" and for_comparison:
+            require(transparency is None and not blocks and 0 < size <= 256, "Invalid PNG transparency chunk")
+            require(header[3] != 3 or palette is not None, "PNG transparency precedes palette")
+            transparency = data[start:end]
         elif kind == b"IEND":
             require(size == 0 and offset == len(data), "Invalid PNG end chunk")
             ended = True
@@ -532,11 +582,12 @@ def png_size(data):
             require(kind[0] & 32, f"Unsupported PNG critical chunk {kind!r}")
     require(ended and blocks and header is not None, "PNG image data is incomplete")
     width, height, depth, color, compression, filter_method, interlace = header
-    channels = {0: 1, 2: 3, 3: 1, 4: 2, 6: 4}
     depths = {0: (1, 2, 4, 8, 16), 2: (8, 16), 3: (1, 2, 4, 8), 4: (8, 16), 6: (8, 16)}
     require(0 < width < 2**31 and 0 < height < 2**31 and depth in depths.get(color, ()), "Unsupported PNG dimensions or color format")
     require(compression == filter_method == 0 and interlace in (0, 1), "Unsupported PNG encoding")
-    require(color != 3 or palette is not None and palette <= 2**depth, "Missing or invalid indexed PNG palette")
+    require(color != 3 or palette is not None and len(palette) // 3 <= 2**depth, "Missing or invalid indexed PNG palette")
+    if for_comparison:
+        require(width * height <= PNG_PIXEL_LIMIT, f"PNG exceeds the {PNG_PIXEL_LIMIT} pixel comparison limit")
     passes = ((0, 0, 1, 1),) if interlace == 0 else (
         (0, 0, 8, 8), (4, 0, 8, 8), (0, 4, 4, 8), (2, 0, 4, 4),
         (0, 2, 2, 4), (1, 0, 2, 2), (0, 1, 1, 2),
@@ -546,18 +597,134 @@ def png_size(data):
         if x < width and y < height:
             columns = (width - x + dx - 1) // dx
             rows = (height - y + dy - 1) // dy
-            scanlines.append((rows, 1 + (columns * channels[color] * depth + 7) // 8))
-    expected = sum(rows * stride for rows, stride in scanlines)
+            stride = 1 + (columns * PNG_CHANNELS[color] * depth + 7) // 8
+            scanlines.append(ScanPass(x, y, dx, dy, columns, rows, stride))
+    expected = sum(p.rows * p.stride for p in scanlines)
     require(expected <= 256 * 1024**2, "Decoded PNG scanlines exceed the 256 MiB validation limit")
     inflater = zlib.decompressobj()
     raw = inflater.decompress(b"".join(blocks), expected + 1)
     require(inflater.eof and not inflater.unused_data and len(raw) == expected, "Invalid PNG scanline length")
     start = 0
-    for rows, stride in scanlines:
-        stop = start + rows * stride
-        require(all(raw[index] <= 4 for index in range(start, stop, stride)), "Invalid PNG scanline filter")
+    for p in scanlines:
+        stop = start + p.rows * p.stride
+        require(all(raw[index] <= 4 for index in range(start, stop, p.stride)), "Invalid PNG scanline filter")
         start = stop
-    return width, height
+    return Raster((width, height), depth, color, palette, transparency, scanlines, raw)
+
+
+def paeth(left, above, diagonal):
+    estimate = left + above - diagonal
+    a, b, c = abs(estimate - left), abs(estimate - above), abs(estimate - diagonal)
+    if a <= b and a <= c:
+        return left
+    return above if b <= c else diagonal
+
+
+def unfilter(row, method, previous, step):
+    if method == 0:
+        return
+    for i in range(len(row)):
+        left = row[i - step] if i >= step else 0
+        above = previous[i]
+        if method == 1:
+            predictor = left
+        elif method == 2:
+            predictor = above
+        elif method == 3:
+            predictor = (left + above) // 2
+        else:  # Filter codes were validated before reconstruction.
+            predictor = paeth(left, above, previous[i - step] if i >= step else 0)
+        row[i] = (row[i] + predictor) & 255
+
+
+def samples(row, columns, depth, channels):
+    if depth < 8:
+        # Only grayscale and palette indices can be packed. Skip row padding.
+        for bit in range(0, columns * depth, depth):
+            yield ((row[bit // 8] >> (8 - depth - bit % 8)) & ((1 << depth) - 1),)
+    else:
+        yield from struct.iter_unpack(f">{channels}{'B' if depth == 8 else 'H'}", row)
+
+
+def color_table(image):
+    """Expand palette alpha or recover a grayscale/RGB transparency key in native precision."""
+    alpha = image.transparency
+    if image.color == 3:
+        entries = len(image.palette) // 3
+        require(alpha is None or len(alpha) <= entries, "Invalid PNG palette transparency")
+        alpha = (alpha or b"").ljust(entries, b"\xff")
+        return [(r * 257, g * 257, b * 257, a * 257)
+                for (r, g, b), a in zip(struct.iter_unpack("BBB", image.palette), alpha)], None
+    if alpha is None:
+        return None, None
+    require(image.color in (0, 2) and len(alpha) == 2 * PNG_CHANNELS[image.color], "Invalid PNG transparency key")
+    key = struct.unpack(f">{PNG_CHANNELS[image.color]}H", alpha)
+    require(max(key) < 1 << image.depth, "PNG transparency key exceeds sample depth")
+    return None, key
+
+
+def pixel_digest(data):
+    """Hash dimensions and unpremultiplied RGBA16 samples in display row order."""
+    image = read_png(data, for_comparison=True)
+    width, height = image.size
+    channels = PNG_CHANNELS[image.color]
+    step = (channels * image.depth + 7) // 8
+    scale = 65535 // ((1 << image.depth) - 1)
+    palette, key = color_table(image)
+    pixels = bytearray(width * height * 8)
+    raw = memoryview(image.raw)
+    offset = 0
+    for p in image.passes:
+        previous = bytes(p.stride - 1)
+        for y in range(p.y, height, p.dy):
+            row = bytearray(raw[offset + 1:offset + p.stride])
+            unfilter(row, raw[offset], previous, step)
+            previous = row
+            offset += p.stride
+            dest = (width * y + p.x) * 8
+            for values in samples(row, p.columns, image.depth, channels):
+                if palette is not None:
+                    require(values[0] < len(palette), "PNG index exceeds palette")
+                    r, g, b, a = palette[values[0]]
+                else:
+                    if image.color in (0, 4):
+                        r = g = b = values[0] * scale
+                    else:
+                        r, g, b = values[0] * scale, values[1] * scale, values[2] * scale
+                    a = values[-1] * scale if image.color in (4, 6) else (0 if values == key else 65535)
+                struct.pack_into(">4H", pixels, dest, r, g, b, a)
+                dest += 8 * p.dx
+    digest = hashlib.sha256(struct.pack(">II", width, height))
+    digest.update(pixels)
+    return digest.digest()
+
+
+def compare_png(linked, embedded, *, linked_size=None, pixel_cache=None):
+    """Compare two copies, reusing only pixel digests within a single model check."""
+    def fingerprint(data):
+        return {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+
+    result = {"linked": fingerprint(linked), "embedded": fingerprint(embedded)}
+    if result["linked"] == result["embedded"]:
+        return {**result, "status": "identical"}
+    if pixel_cache is None:
+        pixel_cache = {}
+
+    def digest(data, identity):
+        key = identity["bytes"], identity["sha256"]
+        if key not in pixel_cache:
+            pixel_cache[key] = pixel_digest(data)
+        return pixel_cache[key]
+
+    try:
+        # The caller already measured the link. Resolve broken streams and
+        # different dimensions before reconstructing potentially large images.
+        same = (linked_size or png_size(linked)) == read_png(embedded, for_comparison=True).size
+        if same:
+            same = digest(embedded, result["embedded"]) == digest(linked, result["linked"])
+    except (ValueError, zlib.error) as error:
+        return {**result, "status": "unverified", "error": str(error)}
+    return {**result, "status": "same_pixels" if same else "different_pixels"}
 
 
 def package_path(value):
@@ -616,6 +783,20 @@ class Delivery:
         raise ValueError(f"{value!r} is outside the package root and configured --shared-root directories")
 
 
+def embedded_png(source, delivery):
+    prefix = "data:image/png;base64,"
+    require(isinstance(source, str) and source[:len(prefix)].lower() == prefix,
+            "Embedded texture is not a PNG data URL")
+    encoded = source[len(prefix):]
+    if delivery:
+        padding = 2 if encoded.endswith("==") else int(encoded.endswith("="))
+        decoded_size = len(encoded) // 4 * 3 - padding
+        require(len(encoded) % 4 == 0, "Invalid base64 length for embedded PNG")
+        require(decoded_size <= delivery.texture_limit,
+                f"Embedded PNG exceeds --max-texture-bytes ({delivery.texture_limit} bytes)")
+    return base64.b64decode(encoded, validate=True)
+
+
 def image_source(entry, model_path, backup, delivery):
     failed_links = []
     for field in ("relative_path", "path"):
@@ -630,26 +811,19 @@ def image_source(entry, model_path, backup, delivery):
             except (OSError, ValueError, RuntimeError) as error:
                 failed_links.append({"path": value, "error": getattr(error, "strerror", None) or str(error)})
             else:
-                result = {"linked_png": value, "unavailable_links": failed_links}
+                result = {"measurement_source": "linked", "linked_png": value, "unavailable_links": failed_links}
                 if delivery:
                     result["origin"] = origin
                 return data, result
     source = entry.get("source")
-    if isinstance(source, str) and source.startswith("data:image/png;base64,"):
-        encoded = source.split(",", 1)[1]
-        if delivery:
-            padding = 2 if encoded.endswith("==") else int(encoded.endswith("="))
-            decoded_size = len(encoded) // 4 * 3 - padding
-            require(len(encoded) % 4 == 0, "Invalid base64 length for embedded PNG")
-            require(decoded_size <= delivery.texture_limit,
-                    f"Embedded PNG exceeds --max-texture-bytes ({delivery.texture_limit} bytes)")
-        return base64.b64decode(encoded, validate=True), {"embedded_png": True, "unavailable_links": failed_links}
-    require(not source, "Embedded texture is not a PNG data URL")
+    if source:
+        return embedded_png(source, delivery), {"measurement_source": "embedded", "embedded_png": True,
+                                                "unavailable_links": failed_links}
     details = ", ".join(f"{link['path']}: {link['error']}" for link in failed_links)
     raise ValueError(f"No linked or embedded PNG resolves from the saved texture{f' ({details})' if details else ''}")
 
 
-def measure_texture(entry, model, model_path, delivery):
+def measure_texture(entry, model, model_path, delivery, *, pixel_cache=None):
     require(isinstance(entry, dict), "Invalid texture record")
     require(not entry.get("layers_enabled"), "Editable texture layers are unsupported")
     resolution = model.get("resolution", {})
@@ -661,6 +835,14 @@ def measure_texture(entry, model, model_path, delivery):
     require(wrap in ("limited", "repeat", "clamp"), f"Unsupported wrap mode {wrap!r}")
     data, source = image_source(entry, model_path, model["meta"].get("backup"), delivery)
     width, height = png_size(data)
+    saved = entry.get("source")
+    if "linked_png" in source and isinstance(saved, str) and saved[:5].lower() == "data:":
+        try:
+            embedded = embedded_png(saved, delivery)
+        except ValueError as error:
+            source["source_comparison"] = {"status": "unverified", "error": str(error)}
+        else:
+            source["source_comparison"] = compare_png(data, embedded, linked_size=(width, height), pixel_cache=pixel_cache)
     # Generic models use the per-texture UV aspect and infer vertical frames.
     frames = max(1, math.ceil((logical_width / logical_height) / (width / height) - 0.05))
     return {"name": entry.get("name"), "png_size": (width, height), "uv_size": (logical_width, logical_height),
@@ -700,7 +882,7 @@ def texture_density(cube, side, face, texture):
     ratio = max(u, v) / min(u, v) if min(u, v) > 0 else None
     require(all(map(math.isfinite, (*model_size, *texel_size, u, v))) and (ratio is None or math.isfinite(ratio)),
             "UV density exceeds numeric range")
-    return {"side": side, "uv": (left, top, right, bottom), "rotation": rotation,
+    return {"side": side, "local_side": cube.local_side(side), "uv": (left, top, right, bottom), "rotation": rotation,
             "model_axes_for_uv": ("XYZ"[u_axis], "XYZ"[v_axis]), "model_units_for_uv": model_size,
             "texel_span_uv": texel_size, "texels_per_model_unit_uv": (u, v),
             "anisotropy": ratio, "collapsed_uv": min(u, v) == 0}
@@ -767,15 +949,23 @@ def measure_density(index, model, model_path, target, tolerance, selectors, repo
     matches = defaultdict(list)
     for entry in exceptions:
         matches[entry["uuid"], entry["side"]].append(entry)
-    images, faces = {}, []
+    images, faces, pixel_cache = {}, [], {}
     skipped = Counter()
 
     def load_texture(slot):
         if slot not in images:
             try:
-                images[slot] = measure_texture(textures[slot], model, model_path, delivery)
+                images[slot] = measure_texture(textures[slot], model, model_path, delivery, pixel_cache=pixel_cache)
             except (ValueError, OSError, OverflowError, zlib.error) as error:
                 images[slot] = {"error": str(error)}
+            else:
+                texture = images[slot]
+                comparison = texture.get("source_comparison", {})
+                if comparison.get("status") in ("different_pixels", "unverified"):
+                    reason = (f"Could not compare PNGs ({comparison['error']})" if "error" in comparison
+                              else "Linked and embedded PNG pixels differ")
+                    issue(report, "density", f"textures[{slot}]",
+                          f"{reason}. Measured linked PNG {texture['linked_png']!r}. Check both copies before delivery.")
         return images[slot]
 
     if delivery:
@@ -862,8 +1052,22 @@ def empty_report(path):
     scope = {"pose": "static_saved_pose", "clips_evaluated": False, "saved_clips": None,
              "element_counts": None, "failed_groups": None,
              "hidden_parts": None, "unsupported_elements": None, "measured_faces": None, "unassigned_faces": None}
-    return {"report_version": REPORT_VERSION, "model": str(path), "format_version": None,
+    return {"report_version": REPORT_VERSION, "model": str(path), "format_version": None, "model_format": None,
             "scope": scope, "geometry": None, "density": None, "issues": []}
+
+
+def check_project_format(meta, report):
+    version = report["format_version"] = meta.get("format_version")
+    kind = report["model_format"] = meta.get("model_format")
+    if not isinstance(version, str) or not re.fullmatch(r"(?:0|[1-9][0-9]*)\.[0-9]+(?:\.[0-9]+)?", version):
+        issue(report, "model", "meta.format_version",
+              "Malformed file version. Reopen the original in Blockbench and save a fresh copy with a numeric version such as '5.0'.")
+    elif not version.startswith("5."):
+        issue(report, "model", "meta.format_version",
+              f"Unsupported file version {version!r}. Use a compatible checker or save a copy in file format 5.x.")
+    if kind != "free":
+        issue(report, "model", "meta.model_format",
+              f"Unsupported project format {kind!r}. Check it in its native editor or convert a copy to Generic Model ('free').")
 
 
 def validate_density_options(target, tolerance, exceptions):
@@ -905,10 +1109,10 @@ def inspect_model(path, target=None, tolerance=0.2, pairs=(), exceptions=(), *, 
         clips = model.get("animations", [])
         if isinstance(clips, list):
             report["scope"]["saved_clips"] = len(clips)
-        version = model["meta"].get("format_version")
-        report["format_version"] = version
-        require(isinstance(version, str) and version.partition(".")[0] == "5" and model["meta"].get("model_format") == "free",
-                "Expected a Blockbench Generic (free) .bbmodel in file format 5.x")
+        check_project_format(model["meta"], report)
+        if report["issues"]:
+            report["status"] = "incomplete"
+            return report
         index, hidden = visible_cubes(model, report)
     except (OSError, ValueError, OverflowError, RecursionError) as error:
         issue(report, "model", "project", error)
@@ -1011,6 +1215,10 @@ def print_summary(report):
         fallback_count = sum(bool(texture.get("unavailable_links")) for texture in density["textures_by_slot"].values())
         if fallback_count:
             print(f"  Used alternate saved PNG sources for {fallback_count} textures with unavailable links (see --json).")
+        for slot, texture in density["textures_by_slot"].items():
+            if texture.get("source_comparison", {}).get("status") == "same_pixels":
+                print(f"  Texture {slot} has different PNG encodings with the same pixels. "
+                      f"Measured linked PNG {texture['linked_png']!r}.")
         for axis, summary in zip("UV", density["summary_uv"]):
             print(f"  {axis}: {summary['min']} to {summary['max']} texels/model unit (median {summary['median']})")
         target = density["target_texels_per_model_unit"]

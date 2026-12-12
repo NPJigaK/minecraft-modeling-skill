@@ -62,6 +62,8 @@ Repeat `--include` for each PNG, preserving subfolders. The checker copies just 
 
 For a project that depends on shared textures, pass `--shared-root DIR` for each permitted directory. Absolute links and links to sibling folders must resolve inside an explicit shared root. These shared files stay external and must be available to the recipient. The default input limits are 32 MiB for the model and 16 MiB per PNG, including decoded base64 input. Adjust them in bytes with `--max-model-bytes` and `--max-texture-bytes`. Only regular files are accepted. The separate 256 MiB limit on expanded PNG scanlines still applies.
 
+The [PNG structure check](../docs/model-checks.md#what-png-validation-covers) verifies dimensions and scanline layout. When [linked and embedded copies differ](../docs/model-checks.md#compare-linked-and-embedded-textures), the checker measures the linked PNG and distinguishes equivalent pixels from changed pixels. Confirm which copy is current before saving a replacement. Decode the full image and inspect it on the model to check painted details, transparency and UV placement.
+
 ## Report what you verified
 
 Keep the handoff specific to the request. A saved-file measurement covers the geometry it read. A fresh editor session tests reopening, a preview shows a particular view, and a game session tests the exported asset in its renderer. Check playback through the motion when it matters. Adapt these examples to the evidence you actually have.

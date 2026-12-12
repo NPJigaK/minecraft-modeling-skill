@@ -30,24 +30,25 @@ RIFLES = f"{EXAMPLES}/rx78-beam-rifle-model-comparison"
 WEARABLES = f"{EXAMPLES}/rx78-wearable"
 
 MESH = ("model", "Unsupported element type 'mesh'")
-REVERSED_BOUNDS = ("model", "Reversed bounds or nonpositive stretch are unsupported")
-UNSUPPORTED_FORMAT = ("model", "Expected a Blockbench Generic (free) .bbmodel in file format 5.x")
+UNSUPPORTED_FORMAT = ("model", "Unsupported project format 'java_block'. Check it in its native editor "
+                      "or convert a copy to Generic Model ('free').")
+UNSUPPORTED_VERSION = ("model", "Unsupported file version '4.10'. Use a compatible checker or save a copy in file format 5.x.")
 NO_CUBOIDS = ("model", "No visible supported cuboids to measure")
 
 # None indicates that the checker did not reach a measurement for that section.
 INVENTORY = {
     f"{EXAMPLES}/field-satchel/satchel.bbmodel": Coverage("complete", 21, 126),
     f"{GLIDERS}/codex/meadow_glider.bbmodel": Coverage("complete", 23, 130, skipped_faces={"unmapped": 8}),
-    f"{GLIDERS}/codex-edits-copilot/grassland_glider.bbmodel": Coverage("incomplete", 57, 342, {REVERSED_BOUNDS: 2}),
-    f"{GLIDERS}/copilot/grassland_glider.bbmodel": Coverage("incomplete", 57, 342, {REVERSED_BOUNDS: 2}),
+    f"{GLIDERS}/codex-edits-copilot/grassland_glider.bbmodel": Coverage("complete", 59, 354),
+    f"{GLIDERS}/copilot/grassland_glider.bbmodel": Coverage("complete", 59, 354),
     f"{GLIDERS}/copilot-edits-codex/meadow_glider.bbmodel": Coverage("complete", 35, 154, skipped_faces={"unmapped": 56}),
     f"{GLIDERS}/fixed-comparisons/codex/meadow-glider.bbmodel": Coverage("complete", 37, 222),
     f"{GLIDERS}/fixed-comparisons/copilot/dunewing.bbmodel": Coverage("complete", 50, 300),
     f"{GLIDERS}/fold-study/articulated.bbmodel": Coverage("incomplete", 21, 126, {MESH: 6}),
     f"{GLIDERS}/fold-study/shoulders-only.bbmodel": Coverage("complete", 23, 130, skipped_faces={"unmapped": 8}),
     f"{GLIDERS}/fold-study/tucked-wingtip.bbmodel": Coverage("incomplete", 21, 126, {MESH: 8}),
-    f"{RIFLES}/astra/beam_rifle.bbmodel": Coverage("incomplete", None, None, {UNSUPPORTED_FORMAT: 1}),
-    f"{RIFLES}/finished/beam_rifle.bbmodel": Coverage("incomplete", None, None, {UNSUPPORTED_FORMAT: 1}),
+    f"{RIFLES}/astra/beam_rifle.bbmodel": Coverage("incomplete", None, None, {UNSUPPORTED_FORMAT: 1, UNSUPPORTED_VERSION: 1}),
+    f"{RIFLES}/finished/beam_rifle.bbmodel": Coverage("incomplete", None, None, {UNSUPPORTED_FORMAT: 1, UNSUPPORTED_VERSION: 1}),
     f"{RIFLES}/sol/rx78_beam_rifle.bbmodel": Coverage("incomplete", None, None, {UNSUPPORTED_FORMAT: 1}),
     f"{EXAMPLES}/rx78-shield/rx78-shield.bbmodel": Coverage("incomplete", 0, 0, {MESH: 11, NO_CUBOIDS: 1}),
     f"{WEARABLES}/high/rx78-armor-high.bbmodel": Coverage("incomplete", 201, 1206, {MESH: 32}),
@@ -86,6 +87,27 @@ class ModelInventoryTest(unittest.TestCase):
         for image in (base64.b64decode(payload, validate=True), (folder / "beam_rifle.png").read_bytes()):
             checked(image, 31707, "2b3897a556772a6a709f985b4b35ba740d3c3e931494a57d1a62d3d7a093a98b")
             self.assertEqual(png_size(image), (512, 512))
+
+    def test_reversed_whiskers_match_blockbench_readback(self):
+        for folder in ("copilot", "codex-edits-copilot"):
+            with self.subTest(folder=folder):
+                path = ROOT / GLIDERS / folder / "grassland_glider.bbmodel"
+                names = ("right whisker 1", "right whisker 2")
+                report = inspect_model(path, pairs=[names])
+                pair, = report["geometry"]["requested_pairs"]
+                self.assertEqual(pair["relation"], "separated")
+                self.assertAlmostEqual(pair["axis_gap_model_units"], 0.43)
+                for name, up_u in zip(names, (66, 82)):
+                    faces = {f["side"]: f for f in report["density"]["faces"] if f["element"]["name"] == name}
+                    self.assertEqual(len(faces), 6)
+                    self.assertEqual(faces["up"]["local_side"], "down")
+                    self.assertEqual(faces["down"]["local_side"], "up")
+                    self.assertEqual(faces["up"]["uv"][0], up_u)
+                    self.assertEqual(faces["down"]["uv"][0], up_u + 3)
+                    self.assertAlmostEqual(faces["north"]["model_units_for_uv"][1], 0.12)
+                    for face in faces.values():
+                        for density in face["texels_per_model_unit_uv"]:
+                            self.assertAlmostEqual(density, 1)
 
     def test_every_example_and_visual_model_has_an_inventory_entry(self):
         discovered = {

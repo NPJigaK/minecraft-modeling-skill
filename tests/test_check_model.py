@@ -47,8 +47,9 @@ class ModelCheckTest(unittest.TestCase):
                  "outliner": [entry["uuid"] for entry in elements], **settings}
         self.model_path.write_text(json.dumps(model), encoding="utf-8")
 
-    def run_cli(self, *options):
-        command = [sys.executable, "-B", str(SCRIPT), str(self.model_path), *options]
+    def run_cli(self, *options, isolated=False):
+        flags = ["-I", "-B"] if isolated else ["-B"]
+        command = [sys.executable, *flags, str(SCRIPT), str(self.model_path), *options]
         return subprocess.run(command, cwd=self.directory.parent, capture_output=True, text=True, check=False)
 
     def test_density_options_rejected_by_api_and_cli_before_model_access(self):
@@ -78,6 +79,50 @@ class ModelCheckTest(unittest.TestCase):
                     inspect_model(self.model_path, target=1, exceptions=value)
                 with self.assertRaises(ValueError):
                     inspect_model(self.model_path, pairs=value)
+
+    def test_cli_loads_bundled_png_reader_with_safe_path(self):
+        self.write_model([element("unit", [0] * 3, [1] * 3, faces={"up": {"texture": 0, "uv": [0, 0, 1, 1]}})],
+                         textures=[{"relative_path": "paint.png"}])
+        (self.directory / "paint.png").write_bytes(png(16, 16))
+        result = self.run_cli("--json", isolated=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout)["scope"]["measured_faces"], 1)
+
+    def test_file_version_syntax(self):
+        cube = element("unit", [0] * 3, [1] * 3)
+        for version in ("5.0", "5.10", "5.2.4"):
+            with self.subTest(version=version):
+                self.write_model([cube], meta={"format_version": version, "model_format": "free"})
+                report = inspect_model(self.model_path)
+                self.assertEqual(report["status"], "complete", report["issues"])
+                self.assertEqual((report["format_version"], report["model_format"]), (version, "free"))
+        for version in (None, 5, "5", "05.0", "5.", "5.foo", "5.０", "5.-1", "5.1.", "5.1.2.3", "5.0\n"):
+            with self.subTest(version=version):
+                self.write_model([cube], meta={"format_version": version, "model_format": "free"})
+                report = inspect_model(self.model_path)
+                self.assertEqual(report["status"], "incomplete")
+                self.assertIsNone(report["geometry"])
+                self.assertIsNone(report["density"])
+                error, = report["issues"]
+                self.assertEqual(error["location"], "meta.format_version")
+                self.assertIn("Malformed file version", error["message"])
+                self.assertIn("Reopen", error["message"])
+
+    def test_file_version_and_project_format_have_independent_diagnostics(self):
+        for version, kind in (("6.0", "free"), ("5.0", "java_block"), ("4.10", "java_block")):
+            with self.subTest(version=version, kind=kind):
+                self.write_model([], meta={"format_version": version, "model_format": kind}, outliner=None)
+                result = self.run_cli("--json")
+                self.assertEqual(result.returncode, 2)
+                report = json.loads(result.stdout)
+                errors = {entry["location"]: entry["message"] for entry in report["issues"]}
+                self.assertEqual(len(errors), int(kind != "free") + int(version != "5.0"))
+                if version != "5.0":
+                    self.assertIn(f"Unsupported file version '{version}'", errors["meta.format_version"])
+                    self.assertIn("5.x", errors["meta.format_version"])
+                if kind != "free":
+                    self.assertIn("Unsupported project format 'java_block'", errors["meta.model_format"])
+                    self.assertIn("Generic Model", errors["meta.model_format"])
 
     def test_incomplete_report_and_delivery_errors_keep_the_report_version(self):
         self.write_model([], outliner=None)
@@ -184,6 +229,43 @@ class ModelCheckTest(unittest.TestCase):
         for tilt, expected in [(0, "edge_contact"), (0.001, "point_contact")]:
             upper = centered_cube("upper", [0, math.sqrt(2), 0], [0.5] * 3, rotation=[45, tilt, 0])
             self.assert_contact_in_both_orders(lower, upper, [13, 23, 37], expected)
+
+    def test_reversed_bounds_keep_saved_faces_and_use_physical_lengths(self):
+        (self.directory / "paint.png").write_bytes(png(16, 16))
+        opposite = {"west": "east", "east": "west", "up": "down", "down": "up", "north": "south", "south": "north"}
+        mappings = {side: {"texture": 0, "uv": [9, 1, 3, 4]} for side in opposite}
+        mappings["north"]["rotation"] = 90
+        # Measured in Blockbench 5.2.4 at local center (3, 8, -4).
+        for inflate, (x, y, z) in ((0.5, (4.5, 2.5, 14)), (-0.5, (7.5, 3.5, 18))):
+            with self.subTest(inflate=inflate):
+                cube = element("body", [5, 11, 0], [1, 5, -8], stretch=[1.5, 0.5, 2], inflate=inflate,
+                               faces=mappings)
+                mount = centered_cube("mount", [3 + x / 2 + 0.5, 8, -4], [0.5] * 3)
+                group = {"uuid": "joint", "origin": [1, 2, 3], "rotation": [27, -9, 61]}
+                self.write_model([cube, mount], textures=[{"relative_path": "paint.png"}], groups=[group],
+                                 outliner=[{"uuid": "joint", "children": ["body", "mount"]}])
+                report = inspect_model(self.model_path, pairs=[("body", "mount")], target=1, exceptions=["body/north"])
+                self.assertEqual(report["status"], "complete", report["issues"])
+                self.assertEqual(report["geometry"]["requested_pairs"][0]["relation"], "surface_contact")
+                faces = {f["side"]: f for f in report["density"]["faces"]}
+                self.assertEqual({s: f["local_side"] for s, f in faces.items()}, opposite)
+                self.assertEqual(faces["east"]["model_units_for_uv"], (z, y))
+                self.assertEqual(faces["up"]["model_units_for_uv"], (x, z))
+                self.assertEqual(faces["north"]["uv"], (9, 1, 3, 4))
+                self.assertEqual(faces["north"]["texels_per_model_unit_uv"], (6 / y, 3 / x))
+                self.assertTrue(faces["north"]["target_exception"])
+                self.assertFalse(faces["south"]["target_exception"])
+
+    def test_reversed_bounds_keep_stretch_and_inflation_guards(self):
+        for end, options, message in ((-2, {"stretch": [-1, 1, 1]}, "Nonpositive"),
+                                      (-2, {"stretch": [0, 1, 1]}, "Nonpositive"),
+                                      (-2, {"inflate": 2}, "Inflate inverts"),
+                                      (2, {"inflate": -2}, "Inflate inverts")):
+            with self.subTest(end=end, options=options):
+                self.write_model([element("test", [0, 0, 0], [end, 8, 8], **options)])
+                report = inspect_model(self.model_path)
+                self.assertEqual(report["status"], "incomplete")
+                self.assertIn(message, report["issues"][0]["message"])
 
     def test_non_square_png_with_flipped_quarter_turn_and_scaled_cuboid(self):
         # Logical 16*16 UV coordinates map to 64*32 pixels. U runs along Y
@@ -484,6 +566,41 @@ class ModelCheckTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "face or None"):
             inspect_model(self.model_path, target=2, exceptions=[("first", "diagonal")])
 
+    def test_linked_and_embedded_pixels_are_compared_once_per_measured_slot(self):
+        from test_png_structure import INDEXED_PNG, RGBA_PNG
+
+        face = {"texture": 0, "uv": [0, 0, 16, 16]}
+        cube = element("body", [0] * 3, [1] * 3, faces={"north": face, "south": face})
+        path = self.directory / "paint.png"
+        base = png(1, 1)
+        changed = png(1, 1, b"\0\xff\0\0\xff")
+        self.assertEqual(len(base), len(changed))
+        for linked, embedded, comparison, code in (
+            (INDEXED_PNG, INDEXED_PNG, "identical", 0),
+            (INDEXED_PNG, RGBA_PNG, "same_pixels", 0),
+            (base, changed, "different_pixels", 2),
+            (base, RGBA_PNG, "different_pixels", 2),
+            (base, b"broken", "unverified", 2),
+        ):
+            with self.subTest(comparison=comparison):
+                path.write_bytes(linked)
+                source = "data:image/png;base64," + base64.b64encode(embedded).decode("ascii")
+                self.write_model([cube], textures=[{"relative_path": "paint.png", "source": source}])
+                result = self.run_cli("--json")
+                self.assertEqual(result.returncode, code)
+                report = json.loads(result.stdout)
+                texture = report["density"]["textures_by_slot"]["0"]
+                self.assertEqual(texture["measurement_source"], "linked")
+                self.assertEqual(texture["source_comparison"]["status"], comparison)
+                self.assertEqual(report["scope"]["measured_faces"], 2)
+                self.assertEqual(report["density"]["faces"][0]["texel_span_uv"], [3 if linked is INDEXED_PNG else 1, 1])
+                if code:
+                    error, = report["issues"]
+                    self.assertEqual(error["location"], "textures[0]")
+                    self.assertIn("Measured linked PNG 'paint.png'", error["message"])
+                elif comparison == "same_pixels":
+                    self.assertIn("different PNG encodings with the same pixels", self.run_cli().stdout)
+
     def test_blocked_link_falls_back_to_embedded_png(self):
         face = {"texture": 0, "uv": [0, 0, 1, 1]}
         cube = element("cuboid", [0, 0, 0], [1, 1, 1], faces={"north": face})
@@ -495,6 +612,8 @@ class ModelCheckTest(unittest.TestCase):
         self.assertEqual(report["status"], "complete")
         texture = report["density"]["textures_by_slot"][0]
         self.assertTrue(texture["embedded_png"])
+        self.assertEqual(texture["measurement_source"], "embedded")
+        self.assertNotIn("source_comparison", texture)
         self.assertEqual(texture["unavailable_links"], [{"path": "blocked.png", "error": "Access denied"}])
 
         del textures[0]["source"]
