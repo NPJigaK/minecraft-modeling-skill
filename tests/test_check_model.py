@@ -221,6 +221,43 @@ class ModelCheckTest(unittest.TestCase):
             upper = centered_cube("upper", [0, math.sqrt(2), 0], [0.5] * 3, rotation=[45, tilt, 0])
             self.assert_contact_in_both_orders(lower, upper, [13, 23, 37], expected)
 
+    def test_reversed_bounds_keep_saved_faces_and_use_physical_lengths(self):
+        (self.directory / "paint.png").write_bytes(png(16, 16))
+        opposite = {"west": "east", "east": "west", "up": "down", "down": "up", "north": "south", "south": "north"}
+        mappings = {side: {"texture": 0, "uv": [9, 1, 3, 4]} for side in opposite}
+        mappings["north"]["rotation"] = 90
+        # Measured in Blockbench 5.2.4 at local center (3, 8, -4).
+        for inflate, (x, y, z) in ((0.5, (4.5, 2.5, 14)), (-0.5, (7.5, 3.5, 18))):
+            with self.subTest(inflate=inflate):
+                cube = element("body", [5, 11, 0], [1, 5, -8], stretch=[1.5, 0.5, 2], inflate=inflate,
+                               faces=mappings)
+                mount = centered_cube("mount", [3 + x / 2 + 0.5, 8, -4], [0.5] * 3)
+                group = {"uuid": "joint", "origin": [1, 2, 3], "rotation": [27, -9, 61]}
+                self.write_model([cube, mount], textures=[{"relative_path": "paint.png"}], groups=[group],
+                                 outliner=[{"uuid": "joint", "children": ["body", "mount"]}])
+                report = inspect_model(self.model_path, pairs=[("body", "mount")], target=1, exceptions=["body/north"])
+                self.assertEqual(report["status"], "complete", report["issues"])
+                self.assertEqual(report["geometry"]["requested_pairs"][0]["relation"], "surface_contact")
+                faces = {f["side"]: f for f in report["density"]["faces"]}
+                self.assertEqual({s: f["local_side"] for s, f in faces.items()}, opposite)
+                self.assertEqual(faces["east"]["model_units_for_uv"], (z, y))
+                self.assertEqual(faces["up"]["model_units_for_uv"], (x, z))
+                self.assertEqual(faces["north"]["uv"], (9, 1, 3, 4))
+                self.assertEqual(faces["north"]["texels_per_model_unit_uv"], (6 / y, 3 / x))
+                self.assertTrue(faces["north"]["target_exception"])
+                self.assertFalse(faces["south"]["target_exception"])
+
+    def test_reversed_bounds_keep_stretch_and_inflation_guards(self):
+        for end, options, message in ((-2, {"stretch": [-1, 1, 1]}, "Nonpositive"),
+                                      (-2, {"stretch": [0, 1, 1]}, "Nonpositive"),
+                                      (-2, {"inflate": 2}, "Inflate inverts"),
+                                      (2, {"inflate": -2}, "Inflate inverts")):
+            with self.subTest(end=end, options=options):
+                self.write_model([element("test", [0, 0, 0], [end, 8, 8], **options)])
+                report = inspect_model(self.model_path)
+                self.assertEqual(report["status"], "incomplete")
+                self.assertIn(message, report["issues"][0]["message"])
+
     def test_non_square_png_with_flipped_quarter_turn_and_scaled_cuboid(self):
         # Logical 16*16 UV coordinates map to 64*32 pixels. U runs along Y
         # and V along X once the saved face rotates by 90 degrees.

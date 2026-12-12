@@ -31,6 +31,7 @@ ZERO = (0.0, 0.0, 0.0)
 BASIS = ((1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0))
 ONES = (1.0, 1.0, 1.0)
 FACE_AXES = {"north": (0, 1), "south": (0, 1), "east": (2, 1), "west": (2, 1), "up": (0, 2), "down": (0, 2)}
+AXIS_SIDES = (("west", "east"), ("down", "up"), ("north", "south"))
 ANGLE_PRECISION = 32 * math.ulp(1.0)
 MODEL_LIMIT = 32 * 1024**2
 TEXTURE_LIMIT = 16 * 1024**2
@@ -144,6 +145,15 @@ class Cuboid:
     half_sizes: tuple
     precision: float
     rotations: tuple = ()
+    reversed_axes: tuple = ()
+
+    def local_side(self, side):
+        """Locate a saved face on the physical cuboid before rotation."""
+        for axis in self.reversed_axes:
+            low, high = AXIS_SIDES[axis]
+            if side in (low, high):
+                return high if side == low else low
+        return side
 
     def radius(self, axis):
         return sum(size * abs(dot(edge, axis)) for edge, size in zip(self.axes, self.half_sizes))
@@ -162,11 +172,16 @@ def saved_cube(key, name, path, element, parent):
     angles = vector(element.get("rotation", ZERO), 3, "rotation")
     inflate = number(element.get("inflate", 0), "inflate")
     stretch = vector(element.get("stretch", ONES), 3, "stretch")
-    half_size = scaled(subtract(stop, start), 0.5)
-    require(min(half_size) >= 0 and min(stretch) > 0, "Reversed bounds or nonpositive stretch are unsupported")
-    adjusted = tuple((side + inflate) * factor for side, factor in zip(half_size, stretch))
-    require(min(adjusted) >= 0, "Inflate inverts a cube axis")
-    center = add(start, half_size)
+    require(min(stretch) > 0, "Nonpositive cube stretch is unsupported")
+    # Blockbench attaches the named faces to the original endpoints. Inflate
+    # changes the signed span before stretch, including on reversed axes.
+    signed_half = scaled(subtract(stop, start), 0.5)
+    center = add(start, signed_half)
+    reversed_axes = tuple(axis for axis, side in enumerate(signed_half) if side < 0)
+    inflated = tuple(side + inflate for side in signed_half)
+    require(all(after <= 0 if before < 0 else after >= 0 for before, after in zip(signed_half, inflated)),
+            "Inflate inverts a cube axis")
+    adjusted = tuple(abs(side) * factor for side, factor in zip(inflated, stretch))
     transform = parent.about(pivot, rotation_axes(angles))
     if element.get("rescale") is True:
         # Blockbench compensates rotated cubes by scaling each local axis
@@ -185,7 +200,8 @@ def saved_cube(key, name, path, element, parent):
     require(all(map(math.isfinite, (*world_center, *adjusted))), "Transformed cube exceeds numeric range")
     magnitude = max(transform.magnitude, *map(abs, (*start, *stop, *center, *world_center)), *adjusted)
     precision = 64 * math.ulp(magnitude)
-    return Cuboid(key, name, path, element, world_center, transform.axes, adjusted, precision, transform.rotations)
+    return Cuboid(key, name, path, element, world_center, transform.axes, adjusted, precision,
+                  transform.rotations, reversed_axes)
 
 
 def issue(report, area, location, message):
@@ -661,7 +677,7 @@ def texture_density(cube, side, face, texture):
     ratio = max(u, v) / min(u, v) if min(u, v) > 0 else None
     require(all(map(math.isfinite, (*model_size, *texel_size, u, v))) and (ratio is None or math.isfinite(ratio)),
             "UV density exceeds numeric range")
-    return {"side": side, "uv": (left, top, right, bottom), "rotation": rotation,
+    return {"side": side, "local_side": cube.local_side(side), "uv": (left, top, right, bottom), "rotation": rotation,
             "model_axes_for_uv": ("XYZ"[u_axis], "XYZ"[v_axis]), "model_units_for_uv": model_size,
             "texel_span_uv": texel_size, "texels_per_model_unit_uv": (u, v),
             "anisotropy": ratio, "collapsed_uv": min(u, v) == 0}

@@ -51,6 +51,14 @@ The current checker resolves each `--pair` selector against saved names, outline
 
 After a successful outliner traversal, `scope.element_counts.total` equals the sum of `measured`, `hidden`, `unsupported_element`, `group_transform` and `unresolved_placement`. The older `scope.unsupported_elements` combines the last three. Groups themselves do not count as elements. A hidden descendant counts only as hidden. Each visible descendant blocked by a parent transform counts once against the first failed ancestor in `scope.failed_groups`, which gives the group's UUID, path, error and skipped count. An element without an outliner placement has no saved path.
 
+### Cuboids with reversed coordinates
+
+A saved axis can run from a larger coordinate to a smaller one. The checker keeps each saved face name, UV rectangle and rotation. Use the saved `side` for density exceptions. The additional `local_side` locates the face before cube and parent rotations. For example, on a cuboid with reversed Y bounds the saved `up` face is physically on the lower side (`down`).
+
+The midpoint uses the signed span. Each local length is `abs((to - from + 2 * inflate) * stretch)` before any rotation rescale. Increasing `inflate` can shrink a reversed span. Nonpositive stretch and inflation that crosses through zero to reverse an axis remain unsupported. A zero span stays zero for measurement, even if the editor adds a small preview thickness.
+
+Both [grassland glider projects](../assets/examples/grassland-creature-two-clients/README.md) named `grassland_glider.bbmodel` measure 59 cuboids and 354 faces each. We opened the published files in Blockbench Desktop 5.2.4, compared mesh dimensions and world centers, and matched the two right whiskers' UVs to their mesh faces. The whiskers each measure 1.9 × 0.12 × 0.14 units. Their saved `up` faces lie at Y = 8 and 8.55, and their `down` faces at Y = 8.12 and 8.67. The [inventory tests](../tests/test_model_inventory.py) check their face mapping, gap and density.
+
 ### Report version 1
 
 The current checker includes the integer `report_version` in every report, including failed delivery checks. The v0.2.0 release predates this field. Treat a missing version as unversioned. Check the version before reading a report and allow additional fields within version 1. The separate `format_version` and `model_format` come from the input model.
