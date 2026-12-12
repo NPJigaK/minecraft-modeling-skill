@@ -1,6 +1,6 @@
 # Check a saved Blockbench model
 
-Use the bundled checker to measure how cuboids meet and how many texture pixels each face uses per model unit in the saved pose. The checker uses Python 3.11 or later and its standard library. Keep the [field satchel model and its texture](examples.md#field-satchel-model-and-inventory-icon) together for this walkthrough.
+Use the bundled checker to measure how parts meet and how many texture pixels they use per model unit in the saved pose. The checker uses Python 3.11 or later and its standard library. Keep the [field satchel model and its texture](examples.md#field-satchel-model-and-inventory-icon) together for this walkthrough.
 
 ## Run the checker
 
@@ -14,14 +14,14 @@ Expect `[complete]`, 21 visible cuboids in one connected component, `surface con
 
 Set `--target` to your model's intended texels per model unit. The default band is ±20% on each UV axis. Change it with `--relative-tolerance`, expressed as a fraction, when the project uses a different band.
 
-In the current checker, each listed outlier shows the U and V values, their classifications and their signed differences from the target in texels per model unit. A positive delta is denser than the target. Each axis has its own rounding allowance based on its UV endpoints, even at zero tolerance.
+For cuboids, each listed outlier shows the U and V values, their classifications and their signed differences from the target in texels per model unit. A positive delta is denser than the target. Each axis has its own rounding allowance based on its UV endpoints, even at zero tolerance.
 
-Without a target, the short list highlights collapsed UVs and unequal densities. It ignores U/V differences within the estimated UV rounding error or one part in a trillion of the larger value. All measured faces remain in JSON.
+Without a target, the cuboid list highlights collapsed UVs and unequal densities. It ignores U/V differences within the estimated UV rounding error or one part in a trillion of the larger value. The mesh list highlights collapsed UV triangles. All measurements remain in JSON.
 
 - **Exit `0` and `complete`** mean the checker finished without reporting an issue. Disconnected parts, density outliers, or even zero measured UV faces can still appear in a completed report.
 - **Exit `2` and `incomplete`** mean the report contains issues. Read `issues` even if some measurements are available. Invalid command arguments also exit `2` and print a usage error.
 
-Geometry checks cover visible Generic Model v5 cuboids with supported transforms. The checker reads explicit per-face UVs and expands Box UV layouts. Use the editor or target runtime to inspect skipped geometry, finished appearance, display transforms, and motion.
+Geometry checks cover visible Generic Model v5 cuboids and [mesh surfaces](#mesh-geometry-and-uv-density) with supported transforms. The checker reads explicit per-face UVs and expands [Box UV layouts](#box-uv-and-multiple-textures). Box UV and mesh measurements were added after v0.2.0. Use the editor or target runtime to inspect skipped geometry, finished appearance, display transforms, and motion.
 
 ### Supported project files
 
@@ -73,6 +73,25 @@ python -B scripts/check_model.py box-uv-examples/boxes.bbmodel --json
 ```
 
 We reopened all four in Blockbench Desktop 5.2.4. Across nine cuboids, all 44 assigned rectangles, rotations and texture slots matched, and 10 faces were unassigned. The north face of `Net` measures about 1.333 and 3 texels per model unit on U and V. For comparison with renderer UVs, undo the preview's 1/64-unit edge inset before measuring the authored span.
+
+### Mesh geometry and UV density
+
+Try a mixed model with a joint between two mesh parts.
+
+```sh
+python scripts/check_model.py assets/examples/grassland-creature-two-clients/fold-study/tucked-wingtip.bbmodel --pair "Wing membrane.L" "First pleat.L" --json
+```
+
+Expect `edge_contact` at this joint. The 21 cuboids and 8 meshes belong to one component through other contacts. The checker measures all 36 mesh faces as 56 triangles. Of these, 24 have collapsed UVs along seams. Review those seams in the textured preview even though the report is `complete`.
+
+- **Coverage.** In `scope.mesh_coverage`, compare `elements`, `hidden` and `geometry_valid`. For valid visible meshes, `faces` counts saved polygons and `triangles` counts the triangles after splitting quads. Compare `contact_triangles` and `density_triangles` independently. Check `density_faces` and `unassigned_faces` for the corresponding face counts. A bad mapping can leave a usable contact measurement.
+- **Contact.** The checker rotates local vertices around the mesh origin and applies the parent transforms. Each mesh is a surface with zero thickness. It does not infer a solid interior or test self-intersection. Positive-area overlap with another surface or a cuboid connects parts. A cut through the interiors of two mesh faces also connects them (`crossing`). Edge and point contacts alone leave parts in separate components. For a separated mesh pair, `primitive_separating_axis` refers to the triangle and opposing triangle or cuboid that supplied the gap bound. Other triangles may separate on different axes.
+- **Density.** Each record in `density.mesh.triangles` identifies a face, three vertex keys, their UVs and the texture slot. The two values in `texels_per_model_unit_uv` measure the steepest rate of change of U and V across that triangle, in physical texels per model unit. `area_density` is the square root of `texel_area / model_area`. A UV triangle can collapse to a diagonal line even when both rates are positive. Look for `collapsed_uv` as well as target outliers.
+- **Counting.** The existing `scope.measured_faces`, `scope.unassigned_faces`, `density.faces`, density summaries and face outlier counts still describe cuboids. Mesh summaries and triangle outliers are under `density.mesh`. For an intentional difference, use `--target 1 --allow-density "Wing membrane.L/trailing_seam"` to mark both triangles of this saved face. Choose the target for your own project.
+
+Each face needs three or four distinct vertex keys. A textured face also needs a UV pair for each key. Invalid geometry, degenerate triangles, unsupported folds and scaled meshes or parent groups produce issues. Check the affected part in Blockbench before relying on the remaining measurements.
+
+We compared the four bundled mesh projects with Blockbench Desktop 5.2.4. The vertex keys and diagonals matched across 3,308 triangles, with world coordinates within 0.0000005 model units. The checker reads saved UVs. The preview can slightly widen collapsed seams. The [inventory tests](../tests/test_model_inventory.py) include both the mixed models and the [all-mesh shield](../assets/examples/rx78-shield/rx78-shield.bbmodel).
 
 ### Report version 1
 

@@ -21,6 +21,10 @@ class Coverage:
     issues: dict[tuple[str, str], int] = field(default_factory=dict)
     skipped_faces: dict[str, int] = field(default_factory=dict)
     hidden_cuboids: int = 0
+    meshes: int = 0
+    mesh_faces: int = 0
+    triangles: int = 0
+    collapsed_triangles: int = 0
 
 
 EXAMPLES = "assets/examples"
@@ -29,11 +33,9 @@ GLIDERS = f"{EXAMPLES}/grassland-creature-two-clients"
 RIFLES = f"{EXAMPLES}/rx78-beam-rifle-model-comparison"
 WEARABLES = f"{EXAMPLES}/rx78-wearable"
 
-MESH = ("model", "Unsupported element type 'mesh'")
 UNSUPPORTED_FORMAT = ("model", "Unsupported project format 'java_block'. Check it in its native editor "
                       "or convert a copy to Generic Model ('free').")
 UNSUPPORTED_VERSION = ("model", "Unsupported file version '4.10'. Use a compatible checker or save a copy in file format 5.x.")
-NO_CUBOIDS = ("model", "No visible supported cuboids to measure")
 
 # None indicates that the checker did not reach a measurement for that section.
 INVENTORY = {
@@ -44,14 +46,16 @@ INVENTORY = {
     f"{GLIDERS}/copilot-edits-codex/meadow_glider.bbmodel": Coverage("complete", 35, 154, skipped_faces={"unmapped": 56}),
     f"{GLIDERS}/fixed-comparisons/codex/meadow-glider.bbmodel": Coverage("complete", 37, 222),
     f"{GLIDERS}/fixed-comparisons/copilot/dunewing.bbmodel": Coverage("complete", 50, 300),
-    f"{GLIDERS}/fold-study/articulated.bbmodel": Coverage("incomplete", 21, 126, {MESH: 6}),
+    f"{GLIDERS}/fold-study/articulated.bbmodel": Coverage("complete", 21, 126, meshes=6, mesh_faces=20,
+                                                           triangles=32, collapsed_triangles=16),
     f"{GLIDERS}/fold-study/shoulders-only.bbmodel": Coverage("complete", 23, 130, skipped_faces={"unmapped": 8}),
-    f"{GLIDERS}/fold-study/tucked-wingtip.bbmodel": Coverage("incomplete", 21, 126, {MESH: 8}),
+    f"{GLIDERS}/fold-study/tucked-wingtip.bbmodel": Coverage("complete", 21, 126, meshes=8, mesh_faces=36,
+                                                               triangles=56, collapsed_triangles=24),
     f"{RIFLES}/astra/beam_rifle.bbmodel": Coverage("incomplete", None, None, {UNSUPPORTED_FORMAT: 1, UNSUPPORTED_VERSION: 1}),
     f"{RIFLES}/finished/beam_rifle.bbmodel": Coverage("incomplete", None, None, {UNSUPPORTED_FORMAT: 1, UNSUPPORTED_VERSION: 1}),
     f"{RIFLES}/sol/rx78_beam_rifle.bbmodel": Coverage("incomplete", None, None, {UNSUPPORTED_FORMAT: 1}),
-    f"{EXAMPLES}/rx78-shield/rx78-shield.bbmodel": Coverage("incomplete", 0, 0, {MESH: 11, NO_CUBOIDS: 1}),
-    f"{WEARABLES}/high/rx78-armor-high.bbmodel": Coverage("incomplete", 201, 1206, {MESH: 32}),
+    f"{EXAMPLES}/rx78-shield/rx78-shield.bbmodel": Coverage("complete", 0, 0, meshes=11, mesh_faces=610, triangles=1000),
+    f"{WEARABLES}/high/rx78-armor-high.bbmodel": Coverage("complete", 201, 1206, meshes=32, mesh_faces=1118, triangles=2220),
     f"{WEARABLES}/low/rx78-armor-low.bbmodel": Coverage("complete", 15, 79, skipped_faces={"unmapped": 11}),
     f"{WEARABLES}/rx78-armor.bbmodel": Coverage("complete", 251, 1506),
     f"{EXAMPLES}/tabletop-lantern/lantern.bbmodel": Coverage("complete", 45, 254, skipped_faces={"unmapped": 16}),
@@ -135,3 +139,15 @@ class ModelInventoryTest(unittest.TestCase):
                     self.assertEqual(len(geometry["hidden"]), expected.hidden_cuboids, "hidden cuboids")
                 if density is not None:
                     self.assertDictEqual(density["skipped_faces"], expected.skipped_faces)
+                if expected.meshes:
+                    self.assertEqual(geometry["meshes"], expected.meshes)
+                    self.assertEqual(report["scope"]["mesh_coverage"], {
+                        "elements": expected.meshes, "hidden": 0, "geometry_valid": expected.meshes,
+                        "faces": expected.mesh_faces, "triangles": expected.triangles,
+                        "contact_triangles": expected.triangles, "density_triangles": expected.triangles,
+                        "density_faces": expected.mesh_faces, "unassigned_faces": 0,
+                    })
+                    self.assertEqual(len(density["mesh"]["triangles"]), expected.triangles)
+                    self.assertEqual(density["mesh"]["collapsed_uv_triangles"], expected.collapsed_triangles)
+                else:
+                    self.assertNotIn("mesh_coverage", report["scope"])

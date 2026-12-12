@@ -412,6 +412,10 @@ class ModelCheckTest(unittest.TestCase):
                 self.assertEqual(result.returncode, 2 if unsupported else 0)
                 self.assertEqual(summary.returncode, result.returncode)
                 scope = json.loads(result.stdout)["scope"]
+                if unsupported:
+                    coverage = scope.pop("mesh_coverage")
+                    self.assertEqual((coverage["elements"], coverage["geometry_valid"]), (1, 0))
+                    self.assertEqual((coverage["contact_triangles"], coverage["density_triangles"]), (0, 0))
                 self.assertEqual(scope, {"pose": "static_saved_pose", "clips_evaluated": False, "saved_clips": 1,
                                          "measured_faces": 0, "unassigned_faces": len(cube["faces"]),
                                          "hidden_parts": 1, "unsupported_elements": len(unsupported),
@@ -455,7 +459,7 @@ class ModelCheckTest(unittest.TestCase):
             self.assertIn("excluded (hidden)", message)
         self.assertIn("unresolved_placement", errors[5])
         self.assertIn("parent group Scaled (broken)", errors[6])
-        self.assertIn("Unsupported element type 'mesh'", errors[7])
+        self.assertIn("Expected a nonempty mesh vertex map", errors[7])
         self.assertIn("parent group Scaled (broken)", errors[8])
 
     def test_failed_groups_count_visible_descendants_separately(self):
