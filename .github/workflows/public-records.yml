@@ -76,3 +76,18 @@ jobs:
           package-manager-cache: false
       - name: Test preview controls
         run: node --test tests/shockwave-player.test.cjs
+
+  distribution:
+    name: Unpacked Skill
+    if: github.event_name == 'pull_request' || !github.event.deleted
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Check Skill metadata and local references offline
+        shell: bash
+        run: |
+          tree=$(mktemp -d)
+          git archive --format=tar HEAD | tar -x -C "$tree"
+          python3 -B scripts/check_skill.py "$tree"
