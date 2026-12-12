@@ -13,7 +13,8 @@ from unittest.mock import patch
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "check_public_records.py"
 sys.path.insert(0, str(SCRIPT.parent))
 from check_public_records import (
-    CHUNK_BYTES, MAX_TEXT_BYTES, SAMPLE_BYTES, CheckError, private_reference, read_text,
+    CHUNK_BYTES, MAX_TEXT_BYTES, SAMPLE_BYTES, CheckError, git_environment, git_objects, git_output,
+    private_reference, process_environment, read_text,
 )
 
 
@@ -120,26 +121,77 @@ class GitObjectReaderTest(unittest.TestCase):
                 read_text((io.BytesIO(), io.BytesIO(data)), self.oid)
 
 
+class GitEnvironmentTest(unittest.TestCase):
+    def test_both_git_readers_receive_only_required_environment(self):
+        preserved = {
+            "PATH": "git-bin",
+            "HOME": "user-config",
+            "LANG": "C.UTF-8",
+            "TMPDIR": "temporary-files",
+            "GIT_DIR": "linked-repository",
+            "GIT_COMMON_DIR": "shared-repository",
+            "GIT_WORK_TREE": "workspace",
+            "GIT_INDEX_FILE": "alternate-index",
+            "GIT_OBJECT_DIRECTORY": "extra-objects",
+            "GIT_ALTERNATE_OBJECT_DIRECTORIES": "shared-objects",
+            "GIT_SHALLOW_FILE": "shallow-boundary",
+            "GIT_CONFIG_GLOBAL": "user-settings",
+        }
+        if os.name == "nt":
+            preserved["SYSTEMROOT"] = "windows-root"
+        fixed = {"GIT_NO_LAZY_FETCH": "1", "GIT_NO_REPLACE_OBJECTS": "1", "GIT_OPTIONAL_LOCKS": "0"}
+        ambient = {
+            **preserved,
+            "CHECKER_TEST_SECRET": "unrelated",
+            "GIT_ASKPASS": "credential-helper",
+            "GIT_TRACE": "1",
+            "GIT_CONFIG_COUNT": "1",
+            "GIT_CONFIG_KEY_0": "core.hooksPath",
+            "GIT_CONFIG_VALUE_0": "other-hooks",
+            "GIT_CONFIG_PARAMETERS": "injected-config",
+            **{name: "opposite" for name in fixed},
+        }
+        with patch("check_public_records.os.environ", ambient):
+            environment = git_environment()
+        with (
+            patch("check_public_records.GIT_ENV", environment),
+            patch("check_public_records.subprocess.run") as run,
+            patch("check_public_records.subprocess.Popen") as popen,
+        ):
+            run.return_value.returncode = 0
+            popen.return_value.__enter__.return_value.returncode = 0
+            git_output("rev-parse", "HEAD")
+            with git_objects():
+                pass
+        for launch in (run, popen):
+            self.assertEqual(launch.call_args.kwargs["env"], preserved | fixed)
+
+
 class GitRecordCheckTest(unittest.TestCase):
     def setUp(self):
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         self.repo = Path(directory.name)
         self.record = self.repo / "runs.json"
-        self.env = {**os.environ, "GIT_AUTHOR_NAME": "Test", "GIT_AUTHOR_EMAIL": "test@example.invalid",
-                    "GIT_COMMITTER_NAME": "Test", "GIT_COMMITTER_EMAIL": "test@example.invalid"}
+        self.env = {
+            **process_environment(),
+            "GIT_CONFIG_GLOBAL": str(self.repo / "empty.gitconfig"),
+            "GIT_CONFIG_NOSYSTEM": "1",
+            "GIT_AUTHOR_NAME": "Test", "GIT_AUTHOR_EMAIL": "test@example.invalid",
+            "GIT_COMMITTER_NAME": "Test", "GIT_COMMITTER_EMAIL": "test@example.invalid",
+        }
         self.git("init", "-b", "main", "--quiet")
 
-    def git(self, *args):
+    def git(self, *args, cwd=None, env=None):
         return subprocess.check_output(
-            ["git", "-c", "commit.gpgsign=false", *args], cwd=self.repo, env=self.env, text=True,
-            stderr=subprocess.PIPE,
+            ["git", "-c", "commit.gpgsign=false", *args], cwd=cwd or self.repo,
+            env=self.env | (env or {}), text=True, stderr=subprocess.PIPE,
         ).strip()
 
-    def check(self, *args, cwd=None):
+    def check(self, *args, cwd=None, env=None):
         result = subprocess.run(
-            [sys.executable, "-B", str(SCRIPT), *args], cwd=cwd or self.repo, env=self.env,
-            capture_output=True, text=True,
+            [sys.executable, "-B", str(SCRIPT), *args], cwd=cwd or self.repo,
+            env=self.env | (env or {}), capture_output=True, text=True,
         )
         self.assertNotIn(TEST_UUID, result.stdout + result.stderr)
         self.assertNotIn(TEST_URL, result.stdout + result.stderr)
@@ -173,6 +225,57 @@ class GitRecordCheckTest(unittest.TestCase):
         self.assertIn("staged index", result.stderr)
         self.git("add", "runs.json")
         self.assertEqual(self.check("--staged").returncode, 0)
+
+    def test_separate_index_and_object_directories(self):
+        self.write_record()
+        self.commit()
+        git_dir = self.repo / ".git"
+        objects = git_dir / "separate objects"
+        objects.mkdir()
+        alternate = {
+            "GIT_INDEX_FILE": str(git_dir / "separate index"),
+            "GIT_OBJECT_DIRECTORY": str(objects),
+            "GIT_ALTERNATE_OBJECT_DIRECTORIES": str(git_dir / "objects"),
+        }
+        self.git("read-tree", "HEAD", env=alternate)
+        self.record.write_text(TEST_URL, encoding="utf-8")
+        self.git("add", "runs.json", env=alternate)
+
+        self.assertEqual(self.check("--staged").returncode, 0)
+        committed = self.check("--head", "HEAD", env=alternate)
+        self.assertEqual(committed.returncode, 0, committed.stderr)
+        staged = self.check("--staged", env=alternate)
+        self.assertEqual(staged.returncode, 1, staged.stderr)
+        self.assertIn("staged index", staged.stderr)
+
+    def test_linked_worktree_metadata_selects_its_index(self):
+        self.write_record()
+        head = self.commit()
+        fixture = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        linked = fixture / "linked tree"
+        linked.mkdir()
+        common = self.repo / ".git"
+        git_dir = common / "worktrees" / "linked"
+        git_dir.mkdir(parents=True)
+        marker = linked / ".git"
+        marker.write_text(f"gitdir: {git_dir.as_posix()}\n", encoding="utf-8")
+        (git_dir / "gitdir").write_text(f"{marker.as_posix()}\n", encoding="utf-8")
+        (git_dir / "commondir").write_text("../..\n", encoding="utf-8")
+        (git_dir / "HEAD").write_text(f"{head}\n", encoding="utf-8")
+        self.git("read-tree", "HEAD", cwd=linked)
+        (linked / "runs.json").write_text(TEST_URL, encoding="utf-8")
+        self.git("add", "runs.json", cwd=linked)
+
+        self.assertEqual(self.check("--staged").returncode, 0)
+        detected = self.check("--staged", cwd=linked)
+        self.assertEqual(detected.returncode, 1, detected.stderr)
+        explicit = {
+            "GIT_DIR": str(git_dir), "GIT_COMMON_DIR": str(common), "GIT_WORK_TREE": str(linked),
+        }
+        (git_dir / "commondir").unlink()
+        detected = self.check("--staged", cwd=fixture, env=explicit)
+        self.assertEqual(detected.returncode, 1, detected.stderr)
+        self.assertIn("staged index", detected.stderr)
 
     def test_long_unicode_path_is_checked_from_a_different_directory(self):
         # Enable long paths only in this temporary Git repository.

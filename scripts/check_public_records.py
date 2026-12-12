@@ -12,12 +12,21 @@ from contextlib import contextmanager
 
 
 ZERO_OIDS = {"0" * 40, "0" * 64}
-GIT_ENV = {
-    **os.environ,
-    "GIT_NO_LAZY_FETCH": "1",
-    "GIT_NO_REPLACE_OBJECTS": "1",
-    "GIT_OPTIONAL_LOCKS": "0",
-}
+PROCESS_ENV_NAMES = (
+    "PATH", "HOME", "XDG_CONFIG_HOME", "TMPDIR", "TMP", "TEMP",
+    "LANG", "LANGUAGE", "LC_ALL", "LC_CTYPE", "LC_MESSAGES",
+)
+WINDOWS_ENV_NAMES = (
+    "SYSTEMROOT", "WINDIR", "COMSPEC", "PATHEXT", "USERPROFILE", "HOMEDRIVE", "HOMEPATH",
+)
+GIT_ENV_NAMES = (
+    # Keep Git's repository, worktree, index and object lookups aligned with the caller.
+    "GIT_DIR", "GIT_COMMON_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE",
+    "GIT_OBJECT_DIRECTORY", "GIT_ALTERNATE_OBJECT_DIRECTORIES", "GIT_SHALLOW_FILE",
+    "GIT_CEILING_DIRECTORIES", "GIT_DISCOVERY_ACROSS_FILESYSTEM",
+    # Keep configuration file selection, including where safe.directory is configured.
+    "GIT_CONFIG_SYSTEM", "GIT_CONFIG_GLOBAL", "GIT_CONFIG_NOSYSTEM",
+)
 UUID = r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}"
 UUID_CANDIDATE = re.compile(rf"(?i){UUID}")
 # Fingerprints of identifiers removed from the historical prototype runs.
@@ -110,6 +119,24 @@ def private_reference(text):
         if digest in KNOWN_PRIVATE_IDS:
             return "previously disclosed chat identifier", text.count("\n", 0, match.start()) + 1
     return None
+
+
+def process_environment():
+    names = PROCESS_ENV_NAMES + WINDOWS_ENV_NAMES if os.name == "nt" else PROCESS_ENV_NAMES
+    return {name: os.environ[name] for name in names if name in os.environ}
+
+
+def git_environment():
+    return {
+        **process_environment(),
+        **{name: os.environ[name] for name in GIT_ENV_NAMES if name in os.environ},
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_NO_REPLACE_OBJECTS": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+    }
+
+
+GIT_ENV = git_environment()
 
 
 def git_output(*args):
