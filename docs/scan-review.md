@@ -14,7 +14,9 @@ The [baseline](scan-baseline.json) records each rule, file, reason for tracking 
 | Warn | New or changed findings below High, missing reviewed evidence, fewer scanned components or references, lower coverage, new analysis limitations or lost reference coverage |
 | Pass without a warning | The report remains within the reviewed scope. Known findings and the scanner recommendation remain visible. |
 
-The action uses `fail-on: none` so the comparison can run. To reproduce it, unpack the workflow's report artifact and run `python -B scripts/check_scan.py path/to/results.json` from the repository root. Use a checkout report for this comparison. An archive has a different scope as shown below.
+Both jobs set `fail-on: critical`. The action fails on a Critical finding even if the overall assessment is lower. Conversely, a Critical overall assessment alone can pass this threshold. When a scan produces a report, the checkout comparison or the [installation gate](#installation-gate) still runs, including after a threshold failure.
+
+To reproduce the checkout comparison, unpack the workflow's report artifact and run `python -B scripts/check_scan.py path/to/results.json` from the repository root. An archive has a different scope as shown below.
 
 When a check changes, inspect the affected code or asset and the report's reference and coverage records. A signature only covers the evidence the scanner reports. Review changes to a hook or binary directly even if its signature stays the same. For each decision to retain a finding, document the reason and renewal trigger, copy the reviewed signature from the diagnostic and link the supporting scan in the pull request. Check that removed entries really left the distribution. Renew the shared dates only after reviewing every entry.
 
